@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Time Entry | TaskFlow</title>
+
+    <!-- Inter is expected from the project's shared tokens/fonts. -->
+    <link rel="stylesheet" href="../../../css/pages/time-tracking/manual-time-entry.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-sidebar.css">
+    <script type="module" src="../../../js/pages/time-tracking/manual-time-entry.js"></script>
+</head>
+
+<body>
+    <!-- Icon sprite (temporary: replace with the project's shared icons). -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+        <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3 3 0 010 6M19 14c2 1 3 3 3 6"/></symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    </svg>
+
+    <div class="tf-time-shell">
+
+        <!-- Temporary sidebar: replace with the shared app shell. -->
+        <aside class="tf-time-sidebar" id="app-sidebar" data-unified-sidebar data-active="time-tracking" aria-label="Primary">
+            <a class="tf-time-logo" href="../dashboard.html">
+                   <img src="../../../assets/images/brand/taskflow-logo.png" alt="TaskFlow" width="204" height="72">
+            </a>
+
+            <nav class="tf-time-nav">
+                <a href="../dashboard.html"><svg class="tf-time-icon"><use href="#i-home"/></svg>Dashboard</a>
+                <a href="../projects/projects.html"><svg class="tf-time-icon"><use href="#i-folder"/></svg>Projects</a>
+                <a href="../tasks/tasks.html"><svg class="tf-time-icon"><use href="#i-check"/></svg>Tasks</a>
+                <a href="entries.html" aria-current="page"><svg class="tf-time-icon"><use href="#i-clock"/></svg>Time Tracking</a>
+                <a href="../reports/reports.html"><svg class="tf-time-icon"><use href="#i-chart"/></svg>Reports</a>
+                <a href="../team/team.html"><svg class="tf-time-icon"><use href="#i-team"/></svg>Team</a>
+                <a href="../settings/settings.html"><svg class="tf-time-icon"><use href="#i-gear"/></svg>Settings</a>
+            </nav>
+
+            <div class="tf-time-workspace">
+                <span class="tf-time-workspace-label">Workspace</span>
+                <span class="tf-time-workspace-name">
+                    <svg class="tf-time-icon"><use href="#i-team"/></svg>
+                    Design Team
+                </span>
+            </div>
+        </aside>
+
+        <div class="tf-time-content">
+
+            <!-- Temporary topbar: replace with the shared app shell. -->
+            <header class="tf-time-topbar">
+                <label class="tf-time-search">
+                    <svg class="tf-time-icon"><use href="#i-search"/></svg>
+                    <span class="tf-time-visually-hidden">Search</span>
+                    <input type="search" placeholder="Search anything...">
+                </label>
+
+                <div class="tf-time-topbar-user">
+                    <button class="tf-time-icon-button" type="button" aria-label="Notifications">
+                        <svg class="tf-time-icon"><use href="#i-bell"/></svg>
+                    </button>
+                    <span class="tf-time-avatar" aria-hidden="true">AA</span>
+                    <span class="tf-time-user-name">Ahd Ammar</span>
+                </div>
+            </header>
+
+            <main class="tf-time-main">
+                <nav class="tf-time-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../dashboard.html" aria-label="Dashboard"><svg class="tf-time-icon"><use href="#i-home"/></svg></a>
+                    <a href="entries.html">Time Tracking</a>
+                    <span aria-current="page">Add Manual Entry</span>
+                </nav>
+
+                <header class="tf-time-page-header">
+                    <div>
+                        <h1>Add Time Entry</h1>
+                        <p class="tf-time-subtitle">Log work that was not tracked with the timer</p>
+                    </div>
+
+                    <a class="tf-time-button tf-time-button-outline" href="entries.html" id="backLink">
+                        <svg class="tf-time-icon"><use href="#i-arrow-left"/></svg>
+                        Back to Time Entries
+                    </a>
+                </header>
+
+                <div class="tf-time-status" id="statusRegion" role="status" aria-live="polite" hidden></div>
+
+                <form class="tf-time-card" id="timeEntryForm" novalidate>
+
+                    <div class="tf-time-row tf-time-row-selects">
+                        <div class="tf-time-field">
+                            <label for="projectSelect">Project <span class="tf-time-required" aria-hidden="true">*</span></label>
+                            <div class="tf-time-control tf-time-control-select">
+                                <svg class="tf-time-icon"><use href="#i-briefcase"/></svg>
+                                <select id="projectSelect" name="projectId" aria-describedby="projectError" required></select>
+                                <svg class="tf-time-chevron"><use href="#i-chevron"/></svg>
+                            </div>
+                            <p class="tf-time-error" id="projectError" hidden></p>
+                        </div>
+
+                        <div class="tf-time-field">
+                            <label for="taskSelect">Task <span class="tf-time-required" aria-hidden="true">*</span></label>
+                            <div class="tf-time-control tf-time-control-select">
+                                <svg class="tf-time-icon"><use href="#i-check"/></svg>
+                                <select id="taskSelect" name="taskId" aria-describedby="taskError" required></select>
+                                <svg class="tf-time-chevron"><use href="#i-chevron"/></svg>
+                            </div>
+                            <p class="tf-time-error" id="taskError" hidden></p>
+                        </div>
+                    </div>
+
+                    <div class="tf-time-row tf-time-row-when">
+                        <div class="tf-time-field">
+                            <label for="workDate">Work Date <span class="tf-time-required" aria-hidden="true">*</span></label>
+                            <div class="tf-time-control">
+                                <svg class="tf-time-icon"><use href="#i-calendar"/></svg>
+                                <input type="date" id="workDate" name="workDate" aria-describedby="dateError" required>
+                            </div>
+                            <p class="tf-time-error" id="dateError" hidden></p>
+                        </div>
+
+                        <div class="tf-time-field">
+                            <label for="startTime">Start Time</label>
+                            <div class="tf-time-control">
+                                <svg class="tf-time-icon"><use href="#i-clock"/></svg>
+                                <input type="time" id="startTime" name="startTime" aria-describedby="timeError">
+                            </div>
+                        </div>
+
+                        <div class="tf-time-field">
+                            <label for="endTime">End Time</label>
+                            <div class="tf-time-control">
+                                <svg class="tf-time-icon"><use href="#i-clock"/></svg>
+                                <input type="time" id="endTime" name="endTime" aria-describedby="timeError">
+                            </div>
+                        </div>
+
+                        <span class="tf-time-or" aria-hidden="true">OR</span>
+
+                        <div class="tf-time-field">
+                            <label for="durationInput">Duration</label>
+                            <div class="tf-time-control">
+                                <svg class="tf-time-icon"><use href="#i-clock"/></svg>
+                                <input type="text" id="durationInput" name="duration" placeholder="e.g. 2h 30m" autocomplete="off" aria-describedby="durationError">
+                            </div>
+                            <p class="tf-time-error" id="durationError" hidden></p>
+                        </div>
+                    </div>
+
+                    <p class="tf-time-error tf-time-error-wide" id="timeError" hidden></p>
+                    <p class="tf-time-hint" id="modeHint">Enter start and end time, or type a duration. The last field you edit is used.</p>
+
+                    <div class="tf-time-row tf-time-row-notes">
+                        <div class="tf-time-field">
+                            <span class="tf-time-label" id="billableLabel">Billable <span class="tf-time-required" aria-hidden="true">*</span></span>
+                            <label class="tf-time-switch">
+                                <input type="checkbox" id="billableToggle" role="switch" checked aria-labelledby="billableLabel billableText">
+                                <span class="tf-time-switch-track" aria-hidden="true"></span>
+                                <span id="billableText">Mark this entry as billable</span>
+                            </label>
+                        </div>
+
+                        <div class="tf-time-field">
+                            <label for="noteInput">Note (Optional)</label>
+                            <div class="tf-time-note">
+                                <textarea id="noteInput" name="note" maxlength="500" rows="3" placeholder="Describe the work you did..."></textarea>
+                                <span class="tf-time-counter" id="noteCounter">0 / 500</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tf-time-footer">
+                        <div class="tf-time-preview" aria-live="polite">
+                            <svg class="tf-time-icon tf-time-icon-large"><use href="#i-clock"/></svg>
+                            <span>Duration Preview:</span>
+                            <strong id="durationPreview">--</strong>
+                        </div>
+
+                        <div class="tf-time-actions">
+                            <button class="tf-time-button tf-time-button-outline" type="button" id="cancelButton">Cancel</button>
+                            <button class="tf-time-button tf-time-button-primary" type="submit" id="saveButton">Save Entry</button>
+                        </div>
+                    </div>
+                </form>
+
+                <p class="tf-time-demo-note">Demo data only: entries are kept in this browser and are not sent to a server.</p>
+            </main>
+        </div>
+    </div>
+
+    <div class="tf-time-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <dialog class="tf-time-dialog" id="discardDialog" aria-labelledby="discardTitle">
+        <h2 id="discardTitle">Discard this entry?</h2>
+        <p>You have unsaved changes. If you leave now, nothing will be saved.</p>
+        <div class="tf-time-actions">
+            <button class="tf-time-button tf-time-button-outline" type="button" id="keepEditingButton">Keep editing</button>
+            <button class="tf-time-button tf-time-button-primary" type="button" id="discardButton">Discard entry</button>
+        </div>
+    </dialog>
+    <script type="module" src="../../../js/components/app-sidebar.js"></script>
+</body>
+
+</html>

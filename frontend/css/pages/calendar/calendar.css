@@ -1,0 +1,1100 @@
+/*
+ * Calendar page styles. Measured from the approved 1672 x 941 screenshot.
+ * The shell rules (.tf-shell, .tf-sidebar, .tf-topbar) are a standalone fallback;
+ * remove them once the shared app-shell.css provides the same layout.
+ */
+:root {
+    --tf-sage: #4CAF7B;
+    --tf-olive: #2E7D32;
+    --tf-terracotta: #C96F4A;
+    --tf-charcoal: #1F2937;
+    --tf-slate: #64748B;
+    --tf-forest: #123B31;
+    --tf-sidebar: #023A26;
+    --tf-nav-active: #24714C;
+    --tf-page: #FDF7F1;
+    --tf-card: #FDF9F3;
+    --tf-line: #ECE9E5;
+    --tf-card-border: #E8E2D9;
+    --tf-head: #F3EFEB;
+    --tf-brand-dark: #04482E;
+    --tf-today-bg: #DBEEDD;
+    --tf-selected: #CCE8D4;
+    --tf-task: #1B8A4B;
+    --tf-milestone: #F08A24;
+    --tf-event: #2563EB;
+    --tf-task-bg: #DDEFE0;
+    --tf-milestone-bg: #FCE5D6;
+    --tf-event-bg: #E3EAF7;
+    --tf-dim: #8B8C8B;
+    --tf-ink: #0B1F2A;
+    --tf-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+}
+
+.tf-calendar-body {
+    min-height: 100vh;
+    background: var(--tf-page);
+    color: var(--tf-ink);
+    font-family: var(--tf-font);
+}
+
+.tf-calendar-body button,
+.tf-calendar-body input,
+.tf-calendar-body select {
+    font-family: inherit;
+}
+
+.tf-calendar-body :focus-visible {
+    outline: 3px solid var(--tf-sage);
+    outline-offset: 2px;
+}
+
+.tf-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.tf-icon {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tf-icon-small {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- Shell ---------- */
+
+.tf-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.tf-sidebar {
+    position: sticky;
+    top: 0;
+    width: 237px;
+    height: 100vh;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(180deg, #023A26 0%, #013B26 62%, #0A4C34 100%);
+    color: #FFFFFF;
+}
+
+.tf-sidebar::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 42%;
+    z-index: 0;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 237 400' preserveAspectRatio='none'%3E%3Cpath d='M0 110C60 80 130 50 237 0V400H0Z' fill='%231B6448' fill-opacity='.55'/%3E%3Cpath d='M0 250C70 200 150 190 237 140V400H0Z' fill='%2313573E' fill-opacity='.75'/%3E%3Cpath d='M0 335C80 295 160 305 237 262V400H0Z' fill='%230A4C34'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+
+.tf-brand {
+    position: relative;
+    z-index: 1;
+    display: block;
+    padding: 28px 0 0 18px;
+    height: 100px;
+}
+
+.tf-brand img {
+    display: block;
+    width: 204px;
+    height: auto;
+}
+
+.tf-nav {
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+}
+
+.tf-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tf-nav a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 52px;
+    margin: 0 11px 0 8px;
+    padding: 0 20px;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.tf-nav .tf-icon {
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.8;
+}
+
+.tf-nav a:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tf-nav a[aria-current="page"] {
+    background: var(--tf-nav-active);
+}
+
+.tf-workspace {
+    position: relative;
+    z-index: 1;
+    margin: auto 18px 130px 15px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(31, 85, 64, 0.92);
+    color: #FFFFFF;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tf-workspace-label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.tf-workspace-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tf-workspace-name .tf-icon-small {
+    margin-left: auto;
+}
+
+.tf-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.tf-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 88px;
+    padding: 0 20px 0 33px;
+    border-bottom: 1px solid #F0E9E0;
+}
+
+.tf-search {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 485px;
+    max-width: 100%;
+    height: 46px;
+    padding: 0 18px;
+    border: 1px solid #E3DFD9;
+    border-radius: 14px;
+    background: #EFECE8;
+    color: #475569;
+}
+
+.tf-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--tf-ink);
+    font-size: 17px;
+}
+
+.tf-search input:focus {
+    outline: none;
+}
+
+.tf-search:focus-within {
+    outline: 3px solid var(--tf-sage);
+}
+
+.tf-topbar-actions {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.tf-icon-button,
+.tf-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--tf-ink);
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tf-avatar {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #07854D;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ---------- Page heading ---------- */
+
+.tf-calendar-page {
+    padding: 14px 20px 40px 33px;
+}
+
+.tf-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.tf-breadcrumb a {
+    display: flex;
+    color: var(--tf-ink);
+}
+
+.tf-calendar-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.tf-calendar-heading h1 {
+    margin: 0;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    color: #02150F;
+}
+
+.tf-calendar-heading p {
+    margin: 0;
+    font-size: 20px;
+    color: #334155;
+}
+
+.tf-button-outline,
+.tf-button-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 47px;
+    padding: 0 24px;
+    border: 1px solid #61A086;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--tf-olive);
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tf-calendar-heading .tf-button-outline {
+    margin-top: 2px;
+    background: var(--tf-page);
+}
+
+.tf-button-solid {
+    background: var(--tf-brand-dark);
+    border-color: var(--tf-brand-dark);
+    color: #FFFFFF;
+}
+
+/* ---------- Layout and cards ---------- */
+
+.tf-calendar-layout {
+    display: grid;
+    grid-template-columns: 292px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+}
+
+.tf-calendar-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tf-card {
+    border: 1px solid var(--tf-card-border);
+    border-radius: 14px;
+    background: var(--tf-card);
+}
+
+/* ---------- Mini calendar ---------- */
+
+.tf-mini {
+    padding: 14px 16px 14px;
+}
+
+.tf-mini-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 4px 10px;
+}
+
+.tf-mini-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.tf-plain-button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--tf-ink);
+    cursor: pointer;
+}
+
+.tf-mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.tf-mini-table th {
+    height: 36px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.tf-mini-table td {
+    padding: 0;
+    height: 41.5px;
+}
+
+.tf-mini-day {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #1F2937;
+    font-size: 17px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.tf-mini-day.is-outside {
+    color: #6B7280;
+}
+
+.tf-mini-day.is-selected {
+    background: var(--tf-selected);
+}
+
+.tf-mini-day.is-today {
+    background: var(--tf-brand-dark);
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.tf-legend {
+    display: flex;
+    gap: 11px;
+    margin: 6px 0 0;
+    padding: 0 4px;
+    list-style: none;
+    font-size: 15px;
+}
+
+.tf-legend li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.tf-dot {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    flex: none;
+    border-radius: 50%;
+}
+
+.tf-dot-task {
+    background: var(--tf-task);
+}
+
+.tf-dot-milestone {
+    background: var(--tf-milestone);
+}
+
+.tf-dot-event {
+    background: var(--tf-event);
+}
+
+/* ---------- Upcoming ---------- */
+
+.tf-upcoming {
+    padding: 18px 16px 16px 17px;
+}
+
+.tf-upcoming header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.tf-upcoming h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.tf-link-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--tf-olive);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tf-upcoming ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tf-upcoming li {
+    margin-bottom: 14px;
+}
+
+.tf-upcoming li:last-child {
+    margin-bottom: 0;
+}
+
+.tf-upcoming-item {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tf-upcoming-item .tf-dot {
+    margin-top: 6px;
+}
+
+.tf-upcoming-title {
+    display: block;
+    font-size: 17px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.tf-upcoming-meta {
+    display: block;
+    font-size: 15px;
+    color: #374151;
+}
+
+/* ---------- Toolbar ---------- */
+
+.tf-calendar {
+    overflow: hidden;
+}
+
+.tf-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px 20px 13px;
+}
+
+.tf-segmented {
+    display: flex;
+    padding: 1px;
+    border: 1px solid #D9D4CB;
+    border-radius: 10px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.tf-segmented button {
+    height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #1F2937;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tf-segmented button[aria-pressed="true"] {
+    background: var(--tf-brand-dark);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.tf-period {
+    display: flex;
+    align-items: center;
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 1px solid #E5E0D8;
+}
+
+.tf-round-button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #D9D4CB;
+    border-radius: 50%;
+    background: var(--tf-card);
+    color: var(--tf-ink);
+    cursor: pointer;
+}
+
+.tf-period-label {
+    display: grid;
+    place-items: center;
+    min-width: 160px;
+    height: 46px;
+    margin: 0 -2px;
+    padding: 0 18px;
+    border: 1px solid #D9D4CB;
+    border-radius: 24px;
+    background: var(--tf-card);
+    font-size: 17px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.tf-today-button {
+    height: 46px;
+    padding: 0 20px;
+    border: 1px solid #5FAE8C;
+    border-radius: 12px;
+    background: #FCF6F0;
+    color: var(--tf-olive);
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tf-filters {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.tf-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #D9D4CB;
+    border-radius: 12px;
+    background: #FBF9F5;
+    color: #475569;
+}
+
+.tf-select select {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    padding: 0 28px 0 0;
+    border: 0;
+    background: transparent;
+    color: #1F2937;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tf-select select:focus {
+    outline: none;
+}
+
+.tf-select:focus-within {
+    outline: 3px solid var(--tf-sage);
+}
+
+.tf-filters .tf-select:first-child {
+    width: 200px;
+}
+
+.tf-filters .tf-select:last-child {
+    width: 166px;
+}
+
+.tf-select > .tf-icon-small {
+    position: absolute;
+    right: 12px;
+    pointer-events: none;
+    color: #1F2937;
+}
+
+/* ---------- Grid ---------- */
+
+.tf-grid-scroll {
+    --cols: 7;
+    overflow-x: auto;
+}
+
+.tf-weekdays,
+.tf-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+}
+
+.tf-weekdays {
+    background: var(--tf-head);
+    border-top: 1px solid var(--tf-line);
+}
+
+.tf-weekdays div {
+    padding: 13px 0;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.tf-weekdays div + div {
+    border-left: 1px solid var(--tf-line);
+}
+
+.tf-cell {
+    min-height: 86px;
+    padding: 13px 2px 8px 2px;
+    border-top: 1px solid var(--tf-line);
+    border-left: 1px solid var(--tf-line);
+    background: var(--tf-card);
+}
+
+.tf-cell:nth-child(7n + 1) {
+    border-left: 0;
+}
+
+.tf-cell.is-today {
+    background: var(--tf-today-bg);
+}
+
+.tf-cell.is-outside .tf-cell-number {
+    color: var(--tf-dim);
+    font-weight: 400;
+}
+
+.tf-cell-number {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    margin: 0 0 6px 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #000000;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tf-cell.is-today .tf-cell-number {
+    width: 30px;
+    height: 30px;
+    margin-left: 7px;
+    background: var(--tf-brand-dark);
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.tf-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 100%;
+    margin: 0 0 4px 6px;
+    padding: 5px 12px 5px 10px;
+    border: 0;
+    border-radius: 16px;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tf-chip span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tf-chip .tf-dot {
+    width: 11px;
+    height: 11px;
+}
+
+.tf-chip-task {
+    background: var(--tf-task-bg);
+}
+
+.tf-chip-milestone {
+    background: var(--tf-milestone-bg);
+}
+
+.tf-chip-event {
+    background: var(--tf-event-bg);
+}
+
+.tf-more {
+    margin: 0 0 0 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--tf-olive);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tf-grid-scroll[data-view="day"] .tf-cell {
+    min-height: 260px;
+}
+
+.tf-grid-scroll[data-view="week"] .tf-cell {
+    min-height: 320px;
+}
+
+/* ---------- Empty, agenda, dialogs, toast ---------- */
+
+.tf-empty {
+    padding: 36px 24px;
+    border-top: 1px solid var(--tf-line);
+    text-align: center;
+}
+
+.tf-empty h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.tf-empty p {
+    margin: 0 0 16px;
+    color: var(--tf-slate);
+}
+
+.tf-agenda {
+    display: none;
+    margin: 0;
+    padding: 0 14px 14px;
+    list-style: none;
+}
+
+.tf-agenda li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--tf-line);
+}
+
+.tf-agenda-date {
+    flex: none;
+    width: 64px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tf-agenda .tf-chip {
+    margin: 0;
+}
+
+.tf-dialog {
+    width: min(460px, calc(100vw - 32px));
+    padding: 24px;
+    border: 1px solid var(--tf-card-border);
+    border-radius: 16px;
+    background: var(--tf-card);
+    color: var(--tf-ink);
+    font-family: var(--tf-font);
+}
+
+.tf-dialog::backdrop {
+    background: rgba(2, 58, 38, 0.45);
+}
+
+.tf-dialog h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.tf-dialog label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.tf-dialog input,
+.tf-dialog select {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #D9D4CB;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-size: 16px;
+}
+
+.tf-dialog input[aria-invalid="true"] {
+    border-color: var(--tf-terracotta);
+}
+
+.tf-time-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.tf-note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--tf-slate);
+}
+
+.tf-error {
+    min-height: 0;
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #B4472A;
+}
+
+.tf-details {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 8px 12px;
+    margin: 12px 0 0;
+    font-size: 16px;
+}
+
+.tf-details dt {
+    color: var(--tf-slate);
+}
+
+.tf-details dd {
+    margin: 0;
+}
+
+.tf-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.tf-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 20;
+    max-width: calc(100vw - 32px);
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: var(--tf-forest);
+    color: #FFFFFF;
+    font-size: 15px;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.tf-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1280px) {
+    .tf-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .tf-filters {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 1024px) {
+    .tf-calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-calendar-side {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .tf-shell {
+        flex-direction: column;
+    }
+
+    .tf-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .tf-sidebar::after,
+    .tf-workspace {
+        display: none;
+    }
+
+    .tf-brand {
+        height: auto;
+        padding: 14px 16px 0;
+    }
+
+    .tf-nav ul {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .tf-nav a {
+        height: 44px;
+        gap: 8px;
+        margin: 0 0 8px 8px;
+        padding: 0 14px;
+        font-size: 16px;
+        white-space: nowrap;
+    }
+
+    .tf-nav .tf-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .tf-topbar {
+        padding: 0 16px;
+    }
+
+    .tf-search {
+        width: auto;
+        flex: 1;
+        margin-right: 12px;
+    }
+
+    .tf-user {
+        font-size: 0;
+    }
+
+    .tf-user .tf-icon {
+        display: none;
+    }
+
+    .tf-calendar-page {
+        padding: 14px 16px 32px;
+    }
+
+    .tf-calendar-heading h1 {
+        font-size: 38px;
+    }
+
+    .tf-calendar-heading p {
+        font-size: 16px;
+    }
+
+    .tf-calendar-heading {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .tf-grid-scroll {
+        display: none;
+    }
+
+    .tf-agenda {
+        display: block;
+    }
+
+    .tf-period {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .tf-filters {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-toast {
+        transition: none;
+    }
+}

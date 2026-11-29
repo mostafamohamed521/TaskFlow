@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Timer | TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+    <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+    <link rel="stylesheet" href="../../../css/pages/time-tracking/active-timer.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-sidebar.css">
+</head>
+
+<body class="tf-time-body">
+
+    <!-- Icon sprite (decorative icons only). -->
+    <svg class="tf-time-visually-hidden" width="0" height="0" aria-hidden="true" focusable="false">
+        <symbol id="tf-icon-home" viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <path d="M9 22V12h6v10"></path>
+        </symbol>
+        <symbol id="tf-icon-folder" viewBox="0 0 24 24">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </symbol>
+        <symbol id="tf-icon-check" viewBox="0 0 24 24">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </symbol>
+        <symbol id="tf-icon-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 6v6l4 2"></path>
+        </symbol>
+        <symbol id="tf-icon-chart" viewBox="0 0 24 24">
+            <path d="M18 20V10"></path>
+            <path d="M12 20V4"></path>
+            <path d="M6 20v-6"></path>
+        </symbol>
+        <symbol id="tf-icon-users" viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </symbol>
+        <symbol id="tf-icon-settings" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+        </symbol>
+        <symbol id="tf-icon-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+        </symbol>
+        <symbol id="tf-icon-bell" viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </symbol>
+        <symbol id="tf-icon-arrow-left" viewBox="0 0 24 24">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+        </symbol>
+        <symbol id="tf-icon-chevron-right" viewBox="0 0 24 24">
+            <path d="M9 18l6-6-6-6"></path>
+        </symbol>
+        <symbol id="tf-icon-pause" viewBox="0 0 24 24">
+            <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"></rect>
+        </symbol>
+        <symbol id="tf-icon-play" viewBox="0 0 24 24">
+            <polygon points="6,4 20,12 6,20" fill="currentColor" stroke="none"></polygon>
+        </symbol>
+        <symbol id="tf-icon-stop" viewBox="0 0 24 24">
+            <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"></rect>
+        </symbol>
+        <symbol id="tf-icon-save" viewBox="0 0 24 24">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <path d="M17 21v-8H7v8"></path>
+            <path d="M7 3v5h8"></path>
+        </symbol>
+        <symbol id="tf-icon-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+        </symbol>
+    </svg>
+
+    <a class="tf-time-skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="tf-time-app">
+
+        <!--
+            Standalone fallback shell. When Mostafa's shared sidebar/topbar is
+            available, replace this aside and the topbar with the shared shell
+            and keep only the <main> content.
+        -->
+        <aside class="tf-time-sidebar" id="app-sidebar" data-unified-sidebar data-active="time-tracking" aria-label="Main navigation">
+            <a class="tf-time-brand" href="../dashboard/index.html" aria-label="TaskFlow dashboard">
+                <!-- Official logo asset not available here: replace this text with the real logo image. -->
+                   <img src="../../../assets/images/brand/taskflow-logo.png" alt="TaskFlow" width="204" height="72">
+            </a>
+
+            <nav class="tf-time-nav" aria-label="Primary">
+                <ul class="tf-time-nav-list">
+                    <li>
+                        <a class="tf-time-nav-link" href="../dashboard/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-home"></use></svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="../projects/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-folder"></use></svg>
+                            <span>Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="../tasks/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-check"></use></svg>
+                            <span>Tasks</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="index.html" aria-current="page">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-clock"></use></svg>
+                            <span>Time Tracking</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="../reports/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-chart"></use></svg>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="../team/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-users"></use></svg>
+                            <span>Team</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="../settings/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-settings"></use></svg>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="tf-time-workspace">
+                <span class="tf-time-workspace-label">Workspace</span>
+                <span class="tf-time-workspace-name">Design Team</span>
+            </div>
+        </aside>
+
+        <div class="tf-time-content">
+
+            <header class="tf-time-topbar">
+                <form class="tf-time-search" id="tf-search-form" role="search">
+                    <label class="tf-time-visually-hidden" for="tf-search-input">Search TaskFlow</label>
+                    <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-search"></use></svg>
+                    <input id="tf-search-input" type="search" placeholder="Search anything...">
+                </form>
+
+                <div class="tf-time-topbar-actions">
+                    <button class="tf-time-icon-button" id="tf-notifications-button" type="button" aria-label="Notifications">
+                        <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-bell"></use></svg>
+                    </button>
+
+                    <div class="tf-time-user">
+                        <span class="tf-time-avatar" aria-hidden="true">AA</span>
+                        <span class="tf-time-user-name">Ahd Ammar</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="tf-time-main" id="main-content">
+
+                <header class="tf-time-page-header">
+                    <div class="tf-time-page-heading">
+                        <nav class="tf-time-breadcrumb" aria-label="Breadcrumb">
+                            <ol class="tf-time-breadcrumb-list">
+                                <li>
+                                    <a href="../dashboard/index.html" aria-label="Dashboard">
+                                        <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-home"></use></svg>
+                                    </a>
+                                </li>
+                                <li>
+                                    <svg class="tf-time-icon tf-time-breadcrumb-separator" aria-hidden="true"><use href="#tf-icon-chevron-right"></use></svg>
+                                    <a href="index.html">Time Tracking</a>
+                                </li>
+                                <li aria-current="page">
+                                    <svg class="tf-time-icon tf-time-breadcrumb-separator" aria-hidden="true"><use href="#tf-icon-chevron-right"></use></svg>
+                                    <span>Active Timer</span>
+                                </li>
+                            </ol>
+                        </nav>
+
+                        <h1 class="tf-time-title">Active Timer</h1>
+                        <p class="tf-time-subtitle">Focus on your work, we'll track the time for you</p>
+                    </div>
+
+                    <a class="tf-time-back-link" href="../tasks/task-details.html">
+                        <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-arrow-left"></use></svg>
+                        <span>Back to Task Details</span>
+                    </a>
+                </header>
+
+
+                <section class="tf-time-panel" id="timer-panel" data-state="idle" aria-labelledby="timer-panel-heading">
+                    <h2 class="tf-time-visually-hidden" id="timer-panel-heading">Current timer</h2>
+
+                    <div class="tf-time-ring" aria-hidden="true">
+                        <div class="tf-time-ring-core">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-clock"></use></svg>
+                        </div>
+                    </div>
+
+                    <div class="tf-time-summary">
+                        <span class="tf-time-badge" id="timer-status-badge">
+                            <span class="tf-time-badge-dot" aria-hidden="true"></span>
+                            <span id="timer-status-label">Idle</span>
+                        </span>
+
+                        <p class="tf-time-task-name" id="timer-task-name">No task selected</p>
+
+                        <p class="tf-time-display" id="timer-elapsed" role="timer" aria-label="Elapsed time">00:00:00</p>
+                    </div>
+
+                    <div class="tf-time-actions">
+                        <button class="tf-time-button tf-time-button--primary" type="button" data-tf-action="start">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-play"></use></svg>
+                            <span>Start</span>
+                        </button>
+
+                        <button class="tf-time-button tf-time-button--primary" type="button" data-tf-action="pause">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-pause"></use></svg>
+                            <span>Pause</span>
+                        </button>
+
+                        <button class="tf-time-button tf-time-button--outline" type="button" data-tf-action="resume">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-play"></use></svg>
+                            <span>Resume</span>
+                        </button>
+
+                        <button class="tf-time-button tf-time-button--light" type="button" data-tf-action="stop">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-stop"></use></svg>
+                            <span>Stop</span>
+                        </button>
+
+                        <button class="tf-time-button tf-time-button--primary" type="button" data-tf-action="save">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-save"></use></svg>
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </section>
+
+
+                <form class="tf-time-details" id="timer-details-form" novalidate>
+                    <div class="tf-time-field tf-time-field--note">
+                        <label class="tf-time-label" for="timer-note">Add a note (optional)</label>
+                        <input
+                            class="tf-time-input"
+                            id="timer-note"
+                            type="text"
+                            placeholder="What are you working on...?"
+                            autocomplete="off"
+                            aria-describedby="timer-note-error"
+                        >
+                        <p class="tf-time-error" id="timer-note-error" hidden></p>
+                    </div>
+
+                    <div class="tf-time-field tf-time-field--billable">
+                        <label class="tf-time-label" for="timer-billable">Billable</label>
+                        <span class="tf-time-switch">
+                            <input class="tf-time-switch-input" id="timer-billable" type="checkbox" role="switch" checked>
+                            <span class="tf-time-switch-track" aria-hidden="true"></span>
+                        </span>
+                    </div>
+
+                    <div class="tf-time-field tf-time-field--task">
+                        <label class="tf-time-label" for="timer-task">Project / Task</label>
+                        <select class="tf-time-input tf-time-select" id="timer-task" aria-describedby="timer-task-error"></select>
+                        <p class="tf-time-error" id="timer-task-error" hidden></p>
+                    </div>
+                </form>
+
+
+                <div class="tf-time-info-grid">
+
+                    <section class="tf-time-card" aria-labelledby="session-info-heading">
+                        <h2 class="tf-time-card-title" id="session-info-heading">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-clock"></use></svg>
+                            <span>Session Info</span>
+                        </h2>
+
+                        <dl class="tf-time-session-list">
+                            <div class="tf-time-session-item">
+                                <dt>Started At</dt>
+                                <dd class="tf-time-session-value" id="info-started">--:--</dd>
+                                <dd class="tf-time-session-sub" id="info-date">No session</dd>
+                            </div>
+
+                            <div class="tf-time-session-item">
+                                <dt>Elapsed Time</dt>
+                                <dd class="tf-time-session-value tf-time-session-value--large" id="info-elapsed">00:00:00</dd>
+                            </div>
+
+                            <div class="tf-time-session-item">
+                                <dt>Status</dt>
+                                <dd><span class="tf-time-status-pill" id="info-status" data-state="idle">Idle</span></dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <section class="tf-time-card tf-time-card--notice" id="state-card" data-state="idle" aria-labelledby="state-heading">
+                        <span class="tf-time-notice-icon" aria-hidden="true">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-info"></use></svg>
+                        </span>
+
+                        <div class="tf-time-notice-body">
+                            <h2 class="tf-time-notice-title" id="state-heading">No timer running</h2>
+                            <p class="tf-time-notice-text" id="state-message">Choose a task and press Start to begin tracking time.</p>
+                            <a class="tf-time-notice-link" id="state-link" href="../tasks/index.html" hidden>Open Tasks</a>
+                        </div>
+                    </section>
+
+                </div>
+
+                <p class="tf-time-demo-note">
+                    Demo data: sessions are stored in this browser only. There is no backend, sync or billing behind this screen.
+                </p>
+
+            </main>
+        </div>
+    </div>
+
+
+    <dialog class="tf-time-dialog" id="timer-review-dialog" aria-labelledby="review-title">
+        <form class="tf-time-dialog-form" id="timer-review-form" novalidate>
+            <h2 class="tf-time-dialog-title" id="review-title">Review before saving</h2>
+
+            <dl class="tf-time-review-summary">
+                <div>
+                    <dt>Task</dt>
+                    <dd id="review-task">-</dd>
+                </div>
+                <div>
+                    <dt>Duration</dt>
+                    <dd id="review-duration">00:00:00</dd>
+                </div>
+            </dl>
+
+            <div class="tf-time-field">
+                <label class="tf-time-label" for="review-note">Note (optional)</label>
+                <input class="tf-time-input" id="review-note" type="text" autocomplete="off" aria-describedby="review-error">
+            </div>
+
+            <label class="tf-time-check">
+                <input type="checkbox" id="review-billable">
+                <span>Billable</span>
+            </label>
+
+            <p class="tf-time-error" id="review-error" role="alert" hidden></p>
+
+            <div class="tf-time-dialog-actions">
+                <button class="tf-time-button tf-time-button--light" type="button" id="review-cancel">Keep tracking</button>
+                <button class="tf-time-button tf-time-button--primary" type="submit">Save entry</button>
+            </div>
+        </form>
+    </dialog>
+
+
+    <dialog class="tf-time-dialog" id="timer-switch-dialog" aria-labelledby="switch-title">
+        <div class="tf-time-dialog-form">
+            <h2 class="tf-time-dialog-title" id="switch-title">Switch task?</h2>
+            <p class="tf-time-dialog-text" id="switch-message"></p>
+
+            <div class="tf-time-dialog-actions">
+                <button class="tf-time-button tf-time-button--light" type="button" id="switch-cancel">Keep current task</button>
+                <button class="tf-time-button tf-time-button--primary" type="button" id="switch-confirm">Switch task</button>
+            </div>
+        </div>
+    </dialog>
+
+
+    <div class="tf-time-toast" id="timer-toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="../../../js/pages/time-tracking/active-timer.js"></script>
+    <script type="module" src="../../../js/components/app-sidebar.js"></script>
+</body>
+
+</html>

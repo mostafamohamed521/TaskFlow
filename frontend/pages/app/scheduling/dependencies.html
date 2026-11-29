@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Dependencies - TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../../css/pages/scheduling/task-dependencies.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-sidebar.css">
+</head>
+
+<body>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 014.5 5H9l2 2.5h8.5A1.5 1.5 0 0121 9v9.5a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+            <symbol id="i-check-sq" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+            <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10M3 20h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+            <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.5-3.2 3-5 6-5s5.5 1.8 6 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 5.5a3 3 0 010 5.5M18 14.5c1.7.7 2.7 2.2 3 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+            <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2M12 17h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+            <symbol id="i-gantt" viewBox="0 0 24 24"><path d="M4 6h8M8 12h10M6 18h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+            <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 4 2.5 4H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8l1.5 2.3 2.7-.6.8 2.7 2.6 1-.8 2.7 1.7 2.2-2.1 1.8.1 2.8-2.7.5-1.3 2.5-2.5-1.2-2.5 1.2-1.3-2.5-2.7-.5.1-2.8-2.1-1.8 1.7-2.2-.8-2.7 2.6-1 .8-2.7 2.7.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+            <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+            <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="currentColor"/></symbol>
+            <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 012.8 0l.2.2a2 2 0 010 2.8L8 19zM14.5 6.5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.2l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12" transform="translate(0 -3)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-flag-check" viewBox="0 0 24 24"><path d="M5 21V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 4.5h14v10H5z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 4.5h3.5v3.33H5zM12 4.5h3.5v3.33H12zM8.5 7.83H12v3.34H8.5zM15.5 7.83H19v3.34h-3.5zM5 11.17h3.5v3.33H5zM12 11.17h3.5v3.33H12z" fill="currentColor"/></symbol>
+            <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 11v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.5" fill="#fff"/></symbol>
+            <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3.2l9.6 16.6H2.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5v5M12 17.2v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+            <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V8a4 4 0 018 0v2.500M12 14.500v2.500" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+            <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        </defs>
+    </svg>
+
+    <a class="tf-dep-skip" href="#main">Skip to content</a>
+
+    <div class="tf-shell">
+
+        <!-- Shared app shell: sidebar (fallback copy, replace with the shared shell) -->
+        <aside class="tf-shell-sidebar" id="tf-shell-sidebar" data-unified-sidebar data-active="gantt" aria-label="Main navigation">
+            <a class="tf-shell-brand" href="#" data-pending="Dashboard" aria-label="TaskFlow home">
+               <img src="../../../assets/images/brand/taskflow-logo.png" alt="TaskFlow" width="204" height="72"> 
+            </a>
+
+            <nav>
+                <ul class="tf-shell-nav">
+                    <li><a href="#" data-pending="Dashboard"><svg><use href="#i-home"/></svg>Dashboard</a></li>
+                    <li><a href="#" data-pending="Projects"><svg><use href="#i-folder"/></svg>Projects</a></li>
+                    <li><a href="#" data-pending="Tasks"><svg><use href="#i-check-sq"/></svg>Tasks</a></li>
+                    <li><a href="#" data-pending="Time Tracking"><svg><use href="#i-clock"/></svg>Time Tracking</a></li>
+                    <li><a href="#" data-pending="Reports"><svg><use href="#i-bars"/></svg>Reports</a></li>
+                    <li><a href="#" data-pending="Team"><svg><use href="#i-team"/></svg>Team</a></li>
+                    <li><a href="#" data-pending="Calendar"><svg><use href="#i-cal"/></svg>Calendar</a></li>
+                    <li><a href="gantt.html"><svg><use href="#i-gantt"/></svg>Gantt</a></li>
+                    <li><a href="dependencies.html" class="is-active" aria-current="page"><svg><use href="#i-link"/></svg>Dependencies</a></li>
+                    <li><a href="milestones.html"><svg><use href="#i-flag"/></svg>Milestones</a></li>
+                    <li><a href="#" data-pending="Settings"><svg><use href="#i-gear"/></svg>Settings</a></li>
+                </ul>
+            </nav>
+
+            <div class="tf-shell-sidebar-footer">
+                <strong>TaskFlow</strong>
+                <span>Work Smarter<br>Together</span>
+            </div>
+        </aside>
+
+        <div class="tf-shell-main">
+
+            <!-- Shared app shell: topbar (fallback copy) -->
+            <header class="tf-shell-topbar">
+                <button class="tf-shell-icon-button tf-shell-menu-button" id="tf-shell-menu-button" type="button" aria-label="Open navigation" aria-controls="tf-shell-sidebar" aria-expanded="false">
+                    <svg><use href="#i-gantt"/></svg>
+                </button>
+
+                <form class="tf-shell-search" id="tf-shell-search" role="search">
+                    <svg><use href="#i-search"/></svg>
+                    <label class="tf-dep-sr-only" for="tf-shell-search-input">Search projects and tasks</label>
+                    <input id="tf-shell-search-input" type="search" placeholder="Search projects, tasks...">
+                </form>
+
+                <div class="tf-shell-topbar-right">
+                    <button class="tf-shell-pill" type="button" data-pending="Workspace switching">
+                        <svg><use href="#i-building"/></svg>
+                        <span>My Workspace</span>
+                        <svg class="tf-shell-chevron"><use href="#i-chev-d"/></svg>
+                    </button>
+
+                    <button class="tf-shell-icon-button tf-shell-bordered" type="button" data-pending="Notifications" aria-label="Notifications">
+                        <svg><use href="#i-bell"/></svg>
+                    </button>
+
+                    <button class="tf-shell-user" type="button" data-pending="Account menu" aria-label="Account menu">
+                        <span class="tf-shell-avatar">AA</span>
+                        <span class="tf-shell-user-name">Ahd Ammar</span>
+                        <svg class="tf-shell-chevron"><use href="#i-chev-d"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <main id="main" class="tf-dep-page">
+
+                <nav class="tf-dep-breadcrumb" aria-label="Breadcrumb">
+                    <a href="#" data-pending="Home">Home</a>
+                    <svg><use href="#i-chev-r"/></svg>
+                    <a href="#" data-pending="Projects">Projects</a>
+                    <svg><use href="#i-chev-r"/></svg>
+                    <span id="tf-dep-breadcrumb-project" aria-current="page"></span>
+                </nav>
+
+                <header class="tf-dep-head">
+                    <div>
+                        <h1>Task Dependencies</h1>
+                        <p class="tf-dep-subtitle">Manage task dependencies to ensure a logical workflow in your project</p>
+                    </div>
+
+                    <div class="tf-dep-head-actions">
+                        <div class="tf-dep-select tf-dep-project-select">
+                            <span class="tf-dep-select-dot" aria-hidden="true"></span>
+                            <label class="tf-dep-sr-only" for="tf-dep-project-select">Project</label>
+                            <select id="tf-dep-project-select"></select>
+                            <svg><use href="#i-chev-d"/></svg>
+                        </div>
+
+                        <a class="tf-dep-button tf-dep-button-primary" id="tf-dep-gantt-link" href="gantt.html">
+                            <svg><use href="#i-link"/></svg>
+                            View in Gantt
+                        </a>
+                    </div>
+                </header>
+
+                <p class="tf-dep-readonly" id="tf-dep-readonly" hidden>
+                    View-only demo role: you can read dependencies but not change them.
+                </p>
+
+                <section class="tf-dep-builder" aria-labelledby="tf-dep-info-title">
+                    <div class="tf-dep-info">
+                        <svg class="tf-dep-info-icon" aria-hidden="true"><use href="#i-info"/></svg>
+                        <h2 id="tf-dep-info-title">How Dependencies Work?</h2>
+                        <p>Dependencies define the order between tasks. The most common type is Finish-to-Start.</p>
+                    </div>
+
+                    <form class="tf-dep-form" id="tf-dep-form" novalidate>
+                        <div class="tf-dep-field tf-dep-field-predecessor">
+                            <label for="tf-dep-predecessor">Predecessor Task <span class="tf-dep-required" aria-hidden="true">*</span></label>
+                            <div class="tf-dep-select">
+                                <select id="tf-dep-predecessor" name="predecessorTaskId" aria-required="true" aria-describedby="tf-dep-error-predecessor"></select>
+                                <svg><use href="#i-chev-d"/></svg>
+                            </div>
+                            <p class="tf-dep-error" id="tf-dep-error-predecessor" hidden></p>
+                        </div>
+
+                        <svg class="tf-dep-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+
+                        <div class="tf-dep-field tf-dep-field-successor">
+                            <label for="tf-dep-successor">Successor Task <span class="tf-dep-required" aria-hidden="true">*</span></label>
+                            <div class="tf-dep-select">
+                                <select id="tf-dep-successor" name="successorTaskId" aria-required="true" aria-describedby="tf-dep-error-successor"></select>
+                                <svg><use href="#i-chev-d"/></svg>
+                            </div>
+                            <p class="tf-dep-error" id="tf-dep-error-successor" hidden></p>
+                        </div>
+
+                        <div class="tf-dep-field tf-dep-field-type">
+                            <label for="tf-dep-type">Dependency Type</label>
+                            <div class="tf-dep-select">
+                                <select id="tf-dep-type" name="type" aria-describedby="tf-dep-error-type"></select>
+                                <svg><use href="#i-chev-d"/></svg>
+                            </div>
+                            <p class="tf-dep-error" id="tf-dep-error-type" hidden></p>
+                        </div>
+
+                        <div class="tf-dep-add">
+                            <button class="tf-dep-button tf-dep-button-primary" id="tf-dep-add-button" type="submit">
+                                <svg><use href="#i-plus"/></svg>
+                                Add Dependency
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="tf-dep-panel" aria-labelledby="tf-dep-list-title">
+                    <header class="tf-dep-panel-head">
+                        <h2 id="tf-dep-list-title">
+                            <svg><use href="#i-link"/></svg>
+                            Project Dependencies
+                        </h2>
+
+                        <ul class="tf-dep-legend" aria-label="Legend">
+                            <li><span class="tf-dep-legend-line" aria-hidden="true"></span>Dependency Link</li>
+                            <li><svg aria-hidden="true"><use href="#i-diamond"/></svg>Milestone</li>
+                        </ul>
+                    </header>
+
+                    <div class="tf-dep-table-wrap" id="tf-dep-table-wrap" role="region" aria-label="Project dependencies table, scrolls horizontally on small screens" tabindex="0">
+                        <table class="tf-dep-table">
+                            <colgroup>
+                                <col class="tf-dep-col-id">
+                                <col class="tf-dep-col-predecessor">
+                                <col class="tf-dep-col-successor">
+                                <col class="tf-dep-col-type">
+                                <col class="tf-dep-col-created">
+                                <col class="tf-dep-col-actions">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Predecessor Task</th>
+                                    <th scope="col">Successor Task</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Created On</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tf-dep-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="tf-dep-empty" id="tf-dep-empty" hidden>
+                        <svg><use href="#i-link"/></svg>
+                        <h3>No dependencies yet</h3>
+                        <p>Choose a predecessor and a successor task above, then select Add Dependency. The Gantt chart draws these links as arrows.</p>
+                    </div>
+                </section>
+
+                <section class="tf-dep-warning" id="tf-dep-warning" data-tone="info" aria-live="polite" aria-labelledby="tf-dep-warning-title">
+                    <svg class="tf-dep-warning-icon" aria-hidden="true"><use href="#i-warning"/></svg>
+
+                    <div>
+                        <h2 id="tf-dep-warning-title">Avoid Creating Cycles</h2>
+                        <p id="tf-dep-warning-text">A task cannot depend on itself, directly or indirectly.</p>
+                    </div>
+                </section>
+
+                <div class="tf-dep-footer">
+                    <button class="tf-dep-button tf-dep-button-save" id="tf-dep-save" type="button" disabled aria-describedby="tf-dep-save-hint">
+                        <svg><use href="#i-lock"/></svg>
+                        Save Changes
+                    </button>
+                    <p class="tf-dep-sr-only" id="tf-dep-save-hint">Enabled after you add, edit or remove a dependency.</p>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+
+    <!-- Edit dependency type -->
+    <dialog class="tf-dep-dialog" id="tf-dep-edit-dialog" aria-labelledby="tf-dep-edit-title">
+        <form id="tf-dep-edit-form" novalidate>
+            <header class="tf-dep-dialog-head">
+                <h2 id="tf-dep-edit-title">Edit dependency</h2>
+            </header>
+
+            <p id="tf-dep-edit-summary"></p>
+
+            <div class="tf-dep-field">
+                <label for="tf-dep-edit-type">Dependency Type</label>
+                <div class="tf-dep-select">
+                    <select id="tf-dep-edit-type" name="type"></select>
+                    <svg><use href="#i-chev-d"/></svg>
+                </div>
+                <p class="tf-dep-help">Predecessor and successor stay the same. To change them, remove this dependency and add a new one.</p>
+            </div>
+
+            <footer class="tf-dep-dialog-actions">
+                <button class="tf-dep-button tf-dep-button-outline" type="button" data-close-dialog>Cancel</button>
+                <button class="tf-dep-button tf-dep-button-primary" type="submit">Apply</button>
+            </footer>
+        </form>
+    </dialog>
+
+
+    <!-- Remove confirmation -->
+    <dialog class="tf-dep-dialog" id="tf-dep-remove-dialog" aria-labelledby="tf-dep-remove-title">
+        <header class="tf-dep-dialog-head">
+            <h2 id="tf-dep-remove-title">Remove dependency?</h2>
+        </header>
+
+        <p id="tf-dep-remove-text"></p>
+
+        <footer class="tf-dep-dialog-actions">
+            <button class="tf-dep-button tf-dep-button-outline" type="button" data-close-dialog>Cancel</button>
+            <button class="tf-dep-button tf-dep-button-danger" type="button" id="tf-dep-remove-confirm">Remove dependency</button>
+        </footer>
+    </dialog>
+
+
+    <div class="tf-dep-toasts" id="tf-dep-toasts" aria-live="polite"></div>
+
+    <script type="module" src="../../../js/pages/scheduling/task-dependencies.js"></script>
+    <script type="module" src="../../../js/components/app-sidebar.js"></script>
+
+</body>
+
+</html>

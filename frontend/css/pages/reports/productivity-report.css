@@ -1,0 +1,765 @@
+/* Page-only styles. Tokens are local until the shared tokens.css is wired in. */
+:root {
+    --tf-sage: #4CAF7B;
+    --tf-olive: #2E7D32;
+    --tf-beige: #F5EFE6;
+    --tf-terracotta: #C96F4A;
+    --tf-charcoal: #1F2937;
+    --tf-slate: #64748B;
+    --tf-offwhite: #FCFAF6;
+    --tf-forest: #123B31;
+    --tf-dark-forest: #0D2C26;
+    --tf-border: #E8E3D8;
+    --tf-mint: #E7F2E8;
+    --tf-green: #1E6B45;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.tf-icon {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tf-report-body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--tf-charcoal);
+    background: var(--tf-offwhite);
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.tf-report-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 24px 15px 26px;
+    color: #fff;
+    background: linear-gradient(180deg, #1F6B47 0%, #1A5C3D 55%, #0F4A33 100%);
+}
+
+.tf-report-logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 32px 4px;
+}
+
+.tf-report-logo-mark {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1;
+    color: #F2A33C;
+}
+
+.tf-report-logo-text {
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.tf-report-logo-text small {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.tf-report-sidebar nav {
+    display: grid;
+    gap: 3px;
+}
+
+.tf-report-sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 47px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.tf-report-sidebar nav .tf-icon {
+    width: 28px;
+    height: 28px;
+    color: #A8D5B8;
+}
+
+.tf-report-sidebar nav a[aria-current="page"] {
+    background: #2F8A57;
+}
+
+.tf-report-sidebar nav a[aria-current="page"] .tf-icon {
+    color: #fff;
+}
+
+.tf-report-wave {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 300px;
+    pointer-events: none;
+}
+
+.tf-report-tagline {
+    position: relative;
+    margin: auto 0 0;
+    padding: 24px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    background: rgba(13, 44, 38, 0.45);
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.tf-report-tagline strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 24px;
+}
+
+/* ---------- Topbar ---------- */
+.tf-report-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    height: 82px;
+    padding: 0 22px 0 40px;
+    border-bottom: 1px solid var(--tf-border);
+}
+
+.tf-report-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 692px);
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--tf-border);
+    border-radius: 10px;
+    background: var(--tf-beige);
+}
+
+.tf-report-search input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: 17px Inter, sans-serif;
+}
+
+.tf-report-topbar-end {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.tf-report-workspace {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--tf-border);
+    border-radius: 10px;
+    background: var(--tf-beige);
+    font: 600 16px Inter, sans-serif;
+    color: var(--tf-charcoal);
+    cursor: pointer;
+}
+
+.tf-report-bell {
+    border: 0;
+    background: none;
+    color: var(--tf-charcoal);
+    cursor: pointer;
+}
+
+.tf-report-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.tf-report-avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--tf-green);
+    color: #fff;
+    font-weight: 700;
+}
+
+.tf-chev {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- Main ---------- */
+.tf-report-main {
+    padding: 14px 22px 30px 40px;
+}
+
+.tf-report-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    color: var(--tf-slate);
+    font-size: 16px;
+}
+
+.tf-report-crumbs .tf-icon {
+    width: 14px;
+    height: 14px;
+    transform: rotate(-90deg);
+}
+
+.tf-report-crumbs a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.tf-report-header h1 {
+    margin: 6px 0 0;
+    font-size: 39px;
+    line-height: 1.15;
+    color: var(--tf-forest);
+}
+
+.tf-report-header p {
+    margin: 2px 0 12px;
+    color: #475467;
+    font-size: 18px;
+}
+
+.tf-report-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 34px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--tf-mint);
+}
+
+.tf-report-field {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.tf-report-field legend,
+.tf-report-field label {
+    padding: 0;
+    margin-bottom: 6px;
+}
+
+.tf-report-field-date {
+    width: 294px;
+}
+
+.tf-report-field-project {
+    width: 216px;
+}
+
+.tf-report-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 42px;
+    border: 1px solid var(--tf-border);
+    border-radius: 8px;
+    background: var(--tf-offwhite);
+}
+
+.tf-report-select select {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 34px 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font: 500 16px Inter, sans-serif;
+    color: var(--tf-charcoal);
+    appearance: none;
+}
+
+.tf-report-select .tf-lead {
+    position: absolute;
+    left: 10px;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+}
+
+.tf-report-field-date select {
+    padding-left: 44px;
+}
+
+.tf-report-select .tf-chev {
+    position: absolute;
+    right: 10px;
+    pointer-events: none;
+}
+
+.tf-report-segmented {
+    display: flex;
+    height: 42px;
+    border: 1px solid var(--tf-border);
+    border-radius: 8px;
+    background: var(--tf-offwhite);
+}
+
+.tf-report-segmented button {
+    padding: 0 26px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font: 500 16px Inter, sans-serif;
+    color: var(--tf-charcoal);
+    cursor: pointer;
+}
+
+.tf-report-segmented button[aria-pressed="true"] {
+    background: var(--tf-forest);
+    color: #fff;
+}
+
+.tf-report-export {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 50px;
+    margin: 18px 8px 0 auto;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--tf-forest);
+    color: #fff;
+    font: 600 17px Inter, sans-serif;
+    cursor: pointer;
+}
+
+.tf-report-sidebar a:focus-visible,
+.tf-report-body button:focus-visible,
+.tf-report-body select:focus-visible,
+.tf-report-body input:focus-visible,
+.tf-report-scroll:focus-visible {
+    outline: 3px solid var(--tf-terracotta);
+    outline-offset: 2px;
+}
+
+/* ---------- KPIs ---------- */
+.tf-report-kpis {
+    display: grid;
+    grid-template-columns: 438fr 457fr 464fr;
+    gap: 14px;
+    margin: 12px 0;
+}
+
+.tf-report-kpi {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    height: 116px;
+    padding: 0 20px;
+    border: 1px solid var(--tf-border);
+    border-radius: 14px;
+    background: var(--tf-offwhite);
+}
+
+.tf-report-kpi-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--tf-mint);
+    color: var(--tf-forest);
+}
+
+.tf-report-kpi-icon .tf-icon {
+    width: 50px;
+    height: 50px;
+    stroke-width: 1.6;
+}
+
+.tf-report-kpi h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.tf-report-big {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin: 0;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.tf-report-up {
+    color: var(--tf-olive);
+    font-size: 18px;
+}
+
+.tf-report-note {
+    margin: 4px 0 0;
+    color: var(--tf-slate);
+    font-size: 13px;
+}
+
+.tf-report-planned {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.tf-report-rate {
+    margin: 0 0 6px;
+    color: var(--tf-slate);
+    font-size: 18px;
+}
+
+.tf-report-rate b {
+    color: var(--tf-olive);
+}
+
+.tf-report-bar {
+    width: 221px;
+    height: 11px;
+    border-radius: 6px;
+    background: #E9E6DD;
+}
+
+.tf-report-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 6px;
+    background: var(--tf-forest);
+}
+
+/* ---------- Trend + insights ---------- */
+.tf-report-row {
+    display: grid;
+    grid-template-columns: 931fr 439fr;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.tf-report-card {
+    min-width: 0;
+    padding: 12px 16px 8px;
+    border: 1px solid var(--tf-border);
+    border-radius: 14px;
+    background: var(--tf-offwhite);
+}
+
+.tf-report-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.tf-report-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tf-report-legend {
+    display: flex;
+    gap: 22px;
+    margin: 0 16px 0 0;
+    font-size: 14px;
+    color: #475467;
+}
+
+.tf-report-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    border-radius: 50%;
+}
+
+.tf-report-chart-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.tf-report-chart-svg text {
+    font-size: 14px;
+    fill: #1F2937;
+}
+
+.tf-report-data {
+    margin-top: 2px;
+    font-size: 13px;
+}
+
+.tf-report-insights {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tf-report-insights li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--tf-border);
+    font-size: 15px;
+    line-height: 1.3;
+    color: #475467;
+}
+
+.tf-report-insights li:last-child {
+    border-bottom: 0;
+}
+
+.tf-report-insights strong {
+    display: block;
+    font-size: 17px;
+    color: var(--tf-charcoal);
+}
+
+.tf-report-insight-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--tf-mint);
+    color: var(--tf-forest);
+}
+
+.tf-report-insight-icon.is-ok {
+    background: var(--tf-green);
+    color: #fff;
+}
+
+/* ---------- Table ---------- */
+.tf-report-perf {
+    padding: 0 0 4px;
+    overflow: hidden;
+}
+
+.tf-report-perf h2 {
+    padding: 12px 16px 10px;
+    font-size: 19px;
+}
+
+.tf-report-scroll {
+    overflow-x: auto;
+}
+
+.tf-report-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 17px;
+}
+
+.tf-report-table th,
+.tf-report-table td,
+.tf-report-data th,
+.tf-report-data td {
+    padding: 5px 16px;
+    text-align: left;
+    border-top: 1px solid var(--tf-border);
+}
+
+.tf-report-table th {
+    background: var(--tf-beige);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.tf-report-table th:nth-child(1) { width: 20%; }
+.tf-report-table th:nth-child(2) { width: 14%; }
+.tf-report-table th:nth-child(3) { width: 13%; }
+.tf-report-table th:nth-child(4) { width: 25%; }
+
+.tf-report-rate-cell {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.tf-report-rate-cell > span:first-child {
+    min-width: 48px;
+}
+
+.tf-report-rate-cell .tf-report-bar {
+    width: 167px;
+    height: 11px;
+}
+
+.tf-report-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.tf-report-link:hover {
+    text-decoration: underline;
+}
+
+.tf-report-definition {
+    margin: 14px 4px 0;
+    color: var(--tf-slate);
+    font-size: 13px;
+}
+
+/* ---------- States, dialog, toast ---------- */
+.tf-report-state {
+    margin: 14px 0;
+    padding: 22px;
+    border: 1px dashed var(--tf-slate);
+    border-radius: 14px;
+    background: var(--tf-beige);
+}
+
+.tf-report-state h2 {
+    margin: 0 0 6px;
+}
+
+.tf-report-dialog {
+    max-width: 480px;
+    border: 1px solid var(--tf-border);
+    border-radius: 14px;
+}
+
+.tf-report-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--tf-dark-forest);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.tf-report-toast[data-visible="true"] {
+    opacity: 1;
+}
+
+.tf-report-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+    .tf-report-kpi {
+        gap: 16px;
+    }
+
+    .tf-report-bar {
+        width: 140px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .tf-report-row,
+    .tf-report-kpis {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .tf-report-body {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-report-sidebar {
+        position: static;
+        height: auto;
+        padding: 12px;
+    }
+
+    .tf-report-sidebar nav {
+        grid-auto-flow: column;
+        overflow-x: auto;
+    }
+
+    .tf-report-wave,
+    .tf-report-tagline {
+        display: none;
+    }
+
+    .tf-report-main,
+    .tf-report-topbar {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .tf-report-topbar-end > :not(.tf-report-user) {
+        display: none;
+    }
+
+    .tf-report-field-date,
+    .tf-report-field-project,
+    .tf-report-export {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-report-toast {
+        transition: none;
+    }
+}
