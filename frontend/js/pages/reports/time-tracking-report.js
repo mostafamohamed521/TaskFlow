@@ -1,11 +1,11 @@
 import { WORKSPACE, CURRENT_USER, MEMBERS, PROJECTS, TASKS, getTimeEntries, findById } from '../../services/mock/time-entries.js';
-import { filterEntries, summarize, groupByWeek, groupByProject, formatHours, percentOf, previousRange, toCsv } from '../../modules/reports/metrics.js';
+import { filterEntries, summarizeTimeEntries as summarize, groupByWeek, groupByProject, formatHours, percentOf, previousRange, toCsv } from '../../modules/reports/metrics.js';
 import { formatDate, formatShortDate } from '../../modules/dates/date-utils.js';
 
 const RANGES = [
-    { id: 'nov', label: 'Nov 1 – Nov 30, 2025', from: '2025-11-01', to: '2025-11-30' },
-    { id: 'nov-1', label: 'Nov 1 – Nov 15, 2025', from: '2025-11-01', to: '2025-11-15' },
-    { id: 'nov-2', label: 'Nov 16 – Nov 30, 2025', from: '2025-11-16', to: '2025-11-30' }
+    { id: 'nov', label: 'Nov 1 – Nov 30, 2026', from: '2026-11-01', to: '2026-11-30' },
+    { id: 'nov-1', label: 'Nov 1 – Nov 15, 2026', from: '2026-11-01', to: '2026-11-15' },
+    { id: 'nov-2', label: 'Nov 16 – Nov 30, 2026', from: '2026-11-16', to: '2026-11-30' }
 ];
 
 const COLORS = ['#123B31', '#4CAF7B', '#E8934A'];

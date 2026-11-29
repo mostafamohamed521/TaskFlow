@@ -28,7 +28,7 @@ import {
     startTimer,
     switchTimerTask,
     updateTimerDetails
-} from '../../modules/time-tracking/timer-service.js';
+} from './active-timer-service.js';
 
 
 const TICK_INTERVAL_MS = 250;
@@ -233,7 +233,7 @@ function renderSessionInfo(elements, timer) {
     const statusKey = timer ? timer.status : 'idle';
 
     elements.infoStarted.textContent = timer ? formatClockTime(timer.startedAt) : '--:--';
-    elements.infoDate.textContent = timer ? formatShortDate(timer.startedAt) : 'No session';
+    elements.infoDate.textContent = timer ? formatShortDate(timer.startedAt.slice(0, 10)) : 'No session';
     elements.infoElapsed.textContent = formatDuration(timer ? timer.durationSeconds : 0);
     elements.infoStatus.textContent = STATUS_LABELS[statusKey];
     elements.infoStatus.dataset.state = statusKey;
@@ -383,8 +383,15 @@ function handleReviewClosed(elements, pageState) {
     const timer = getTimerSnapshot();
 
     if (timer && timer.status === 'review') {
-        cancelReview();
-        showToast(elements, pageState, 'Review cancelled. The timer is paused and nothing was saved.');
+        const result = cancelReview();
+
+        showToast(
+            elements,
+            pageState,
+            result.ok
+                ? 'Review cancelled. The timer is paused and nothing was saved.'
+                : result.error
+        );
     }
 
     render(elements, pageState);
@@ -551,7 +558,13 @@ function handleBillableChange(elements, pageState) {
         return;
     }
 
-    updateTimerDetails({ isBillable: elements.billableInput.checked });
+    const result = updateTimerDetails({ isBillable: elements.billableInput.checked });
+
+    if (!result.ok) {
+        showToast(elements, pageState, result.error);
+
+        return;
+    }
 
     const label = elements.billableInput.checked ? 'billable' : 'non-billable';
 

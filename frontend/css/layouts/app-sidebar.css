@@ -17,13 +17,18 @@
     color: #E2E8F0;
     background: #0D2C26;
     isolation: isolate;
+    scrollbar-width: none;
+}
+
+.tf-unified-sidebar::-webkit-scrollbar {
+    display: none;
 }
 
 .tf-unified-sidebar::before,
 .tf-unified-sidebar::after {
     position: absolute;
     right: -24%;
-    bottom: -3%;
+    bottom: 0;
     left: -24%;
     z-index: -1;
     height: 25%;
@@ -41,7 +46,7 @@
     height: 19%;
     border-radius: 54% 46% 0 0 / 31% 24% 0 0;
     background: linear-gradient(150deg, rgba(18, 59, 49, 0.94), rgba(76, 175, 123, 0.48));
-    transform: translateY(3%) rotate(5deg);
+    transform: translateY(-8%) rotate(5deg);
 }
 
 .tf-unified-sidebar > * {
@@ -62,7 +67,7 @@
 
 .tf-unified-sidebar .tf-sidebar__brand img {
     display: block;
-    width: 42px;
+    width: 48px;
     height: 54px;
     flex: none;
     object-fit: contain;
@@ -72,11 +77,12 @@
     display: grid;
     gap: 3px;
     min-width: 0;
+    text-align: center;
 }
 
 .tf-unified-sidebar .tf-sidebar__brand-name {
     color: #FFFFFF;
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 750;
     letter-spacing: -0.045em;
     line-height: 1;
@@ -115,7 +121,7 @@
     border-radius: 11px;
     color: #E2E8F0;
     font-family: Inter, system-ui, sans-serif;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     line-height: 1.2;
     text-decoration: none;
@@ -129,7 +135,7 @@
 
 .tf-unified-sidebar .tf-sidebar__link[aria-current="page"] {
     color: #FFFFFF;
-    background: #2E7D59;
+    background: #2E7D32;
     font-weight: 600;
 }
 

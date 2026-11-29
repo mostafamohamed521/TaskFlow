@@ -104,7 +104,15 @@ export function getElapsedSeconds(timer, now = new Date()) {
    Actions (each returns { ok, timer } or { ok: false, reason })
 ---------------------------------------- */
 
-export function startTimer({ workspaceId, projectId, taskId = null, memberId, now = new Date() }) {
+export function startTimer({
+    workspaceId,
+    projectId,
+    taskId = null,
+    memberId,
+    note = "",
+    isBillable = true,
+    now = new Date()
+}) {
     if (!memberId || !projectId) {
         return { ok: false, reason: "missing-target" };
     }
@@ -123,7 +131,78 @@ export function startTimer({ workspaceId, projectId, taskId = null, memberId, no
         memberId,
         startedAt: now.toISOString(),
         accumulatedSeconds: 0,
-        lastResumedAt: now.toISOString()
+        lastResumedAt: now.toISOString(),
+        note: String(note).trim(),
+        isBillable: Boolean(isBillable)
+    });
+
+    return { ok: true, timer };
+}
+
+export function switchTimerTask(memberId, task) {
+    const current = getTimer(memberId);
+
+    if (current.status === "idle") {
+        return { ok: false, reason: "timer-not-active", timer: current };
+    }
+
+    if (!task || !task.taskId || !task.projectId) {
+        return { ok: false, reason: "invalid-task" };
+    }
+
+    const timer = persist({
+        ...current,
+        taskId: task.taskId,
+        projectId: task.projectId
+    });
+
+    return { ok: true, timer };
+}
+
+export function updateTimerDetails(memberId, changes) {
+    const current = getTimer(memberId);
+
+    if (current.status === "idle") {
+        return { ok: false, reason: "timer-not-active", timer: current };
+    }
+
+    const note = changes.note === undefined ? current.note : String(changes.note);
+
+    if (note.length > 500) {
+        return { ok: false, reason: "note-too-long", field: "note" };
+    }
+
+    const timer = persist({
+        ...current,
+        note,
+        isBillable: changes.isBillable === undefined ? current.isBillable : Boolean(changes.isBillable)
+    });
+
+    return { ok: true, timer };
+}
+
+export function restorePausedTimer(session, { note = "", isBillable = true } = {}) {
+    if (!session || !session.memberId || !session.projectId || !session.startedAt) {
+        return { ok: false, reason: "invalid-session" };
+    }
+
+    const current = getTimer(session.memberId);
+
+    if (current.status !== "idle") {
+        return { ok: false, reason: "timer-already-active", timer: current };
+    }
+
+    const timer = persist({
+        status: "paused",
+        workspaceId: session.workspaceId ?? null,
+        projectId: session.projectId,
+        taskId: session.taskId ?? null,
+        memberId: session.memberId,
+        startedAt: session.startedAt,
+        accumulatedSeconds: toWholeSeconds(session.durationSeconds),
+        lastResumedAt: null,
+        note: String(note),
+        isBillable: Boolean(isBillable)
     });
 
     return { ok: true, timer };

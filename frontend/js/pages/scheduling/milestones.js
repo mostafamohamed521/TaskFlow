@@ -7,7 +7,7 @@ import { format } from '../../modules/dates/date-utils.js';
 const RING_LENGTH = 301.6;
 const FILTER_LABELS = { all: 'All', upcoming: 'upcoming', completed: 'completed', overdue: 'overdue' };
 
-const state = { projectId: 'prj-oncology', filter: 'all', editingId: null, deletingId: null };
+const state = { projectId: projects[0]?.id ?? '', filter: 'all', editingId: null, deletingId: null };
 
 const byId = (id) => document.getElementById(id);
 const formatDate = (key) => format(key, { month: 'short', day: 'numeric', year: 'numeric' });

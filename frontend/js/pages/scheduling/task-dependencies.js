@@ -25,7 +25,7 @@ const WARNING_TITLES = {
 };
 
 const DEFAULT_SELECTIONS = {
-    'prj-oncology': { predecessorTaskId: 'tsk-120', successorTaskId: 'tsk-121' }
+    'p-oncology': { predecessorTaskId: 't-p-oncology-1', successorTaskId: 't-p-oncology-2' }
 };
 
 const state = {

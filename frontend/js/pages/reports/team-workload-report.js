@@ -506,7 +506,7 @@ function handleEmptyAction() {
         return;
     }
 
-    state.rangeId = 'november';
+    state.rangeId = dateRanges[0].id;
     state.projectId = 'all';
     state.memberId = 'all';
     render();

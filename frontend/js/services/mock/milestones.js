@@ -6,7 +6,7 @@
  */
 import { WORKSPACE_ID, ACME_WORKSPACE_ID } from './workspace-projects.js';
 
-const range = (from, to) => Array.from({ length: to - from + 1 }, (_, index) => `tsk-onc-${String(from + index).padStart(2, '0')}`);
+const range = (from, to) => Array.from({ length: to - from + 1 }, (_, index) => `t-p-oncology-${from + index}`);
 
 const calendarMilestones = [
     { id: 'mls-api-review', projectId: 'prj-website', title: 'API Review', dueDate: '2025-11-07' },
@@ -20,7 +20,7 @@ const oncologyMilestones = [
     { id: 'mls-onc-testing', title: 'Testing & QA', description: 'Test all features and fix issues', dueDate: '2026-11-25', status: 'upcoming', linkedTaskIds: range(9, 12) },
     { id: 'mls-onc-review', title: 'Client Review', description: 'Review with client and collect feedback', dueDate: '2026-12-01', status: 'upcoming', linkedTaskIds: range(13, 14) },
     { id: 'mls-onc-deployment', title: 'Final Deployment', description: 'Deploy to production', dueDate: '2026-12-05', status: 'upcoming', linkedTaskIds: range(15, 17) }
-].map((item) => ({ projectId: 'prj-oncology', visibility: 'internal', ...item }));
+].map((item) => ({ projectId: 'p-oncology', visibility: 'internal', ...item }));
 
 const acmeMilestones = [
     { id: 'mls-acme-web-1', projectId: 'prj-acme-website', title: 'Design Approval', dueDate: '2025-10-20', status: 'completed' },

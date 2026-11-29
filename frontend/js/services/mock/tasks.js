@@ -2,6 +2,8 @@
 // Current period 2026-11-10..16, previous period 2026-11-03..09 (workspace timezone +02:00).
 // Tasks are paired by order: the n-th completion day goes with the n-th due day.
 // Extra due days with no completion day are planned tasks that are still open.
+import { members } from './workspace-projects.js';
+
 const CURRENT_START = '2026-11-10';
 const PREVIOUS_START = '2026-11-03';
 
@@ -39,13 +41,18 @@ function expandDays(counts, start) {
 }
 
 function buildTask(projectId, number, dueDate, completedDate) {
+    const estimateMinutes = projectId === 'p-frontend' && number % 7 === 0 ? null : 60;
+
     return {
         id: `t-${projectId}-${number}`,
         projectId,
         title: `Task ${number}`,
         dueDate,
         completedAt: completedDate ? `${completedDate}T15:00:00+02:00` : null,
-        estimateMinutes: projectId === 'p-frontend' && number % 7 === 0 ? null : 60
+        estimateMinutes,
+        estimatedMinutes: estimateMinutes,
+        assigneeIds: [members[(number - 1) % members.length].id],
+        status: completedDate ? 'completed' : number % 4 === 0 ? 'in_progress' : 'todo'
     };
 }
 
@@ -63,3 +70,15 @@ function buildProjectTasks(plan) {
 }
 
 export const tasks = PLAN.flatMap(buildProjectTasks);
+
+export function getTasks() {
+    return tasks;
+}
+
+export function listTasks(projectId) {
+    return tasks.filter((task) => task.projectId === projectId);
+}
+
+export function getTask(taskId) {
+    return tasks.find((task) => task.id === taskId);
+}

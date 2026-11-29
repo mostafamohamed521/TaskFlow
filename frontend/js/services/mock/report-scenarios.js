@@ -19,10 +19,10 @@ function buildExtraTasks(count) {
         extraTasks.push({
             id: `task-extra-${index + 1}`,
             title: `Backlog item ${index + 1}`,
-            projectId: index % 2 === 0 ? 'project-web' : 'project-app',
+            projectId: index % 2 === 0 ? 'p-frontend' : 'p-marketing',
             assigneeIds: ['member-alaa'],
             estimatedMinutes: 300,
-            dueDate: '2026-11-16',
+            dueDate: '2026-11-13',
             status: 'not_started'
         });
     }
@@ -40,7 +40,7 @@ export function applyScenario(scenarioId, data) {
     };
 
     if (scenarioId === 'overloaded') {
-        result.tasks = [...data.tasks, ...buildExtraTasks(8)];
+        result.tasks = [...data.tasks, ...buildExtraTasks(20)];
     }
 
     if (scenarioId === 'solo') {
