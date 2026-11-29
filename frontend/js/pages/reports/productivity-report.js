@@ -1,0 +1,314 @@
+import { workspace, projects } from '../../services/mock/workspace-projects.js';
+import { tasks as allTasks } from '../../services/mock/tasks.js';
+import { timeEntries as allEntries } from '../../services/mock/time-entries.js';
+import { summarize } from '../../modules/reports/metrics.js';
+import { formatRange, formatShortDate, formatWeekday, formatHours } from '../../modules/dates/date-utils.js';
+
+const RANGES = [
+    { id: 'current', start: '2026-11-10', end: '2026-11-16' },
+    { id: 'previous', start: '2026-11-03', end: '2026-11-09' },
+    { id: 'empty', start: '2026-10-27', end: '2026-11-02' }
+];
+
+const isFirstUse = new URLSearchParams(window.location.search).get('state') === 'first-use';
+const tasks = isFirstUse ? [] : allTasks;
+const entries = isFirstUse ? [] : allEntries;
+
+const state = { rangeId: 'current', projectId: 'all', metric: 'completed' };
+
+const byId = (id) => document.getElementById(id);
+
+function getRange() {
+    return RANGES.find((range) => range.id === state.rangeId);
+}
+
+function projectName(projectId) {
+    return projects.find((project) => project.id === projectId).name;
+}
+
+function showToast(message) {
+    const toast = byId('tf-report-toast');
+
+    toast.textContent = message;
+    toast.dataset.visible = 'true';
+
+    setTimeout(() => {
+        toast.dataset.visible = 'false';
+    }, 3000);
+}
+
+function formatChange(change) {
+    if (change === null) {
+        return 'No comparison';
+    }
+
+    const arrow = change >= 0 ? '\u2191' : '\u2193';
+
+    return `${arrow} ${Math.abs(change)}%`;
+}
+
+function renderFilters() {
+    byId('tf-report-range').innerHTML = RANGES
+        .map((range) => `<option value="${range.id}">${formatRange(range.start, range.end)}</option>`)
+        .join('');
+
+    byId('tf-report-project').innerHTML = [`<option value="all">All Projects</option>`]
+        .concat(projects.map((project) => `<option value="${project.id}">${project.name}</option>`))
+        .join('');
+}
+
+function renderKpis(summary) {
+    const rate = summary.completionRate;
+
+    byId('tf-kpi-completed').textContent = summary.completedCount;
+    byId('tf-kpi-completed-change').textContent = formatChange(summary.taskChange);
+    byId('tf-kpi-planned').textContent = summary.plannedCount;
+    byId('tf-kpi-hours').textContent = formatHours(summary.seconds);
+    byId('tf-kpi-hours-change').textContent = formatChange(summary.hoursChange);
+    byId('tf-kpi-rate').innerHTML = rate === null ? 'No plan baseline' : `Completed: <b>${rate}%</b>`;
+    byId('tf-kpi-rate-bar').style.width = `${rate || 0}%`;
+}
+
+function chartValue(point) {
+    return state.metric === 'completed' ? point.completed : point.seconds / 3600;
+}
+
+function niceScale(max) {
+    const step = max <= 10 ? 2 : max <= 20 ? 5 : 10;
+
+    return { step, top: (Math.floor(max / step) + 1) * step };
+}
+
+function renderLegend(isTasks) {
+    byId('tf-report-legend').innerHTML = isTasks
+        ? '<span><i class="tf-report-dot" style="background:#123B31"></i>Completed Tasks</span>'
+            + '<span><i class="tf-report-dot" style="background:#7FCB9A"></i>Planned Tasks</span>'
+        : '<span><i class="tf-report-dot" style="background:#123B31"></i>Logged Hours</span>';
+}
+
+function drawLine(values, color, x, y) {
+    const points = values.map((value, i) => `${x(i)},${y(value)}`).join(' ');
+    const dots = values.map((value, i) => `<circle cx="${x(i)}" cy="${y(value)}" r="5" fill="${color}"/>`).join('');
+
+    return `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="2"/>${dots}`;
+}
+
+function renderChart(summary) {
+    const isTasks = state.metric === 'completed';
+    const values = summary.series.map(chartValue);
+    const planned = summary.series.map((point) => point.planned);
+    const scale = niceScale(Math.max(1, ...values, ...(isTasks ? planned : [])));
+    const box = { width: 900, height: 190, left: 52, right: 28, top: 8, bottom: 52 };
+    const stepX = (box.width - box.left - box.right) / Math.max(1, summary.series.length - 1);
+    const x = (i) => box.left + i * stepX;
+    const y = (v) => box.top + (box.height - box.top - box.bottom) * (1 - v / scale.top);
+
+    let grid = '';
+
+    for (let tick = 0; tick <= scale.top; tick += scale.step) {
+        grid += `<line x1="${box.left}" x2="${box.width - box.right}" y1="${y(tick)}" y2="${y(tick)}" stroke="#E4E0D6"/>`
+            + `<text x="${box.left - 14}" y="${y(tick) + 5}" text-anchor="end">${tick}</text>`;
+    }
+
+    const columns = summary.series.map((point, i) => {
+        return `<line x1="${x(i)}" x2="${x(i)}" y1="${y(scale.top)}" y2="${y(0)}" stroke="#ECE8DF"/>`
+            + `<text x="${x(i)}" y="${box.height - 28}" text-anchor="middle">${formatShortDate(point.key)}</text>`
+            + `<text x="${x(i)}" y="${box.height - 10}" text-anchor="middle">${formatWeekday(point.key)}</text>`;
+    }).join('');
+
+    const plannedLine = isTasks ? drawLine(planned, '#7FCB9A', x, y) : '';
+
+    renderLegend(isTasks);
+
+    byId('tf-report-chart').innerHTML = `
+        <svg class="tf-report-chart-svg" viewBox="0 0 ${box.width} ${box.height}" role="img"
+             aria-label="${isTasks ? 'Tasks per day' : 'Hours per day'}, ${formatRange(getRange().start, getRange().end)}">
+            ${grid}${columns}${plannedLine}${drawLine(values, '#123B31', x, y)}
+        </svg>`;
+}
+
+function renderDataTable(summary) {
+    const rows = summary.series.map((point) => {
+        return `<tr><td>${formatShortDate(point.key)} ${formatWeekday(point.key)}</td>`
+            + `<td>${point.completed}</td><td>${point.planned}</td><td>${formatHours(point.seconds)}</td></tr>`;
+    }).join('');
+
+    byId('tf-report-data-table').innerHTML = `
+        <thead><tr><th scope="col">Day</th><th scope="col">Completed tasks</th>
+        <th scope="col">Planned tasks</th><th scope="col">Logged hours</th></tr></thead>
+        <tbody>${rows}</tbody>`;
+}
+
+function insightItem(icon, className, title, text) {
+    return `<li><span class="tf-report-insight-icon ${className}"><svg class="tf-icon"><use href="#${icon}"/></svg></span>`
+        + `<span><strong>${title}</strong>${text}</span></li>`;
+}
+
+function renderInsights(summary) {
+    const items = [];
+    const rate = summary.completionRate;
+
+    if (rate !== null && rate >= 90) {
+        items.push(insightItem('i-check', 'is-ok', 'On Track', 'You are meeting your planned workload for this period.'));
+    } else if (rate !== null) {
+        const open = summary.plannedCount - summary.completedCount;
+
+        items.push(insightItem('i-list', '', 'Open planned tasks', `${open} planned tasks are still open in this period.`));
+    }
+
+    if (summary.taskChange !== null) {
+        const sign = summary.taskChange >= 0 ? '+' : '';
+        const verb = summary.taskChange >= 0 ? 'increased' : 'decreased';
+
+        items.push(insightItem('i-bar', '', `${sign}${summary.taskChange}%`, `Task completion ${verb} compared to the previous period.`));
+    }
+
+    items.push(insightItem('i-clock', '', formatHours(summary.seconds), 'Total logged hours in this period.'));
+
+    byId('tf-report-insights').innerHTML = items.join('');
+}
+
+function projectRow(project) {
+    const summary = summarize({ tasks, entries, range: getRange(), projectId: project.id });
+
+    if (summary.completedCount + summary.plannedCount + summary.seconds === 0) {
+        return null;
+    }
+
+    const rate = summary.completionRate;
+
+    return `<tr>
+        <td><button type="button" class="tf-report-link" data-project="${project.id}">${project.name}</button></td>
+        <td>${summary.completedCount}</td>
+        <td>${summary.plannedCount}</td>
+        <td><div class="tf-report-rate-cell"><span>${rate === null ? '-' : rate + '%'}</span>
+            <div class="tf-report-bar"><span style="width:${rate || 0}%"></span></div></div></td>
+        <td>${formatHours(summary.seconds)}</td>
+    </tr>`;
+}
+
+function renderProjectTable() {
+    const visible = projects.filter((p) => state.projectId === 'all' || p.id === state.projectId);
+
+    byId('tf-report-projects').innerHTML = visible.map(projectRow).filter(Boolean).join('');
+}
+
+function renderEstimateNote(summary) {
+    const note = byId('tf-report-estimates');
+
+    note.textContent = summary.missingEstimates > 0
+        ? `${summary.missingEstimates} planned tasks in this range have no estimate.`
+        : '';
+}
+
+function getStateMessage(summary) {
+    const hasAnyRecords = tasks.length > 0 || entries.length > 0;
+
+    if (!hasAnyRecords) {
+        return ['First use', 'Complete tasks or log time and your trends will appear here.'];
+    }
+
+    const scoped = summarize({ tasks, entries, range: getRange(), projectId: 'all' });
+    const empty = summary.completedCount + summary.plannedCount + summary.seconds === 0;
+
+    if (empty && scoped.completedCount + scoped.plannedCount + scoped.seconds > 0) {
+        return ['Filter empty', 'No activity for this project in this range. Try All Projects or another range.'];
+    }
+
+    if (summary.completedCount === 0) {
+        return ['No tasks completed in this range', 'Pick another date range to see completed work.'];
+    }
+
+    return null;
+}
+
+function render() {
+    const summary = summarize({ tasks, entries, range: getRange(), projectId: state.projectId });
+    const message = getStateMessage(summary);
+    const stateBox = byId('tf-report-state');
+
+    stateBox.hidden = message === null;
+    stateBox.innerHTML = message ? `<h2>${message[0]}</h2><p>${message[1]}</p>` : '';
+
+    renderKpis(summary);
+    renderChart(summary);
+    renderDataTable(summary);
+    renderInsights(summary);
+    renderProjectTable();
+    renderEstimateNote(summary);
+
+    return summary;
+}
+
+function toCsv(summary) {
+    const header = 'date,completed_tasks,planned_tasks,logged_hours';
+    const rows = summary.series.map((p) => `${p.key},${p.completed},${p.planned},${p.seconds / 3600}`);
+
+    return [header, ...rows].join('\n');
+}
+
+function exportDemoData() {
+    const summary = render();
+    const blob = new Blob([toCsv(summary)], { type: 'text/csv' });
+    const link = document.createElement('a');
+
+    link.href = URL.createObjectURL(blob);
+    link.download = `taskflow-productivity-demo-${getRange().start}.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+
+    showToast('Demo data exported as CSV. Not real workspace data.');
+}
+
+function openProjectDialog(projectId) {
+    const range = getRange();
+    const summary = summarize({ tasks, entries, range, projectId });
+
+    byId('tf-dialog-title').textContent = `${projectName(projectId)}: ${summary.completedCount} completed tasks`;
+    byId('tf-dialog-list').innerHTML = summary.completed.length
+        ? summary.completed.map((task) => `<li>${task.title}, due ${formatShortDate(task.dueDate)}</li>`).join('')
+        : '<li>No completed tasks in this range.</li>';
+
+    byId('tf-report-dialog').showModal();
+}
+
+function bindEvents() {
+    byId('tf-report-range').addEventListener('change', (event) => {
+        state.rangeId = event.target.value;
+        render();
+    });
+
+    byId('tf-report-project').addEventListener('change', (event) => {
+        state.projectId = event.target.value;
+        render();
+    });
+
+    document.querySelectorAll('[data-metric]').forEach((button) => {
+        button.addEventListener('click', () => {
+            state.metric = button.dataset.metric;
+            document.querySelectorAll('[data-metric]').forEach((other) => {
+                other.setAttribute('aria-pressed', String(other === button));
+            });
+            render();
+        });
+    });
+
+    byId('tf-report-export').addEventListener('click', exportDemoData);
+    byId('tf-dialog-close').addEventListener('click', () => byId('tf-report-dialog').close());
+
+    byId('tf-report-projects').addEventListener('click', (event) => {
+        const button = event.target.closest('[data-project]');
+
+        if (button) {
+            openProjectDialog(button.dataset.project);
+        }
+    });
+}
+
+function init() {
+    renderFilters();
+    bindEvents();
+    render();
+}
+
+init();

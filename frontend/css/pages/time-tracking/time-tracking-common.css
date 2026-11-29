@@ -1,0 +1,663 @@
+/*
+ * Shared styles for the Time Tracking pages (standalone fallback).
+ * Contains the fallback sidebar/topbar shell, buttons, form fields, dialogs
+ * and toast used by Time Entries. When the shared app shell and components
+ * from the foundation are in place, remove the parts they already provide.
+ * All selectors are namespaced with tf-time-*.
+ */
+
+.tf-time-body {
+    --tf-time-sage: #4CAF7B;
+    --tf-time-olive: #2E7D32;
+    --tf-time-beige: #F5EFE6;
+    --tf-time-terracotta: #C96F4A;
+    --tf-time-charcoal: #1F2937;
+    --tf-time-slate: #64748B;
+    --tf-time-offwhite: #FCFAF6;
+    --tf-time-forest: #123B31;
+    --tf-time-forest-dark: #0D2C26;
+    --tf-time-mint: #E6F4EC;
+    --tf-time-mint-border: rgba(76, 175, 123, 0.3);
+    --tf-time-line: rgba(31, 41, 55, 0.12);
+
+    margin: 0;
+    color: var(--tf-time-charcoal);
+    background-color: var(--tf-time-offwhite);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+
+.tf-time-body *,
+.tf-time-body *::before,
+.tf-time-body *::after {
+    box-sizing: border-box;
+}
+
+
+.tf-time-app {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+
+.tf-time-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+.tf-time-skip-link {
+    position: absolute;
+    top: -48px;
+    left: 8px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #FFFFFF;
+    background-color: var(--tf-time-forest);
+    transition: top 0.15s ease;
+}
+
+
+.tf-time-skip-link:focus {
+    top: 8px;
+}
+
+
+.tf-time-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ---------- Sidebar ---------- */
+
+.tf-time-sidebar {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 8px 24px;
+    color: #FFFFFF;
+    background:
+        radial-gradient(ellipse at 20% 100%, rgba(76, 175, 123, 0.35), transparent 55%),
+        linear-gradient(180deg, var(--tf-time-forest-dark) 0%, var(--tf-time-forest) 100%);
+}
+
+
+.tf-time-brand {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 28px 16px;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+
+.tf-time-brand-text {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+
+.tf-time-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+
+.tf-time-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    color: #E6F4EC;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+
+.tf-time-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+
+.tf-time-nav-link[aria-current="page"] {
+    color: #FFFFFF;
+    background-color: rgba(76, 175, 123, 0.42);
+}
+
+
+.tf-time-nav-link:focus-visible,
+.tf-time-breadcrumb a:focus-visible,
+.tf-time-icon-button:focus-visible {
+    outline: 3px solid var(--tf-time-sage);
+    outline-offset: 2px;
+}
+
+
+.tf-time-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+
+.tf-time-workspace-label {
+    color: #E6F4EC;
+    font-size: 14px;
+}
+
+
+.tf-time-workspace-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* ---------- Topbar ---------- */
+
+.tf-time-content {
+    min-width: 0;
+}
+
+
+.tf-time-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 40px;
+    border-bottom: 1px solid var(--tf-time-line);
+}
+
+
+.tf-time-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+    padding: 0 16px;
+    border: 1px solid var(--tf-time-line);
+    border-radius: 14px;
+    color: var(--tf-time-slate);
+    background-color: var(--tf-time-beige);
+}
+
+
+.tf-time-search input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    border: 0;
+    color: var(--tf-time-charcoal);
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+}
+
+
+.tf-time-search input:focus-visible {
+    outline: none;
+}
+
+
+.tf-time-search:focus-within {
+    outline: 3px solid var(--tf-time-sage);
+    outline-offset: 2px;
+}
+
+
+.tf-time-topbar-actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+.tf-time-icon-button {
+    display: inline-flex;
+    padding: 8px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--tf-time-charcoal);
+    background: transparent;
+    cursor: pointer;
+}
+
+
+.tf-time-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.tf-time-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: #FFFFFF;
+    background-color: var(--tf-time-forest);
+    font-weight: 600;
+}
+
+
+.tf-time-user-name {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+/* ---------- Page header ---------- */
+
+.tf-time-main {
+    padding: 22px 40px 48px;
+}
+
+
+.tf-time-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+
+.tf-time-breadcrumb-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 0;
+    color: var(--tf-time-slate);
+    font-size: 17px;
+    list-style: none;
+}
+
+
+.tf-time-breadcrumb-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.tf-time-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+.tf-time-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+
+.tf-time-breadcrumb-list [aria-current="page"] {
+    color: var(--tf-time-charcoal);
+}
+
+
+.tf-time-breadcrumb-separator {
+    width: 18px;
+    height: 18px;
+}
+
+
+.tf-time-title {
+    margin: 0;
+    color: var(--tf-time-forest-dark);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+
+.tf-time-subtitle {
+    margin: 6px 0 0;
+    color: var(--tf-time-slate);
+    font-size: 20px;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.tf-time-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 24px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+
+.tf-time-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+
+.tf-time-button:focus-visible {
+    outline: 3px solid var(--tf-time-sage);
+    outline-offset: 3px;
+}
+
+
+.tf-time-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+.tf-time-button--primary {
+    color: #FFFFFF;
+    background-color: var(--tf-time-forest-dark);
+}
+
+
+.tf-time-button--outline {
+    color: var(--tf-time-forest);
+    border-color: var(--tf-time-forest);
+    background-color: #FFFFFF;
+}
+
+
+.tf-time-button--light {
+    color: var(--tf-time-forest);
+    border-color: var(--tf-time-mint-border);
+    background-color: #FCFAF6;
+}
+
+
+.tf-time-button--danger {
+    color: #FFFFFF;
+    background-color: #A8502C;
+}
+
+
+/* ---------- Form fields ---------- */
+
+.tf-time-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+
+.tf-time-label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+.tf-time-input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--tf-time-line);
+    border-radius: 12px;
+    color: var(--tf-time-charcoal);
+    background-color: var(--tf-time-beige);
+    font: inherit;
+    font-size: 17px;
+}
+
+
+.tf-time-input::placeholder {
+    color: var(--tf-time-slate);
+}
+
+
+.tf-time-input:focus-visible {
+    outline: 3px solid var(--tf-time-sage);
+    outline-offset: 1px;
+}
+
+
+.tf-time-input:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+
+.tf-time-input[aria-invalid="true"] {
+    border-color: var(--tf-time-terracotta);
+}
+
+
+.tf-time-error {
+    margin: 0;
+    color: #A8502C;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+.tf-time-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+
+.tf-time-check input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--tf-time-olive);
+}
+
+
+/* ---------- Dialogs ---------- */
+
+.tf-time-dialog {
+    width: min(540px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 0;
+    border: 1px solid var(--tf-time-line);
+    border-radius: 18px;
+    color: var(--tf-time-charcoal);
+    background-color: #FFFFFF;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+
+.tf-time-dialog::backdrop {
+    background-color: rgba(13, 44, 38, 0.55);
+}
+
+
+.tf-time-dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+}
+
+
+.tf-time-dialog-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+
+.tf-time-dialog-text {
+    margin: 0;
+    color: #1F2937;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+
+.tf-time-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+
+.tf-time-dialog .tf-time-button {
+    min-height: 52px;
+    font-size: 17px;
+}
+
+
+/* ---------- Toast ---------- */
+
+.tf-time-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    max-width: min(420px, calc(100vw - 48px));
+    padding: 14px 20px;
+    border-radius: 12px;
+    color: #FFFFFF;
+    background-color: var(--tf-time-forest-dark);
+    font-size: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+
+.tf-time-toast--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ---------- Responsive shell ---------- */
+
+@media (max-width: 1440px) {
+    .tf-time-title {
+        font-size: 44px;
+    }
+}
+
+
+@media (max-width: 1024px) {
+    .tf-time-app {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .tf-time-main,
+    .tf-time-topbar {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .tf-time-app {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tf-time-sidebar {
+        padding: 12px;
+    }
+
+    .tf-time-brand {
+        margin-bottom: 12px;
+    }
+
+    .tf-time-nav {
+        overflow-x: auto;
+    }
+
+    .tf-time-nav-list {
+        flex-direction: row;
+    }
+
+    .tf-time-nav-link {
+        padding: 10px 14px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    .tf-time-workspace {
+        display: none;
+    }
+
+    .tf-time-page-header {
+        flex-direction: column;
+    }
+}
+
+
+@media (max-width: 430px) {
+    .tf-time-main,
+    .tf-time-topbar {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .tf-time-user-name {
+        display: none;
+    }
+
+    .tf-time-title {
+        font-size: 36px;
+    }
+
+    .tf-time-dialog-form {
+        padding: 20px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-time-toast,
+    .tf-time-button,
+    .tf-time-skip-link {
+        transition: none;
+    }
+}

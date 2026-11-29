@@ -1,0 +1,503 @@
+:root {
+    --tf-sage: #4CAF7B;
+    --tf-olive: #2E7D32;
+    --tf-beige: #F5EFE6;
+    --tf-slate: #64748B;
+    --tf-offwhite: #FCFAF6;
+    --tf-forest: #123B31;
+    --tf-dark-forest: #0D2C26;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.tf-time-body {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--tf-forest);
+    background: var(--tf-beige);
+}
+
+.tf-time-sidebar {
+    padding: 24px 16px;
+    color: #fff;
+    background: var(--tf-forest);
+}
+
+.tf-time-sidebar nav {
+    display: grid;
+    gap: 4px;
+}
+
+.tf-time-sidebar a {
+    padding: 12px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.tf-time-sidebar a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.tf-time-logo {
+    margin: 0 0 32px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.tf-time-logo span {
+    color: var(--tf-sage);
+}
+
+.tf-time-workspace,
+.tf-time-user {
+    margin: 24px 0 0;
+    font-size: 13px;
+}
+
+.tf-time-main {
+    min-width: 0;
+}
+
+.tf-time-topbar {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #E6DFD3;
+}
+
+.tf-time-search {
+    width: min(100%, 680px);
+    padding: 12px 16px;
+    border: 1px solid #D9D2C5;
+    border-radius: 12px;
+    background: var(--tf-offwhite);
+}
+
+.tf-time-content {
+    padding: 16px 32px 32px;
+}
+
+.tf-time-content h1 {
+    margin: 8px 0 0;
+    font-size: 40px;
+}
+
+.tf-time-subtitle,
+.tf-time-breadcrumb {
+    color: var(--tf-slate);
+}
+
+.tf-time-breadcrumb a {
+    color: var(--tf-olive);
+    text-decoration: none;
+}
+
+.tf-time-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    margin: 16px 0;
+}
+
+.tf-time-filters label {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tf-time-filters select {
+    min-width: 180px;
+    padding: 11px 12px;
+    font: inherit;
+    border: 1px solid #D9D2C5;
+    border-radius: 12px;
+    background: var(--tf-offwhite);
+}
+
+.tf-time-button {
+    padding: 11px 18px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--tf-forest);
+    cursor: pointer;
+    border: 1px solid var(--tf-olive);
+    border-radius: 10px;
+    background: var(--tf-offwhite);
+}
+
+.tf-time-export {
+    margin-left: auto;
+}
+
+:focus-visible {
+    outline: 3px solid var(--tf-sage);
+    outline-offset: 2px;
+}
+
+.tf-time-kpis,
+.tf-time-charts {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.tf-time-kpis {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.tf-time-charts {
+    grid-template-columns: 2fr 1fr;
+}
+
+.tf-time-card {
+    padding: 16px 20px;
+    border: 1px solid #E6DFD3;
+    border-radius: 14px;
+    background: var(--tf-offwhite);
+}
+
+.tf-time-card h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.tf-time-kpi {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--tf-dark-forest);
+}
+
+.tf-time-card p {
+    margin: 4px 0;
+    color: var(--tf-slate);
+}
+
+.tf-time-legend {
+    font-size: 12px;
+}
+
+.tf-time-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 6px 0 12px;
+    border-radius: 50%;
+}
+
+.tf-time-dot-total {
+    background: var(--tf-forest);
+}
+
+.tf-time-dot-billable {
+    background: var(--tf-sage);
+}
+
+.tf-time-donut-wrap {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.tf-time-project-legend {
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    list-style: none;
+}
+
+.tf-time-project-legend li {
+    margin: 8px 0;
+}
+
+.tf-time-table-scroll {
+    overflow-x: auto;
+}
+
+.tf-time-table {
+    width: 100%;
+    font-size: 14px;
+    border-collapse: collapse;
+}
+
+.tf-time-table th,
+.tf-time-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #E6DFD3;
+}
+
+.tf-time-table thead th,
+.tf-time-table tfoot th,
+.tf-time-table tfoot td {
+    font-weight: 600;
+    background: #E4EBDD;
+}
+
+.tf-time-pill {
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+.tf-time-pill.is-yes {
+    color: var(--tf-olive);
+    background: #D6EBD8;
+}
+
+.tf-time-pill.is-no {
+    color: #A24E2B;
+    background: #F8DFD2;
+}
+
+.tf-time-row-action {
+    cursor: pointer;
+    border: 0;
+    background: none;
+}
+
+.tf-time-empty {
+    padding: 16px;
+    text-align: center;
+}
+
+.tf-time-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    max-width: 360px;
+    padding: 12px 16px;
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 10px;
+    background: var(--tf-dark-forest);
+    transition: opacity 0.2s;
+}
+
+.tf-time-toast.is-visible {
+    opacity: 1;
+}
+
+.tf-time-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+@media (max-width: 1024px) {
+    .tf-time-charts,
+    .tf-time-kpis {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .tf-time-body {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-time-sidebar nav {
+        grid-auto-flow: column;
+        overflow-x: auto;
+    }
+
+    .tf-time-content {
+        padding: 16px;
+    }
+
+    .tf-time-export {
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-time-toast {
+        transition: none;
+    }
+}
+
+.tf-time-card .tf-time-kpi {
+    font-size: 40px;
+    line-height: 1.1;
+    color: var(--tf-dark-forest);
+}
+
+.tf-time-kpi-card {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tf-time-kpi-icon {
+    display: grid;
+    flex: none;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    border-radius: 50%;
+    background: #DDEBDD;
+}
+
+.tf-time-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: linear-gradient(180deg, #123B31 0%, #0D2C26 100%);
+}
+
+.tf-time-sidebar a {
+    font-weight: 500;
+}
+
+.tf-time-content h1 {
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--tf-dark-forest);
+}
+
+.tf-time-subtitle {
+    margin: 4px 0 20px;
+    font-size: 20px;
+}
+
+.tf-time-card h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.tf-time-charts {
+    grid-template-columns: 1.6fr 1fr;
+}
+
+.tf-time-donut-wrap svg {
+    width: 170px;
+}
+
+.tf-time-project-legend li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.tf-time-project-legend strong {
+    margin-left: auto;
+}
+
+.tf-time-content {
+    padding: 10px 32px 20px;
+}
+
+.tf-time-content h1 {
+    margin: 4px 0 0;
+    font-size: 42px;
+    line-height: 1.1;
+}
+
+.tf-time-subtitle {
+    margin: 2px 0 12px;
+    font-size: 19px;
+}
+
+.tf-time-filters {
+    margin: 10px 0 12px;
+}
+
+.tf-time-filters select {
+    height: 42px;
+    border-radius: 999px;
+}
+
+.tf-time-filters label:nth-child(1) select {
+    min-width: 290px;
+}
+
+.tf-time-filters label:nth-child(2) select {
+    min-width: 235px;
+}
+
+.tf-time-filters label:nth-child(3) select {
+    min-width: 258px;
+}
+
+.tf-time-filters label:nth-child(4) select {
+    min-width: 218px;
+}
+
+.tf-time-export {
+    padding: 14px 24px;
+}
+
+.tf-time-kpis,
+.tf-time-charts {
+    margin-bottom: 12px;
+}
+
+.tf-time-card {
+    padding: 12px 18px;
+}
+
+.tf-time-card .tf-time-kpi {
+    font-size: 38px;
+}
+
+.tf-time-kpi-icon {
+    width: 56px;
+    height: 56px;
+}
+
+.tf-time-charts {
+    grid-template-columns: 1.55fr 1fr;
+}
+
+#trendChart svg {
+    display: block;
+    max-height: 200px;
+}
+
+.tf-time-donut-wrap svg {
+    width: 130px;
+}
+
+.tf-time-table th,
+.tf-time-table td {
+    padding: 5px 12px;
+}
+
+.tf-time-topbar {
+    padding: 10px 24px;
+}
+
+.tf-time-table-scroll {
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+#trendChart svg {
+    width: 100%;
+    height: 200px;
+    max-height: none;
+}
+
+.tf-time-table-scroll {
+    max-height: 175px;
+}
+
+.tf-time-table tfoot th,
+.tf-time-table tfoot td {
+    position: sticky;
+    bottom: 0;
+}

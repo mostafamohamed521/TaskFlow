@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timesheets | TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+    <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+    <link rel="stylesheet" href="../../../css/pages/time-tracking/time-tracking-common.css">
+    <link rel="stylesheet" href="../../../css/pages/time-tracking/timesheets.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-sidebar.css">
+</head>
+
+<body class="tf-time-body">
+
+    <!-- Icon sprite (decorative icons only). -->
+    <svg class="tf-time-visually-hidden" width="0" height="0" aria-hidden="true" focusable="false">
+        <symbol id="tf-icon-home" viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <path d="M9 22V12h6v10"></path>
+        </symbol>
+        <symbol id="tf-icon-folder" viewBox="0 0 24 24">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </symbol>
+        <symbol id="tf-icon-check" viewBox="0 0 24 24">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </symbol>
+        <symbol id="tf-icon-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 6v6l4 2"></path>
+        </symbol>
+        <symbol id="tf-icon-chart" viewBox="0 0 24 24">
+            <path d="M18 20V10"></path>
+            <path d="M12 20V4"></path>
+            <path d="M6 20v-6"></path>
+        </symbol>
+        <symbol id="tf-icon-users" viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </symbol>
+        <symbol id="tf-icon-settings" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+        </symbol>
+        <symbol id="tf-icon-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+        </symbol>
+        <symbol id="tf-icon-bell" viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </symbol>
+        <symbol id="tf-icon-chevron-right" viewBox="0 0 24 24">
+            <path d="M9 18l6-6-6-6"></path>
+        </symbol>
+        <symbol id="tf-icon-chevron-down" viewBox="0 0 24 24">
+            <path d="M6 9l6 6 6-6"></path>
+        </symbol>
+        <symbol id="tf-icon-plus" viewBox="0 0 24 24">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+        </symbol>
+        <symbol id="tf-icon-download" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <path d="M7 10l5 5 5-5"></path>
+            <path d="M12 15V3"></path>
+        </symbol>
+        <symbol id="tf-icon-filter" viewBox="0 0 24 24">
+            <path d="M22 3H2l8 9.46V19l4 2v-8.54z"></path>
+        </symbol>
+        <symbol id="tf-icon-calendar" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <path d="M16 2v4"></path>
+            <path d="M8 2v4"></path>
+            <path d="M3 10h18"></path>
+        </symbol>
+        <symbol id="tf-icon-briefcase" viewBox="0 0 24 24">
+            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </symbol>
+        <symbol id="tf-icon-more" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="1.7" fill="currentColor" stroke="none"></circle>
+            <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"></circle>
+            <circle cx="12" cy="19" r="1.7" fill="currentColor" stroke="none"></circle>
+        </symbol>
+        <symbol id="tf-icon-file-clock" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h5"></path>
+            <path d="M14 2v6h6"></path>
+            <path d="M8 13h4"></path>
+            <path d="M8 17h2"></path>
+            <circle cx="18" cy="18" r="4"></circle>
+            <path d="M18 16v2l1 1"></path>
+        </symbol>
+        <symbol id="tf-icon-chevron-left" viewBox="0 0 24 24">
+            <path d="M15 18l-6-6 6-6"></path>
+        </symbol>
+        <symbol id="tf-icon-arrow-right" viewBox="0 0 24 24">
+            <path d="M5 12h14"></path>
+            <path d="M12 5l7 7-7 7"></path>
+        </symbol>
+        <symbol id="tf-icon-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+        </symbol>
+    </svg>
+
+    <a class="tf-time-skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="tf-time-app">
+
+        <!--
+            Standalone fallback shell. When Mostafa's shared sidebar/topbar is
+            available, replace this aside and the topbar with the shared shell
+            and keep only the <main> content.
+        -->
+        <aside class="tf-time-sidebar" id="app-sidebar" data-unified-sidebar data-active="time-tracking" aria-label="Main navigation">
+            <a class="tf-time-brand" href="../dashboard/index.html" aria-label="TaskFlow dashboard">
+                <!-- Official logo asset not available here: replace this text with the real logo image. -->
+                   <img src="../../../assets/images/brand/taskflow-logo.png" alt="TaskFlow" width="204" height="72">
+            </a>
+
+            <nav class="tf-time-nav" aria-label="Primary">
+                <ul class="tf-time-nav-list">
+                    <li>
+                        <a class="tf-time-nav-link" href="../dashboard/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-home"></use></svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="../projects/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-folder"></use></svg>
+                            <span>Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="../tasks/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-check"></use></svg>
+                            <span>Tasks</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="index.html" aria-current="page">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-clock"></use></svg>
+                            <span>Time Tracking</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="../reports/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-chart"></use></svg>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="../team/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-users"></use></svg>
+                            <span>Team</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tf-time-nav-link" href="../settings/index.html">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-settings"></use></svg>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="tf-time-workspace">
+                <span class="tf-time-workspace-label">Workspace</span>
+                <span class="tf-time-workspace-name">Design Team</span>
+            </div>
+        </aside>
+
+        <div class="tf-time-content">
+
+            <header class="tf-time-topbar">
+                <form class="tf-time-search" id="tf-search-form" role="search">
+                    <label class="tf-time-visually-hidden" for="tf-search-input">Search TaskFlow</label>
+                    <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-search"></use></svg>
+                    <input id="tf-search-input" type="search" placeholder="Search anything...">
+                </form>
+
+                <div class="tf-time-topbar-actions">
+                    <button class="tf-time-icon-button" id="tf-notifications-button" type="button" aria-label="Notifications">
+                        <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-bell"></use></svg>
+                    </button>
+
+                    <div class="tf-time-user">
+                        <span class="tf-time-avatar" aria-hidden="true">AA</span>
+                        <span class="tf-time-user-name">Ahd Ammar</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="tf-time-main" id="main-content">
+
+                <header class="tf-time-page-header">
+                    <div class="tf-time-page-heading">
+                        <nav class="tf-time-breadcrumb" aria-label="Breadcrumb">
+                            <ol class="tf-time-breadcrumb-list">
+                                <li>
+                                    <a href="../dashboard/index.html" aria-label="Dashboard">
+                                        <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-home"></use></svg>
+                                    </a>
+                                </li>
+                                <li>
+                                    <svg class="tf-time-icon tf-time-breadcrumb-separator" aria-hidden="true"><use href="#tf-icon-chevron-right"></use></svg>
+                                    <a href="index.html">Time Tracking</a>
+                                </li>
+                                <li aria-current="page">
+                                    <svg class="tf-time-icon tf-time-breadcrumb-separator" aria-hidden="true"><use href="#tf-icon-chevron-right"></use></svg>
+                                    <span>Timesheets</span>
+                                </li>
+                            </ol>
+                        </nav>
+
+                        <h1 class="tf-time-title">Timesheets</h1>
+                        <p class="tf-time-subtitle">View and manage your weekly time summary</p>
+                    </div>
+
+                    <button class="tf-time-button tf-time-button--outline tf-time-sheet-export" id="sheet-export-button" type="button">
+                        <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-download"></use></svg>
+                        <span>Export Timesheet CSV</span>
+                    </button>
+                </header>
+
+
+                <form class="tf-time-sheet-toolbar" aria-label="Week and filters" novalidate>
+                    <div class="tf-time-sheet-week">
+                        <button class="tf-time-sheet-week-button" id="sheet-previous" type="button" aria-label="Previous week">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-chevron-left"></use></svg>
+                        </button>
+
+                        <p class="tf-time-sheet-week-label">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-calendar"></use></svg>
+                            <span id="sheet-week-label">--</span>
+                        </p>
+
+                        <button class="tf-time-sheet-week-button" id="sheet-next" type="button" aria-label="Next week">
+                            <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-chevron-right"></use></svg>
+                        </button>
+                    </div>
+
+                    <button class="tf-time-button tf-time-button--light tf-time-sheet-today" id="sheet-today" type="button">Today</button>
+
+                    <span class="tf-time-sheet-separator" aria-hidden="true"></span>
+
+                    <div class="tf-time-sheet-filter" id="sheet-member-group">
+                        <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-users"></use></svg>
+                        <div class="tf-time-sheet-filter-body">
+                            <label class="tf-time-sheet-filter-label" for="sheet-member">Member</label>
+                            <select class="tf-time-sheet-select" id="sheet-member"></select>
+                            <svg class="tf-time-icon tf-time-sheet-chevron" aria-hidden="true"><use href="#tf-icon-chevron-down"></use></svg>
+                        </div>
+                    </div>
+
+                    <p class="tf-time-sheet-notice" id="sheet-member-notice" hidden>
+                        Team view is available to managers and admins. You are viewing your own time.
+                    </p>
+
+                    <div class="tf-time-sheet-filter">
+                        <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-folder"></use></svg>
+                        <div class="tf-time-sheet-filter-body">
+                            <label class="tf-time-sheet-filter-label" for="sheet-project">Project</label>
+                            <select class="tf-time-sheet-select" id="sheet-project"></select>
+                            <svg class="tf-time-icon tf-time-sheet-chevron" aria-hidden="true"><use href="#tf-icon-chevron-down"></use></svg>
+                        </div>
+                    </div>
+                </form>
+
+
+                <div class="tf-time-sheet-summary">
+                    <p id="sheet-summary" aria-live="polite"></p>
+                    <button class="tf-time-sheet-link-button" id="sheet-clear-filters" type="button" hidden>Clear filters</button>
+                </div>
+
+
+                <div class="tf-time-sheet-table-wrap" id="sheet-table-region" role="region" aria-label="Weekly timesheet table" tabindex="0">
+                    <table class="tf-time-sheet-table">
+                        <caption class="tf-time-visually-hidden">Hours per project and task for each day of the selected week</caption>
+                        <thead id="sheet-head"></thead>
+                        <tbody id="sheet-body"></tbody>
+                        <tfoot id="sheet-foot"></tfoot>
+                    </table>
+                </div>
+
+
+                <section class="tf-time-sheet-state" id="sheet-state" aria-labelledby="sheet-state-heading" hidden>
+                    <svg class="tf-time-icon tf-time-sheet-state-icon" aria-hidden="true"><use href="#tf-icon-calendar"></use></svg>
+
+                    <h2 class="tf-time-sheet-state-title" id="sheet-state-heading">No time entries this week</h2>
+                    <p class="tf-time-sheet-state-text" id="sheet-state-text"></p>
+
+                    <div class="tf-time-sheet-state-actions">
+                        <a class="tf-time-sheet-link" id="sheet-state-timer-link" href="active-timer.html">Start a timer</a>
+                        <button class="tf-time-button tf-time-button--light" id="sheet-state-clear" type="button">Clear filters</button>
+                    </div>
+                </section>
+
+
+                <p class="tf-time-sheet-legend">
+                    <span class="tf-time-sheet-badge" aria-hidden="true">NB</span>
+                    marks time that is non-billable. NB+ means the cell includes some non-billable time.
+                </p>
+
+
+                <section class="tf-time-sheet-help" aria-labelledby="sheet-help-heading">
+                    <svg class="tf-time-icon tf-time-sheet-help-icon" aria-hidden="true"><use href="#tf-icon-info"></use></svg>
+
+                    <div class="tf-time-sheet-help-body">
+                        <h2 class="tf-time-sheet-help-title" id="sheet-help-heading">Need to edit or remove an entry?</h2>
+                        <p class="tf-time-sheet-help-text">Go to Time Entries to manage your individual time records.</p>
+                    </div>
+
+                    <a class="tf-time-button tf-time-button--outline tf-time-sheet-help-link" id="sheet-entries-link" href="entries.html">
+                        <span>Go to Time Entries</span>
+                        <svg class="tf-time-icon" aria-hidden="true"><use href="#tf-icon-arrow-right"></use></svg>
+                    </a>
+                </section>
+
+                <p class="tf-time-sheet-demo-note">
+                    Demo data: timesheets are calculated from the time entries stored in this browser. Hours are counted in whole minutes per entry. Roles and permissions are a UI demonstration; there is no backend, sync or billing behind this screen.
+                </p>
+
+            </main>
+        </div>
+    </div>
+
+
+    <div class="tf-time-toast" id="sheet-toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="../../../js/pages/time-tracking/timesheets.js"></script>
+    <script type="module" src="../../../js/components/app-sidebar.js"></script>
+</body>
+
+</html>

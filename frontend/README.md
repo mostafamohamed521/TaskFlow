@@ -1,64 +1,26 @@
-# TaskFlow Frontend
+# TaskFlow - Productivity Report (Prompt 15)
 
-Plain HTML, CSS and vanilla JavaScript (ES modules). No framework, no build step.
+Open through a local server (ES modules need HTTP), e.g. `python3 -m http.server` in `frontend/`,
+then visit `/pages/app/reports/productivity.html` (add `?state=first-use` for the first-use state).
 
-## Run locally
+## Files
+- pages/app/reports/productivity.html
+- css/pages/reports/productivity-report.css
+- js/pages/reports/productivity-report.js
+- js/modules/reports/metrics.js, js/modules/dates/date-utils.js
+- js/services/mock/{workspace-projects,tasks,time-entries}.js (stand-ins for shared owners' services)
 
-ES modules need an HTTP server; opening files with `file://` will not run the scripts.
+## Metric definitions
+- Tasks completed: tasks whose completedAt date (Africa/Cairo, +02:00) is inside the range.
+- Planned tasks: tasks whose dueDate is inside the range. Completion rate = completed / planned.
+- Logged hours: sum of timeEntries durationSeconds started in the range. Effort, not quality.
+- Comparison: the immediately preceding range of equal length.
 
-**VS Code Live Server:** open the `frontend` folder, right-click `index.html` → *Open with Live Server*.
-
-**Python:**
-
-```bash
-cd frontend
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000/>.
-
-## Where things are
-
-| Area | Location |
-| --- | --- |
-| Landing + public pages | `index.html`, `pages/public/` |
-| Authentication (11 pages) | `pages/auth/` |
-| Onboarding (4 steps) | `pages/onboarding/` |
-| Account Settings (6 pages) | `pages/app/settings/` |
-| Overview (temporary) | `pages/app/dashboard/index.html` |
-| Client Portal (temporary) | `pages/client-portal/index.html` |
-| Design tokens | `css/foundation/tokens.css` |
-| Layouts | `css/layouts/` (auth + onboarding) |
-| Shared components | `css/components/` |
-| Page styles | `css/pages/auth/`, `css/pages/onboarding/` |
-| Responsive rules | `css/responsive/` |
-| Shared JS modules | `js/modules/` |
-| Onboarding state | `js/pages/onboarding/onboarding-state.js` |
-| Mock services (replace with API) | `js/services/mock/` |
-| Artwork | `public/assets/illustrations/` |
-
-Details: `../docs/`.
-
-## Demo mode
-
-There is no backend. Everything in `js/services/mock/` simulates outcomes:
-
-- Sign in with any valid email and any password. The password `wrong` simulates invalid credentials.
-- `team@demo.example` and `freelancer@demo.example` already have a workspace; `client@demo.example` goes to the
-  Client Portal; any other address goes to onboarding (or resumes it).
-- An account that finished onboarding in this browser goes straight to its workspace next time.
-- No email is sent, no token is validated, no password is stored.
-- Settings are saved per account in this browser. See `../docs/SETTINGS-MOCK-BEHAVIOR.md`.
-
-## Try the settings
-
-Sign in as `freelancer@demo.example` (any password), then open the avatar menu → **My Profile**.
-
-## Receiving contact messages
-
-Edit `js/data/site-config.js`:
-
-- `contactEmail: 'you@example.com'` sends messages through FormSubmit (confirm the activation email on the first message).
-- or `contactEndpoint: 'https://formspree.io/f/xxxx'` for any form service that accepts a JSON POST.
-
-With both empty, the form only shows a demo confirmation.
+## Demo limits / missing
+- Mock data only; no backend, auth, permissions, timers or real export delivery. Export is demo CSV.
+- The official TaskFlow logo and icon art were not supplied: text logo and no icons are used. MISSING ART.
+- Shared app shell / tokens.css not present: fallback sidebar/topbar and local tokens are used.
+- Sidebar link targets are guesses; align to the real routes.
+- Screenshot chart values contradict its own 48 KPI; the chart here is computed from mock data (sums to 48),
+  so its line shape differs slightly (planned dips below completed on the last days).
+- Rendered with headless Chromium at 1672x941 and compared by eye; not pixel-perfect. Other breakpoints untested.

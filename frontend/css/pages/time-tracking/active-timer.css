@@ -1,0 +1,1187 @@
+/*
+ * Active Timer page styles.
+ * All selectors are namespaced with tf-time-* to avoid collisions.
+ * The sidebar/topbar rules are a standalone fallback and can be removed
+ * once the shared app shell is used.
+ */
+
+.tf-time-body {
+    margin: 0;
+    background-color: #FCFAF6;
+}
+
+
+.tf-time-app {
+    --tf-time-sage: #4CAF7B;
+    --tf-time-olive: #2E7D32;
+    --tf-time-beige: #F5EFE6;
+    --tf-time-terracotta: #C96F4A;
+    --tf-time-charcoal: #1F2937;
+    --tf-time-slate: #64748B;
+    --tf-time-offwhite: #FCFAF6;
+    --tf-time-forest: #123B31;
+    --tf-time-forest-dark: #0D2C26;
+    --tf-time-mint: #E6F4EC;
+    --tf-time-mint-border: rgba(76, 175, 123, 0.3);
+    --tf-time-line: rgba(31, 41, 55, 0.12);
+
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100vh;
+    color: var(--tf-time-charcoal);
+    background-color: var(--tf-time-offwhite);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+
+.tf-time-app *,
+.tf-time-app *::before,
+.tf-time-app *::after {
+    box-sizing: border-box;
+}
+
+
+.tf-time-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+.tf-time-skip-link {
+    position: absolute;
+    top: -48px;
+    left: 8px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #FFFFFF;
+    background-color: var(--tf-time-forest, #123B31);
+    transition: top 0.15s ease;
+}
+
+
+.tf-time-skip-link:focus {
+    top: 8px;
+}
+
+
+.tf-time-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ---------- Sidebar (standalone fallback) ---------- */
+
+.tf-time-sidebar {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 8px 24px;
+    color: #FFFFFF;
+    background:
+        radial-gradient(ellipse at 20% 100%, rgba(76, 175, 123, 0.35), transparent 55%),
+        linear-gradient(180deg, var(--tf-time-forest-dark) 0%, var(--tf-time-forest) 100%);
+}
+
+
+.tf-time-brand {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 28px 16px;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+
+.tf-time-brand-text {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+
+.tf-time-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+
+.tf-time-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    color: #E6F4EC;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+
+.tf-time-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+
+.tf-time-nav-link[aria-current="page"] {
+    color: #FFFFFF;
+    background-color: rgba(76, 175, 123, 0.42);
+}
+
+
+.tf-time-nav-link:focus-visible,
+.tf-time-back-link:focus-visible,
+.tf-time-breadcrumb a:focus-visible,
+.tf-time-notice-link:focus-visible,
+.tf-time-icon-button:focus-visible {
+    outline: 3px solid var(--tf-time-sage);
+    outline-offset: 2px;
+}
+
+
+.tf-time-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+
+.tf-time-workspace-label {
+    color: #E6F4EC;
+    font-size: 14px;
+}
+
+
+.tf-time-workspace-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* ---------- Topbar (standalone fallback) ---------- */
+
+.tf-time-content {
+    min-width: 0;
+}
+
+
+.tf-time-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 40px;
+    border-bottom: 1px solid var(--tf-time-line);
+}
+
+
+.tf-time-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+    padding: 0 16px;
+    border: 1px solid var(--tf-time-line);
+    border-radius: 14px;
+    color: var(--tf-time-slate);
+    background-color: var(--tf-time-beige);
+}
+
+
+.tf-time-search input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    border: 0;
+    color: var(--tf-time-charcoal);
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+}
+
+
+.tf-time-search input:focus-visible {
+    outline: none;
+}
+
+
+.tf-time-search:focus-within {
+    outline: 3px solid var(--tf-time-sage);
+    outline-offset: 2px;
+}
+
+
+.tf-time-topbar-actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+.tf-time-icon-button {
+    display: inline-flex;
+    padding: 8px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--tf-time-charcoal);
+    background: transparent;
+    cursor: pointer;
+}
+
+
+.tf-time-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.tf-time-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: #FFFFFF;
+    background-color: var(--tf-time-forest);
+    font-weight: 600;
+}
+
+
+.tf-time-user-name {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+/* ---------- Page header ---------- */
+
+.tf-time-main {
+    padding: 22px 40px 48px;
+}
+
+
+.tf-time-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+
+.tf-time-breadcrumb-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 0;
+    color: var(--tf-time-slate);
+    font-size: 17px;
+    list-style: none;
+}
+
+
+.tf-time-breadcrumb-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.tf-time-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+.tf-time-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+
+.tf-time-breadcrumb-list [aria-current="page"] {
+    color: var(--tf-time-charcoal);
+}
+
+
+.tf-time-breadcrumb-separator {
+    width: 18px;
+    height: 18px;
+}
+
+
+.tf-time-title {
+    margin: 0;
+    color: var(--tf-time-forest-dark);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+
+.tf-time-subtitle {
+    margin: 6px 0 0;
+    color: var(--tf-time-slate);
+    font-size: 20px;
+}
+
+
+.tf-time-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    color: var(--tf-time-forest);
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+.tf-time-back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------- Timer panel ---------- */
+
+.tf-time-panel {
+    display: grid;
+    grid-template-columns: auto minmax(0, auto) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    padding: 22px 22px 22px 34px;
+    border: 1px solid var(--tf-time-mint-border);
+    border-radius: 16px;
+    background-color: var(--tf-time-mint);
+}
+
+
+.tf-time-ring {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    border: 12px solid var(--tf-time-sage);
+    border-radius: 50%;
+}
+
+
+.tf-time-ring-core {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    color: #FFFFFF;
+    background-color: var(--tf-time-forest);
+}
+
+
+.tf-time-summary {
+    min-width: 0;
+    padding: 0 32px;
+    border-right: 1px solid var(--tf-time-mint-border);
+    border-left: 1px solid var(--tf-time-mint-border);
+}
+
+
+.tf-time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    color: var(--tf-time-forest);
+    background-color: rgba(76, 175, 123, 0.25);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+
+.tf-time-badge-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--tf-time-forest);
+}
+
+
+.tf-time-panel[data-state="paused"] .tf-time-badge {
+    color: #A8502C;
+    background-color: rgba(201, 111, 74, 0.18);
+}
+
+
+.tf-time-panel[data-state="paused"] .tf-time-badge-dot {
+    background-color: var(--tf-time-terracotta);
+}
+
+
+.tf-time-panel[data-state="idle"] .tf-time-badge,
+.tf-time-panel[data-state="review"] .tf-time-badge {
+    color: var(--tf-time-charcoal);
+    background-color: #F5EFE6;
+}
+
+
+.tf-time-panel[data-state="idle"] .tf-time-badge-dot {
+    background-color: var(--tf-time-slate);
+}
+
+
+.tf-time-task-name {
+    margin: 10px 0 0;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+
+.tf-time-display {
+    margin: 2px 0 0;
+    font-size: 76px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.tf-time-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+.tf-time-actions [hidden] {
+    display: none;
+}
+
+
+.tf-time-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 72px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+
+.tf-time-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+
+.tf-time-button:focus-visible {
+    outline: 3px solid var(--tf-time-sage);
+    outline-offset: 3px;
+}
+
+
+.tf-time-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+.tf-time-button--primary {
+    color: #FFFFFF;
+    background-color: var(--tf-time-forest-dark);
+}
+
+
+.tf-time-button--outline {
+    color: var(--tf-time-forest);
+    border-color: var(--tf-time-sage);
+    background-color: #E6F4EC;
+}
+
+
+.tf-time-button--light {
+    color: var(--tf-time-forest);
+    border-color: var(--tf-time-mint-border);
+    background-color: #FCFAF6;
+}
+
+
+/* ---------- Details form ---------- */
+
+.tf-time-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px minmax(0, 0.8fr);
+    margin-top: 24px;
+    border: 1px solid var(--tf-time-line);
+    border-radius: 16px;
+    background-color: #FFFFFF;
+}
+
+
+.tf-time-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 22px 24px;
+}
+
+
+.tf-time-field--billable,
+.tf-time-field--task {
+    border-left: 1px solid var(--tf-time-line);
+}
+
+
+.tf-time-label {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+
+.tf-time-input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--tf-time-line);
+    border-radius: 12px;
+    color: var(--tf-time-charcoal);
+    background-color: var(--tf-time-beige);
+    font: inherit;
+    font-size: 18px;
+}
+
+
+.tf-time-input::placeholder {
+    color: var(--tf-time-slate);
+}
+
+
+.tf-time-input:focus-visible {
+    outline: 3px solid var(--tf-time-sage);
+    outline-offset: 1px;
+}
+
+
+.tf-time-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+.tf-time-input[aria-invalid="true"] {
+    border-color: var(--tf-time-terracotta);
+}
+
+
+.tf-time-error {
+    margin: 0;
+    color: #A8502C;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+/* ---------- Billable switch ---------- */
+
+.tf-time-switch {
+    position: relative;
+    display: inline-block;
+    width: 72px;
+    height: 40px;
+}
+
+
+.tf-time-switch-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+
+.tf-time-switch-input:disabled {
+    cursor: not-allowed;
+}
+
+
+.tf-time-switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background-color: rgba(100, 116, 139, 0.4);
+    transition: background-color 0.2s ease;
+}
+
+
+.tf-time-switch-track::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    transition: transform 0.2s ease;
+}
+
+
+.tf-time-switch-input:checked + .tf-time-switch-track {
+    background-color: #2E7D32;
+}
+
+
+.tf-time-switch-input:checked + .tf-time-switch-track::after {
+    transform: translateX(32px);
+}
+
+
+.tf-time-switch-input:focus-visible + .tf-time-switch-track {
+    outline: 3px solid var(--tf-time-sage);
+    outline-offset: 3px;
+}
+
+
+/* ---------- Info cards ---------- */
+
+.tf-time-info-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+}
+
+
+.tf-time-card {
+    padding: 24px 28px;
+    border: 1px solid var(--tf-time-line);
+    border-radius: 16px;
+    background-color: #FFFFFF;
+}
+
+
+.tf-time-card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+
+.tf-time-session-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+}
+
+
+.tf-time-session-item {
+    padding: 0 20px;
+    border-left: 1px solid var(--tf-time-line);
+}
+
+
+.tf-time-session-item:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+
+.tf-time-session-item dt {
+    color: var(--tf-time-slate);
+    font-size: 18px;
+}
+
+
+.tf-time-session-item dd {
+    margin: 6px 0 0;
+}
+
+
+.tf-time-session-value {
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+.tf-time-session-value--large {
+    font-size: 38px;
+}
+
+
+.tf-time-session-sub {
+    color: var(--tf-time-slate);
+    font-size: 18px;
+}
+
+
+.tf-time-status-pill {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 999px;
+    color: var(--tf-time-forest);
+    background-color: rgba(76, 175, 123, 0.22);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+
+.tf-time-status-pill[data-state="paused"] {
+    color: #A8502C;
+    background-color: rgba(201, 111, 74, 0.18);
+}
+
+
+.tf-time-status-pill[data-state="idle"],
+.tf-time-status-pill[data-state="review"] {
+    color: var(--tf-time-charcoal);
+    background-color: #F5EFE6;
+}
+
+
+.tf-time-card--notice {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-color: var(--tf-time-mint-border);
+    background-color: var(--tf-time-mint);
+}
+
+
+.tf-time-card--notice[data-state="invalid-task"],
+.tf-time-card--notice[data-state="no-task"] {
+    border-color: rgba(201, 111, 74, 0.35);
+    background-color: rgba(201, 111, 74, 0.1);
+}
+
+
+.tf-time-notice-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    color: #FFFFFF;
+    background-color: var(--tf-time-forest);
+    box-shadow: 0 0 0 10px rgba(76, 175, 123, 0.25);
+}
+
+
+.tf-time-card--notice[data-state="invalid-task"] .tf-time-notice-icon,
+.tf-time-card--notice[data-state="no-task"] .tf-time-notice-icon {
+    background-color: var(--tf-time-terracotta);
+    box-shadow: 0 0 0 10px rgba(201, 111, 74, 0.18);
+}
+
+
+.tf-time-notice-icon .tf-time-icon {
+    width: 40px;
+    height: 40px;
+}
+
+
+.tf-time-notice-title {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+
+.tf-time-notice-text {
+    margin: 0;
+    color: #1F2937;
+    font-size: 19px;
+}
+
+
+.tf-time-notice-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--tf-time-forest);
+    font-weight: 600;
+}
+
+
+.tf-time-demo-note {
+    margin: 20px 0 0;
+    color: var(--tf-time-slate);
+    font-size: 14px;
+}
+
+
+/* ---------- Dialogs ---------- */
+
+.tf-time-dialog {
+    width: min(520px, calc(100vw - 32px));
+    padding: 0;
+    border: 1px solid var(--tf-time-line, rgba(31, 41, 55, 0.12));
+    border-radius: 18px;
+    color: #1F2937;
+    background-color: #FFFFFF;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+
+.tf-time-dialog::backdrop {
+    background-color: rgba(13, 44, 38, 0.55);
+}
+
+
+.tf-time-dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+}
+
+
+.tf-time-dialog-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+
+.tf-time-dialog-text {
+    margin: 0;
+    color: #1F2937;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+
+.tf-time-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+
+.tf-time-dialog .tf-time-button {
+    min-height: 52px;
+    font-size: 17px;
+}
+
+
+.tf-time-dialog .tf-time-field {
+    padding: 0;
+}
+
+
+.tf-time-dialog .tf-time-label {
+    font-size: 16px;
+}
+
+
+.tf-time-dialog .tf-time-input {
+    border: 1px solid rgba(31, 41, 55, 0.12);
+    border-radius: 12px;
+    background-color: #F5EFE6;
+}
+
+
+.tf-time-review-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 0;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: #E6F4EC;
+}
+
+
+.tf-time-review-summary dt {
+    color: #64748B;
+    font-size: 14px;
+}
+
+
+.tf-time-review-summary dd {
+    margin: 4px 0 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+.tf-time-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+
+.tf-time-check input {
+    width: 20px;
+    height: 20px;
+    accent-color: #2E7D32;
+}
+
+
+/* ---------- Toast ---------- */
+
+.tf-time-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    max-width: min(420px, calc(100vw - 48px));
+    padding: 14px 20px;
+    border-radius: 12px;
+    color: #FFFFFF;
+    background-color: #0D2C26;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+
+.tf-time-toast--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1440px) {
+    .tf-time-title {
+        font-size: 44px;
+    }
+
+    .tf-time-display {
+        font-size: 64px;
+    }
+
+    .tf-time-button {
+        min-height: 64px;
+        font-size: 18px;
+    }
+}
+
+
+@media (max-width: 1280px) {
+    .tf-time-panel {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .tf-time-summary {
+        border-right: 0;
+    }
+
+    .tf-time-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+
+@media (max-width: 1024px) {
+    .tf-time-app {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .tf-time-main,
+    .tf-time-topbar {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .tf-time-details {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tf-time-field--note {
+        grid-column: 1 / -1;
+    }
+
+    .tf-time-field--billable {
+        border-left: 0;
+    }
+
+    .tf-time-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .tf-time-app {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tf-time-sidebar {
+        padding: 12px;
+    }
+
+    .tf-time-brand {
+        margin-bottom: 12px;
+    }
+
+    .tf-time-nav {
+        overflow-x: auto;
+    }
+
+    .tf-time-nav-list {
+        flex-direction: row;
+    }
+
+    .tf-time-nav-link {
+        padding: 10px 14px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    .tf-time-workspace {
+        display: none;
+    }
+
+    .tf-time-page-header {
+        flex-direction: column;
+    }
+
+    .tf-time-back-link {
+        margin-top: 0;
+    }
+
+    .tf-time-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 430px) {
+    .tf-time-main,
+    .tf-time-topbar {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .tf-time-user-name {
+        display: none;
+    }
+
+    .tf-time-title {
+        font-size: 36px;
+    }
+
+    .tf-time-panel {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 20px 16px;
+        text-align: center;
+    }
+
+    .tf-time-ring {
+        width: 104px;
+        height: 104px;
+        border-width: 9px;
+    }
+
+    .tf-time-summary {
+        padding: 0;
+        border-left: 0;
+    }
+
+    .tf-time-display {
+        font-size: 52px;
+    }
+
+    .tf-time-actions {
+        width: 100%;
+    }
+
+    .tf-time-details {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-time-field--billable,
+    .tf-time-field--task {
+        border-top: 1px solid var(--tf-time-line);
+        border-left: 0;
+    }
+
+    .tf-time-session-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tf-time-session-item {
+        padding: 0;
+        border-left: 0;
+    }
+
+    .tf-time-card--notice {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-time-app *,
+    .tf-time-toast,
+    .tf-time-button,
+    .tf-time-skip-link {
+        transition: none;
+    }
+}

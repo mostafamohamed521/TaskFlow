@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reports Overview | TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+    <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+    <link rel="stylesheet" href="../../../css/pages/reports/reports-overview.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-sidebar.css">
+</head>
+
+<body class="tf-app">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+        <symbol id="i-tasks" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+        <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="13"/><line x1="9" y1="18" x2="9" y2="15"/><line x1="15" y1="18" x2="15" y2="11"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><line x1="12" y1="7" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    </svg>
+
+
+    <aside class="tf-shell-sidebar" id="app-sidebar" data-unified-sidebar data-active="reports" aria-label="Main navigation">
+
+        <header class="tf-shell-brand">
+            <!-- MISSING ASSET: official TaskFlow logo file was not provided. Text wordmark used as a marked placeholder. -->
+           <img src="../../../assets/images/brand/taskflow-logo-report.png" alt="TaskFlow" width="190" height="60">
+        </header>
+
+        <nav class="tf-shell-nav" aria-label="Main">
+            <a class="tf-shell-nav__link" href="../home/index.html" data-tf-route data-tf-route-label="Home">
+                <svg class="tf-icon" aria-hidden="true"><use href="#i-home"/></svg>Home
+            </a>
+            <a class="tf-shell-nav__link" href="../projects/index.html" data-tf-route data-tf-route-label="Projects">
+                <svg class="tf-icon" aria-hidden="true"><use href="#i-folder"/></svg>Projects
+            </a>
+            <a class="tf-shell-nav__link" href="../tasks/index.html" data-tf-route data-tf-route-label="Tasks">
+                <svg class="tf-icon" aria-hidden="true"><use href="#i-tasks"/></svg>Tasks
+            </a>
+            <a class="tf-shell-nav__link" href="../time-tracking/index.html" data-tf-route data-tf-route-label="Time Tracking">
+                <svg class="tf-icon" aria-hidden="true"><use href="#i-clock"/></svg>Time Tracking
+            </a>
+            <a class="tf-shell-nav__link tf-shell-nav__link--active" href="index.html" aria-current="page">
+                <svg class="tf-icon" aria-hidden="true"><use href="#i-chart"/></svg>Reports
+            </a>
+            <a class="tf-shell-nav__link" href="../settings/index.html" data-tf-route data-tf-route-label="Settings">
+                <svg class="tf-icon" aria-hidden="true"><use href="#i-settings"/></svg>Settings
+            </a>
+            <a class="tf-shell-nav__link" href="../help/index.html" data-tf-route data-tf-route-label="Help and Support">
+                <svg class="tf-icon" aria-hidden="true"><use href="#i-help"/></svg>Help &amp; Support
+            </a>
+        </nav>
+
+    </aside>
+
+
+    <div class="tf-shell-main">
+
+        <header class="tf-shell-topbar">
+
+            <form class="tf-shell-search" role="search" data-tf-demo-message="Global search is not part of this demo build.">
+                <svg class="tf-icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <label class="tf-visually-hidden" for="tf-search">Search TaskFlow</label>
+                <input id="tf-search" type="search" placeholder="Search anything...">
+            </form>
+
+            <div class="tf-shell-topbar__actions">
+                <button class="tf-shell-workspace" type="button" data-tf-demo-message="Workspace switching is managed by the Workspaces page, which is not part of this build.">
+                    <svg class="tf-icon" aria-hidden="true"><use href="#i-grid"/></svg>
+                    Team Workspace
+                    <svg class="tf-icon tf-icon--small" aria-hidden="true"><use href="#i-chevron"/></svg>
+                </button>
+
+                <button class="tf-shell-iconbutton" type="button" aria-label="Notifications" data-tf-demo-message="Notifications are not connected in this demo.">
+                    <svg class="tf-icon" aria-hidden="true"><use href="#i-bell"/></svg>
+                </button>
+
+                <button class="tf-shell-avatar" type="button" aria-label="Account menu, signed in as M" data-tf-demo-message="Account menu is owned by the shared shell and is not part of this build.">M</button>
+            </div>
+
+        </header>
+
+
+        <main class="tf-report-page" data-tf="page" data-state="loading" aria-busy="true">
+
+            <nav class="tf-report-breadcrumb" aria-label="Breadcrumb">
+                <a href="../home/index.html" data-tf-route data-tf-route-label="Home" aria-label="Home">
+                    <svg class="tf-icon" aria-hidden="true"><use href="#i-home"/></svg>
+                </a>
+                <span aria-hidden="true">&gt;</span>
+                <a href="index.html">Reports</a>
+                <span aria-hidden="true">&gt;</span>
+                <span aria-current="page">Overview</span>
+            </nav>
+
+
+            <header class="tf-report-header">
+
+                <div>
+                    <h1 class="tf-report-title">Reports Overview</h1>
+                    <p class="tf-report-subtitle">Track your progress and get insights from your workspace data.</p>
+                </div>
+
+                <div class="tf-report-filters" role="group" aria-label="Report filters">
+
+                    <div class="tf-report-select">
+                        <svg class="tf-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+                        <label class="tf-visually-hidden" for="tf-range">Date range</label>
+                        <select id="tf-range" data-tf="range-select"></select>
+                        <svg class="tf-icon tf-icon--small" aria-hidden="true"><use href="#i-chevron"/></svg>
+                    </div>
+
+                    <div class="tf-report-select">
+                        <svg class="tf-icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                        <label class="tf-visually-hidden" for="tf-project">Project</label>
+                        <select id="tf-project" data-tf="project-select"></select>
+                        <svg class="tf-icon tf-icon--small" aria-hidden="true"><use href="#i-chevron"/></svg>
+                    </div>
+
+                    <button class="tf-report-button tf-report-button--primary" type="button" data-tf="export">
+                        <svg class="tf-icon" aria-hidden="true"><use href="#i-download"/></svg>
+                        Export Report
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <p class="tf-report-status" data-tf="status" role="status" aria-live="polite">Loading demo data...</p>
+
+
+            <section class="tf-report-kpis" aria-label="Key metrics">
+
+                <article class="tf-report-kpi tf-report-kpi--mint">
+                    <div class="tf-report-ring">
+                        <svg viewBox="0 0 80 80" aria-hidden="true">
+                            <circle class="tf-report-ring__track" cx="40" cy="40" r="34"/>
+                            <circle class="tf-report-ring__value" data-tf="ring" cx="40" cy="40" r="34" stroke-dasharray="0 214"/>
+                        </svg>
+                        <span class="tf-report-ring__label" data-tf="ring-label">--</span>
+                    </div>
+                    <div class="tf-report-kpi__body">
+                        <h2 class="tf-report-kpi__title">Completion Rate</h2>
+                        <p class="tf-report-kpi__label">of tasks due</p>
+                        <p class="tf-report-kpi__note" data-tf="completion-note">&nbsp;</p>
+                    </div>
+                    <button class="tf-report-info" type="button" data-tf-info aria-expanded="false" aria-controls="def-completion" aria-label="How is completion rate calculated?">
+                        <svg class="tf-icon" aria-hidden="true"><use href="#i-info"/></svg>
+                    </button>
+                    <p class="tf-report-kpi__definition" id="def-completion" data-tf="def-completion" hidden></p>
+                </article>
+
+                <article class="tf-report-kpi tf-report-kpi--peach">
+                    <span class="tf-report-kpi__badge tf-report-kpi__badge--light">
+                        <svg class="tf-icon" aria-hidden="true"><use href="#i-clock"/></svg>
+                    </span>
+                    <div class="tf-report-kpi__body">
+                        <p class="tf-report-kpi__value" data-tf="hours-value">--</p>
+                        <h2 class="tf-report-kpi__label">Logged Hours</h2>
+                        <p class="tf-report-kpi__note" data-tf="hours-note">&nbsp;</p>
+                    </div>
+                    <button class="tf-report-info" type="button" data-tf-info aria-expanded="false" aria-controls="def-hours" aria-label="How are logged hours calculated?">
+                        <svg class="tf-icon" aria-hidden="true"><use href="#i-info"/></svg>
+                    </button>
+                    <p class="tf-report-kpi__definition" id="def-hours" data-tf="def-hours" hidden></p>
+                </article>
+
+                <article class="tf-report-kpi tf-report-kpi--mint">
+                    <span class="tf-report-kpi__badge tf-report-kpi__badge--dark">
+                        <svg class="tf-icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                    </span>
+                    <div class="tf-report-kpi__body">
+                        <p class="tf-report-kpi__value" data-tf="projects-value">--</p>
+                        <h2 class="tf-report-kpi__label">Active Projects</h2>
+                        <p class="tf-report-kpi__note">Status: active</p>
+                    </div>
+                    <button class="tf-report-info" type="button" data-tf-info aria-expanded="false" aria-controls="def-projects" aria-label="How are active projects counted?">
+                        <svg class="tf-icon" aria-hidden="true"><use href="#i-info"/></svg>
+                    </button>
+                    <p class="tf-report-kpi__definition" id="def-projects" data-tf="def-projects" hidden></p>
+                </article>
+
+                <article class="tf-report-kpi tf-report-kpi--salmon">
+                    <span class="tf-report-kpi__badge tf-report-kpi__badge--alert">
+                        <svg class="tf-icon" aria-hidden="true"><use href="#i-alert"/></svg>
+                    </span>
+                    <div class="tf-report-kpi__body">
+                        <p class="tf-report-kpi__value" data-tf="overdue-value">--</p>
+                        <h2 class="tf-report-kpi__label">Overdue Tasks</h2>
+                        <p class="tf-report-kpi__note">As of today</p>
+                    </div>
+                    <button class="tf-report-info" type="button" data-tf-info aria-expanded="false" aria-controls="def-overdue" aria-label="How are overdue tasks counted?">
+                        <svg class="tf-icon" aria-hidden="true"><use href="#i-info"/></svg>
+                    </button>
+                    <p class="tf-report-kpi__definition" id="def-overdue" data-tf="def-overdue" hidden></p>
+                </article>
+
+            </section>
+
+
+            <section class="tf-report-panels" aria-label="Trend and insights">
+
+                <article class="tf-report-card tf-report-trend">
+
+                    <header class="tf-report-card__header">
+                        <h2 class="tf-report-card__title" id="tf-chart-title">
+                            <svg class="tf-icon" aria-hidden="true"><use href="#i-chart"/></svg>
+                            Productivity Trend
+                        </h2>
+                        <ul class="tf-report-legend">
+                            <li><span class="tf-report-legend__dot tf-report-legend__dot--tasks"></span>Completed Tasks</li>
+                            <li><span class="tf-report-legend__dot tf-report-legend__dot--hours"></span>Logged Hours</li>
+                        </ul>
+                    </header>
+
+                    <p class="tf-visually-hidden" id="tf-chart-summary" data-tf="chart-summary"></p>
+
+                    <div class="tf-report-skeleton" aria-hidden="true"></div>
+
+                    <div class="tf-report-chart" data-tf="chart-canvas"></div>
+
+                    <div class="tf-report-message" data-tf="chart-message" hidden>
+                        <h3 data-tf="chart-message-title"></h3>
+                        <p data-tf="chart-message-text"></p>
+                    </div>
+
+                    <details class="tf-report-data" data-tf="chart-details" hidden>
+                        <summary>View chart data</summary>
+                        <div class="tf-report-data__scroll" role="region" aria-label="Chart data table" tabindex="0">
+                            <table>
+                                <caption>Tasks completed and hours logged per period</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Period</th>
+                                        <th scope="col">Completed tasks</th>
+                                        <th scope="col">Logged hours</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-tf="chart-table-body"></tbody>
+                            </table>
+                        </div>
+                    </details>
+
+                </article>
+
+
+                <article class="tf-report-card tf-report-insights">
+
+                    <header class="tf-report-card__header">
+                        <h2 class="tf-report-card__title">
+                            <svg class="tf-icon" aria-hidden="true"><use href="#i-bulb"/></svg>
+                            Key Insights
+                        </h2>
+                    </header>
+
+                    <ul class="tf-report-insights__list" data-tf="insights"></ul>
+
+                    <p class="tf-report-message" data-tf="insights-empty" hidden>Insights appear when the selected filters contain data. They are plain calculations, not predictions.</p>
+
+                </article>
+
+            </section>
+
+
+            <section class="tf-report-categories" aria-labelledby="tf-categories-title">
+
+                <h2 class="tf-report-categories__title" id="tf-categories-title">
+                    <svg class="tf-icon" aria-hidden="true"><use href="#i-grid"/></svg>
+                    Report Categories
+                </h2>
+
+                <div class="tf-report-categories__grid" data-tf="categories-grid">
+
+                    <a class="tf-report-category" href="project-progress.html" data-tf-category data-tf-route data-tf-route-label="Project Progress report">
+                        <span class="tf-report-category__icon"><svg class="tf-icon" aria-hidden="true"><use href="#i-chart"/></svg></span>
+                        <h3>Project Progress</h3>
+                        <p>Track project completion and milestones.</p>
+                        <span class="tf-report-category__cta">View Report <svg class="tf-icon tf-icon--small" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+
+                    <a class="tf-report-category" href="time-tracking.html" data-tf-category data-tf-route data-tf-route-label="Time Tracking report">
+                        <span class="tf-report-category__icon"><svg class="tf-icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+                        <h3>Time Tracking</h3>
+                        <p>Analyze time spent across projects.</p>
+                        <span class="tf-report-category__cta">View Report <svg class="tf-icon tf-icon--small" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+
+                    <a class="tf-report-category" href="team-workload.html" data-tf-category data-tf-route data-tf-route-label="Workload report">
+                        <span class="tf-report-category__icon"><svg class="tf-icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+                        <h3>Workload</h3>
+                        <p>Check team and project workload.</p>
+                        <span class="tf-report-category__cta">View Report <svg class="tf-icon tf-icon--small" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+
+                    <a class="tf-report-category" href="productivity.html" data-tf-category data-tf-route data-tf-route-label="Productivity report">
+                        <span class="tf-report-category__icon"><svg class="tf-icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+                        <h3>Productivity</h3>
+                        <p>Measure productivity and performance.</p>
+                        <span class="tf-report-category__cta">View Report <svg class="tf-icon tf-icon--small" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+
+                    <aside class="tf-report-empty" data-tf="empty-panel" hidden>
+                        <svg class="tf-icon tf-report-empty__icon" aria-hidden="true"><use href="#i-file"/></svg>
+                        <h3>No Data Available</h3>
+                        <p data-tf="empty-text"></p>
+                        <button class="tf-report-button tf-report-button--primary" type="button" data-tf="empty-action">Clear Filters</button>
+                    </aside>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script type="module" src="../../../js/pages/reports/reports-overview.js"></script>
+    <script type="module" src="../../../js/components/app-sidebar.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Progress Report | TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/pages/reports/project-progress-report.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-sidebar.css">
+</head>
+<body class="tf-page-body">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+            <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="3" width="4" height="18" rx="1"/><rect x="17" y="8" width="4" height="13" rx="1"/></symbol>
+            <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.7 3.5 2.6 3.5 5.5"/></symbol>
+            <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 10h18M8 2.5v4M16 2.5v4"/></symbol>
+            <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.2a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.2a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.2a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.2a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+            <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+            <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+            <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+            <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+            <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+            <symbol id="i-doc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+            <symbol id="i-circlecheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+            <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+            <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+            <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1" fill="currentColor"/><rect x="10" y="3" width="5" height="18" rx="1" fill="currentColor"/><rect x="17" y="8" width="5" height="13" rx="1" fill="currentColor"/></symbol>
+        </defs>
+    </svg>
+
+    <div class="tf-shell">
+
+        <aside class="tf-sidebar" id="app-sidebar" data-unified-sidebar data-active="reports" aria-label="Main navigation">
+            <a class="tf-brand" href="../dashboard/index.html" aria-label="TaskFlow dashboard">
+                <img src="../../../assets/images/brand/taskflow-logo-report.png" alt="TaskFlow" width="190" height="60">
+            </a>
+
+            <nav class="tf-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="../dashboard/index.html"><svg class="tf-icon"><use href="#i-home"/></svg>Dashboard</a></li>
+                    <li><a href="../projects/index.html"><svg class="tf-icon"><use href="#i-folder"/></svg>Projects</a></li>
+                    <li><a href="../tasks/index.html"><svg class="tf-icon"><use href="#i-doc"/></svg>Tasks</a></li>
+                    <li><a href="../time-tracking/index.html"><svg class="tf-icon"><use href="#i-clock"/></svg>Time Tracking</a></li>
+                    <li><a href="project-progress.html" aria-current="page"><svg class="tf-icon"><use href="#i-chart"/></svg>Reports</a></li>
+                    <li><a href="../team/index.html"><svg class="tf-icon"><use href="#i-users"/></svg>Team</a></li>
+                    <li><a href="../settings/index.html"><svg class="tf-icon"><use href="#i-gear"/></svg>Settings</a></li>
+                </ul>
+            </nav>
+
+            <div class="tf-side-footer">
+                <button class="tf-side-workspace" type="button" data-demo-message="This demo has one workspace.">
+                    <svg class="tf-icon"><use href="#i-building"/></svg>
+                    <span>Acme Workspace</span>
+                    <svg class="tf-icon tf-icon-small"><use href="#i-down"/></svg>
+                </button>
+
+                <button class="tf-side-user" type="button" data-demo-message="Account menu is part of the shared shell.">
+                    <span class="tf-side-avatar" aria-hidden="true">AA</span>
+                    <span class="tf-side-user-text"><strong>Ahmed Ammar</strong><span>Product Manager</span></span>
+                    <svg class="tf-icon tf-icon-small"><use href="#i-down"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <div class="tf-content">
+
+            <header class="tf-topbar">
+                <form class="tf-search" role="search" data-demo-message="Global search is not available in this demo.">
+                    <label class="tf-visually-hidden" for="tf-search-input">Search across projects and tasks</label>
+                    <svg class="tf-icon"><use href="#i-search"/></svg>
+                    <input id="tf-search-input" type="search" placeholder="Search across projects, tasks...">
+                </form>
+
+                <span class="tf-topbar-sep" aria-hidden="true"></span>
+                <button class="tf-topbar-bell" type="button" aria-label="Notifications" data-demo-message="No notifications. Real delivery needs the backend.">
+                    <svg class="tf-icon"><use href="#i-bell"/></svg>
+                </button>
+                <span class="tf-topbar-sep" aria-hidden="true"></span>
+                <button class="tf-topbar-avatar" type="button" aria-label="Account: Ahmed Ammar" data-demo-message="Account menu is part of the shared shell.">AA</button>
+            </header>
+
+            <main class="tf-pr-page">
+
+                <nav class="tf-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../dashboard/index.html" aria-label="Dashboard"><svg class="tf-icon"><use href="#i-home"/></svg></a>
+                    <a href="index.html">Reports</a>
+                    <svg class="tf-icon tf-icon-small"><use href="#i-right"/></svg>
+                    <span aria-current="page">Project Progress Report</span>
+                </nav>
+
+                <header class="tf-pr-heading">
+                    <h1>Project Progress Report</h1>
+                    <p>Track project completion, task status and milestone progress.</p>
+                </header>
+
+                <form class="tf-pr-filters" id="tf-pr-filters" aria-label="Report filters">
+                    <div class="tf-pr-field tf-pr-field-project">
+                        <label for="tf-pr-project">Project</label>
+                        <div class="tf-pr-select">
+                            <svg class="tf-icon"><use href="#i-folder"/></svg>
+                            <select id="tf-pr-project"></select>
+                            <svg class="tf-icon tf-icon-small"><use href="#i-down"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="tf-pr-field tf-pr-field-status">
+                        <label for="tf-pr-status">Status</label>
+                        <div class="tf-pr-select">
+                            <svg class="tf-icon"><use href="#i-circlecheck"/></svg>
+                            <select id="tf-pr-status"></select>
+                            <svg class="tf-icon tf-icon-small"><use href="#i-down"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="tf-pr-field tf-pr-field-range">
+                        <label for="tf-pr-range">Date Range</label>
+                        <div class="tf-pr-select">
+                            <svg class="tf-icon"><use href="#i-calendar"/></svg>
+                            <select id="tf-pr-range"></select>
+                            <svg class="tf-icon tf-icon-small"><use href="#i-down"/></svg>
+                        </div>
+                    </div>
+
+                    <button class="tf-pr-export" id="tf-pr-export" type="button">
+                        <svg class="tf-icon"><use href="#i-download"/></svg>Export Report
+                    </button>
+                </form>
+
+                <p class="tf-visually-hidden" id="tf-pr-live" role="status" aria-live="polite"></p>
+
+                <section class="tf-pr-kpis" aria-label="Report summary">
+
+                    <article class="tf-card tf-pr-completion">
+                        <div>
+                            <h2>Overall Completion</h2>
+                            <p class="tf-pr-big" id="tf-pr-percent"></p>
+                            <p class="tf-pr-sub" id="tf-pr-completed-text"></p>
+                        </div>
+                        <div class="tf-pr-ring">
+                            <svg viewBox="0 0 128 128" aria-hidden="true">
+                                <circle class="tf-pr-ring-track" cx="64" cy="64" r="56"/>
+                                <circle class="tf-pr-ring-value" id="tf-pr-ring" cx="64" cy="64" r="56"/>
+                            </svg>
+                            <output id="tf-pr-ring-text"></output>
+                        </div>
+                    </article>
+
+                    <article class="tf-card tf-pr-distribution">
+                        <h2>Task Status Distribution</h2>
+                        <div class="tf-pr-dist-body">
+                            <svg class="tf-pr-donut" id="tf-pr-donut" viewBox="0 0 112 112" role="img" aria-label="Task status distribution chart"></svg>
+                            <ul class="tf-pr-legend" id="tf-pr-legend"></ul>
+                        </div>
+                    </article>
+
+                    <article class="tf-card tf-pr-milestones">
+                        <h2>Milestone Progress</h2>
+                        <div class="tf-pr-ms-bar-row">
+                            <div class="tf-pr-bar tf-pr-bar-large" role="progressbar" id="tf-pr-ms-progress" aria-label="Milestone completion">
+                                <span id="tf-pr-ms-bar"></span>
+                            </div>
+                            <strong id="tf-pr-ms-percent"></strong>
+                        </div>
+                        <p class="tf-pr-ms-count" id="tf-pr-ms-count"></p>
+                        <h3>Upcoming Milestones</h3>
+                        <ul class="tf-pr-upcoming" id="tf-pr-upcoming"></ul>
+                    </article>
+                </section>
+
+                <section class="tf-card tf-pr-compare" aria-labelledby="tf-pr-compare-title">
+                    <header>
+                        <svg class="tf-icon"><use href="#i-bars"/></svg>
+                        <h2 id="tf-pr-compare-title">Project Comparison</h2>
+                    </header>
+
+                    <div class="tf-pr-scroll" role="region" aria-label="Project comparison table, scrolls horizontally on small screens" tabindex="0">
+                        <table class="tf-pr-table">
+                            <caption class="tf-visually-hidden">Task counts, completion and milestones per project</caption>
+                            <colgroup>
+                                <col style="width: 15.4%">
+                                <col style="width: 10.07%">
+                                <col style="width: 11.08%">
+                                <col style="width: 11.37%">
+                                <col style="width: 10.07%">
+                                <col style="width: 10.94%">
+                                <col style="width: 16.98%">
+                                <col style="width: 10.65%">
+                                <col style="width: 3.44%">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Project</th>
+                                    <th scope="col">Total Tasks</th>
+                                    <th scope="col">Completed</th>
+                                    <th scope="col">In Progress</th>
+                                    <th scope="col">Pending</th>
+                                    <th scope="col">Overdue</th>
+                                    <th scope="col">Completion</th>
+                                    <th scope="col">Milestones</th>
+                                    <th scope="col"><span class="tf-visually-hidden">Open project</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tf-pr-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="tf-pr-empty" id="tf-pr-empty" hidden>
+                        <h3 id="tf-pr-empty-title"></h3>
+                        <p id="tf-pr-empty-text"></p>
+                        <button class="tf-pr-export" id="tf-pr-reset" type="button">Show Nov 1 &ndash; Nov 30, 2025</button>
+                    </div>
+                </section>
+
+                <section class="tf-pr-callout" id="tf-pr-callout" aria-live="polite">
+                    <span class="tf-pr-callout-icon" id="tf-pr-callout-icon" aria-hidden="true">!</span>
+                    <div class="tf-pr-callout-text">
+                        <h2 id="tf-pr-callout-title"></h2>
+                        <p id="tf-pr-callout-text"></p>
+                    </div>
+                    <a class="tf-pr-callout-link" id="tf-pr-callout-link" href="../tasks/index.html"></a>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="tf-toast" id="tf-toast" role="status" aria-live="polite"></div>
+
+    <script>
+        if (location.protocol === 'file:') {
+            document.addEventListener('DOMContentLoaded', function () {
+                var bar = document.createElement('div');
+
+                bar.setAttribute('role', 'alert');
+                bar.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:50;padding:12px 16px;background:#B3201F;color:#fff;font:600 15px Inter,sans-serif;text-align:center';
+                bar.textContent = 'Open this page through a local server, not by double-clicking it. Run START-HERE.bat (Windows) or start.sh, or use the VS Code Live Server extension.';
+                document.body.prepend(bar);
+            });
+        }
+    </script>
+
+    <script type="module" src="../../../js/pages/reports/project-progress-report.js"></script>
+    <script type="module" src="../../../js/components/app-sidebar.js"></script>
+</body>
+</html>
