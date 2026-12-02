@@ -1,0 +1,969 @@
+/* TaskFlow — Page-specific styles (03-task-details) */
+
+/* ==========================================================================
+   5. PAGE TITLE & TASK HERO BANNER
+   ========================================================================== */
+.page-heading-row {
+    margin: 4px 0 14px 0;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--tf-text-heading);
+}
+
+.panel-card {
+    background: var(--tf-card-bg);
+    border: 1px solid var(--tf-border-warm);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+}
+
+.task-hero-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.task-hero-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+    flex: 1 1 460px;
+}
+
+.task-hero-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background-color: var(--tf-banner-green-bg);
+    border: 1px solid var(--tf-banner-green-border);
+    color: #1D6E41;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.task-hero-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--tf-text-heading);
+}
+
+.task-hero-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--tf-text-slate);
+}
+
+.meta-divider {
+    color: #CBD5E1;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.status-in-review {
+    background-color: var(--tf-status-review-bg);
+    color: var(--tf-status-review-text);
+}
+
+.status-done {
+    background-color: var(--tf-status-done-bg);
+    color: var(--tf-status-done-text);
+}
+
+.status-in-progress {
+    background-color: var(--tf-status-progress-bg);
+    color: var(--tf-status-progress-text);
+}
+
+.status-to-do {
+    background-color: var(--tf-status-todo-bg);
+    color: var(--tf-status-todo-text);
+}
+
+.project-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: var(--radius-sm);
+    background-color: var(--tf-warm-beige);
+    border: 1px solid var(--tf-border-warm);
+    color: var(--tf-text-heading);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.task-hero-subtitle {
+    margin: 6px 0 0 0;
+    font-size: 13.5px;
+    color: var(--tf-text-slate);
+}
+
+.task-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Action Buttons */
+.btn-edit-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--tf-olive-action);
+    background-color: var(--tf-olive-action);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(27, 99, 57, 0.2);
+    transition: background-color var(--transition-fast);
+}
+
+.btn-edit-primary:hover:not(:disabled) {
+    background-color: var(--tf-olive-action-hover);
+}
+
+.btn-action-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--tf-border-warm);
+    background-color: var(--tf-card-pure);
+    color: var(--tf-text-heading);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-control);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-action-secondary:hover:not(:disabled) {
+    background-color: #FFFFFF;
+    border-color: #C9C1B2;
+}
+
+.btn-action-archive {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid #F2C9BE;
+    background-color: #FFF9F7;
+    color: var(--tf-terracotta);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-action-archive:hover:not(:disabled) {
+    background-color: #FDECE6;
+    border-color: var(--tf-terracotta);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   6. TWO-COLUMN DETAIL WORKSPACE GRID (Left Main + Right Info Rail)
+   ========================================================================== */
+.detail-workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.92fr) minmax(300px, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.left-main-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.right-rail-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+/* Top Row inside Left Column: Description + Checklist/Subtasks */
+.top-cards-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 18px;
+}
+
+.section-card {
+    padding: 18px 20px;
+}
+
+.card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.card-title-icon {
+    width: 19px;
+    height: 19px;
+    color: #1D6E41;
+    flex-shrink: 0;
+}
+
+.card-heading {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--tf-text-heading);
+}
+
+.card-counter-text {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--tf-text-slate);
+}
+
+.description-body {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--tf-text-body);
+}
+
+/* Checklist / Subtasks Progress & Items */
+.checklist-progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background-color: #E2E8F0;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.checklist-progress-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, #288A4E 0%, #4CAF7B 100%);
+    transition: width var(--transition-smooth);
+}
+
+.checklist-items-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.checklist-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background-color: var(--tf-off-white);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.checklist-item-row.is-done {
+    background-color: #E6F4EA;
+    border-color: #C9E7D2;
+}
+
+.checklist-label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tf-text-charcoal);
+}
+
+.tf-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    flex-shrink: 0;
+    border-radius: 5px;
+    border: 1.5px solid #9AA5B1;
+    background-color: #FFFFFF;
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tf-checkbox:checked {
+    background-color: var(--tf-olive-action);
+    border-color: var(--tf-olive-action);
+}
+
+.tf-checkbox:checked::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.checklist-add-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.checklist-add-input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--tf-border-warm);
+    background: var(--tf-card-pure);
+    font-size: 12.5px;
+}
+
+.btn-mini-add {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--tf-border-warm);
+    background: var(--tf-warm-beige);
+    color: var(--tf-text-heading);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.btn-mini-add:hover {
+    background: #EAE1D3;
+}
+
+/* ==========================================================================
+   7. COLLABORATION TABS (Comments, Attachments, Activity) & FEED
+   ========================================================================== */
+.collab-tabs-bar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 1px solid var(--tf-border-warm);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.collab-tab-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 4px;
+    border: none;
+    background: transparent;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--tf-text-slate);
+    transition: color var(--transition-fast);
+}
+
+.collab-tab-btn:hover {
+    color: var(--tf-text-heading);
+}
+
+.collab-tab-btn.is-active {
+    color: var(--tf-text-heading);
+    font-weight: 600;
+}
+
+.collab-tab-btn.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -11px;
+    height: 2.5px;
+    border-radius: var(--radius-pill);
+    background-color: var(--tf-olive-action);
+}
+
+/* Comment Composer */
+.comment-composer-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    border: 1px solid var(--tf-border-warm);
+    background-color: var(--tf-card-pure);
+    margin-bottom: 18px;
+}
+
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-mr { background-color: #DCE8F8; color: #264B7A; }
+.avatar-as { background-color: #D7F1E2; color: #195E3A; }
+.avatar-mk { background-color: #FBE4D2; color: #8E441A; }
+.avatar-rk { background-color: #F8DCE0; color: #8A2C3B; }
+.avatar-jd { background-color: #E2E6F8; color: #36417A; }
+
+.comment-composer-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    color: var(--tf-text-charcoal);
+    padding: 4px 2px;
+}
+
+.comment-composer-input::placeholder {
+    color: #8A96A3;
+}
+
+.comment-composer-input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.composer-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: var(--tf-text-slate);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.composer-icon-btn:hover {
+    background: var(--tf-canvas-bg);
+    color: var(--tf-text-heading);
+}
+
+.composer-send-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--tf-olive-action);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color var(--transition-fast);
+}
+
+.composer-send-btn:hover {
+    background-color: var(--tf-olive-action-hover);
+}
+
+/* Threaded Comments Feed */
+.comments-thread-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.comment-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.comment-content-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.comment-meta-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.comment-author-time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.comment-author {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tf-text-heading);
+}
+
+.comment-timestamp {
+    font-size: 11.5px;
+    color: var(--tf-text-slate);
+}
+
+.comment-body-text {
+    margin: 3px 0 4px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--tf-text-body);
+}
+
+.comment-reply-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 4px;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--tf-text-slate);
+    border-radius: 6px;
+}
+
+.comment-reply-btn:hover {
+    color: var(--tf-text-heading);
+    background: rgba(18, 59, 49, 0.05);
+}
+
+.comment-replies-nested {
+    margin-top: 8px;
+    margin-left: 10px;
+    padding-left: 12px;
+    border-left: 2px solid var(--tf-border-warm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.reply-inline-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.reply-inline-input {
+    flex: 1;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid var(--tf-border-warm);
+    background: var(--tf-card-pure);
+    font-size: 12.5px;
+}
+
+/* ==========================================================================
+   8. RIGHT INFORMATION RAIL (Task Info, Time Tracking, Activity Timeline)
+   ========================================================================== */
+.task-info-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-field-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.info-field-label {
+    color: var(--tf-text-slate);
+    font-weight: 500;
+}
+
+.info-field-value {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-weight: 600;
+    color: var(--tf-text-heading);
+}
+
+.priority-high-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background-color: #FDECE8;
+    color: #C94A38;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.assignee-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--tf-text-heading);
+}
+
+.assignee-chip .avatar-circle {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+}
+
+.date-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--tf-text-heading);
+}
+
+.label-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.label-design { background-color: #DCF4E4; color: #1D6E41; }
+.label-homepage { background-color: #E2ECF9; color: #2D5382; }
+.label-client-review { background-color: #FCE7D2; color: #9E4B1B; }
+.label-default { background-color: var(--tf-warm-beige); color: var(--tf-text-heading); }
+
+/* Time Tracking Slot (Ahd Integration Hook) */
+.time-tracking-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.time-tracking-sub {
+    margin: 3px 0 0 0;
+    font-size: 12.5px;
+    color: var(--tf-text-slate);
+}
+
+.btn-open-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--tf-border-warm);
+    background: var(--tf-card-pure);
+    color: var(--tf-text-heading);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.btn-open-timer:hover {
+    background: #FFFFFF;
+    border-color: #C7BEB0;
+}
+
+/* Activity Timeline */
+.activity-timeline-list {
+    list-style: none;
+    margin: 4px 0 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.activity-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid #2E8B57;
+    background-color: #E3F3E7;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.activity-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--tf-text-heading);
+    line-height: 1.35;
+}
+
+.activity-meta {
+    font-size: 11.5px;
+    color: var(--tf-text-slate);
+    margin-top: 2px;
+}
+
+/* Attachments & Related Tasks Cards (below right rail in screenshot) */
+.attachment-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--tf-border-subtle);
+    background-color: var(--tf-off-white);
+    margin-bottom: 8px;
+}
+
+.attachment-row:last-child {
+    margin-bottom: 0;
+}
+
+.attachment-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.attachment-type-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.badge-fig { background: #E4F5EC; color: #1A6B42; }
+.badge-zip { background: #FEF1DC; color: #9A5517; }
+.badge-pdf { background: #FDE8E8; color: #B42318; }
+
+.attachment-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--tf-text-heading);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.attachment-sub {
+    font-size: 11px;
+    color: var(--tf-text-slate);
+}
+
+.attachment-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.link-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tf-text-heading);
+    border-radius: 6px;
+}
+
+.link-action-btn:hover {
+    background: rgba(18, 59, 49, 0.06);
+}
+
+.related-task-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1px solid var(--tf-border-subtle);
+    background-color: var(--tf-off-white);
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: var(--tf-text-heading);
+}
+
+.related-task-row:last-child {
+    margin-bottom: 0;
+}
+
+.related-task-row:hover {
+    border-color: #C7BEB0;
+    background-color: #FFFFFF;
+}
+
+.related-task-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 12.5px;
+}
+
+.related-task-id {
+    font-weight: 700;
+    color: var(--tf-text-heading);
+    white-space: nowrap;
+}
+
+.related-task-title {
+    color: var(--tf-text-body);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE BREAKPOINTS (1440, 1280, 1024, 768, 360-430px)
+   ========================================================================== */
+@media (max-width: 1180px) {
+    .detail-workspace-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 960px) {
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(180deg, #0B2721 0%, #11392F 50%, #0B2822 100%);
+        box-shadow: 12px 0 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .app-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-backdrop.is-open {
+        display: block;
+    }
+
+    .main-canvas {
+        border-radius: 0;
+        padding: 0 18px 24px 18px;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .header-center {
+        max-width: 240px;
+    }
+}
+
+@media (max-width: 720px) {
+    .top-cards-split {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-canvas {
+        padding: 0 14px 22px 14px;
+    }
+
+    .header-center {
+        display: none;
+    }
+
+    .page-title {
+        font-size: 23px;
+    }
+
+    .info-field-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
