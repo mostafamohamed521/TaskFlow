@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" class="tf-app-root">
+<html lang="en" data-theme="light" class="tf-app-root tf-app-v2 tf-dashboard-page tf-settings-page">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -29,6 +29,9 @@
         <link rel="stylesheet" href="../../../css/components/profile-summary.css" />
         <link rel="stylesheet" href="../../../css/pages/settings/notifications.css" />
         <link rel="stylesheet" href="../../../css/responsive/settings-responsive.css" />
+        <link rel="stylesheet" href="../../../css/layouts/app-shell-v2.css" />
+        <link rel="stylesheet" href="../../../css/pages/app/dashboard.css" />
+        <link rel="stylesheet" href="../../../css/pages/settings/settings-ui.css" />
     </head>
 
     <body>
@@ -36,14 +39,13 @@
 
         <div class="tf-app">
             <aside class="tf-sidebar" id="app-sidebar" aria-label="Main navigation">
-                <a class="tf-sidebar__brand" href="../../../index.html" aria-label="TaskFlow home">
-                    <img src="../../../public/assets/branding/logo-mark.png" width="50" height="60" alt="" />
-
-                    <span aria-hidden="true">
-                        <span class="tf-sidebar__brand-name">Task<span>Flow</span></span>
-                        <span class="tf-sidebar__tagline">Plan &middot; Organize &middot; Achieve</span>
-                    </span>
+                <a class="tf-sidebar__brand tf-logo-link tf-logo-link--on-dark-surface" href="../../../index.html" aria-label="TaskFlow home">
+                    <img class="tf-logo tf-logo--on-light tf-logo--sidebar" src="../../../public/assets/branding/logo.png" width="217" height="60" alt="TaskFlow — Plan, Organize, Achieve"><img class="tf-logo tf-logo--on-dark tf-logo--sidebar" src="../../../public/assets/branding/logo-light.png" width="217" height="60" alt="" aria-hidden="true">
                 </a>
+
+                <button class="tf-sidebar__close" type="button" id="sidebar-close" aria-label="Close navigation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                </button>
 
                 <nav>
                     <ul class="tf-sidebar__nav">
@@ -59,54 +61,62 @@
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/workspaces/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" />
+                                    <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" />
+                                    <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" />
+                                    <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" />
+                                </svg>
+                                Workspace
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/projects/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="m12 3 9 5-9 5-9-5Z" />
                                     <path d="m3 12.5 9 5 9-5" />
                                     <path d="m3 16.5 9 5 9-5" />
                                 </svg>
                                 Projects
-                                <span class="tf-visually-hidden">(coming soon)</span>
-                            </span>
+                            </a>
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/tasks/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
                                     <path d="m8 12.3 3 3 5.5-6" />
                                 </svg>
                                 Tasks
-                                <span class="tf-visually-hidden">(coming soon)</span>
-                            </span>
+                            </a>
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/calendar/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
                                     <path d="M3.5 10h17" />
                                     <path d="M8 3v4M16 3v4" />
                                 </svg>
                                 Calendar
-                                <span class="tf-visually-hidden">(coming soon)</span>
-                            </span>
+                            </a>
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/time-tracking/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <circle cx="12" cy="13.5" r="7.5" />
                                     <path d="M12 9.5v4l2.5 1.5" />
                                     <path d="M9.5 2.5h5" />
                                 </svg>
                                 Time Tracking
-                                <span class="tf-visually-hidden">(coming soon)</span>
-                            </span>
+                            </a>
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/team/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <circle cx="9" cy="8" r="3.5" />
                                     <path d="M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3" />
@@ -114,20 +124,30 @@
                                     <path d="M18 14.9c2 .6 3.2 2.2 3.5 5.1" />
                                 </svg>
                                 Team
-                                <span class="tf-visually-hidden">(coming soon)</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <span class="tf-sidebar__link tf-sidebar__link--soon" id="nav-clients" aria-disabled="true" title="Clients is coming soon" data-route="../clients/index.html" data-route-status="pending">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="7" width="18" height="13" rx="2.5" />
+                                    <path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" />
+                                    <path d="M3 12.5h18" />
+                                    <path d="M10.5 12.5v2h3v-2" />
+                                </svg>
+                                Clients
                             </span>
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/reports/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
                                     <path d="M14 3v5h5" />
                                     <path d="M9 17v-2M12 17v-4M15 17v-6" />
                                 </svg>
                                 Reports
-                                <span class="tf-visually-hidden">(coming soon)</span>
-                            </span>
+                            </a>
                         </li>
 
                         <li>
@@ -147,7 +167,7 @@
                         class="tf-workspace-switch__button"
                         type="button"
                         id="workspace-menu-button"
-                        aria-haspopup="true"
+                        aria-haspopup="dialog"
                         aria-expanded="false"
                         aria-controls="workspace-menu"
                     >
@@ -169,24 +189,55 @@
                         </svg>
                     </button>
 
-                    <div class="tf-menu tf-menu--up" id="workspace-menu" hidden>
-                        <div class="tf-menu__header">
-                            <p class="tf-menu__title">Your workspaces</p>
+                    <div
+                        class="tf-workspace-menu"
+                        id="workspace-menu"
+                        role="dialog"
+                        aria-labelledby="workspace-menu-title"
+                        hidden
+                    >
+                        <header class="tf-workspace-menu__header">
+                            <h2 class="tf-workspace-menu__title" id="workspace-menu-title">Switch Workspace</h2>
+                            <p class="tf-workspace-menu__text">Choose where you want to work.</p>
+                        </header>
+
+                        <div class="tf-workspace-menu__search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20.5 20.5-4.5-4.5" />
+                            </svg>
+
+                            <label class="tf-visually-hidden" for="workspace-search">Search workspaces</label>
+                            <input
+                                id="workspace-search"
+                                type="search"
+                                placeholder="Search workspaces..."
+                                autocomplete="off"
+                                aria-controls="workspace-list"
+                            />
                         </div>
 
-                        <a class="tf-menu__item tf-menu__item--current" href="../../../pages/app/dashboard/index.html">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m5 12.5 4.5 4.5L19 7.5" />
-                            </svg>
-                            <span data-shell="workspaceName">My Workspace</span>
-                        </a>
+                        <p class="tf-workspace-menu__label">
+                            Your workspaces
+                            <span class="tf-workspace-menu__count" id="workspace-count">0</span>
+                        </p>
 
-                        <a class="tf-menu__item" href="../../../pages/onboarding/choose-workspace-type.html">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M12 5v14M5 12h14" />
-                            </svg>
-                            Create a new workspace
-                        </a>
+                        <ul class="tf-workspace-list" id="workspace-list" role="listbox" aria-label="Your workspaces"></ul>
+
+                        <p class="tf-workspace-menu__empty" id="workspace-empty" hidden>No workspaces match your search.</p>
+
+                        <div class="tf-workspace-menu__actions">
+                            <a class="tf-workspace-menu__create" href="../../../pages/onboarding/choose-workspace-type.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                                Create Workspace
+                            </a>
+
+                            <button class="tf-workspace-menu__manage" type="button" id="workspace-view-all">Manage workspaces</button>
+                        </div>
+
+                        <p class="tf-visually-hidden" id="workspace-status" role="status" aria-live="polite"></p>
                     </div>
                 </div>
             </aside>
@@ -206,12 +257,19 @@
                         </svg>
                     </button>
 
-                    <form class="tf-search" id="app-search" role="search">
-                        <label class="tf-visually-hidden" for="app-search-input">Search settings</label>
-                        <svg class="tf-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="11" cy="11" r="7" />
-                            <path d="m20.5 20.5-4.5-4.5" />
+                    <nav class="tf-breadcrumb" aria-label="Breadcrumb">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3.2" />
+                            <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" />
                         </svg>
+                        <a href="profile.html">Settings</a>
+                        <span aria-hidden="true">/</span>
+                        <span aria-current="page">Notifications</span>
+                    </nav>
+
+                    <form class="tf-search" id="app-search" role="search" autocomplete="off">
+                        <label class="tf-visually-hidden" for="app-search-input">Search</label>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-search__icon"><circle cx="11" cy="11" r="7" /><path d="m20.5 20.5-4.5-4.5" /></svg>
 
                         <input
                             id="app-search-input"
@@ -220,20 +278,22 @@
                             name="query"
                             placeholder="Search projects, tasks..."
                             autocomplete="off"
-                            list="app-search-suggestions"
+                            aria-controls="search-results"
+                            aria-expanded="false"
                         />
 
-                        <datalist id="app-search-suggestions">
-                            <option value="Profile"></option>
-                            <option value="Security"></option>
-                            <option value="Change Password"></option>
-                            <option value="Change Email"></option>
-                            <option value="Preferences"></option>
-                            <option value="Theme"></option>
-                            <option value="Notifications"></option>
-                            <option value="Account Management"></option>
-                            <option value="Data &amp; Privacy"></option>
-                        </datalist>
+                        <button class="tf-search__clear" type="button" id="app-search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+
+                        <div class="tf-menu tf-search-panel" id="search-results" hidden>
+                            <div class="tf-search-panel__field">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20.5 20.5-4.5-4.5" /></svg>
+                                <input class="tf-search-panel__input" id="search-panel-input" type="search" placeholder="Search projects, tasks..." autocomplete="off" aria-label="Search projects and tasks" />
+                                <kbd class="tf-search-panel__esc">Esc</kbd>
+                            </div>
+                            <div class="tf-search-panel__body" id="search-results-body"></div>
+                            <a class="tf-search-panel__all" id="search-view-all" href="../../../pages/app/tasks/index.html">View all results <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></a>
+                            <p class="tf-search-panel__hint">Press Enter to open &nbsp;&middot;&nbsp; &uarr; &darr; Navigate</p>
+                        </div>
                     </form>
 
                     <div class="tf-topbar__actions">
@@ -250,15 +310,28 @@
                                 <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" />
                                 <path d="M10 20.5a2 2 0 0 0 4 0" />
                             </svg>
+                            <span class="tf-icon-trigger__dot" aria-hidden="true"></span>
                         </button>
 
-                        <div class="tf-menu" id="notifications-menu" hidden>
-                            <div class="tf-menu__header">
-                                <p class="tf-menu__title">Notifications</p>
+                        <div class="tf-menu tf-menu--notifications" id="notifications-menu" hidden>
+                            <div class="tf-notice-head">
+                                <h2 class="tf-notice-head__title">Notifications</h2>
+                                <span class="tf-notice-head__count" id="notifications-count">0 unread</span>
+                                <button class="tf-notice-head__read" type="button" id="notifications-read-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>Mark all as read</button>
                             </div>
 
-                            <p class="tf-menu__empty">You&rsquo;re all caught up. New activity will appear here.</p>
+                            <div class="tf-notice-tabs" role="tablist" aria-label="Notification filter" data-notice-tabs>
+                                <button class="tf-notice-tabs__tab" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+                                <button class="tf-notice-tabs__tab" type="button" role="tab" aria-selected="false" data-filter="unread">Unread</button>
+                            </div>
+
+                            <div class="tf-notice-scroll" id="notifications-list"></div>
+
+                            <p class="tf-menu__empty" id="notifications-empty" hidden>You&rsquo;re all caught up. New activity will appear here.</p>
+
+                            <a class="tf-notice-all" href="../../../pages/app/settings/notifications.html">View all notifications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></a>
                         </div>
+
 
                         <span class="tf-topbar__divider" aria-hidden="true"></span>
 
@@ -277,424 +350,226 @@
                             </svg>
                         </button>
 
-                        <div class="tf-menu" id="profile-menu" hidden>
-                            <div class="tf-menu__header">
-                                <p class="tf-menu__title" data-shell="name">User</p>
-                                <p class="tf-menu__subtitle" data-shell="email"></p>
+                        <div class="tf-menu tf-menu--account" id="profile-menu" hidden>
+                            <div class="tf-account-card">
+                                <span class="tf-account-card__avatar" data-shell="avatar">U</span>
+                                <div class="tf-account-card__text">
+                                    <p class="tf-account-card__name" data-shell="name">User</p>
+                                    <p class="tf-account-card__email" data-shell="email"></p>
+                                    <span class="tf-account-card__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.3 2.8 2.8L16 9.5" /></svg>Verified account</span>
+                                </div>
                             </div>
 
-                            <a class="tf-menu__item" href="../../../pages/app/settings/profile.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="8" r="4" />
-                                    <path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" />
-                                </svg>
-                                My Profile
-                            </a>
+                            <p class="tf-menu__label">Account</p>
+                            <a class="tf-menu__item" href="../../../pages/app/settings/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" /></svg><span>My Profile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
+                            <a class="tf-menu__item" href="../../../pages/app/settings/account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2.8h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.6a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.6a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.700v-.2a2 2 0 0 0-2-2Z" /><circle cx="12" cy="12" r="3" /></svg><span>Account Settings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
+                            <a class="tf-menu__item" href="../../../pages/app/settings/notifications.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg><span>Notification Settings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
 
-                            <a class="tf-menu__item" href="../../../pages/app/settings/account.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m12 3 9 5-9 5-9-5Z" />
-                                    <path d="m3 12.5 9 5 9-5" />
-                                    <path d="m3 16.5 9 5 9-5" />
-                                </svg>
-                                Account Management
-                            </a>
+                            <p class="tf-menu__label">Workspace</p>
+                            <a class="tf-menu__item tf-menu__item--workspace" href="../../../pages/app/dashboard/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5" /><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 13h18" /></svg><span class="tf-menu__stack"><strong data-shell="workspaceName">My Workspace</strong><small data-shell="workspaceType">Personal</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
+                            <button class="tf-menu__item" type="button" id="menu-switch-workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 16.5 9 5 9-5" /></svg><span>Switch Workspace</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></button>
 
-                            <button class="tf-menu__item tf-menu__item--danger" type="button" id="sign-out-button">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M10 3.5H5.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2H10" />
-                                    <path d="M20.5 12h-11" />
-                                    <path d="m16.5 8 4 4-4 4" />
-                                </svg>
-                                Sign Out
-                            </button>
+                            <div class="tf-menu__divider"></div>
+                            <button class="tf-menu__item tf-menu__item--danger" type="button" id="sign-out-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5H5.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2H10" /><path d="M20.5 12h-11" /><path d="m16.5 8 4 4-4 4" /></svg><span>Sign Out</span></button>
+
+                            <p class="tf-menu__footer">TaskFlow &middot; Plan &middot; Organize &middot; Achieve</p>
                         </div>
                     </div>
                 </header>
 
                 <main class="tf-settings" id="settings-content">
                     <header class="tf-settings__header">
-                        <div>
-                            <h1 class="tf-settings__title">My Profile</h1>
-                            <p class="tf-settings__subtitle">Manage your personal information, security, and preferences.</p>
-                        </div>
+                        <h1 class="tf-settings__title">Notification Settings</h1>
+                        <p class="tf-settings__subtitle">Choose how and when TaskFlow keeps you updated.</p>
                     </header>
 
-                    <div class="tf-settings__grid">
-                        <aside class="tf-profile-card" aria-label="Profile summary">
-                            <div class="tf-profile-card__photo">
-                                <div class="tf-profile-card__avatar" data-summary="avatar" aria-hidden="true">U</div>
+                    <nav class="tf-settings-tabs" aria-label="Settings sections">
+                        <a class="tf-settings-tabs__link" href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" /></svg>My Profile</a>
+                        <a class="tf-settings-tabs__link" href="security.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5" /><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" /></svg>Security</a>
+                        <a class="tf-settings-tabs__link" href="preferences.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>Preferences</a>
+                        <a class="tf-settings-tabs__link" href="notifications.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg>Notifications</a>
+                        <a class="tf-settings-tabs__link" href="account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19M6 15h4" /></svg>Account</a>
+                        <a class="tf-settings-tabs__link" href="data-privacy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6Z" /><path d="m8.8 12.2 2.3 2.3 4.2-4.6" /></svg>Data &amp; Privacy</a>
+                    </nav>
 
-                                <a class="tf-profile-card__camera" href="profile.html#profile-photo-input" title="Change photo">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
-                                        <circle cx="12" cy="13" r="3.5" />
-                                    </svg>
-                                    <span class="tf-visually-hidden">Change profile photo</span>
-                                </a>
-                            </div>
-
-                            <h2 class="tf-profile-card__name" data-summary="name">User</h2>
-                            <p class="tf-profile-card__email" data-summary="email"></p>
-
-                            <span class="tf-role-badge" data-summary="roleBadge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m3 7.5 4.5 4 4.5-6 4.5 6 4.5-4-2 11H5Z" />
-                                </svg>
-                                <span data-summary="role">Member</span>
-                            </span>
-
-                            <hr class="tf-profile-card__divider" />
-
-                            <ul class="tf-profile-card__facts">
-                                <li class="tf-profile-card__fact" data-fact="workspaceName">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M4.5 21V4.5a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5V21" />
-                                        <path d="M15.5 9H18a1.5 1.5 0 0 1 1.5 1.5V21" />
-                                        <path d="M3 21h18" />
-                                        <path d="M8 7h1M11.5 7h1M8 10.5h1M11.5 10.5h1M8 14h1M11.5 14h1" />
-                                    </svg>
-                                    <span data-summary="workspaceName"></span>
-                                </li>
-
-                                <li class="tf-profile-card__fact" data-fact="workspaceType">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <rect x="3" y="7" width="18" height="13" rx="2.5" />
-                                        <path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" />
-                                        <path d="M3 12.5h18" />
-                                    </svg>
-                                    <span data-summary="workspaceType"></span>
-                                </li>
-
-                                <li class="tf-profile-card__fact" data-fact="location">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M12 21.5s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12Z" />
-                                        <circle cx="12" cy="9.5" r="2.5" />
-                                    </svg>
-                                    <span data-summary="location"></span>
-                                </li>
-
-                                <li class="tf-profile-card__fact" data-fact="timeZone">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9.5" />
-                                        <path d="M2.5 12h19" />
-                                        <path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5S14.6 18.9 12 21.5C9.4 18.9 8.1 15.7 8.1 12S9.4 5.1 12 2.5Z" />
-                                    </svg>
-                                    <span data-summary="timeZone"></span>
-                                </li>
-                            </ul>
-                        </aside>
-
-                        <div class="tf-settings__main">
-                            <nav class="tf-settings-tabs" aria-label="Settings sections">
-                                <a class="tf-settings-tabs__link" href="profile.html">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="12" cy="8" r="4" />
-                                        <path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" />
-                                    </svg>
-                                    Profile
-                                </a>
-
-                                <a class="tf-settings-tabs__link" href="security.html">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <rect x="4" y="10.5" width="16" height="10.5" rx="2.5" />
-                                        <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
-                                    </svg>
-                                    Security
-                                </a>
-
-                                <a class="tf-settings-tabs__link" href="preferences.html">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
-                                        <circle cx="16" cy="6" r="2" />
-                                        <circle cx="10" cy="12" r="2" />
-                                        <circle cx="18" cy="18" r="2" />
-                                    </svg>
-                                    Preferences
-                                </a>
-
-                                <a class="tf-settings-tabs__link" href="notifications.html" aria-current="page">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" />
-                                        <path d="M10 20.5a2 2 0 0 0 4 0" />
-                                    </svg>
-                                    Notifications
-                                </a>
-                            </nav>
-
-
-                            <section class="tf-settings-card" aria-labelledby="notifications-title">
-                                <header class="tf-section-head">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" />
-                                        <path d="M10 20.5a2 2 0 0 0 4 0" />
-                                    </svg>
-
-                                    <div>
-                                        <h2 class="tf-section-head__title" id="notifications-title">Notification Settings</h2>
-                                        <p class="tf-section-head__text">Choose what updates you want to receive and how.</p>
-                                    </div>
-                                </header>
-
-                                <form id="notifications-form" class="tf-notifications-form" novalidate>
-                                    <fieldset class="tf-setting-row tf-setting-row--compact tf-channels">
-                                        <span class="tf-setting-row__icon" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
-                                                <path d="m3 7 9 6 9-6" />
-                                            </svg>
-                                        </span>
-
-                                        <div>
-                                            <legend class="tf-setting-row__title">Notification Channels</legend>
-                                            <p class="tf-setting-row__text">Select how you&rsquo;d like to receive notifications.</p>
-                                        </div>
-
-                                        <div class="tf-channel-list">
-                                            <label class="tf-channel" for="channel-email">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
-                                                    <path d="m3 7 9 6 9-6" />
-                                                </svg>
-                                                <span>Email</span>
-                                                <input
-                                                    id="channel-email"
-                                                    class="tf-checkbox__input"
-                                                    type="checkbox"
-                                                    name="channel-email"
-                                                />
-                                            </label>
-
-                                            <label class="tf-channel tf-channel--disabled" for="channel-push">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
-                                                    <path d="M11 18.5h2" />
-                                                </svg>
-                                                <span>Mobile Push<span class="tf-channel__note">Not available yet</span></span>
-                                                <input
-                                                    id="channel-push"
-                                                    class="tf-checkbox__input"
-                                                    type="checkbox"
-                                                    name="channel-push"
-                                                    disabled
-                                                />
-                                            </label>
-
-                                            <label class="tf-channel" for="channel-inApp">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <rect x="2.5" y="4" width="19" height="12.5" rx="2" />
-                                                    <path d="M8 20.5h8M12 16.5v4" />
-                                                </svg>
-                                                <span>In-App</span>
-                                                <input
-                                                    id="channel-inApp"
-                                                    class="tf-checkbox__input"
-                                                    type="checkbox"
-                                                    name="channel-inApp"
-                                                />
-                                            </label>
-                                        </div>
-                                    </fieldset>
-
-                                    <div class="tf-setting-row tf-setting-row--compact">
-                                        <span class="tf-setting-row__icon" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="m12 3 9 5-9 5-9-5Z" />
-                                                <path d="m3 12.5 9 5 9-5" />
-                                                <path d="m3 16.5 9 5 9-5" />
-                                            </svg>
-                                        </span>
-
-                                        <div>
-                                            <h3 class="tf-setting-row__title">Notification Types</h3>
-                                            <p class="tf-setting-row__text">Turn on or off notifications for different activities.</p>
-                                        </div>
-                                    </div>
-
-                                    <ul class="tf-notify-list">
-                                        <li class="tf-notify-row">
-                                            <svg class="tf-notify-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
-                                                <path d="m8 12.3 3 3 5.5-6" />
-                                            </svg>
-
-                                            <div>
-                                                <p class="tf-notify-row__title" id="notify-taskUpdates-title">Task Updates</p>
-                                                <p class="tf-notify-row__text" id="notify-taskUpdates-text">New tasks, assignments, due dates, and status changes.</p>
-                                            </div>
-
-                                            <span class="tf-switch">
-                                                <input
-                                                    id="notify-taskUpdates"
-                                                    class="tf-switch__input"
-                                                    type="checkbox"
-                                                    role="switch"
-                                                    name="taskUpdates"
-                                                    aria-labelledby="notify-taskUpdates-title"
-                                                    aria-describedby="notify-taskUpdates-text"
-                                                />
-                                            </span>
-                                        </li>
-
-                                        <li class="tf-notify-row">
-                                            <svg class="tf-notify-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
-                                            </svg>
-
-                                            <div>
-                                                <p class="tf-notify-row__title" id="notify-projectUpdates-title">Project Updates</p>
-                                                <p class="tf-notify-row__text" id="notify-projectUpdates-text">Changes in your projects, members, and milestones.</p>
-                                            </div>
-
-                                            <span class="tf-switch">
-                                                <input
-                                                    id="notify-projectUpdates"
-                                                    class="tf-switch__input"
-                                                    type="checkbox"
-                                                    role="switch"
-                                                    name="projectUpdates"
-                                                    aria-labelledby="notify-projectUpdates-title"
-                                                    aria-describedby="notify-projectUpdates-text"
-                                                />
-                                            </span>
-                                        </li>
-
-                                        <li class="tf-notify-row">
-                                            <svg class="tf-notify-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <circle cx="9" cy="8" r="3.5" />
-                                                <path d="M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3" />
-                                                <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
-                                                <path d="M18 14.9c2 .6 3.2 2.2 3.5 5.1" />
-                                            </svg>
-
-                                            <div>
-                                                <p class="tf-notify-row__title" id="notify-teamActivity-title">Team Activity</p>
-                                                <p class="tf-notify-row__text" id="notify-teamActivity-text">Invitations, role changes, and team updates.</p>
-                                            </div>
-
-                                            <span class="tf-switch">
-                                                <input
-                                                    id="notify-teamActivity"
-                                                    class="tf-switch__input"
-                                                    type="checkbox"
-                                                    role="switch"
-                                                    name="teamActivity"
-                                                    aria-labelledby="notify-teamActivity-title"
-                                                    aria-describedby="notify-teamActivity-text"
-                                                />
-                                            </span>
-                                        </li>
-
-                                        <li class="tf-notify-row">
-                                            <svg class="tf-notify-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5Z" />
-                                            </svg>
-
-                                            <div>
-                                                <p class="tf-notify-row__title" id="notify-mentions-title">Mentions &amp; Comments</p>
-                                                <p class="tf-notify-row__text" id="notify-mentions-text">When someone mentions you or comments on your work.</p>
-                                            </div>
-
-                                            <span class="tf-switch">
-                                                <input
-                                                    id="notify-mentions"
-                                                    class="tf-switch__input"
-                                                    type="checkbox"
-                                                    role="switch"
-                                                    name="mentions"
-                                                    aria-labelledby="notify-mentions-title"
-                                                    aria-describedby="notify-mentions-text"
-                                                />
-                                            </span>
-                                        </li>
-
-                                        <li class="tf-notify-row">
-                                            <svg class="tf-notify-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                                                <path d="M3.5 10h17" />
-                                                <path d="M8 3v4M16 3v4" />
-                                            </svg>
-
-                                            <div>
-                                                <p class="tf-notify-row__title" id="notify-calendar-title">Calendar &amp; Events</p>
-                                                <p class="tf-notify-row__text" id="notify-calendar-text">Reminders for upcoming meetings and deadlines.</p>
-                                            </div>
-
-                                            <span class="tf-switch">
-                                                <input
-                                                    id="notify-calendar"
-                                                    class="tf-switch__input"
-                                                    type="checkbox"
-                                                    role="switch"
-                                                    name="calendar"
-                                                    aria-labelledby="notify-calendar-title"
-                                                    aria-describedby="notify-calendar-text"
-                                                />
-                                            </span>
-                                        </li>
-
-                                        <li class="tf-notify-row">
-                                            <svg class="tf-notify-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M5 20v-6M10 20V9M15 20v-8M20 20V4" />
-                                            </svg>
-
-                                            <div>
-                                                <p class="tf-notify-row__title" id="notify-reports-title">Reports &amp; Summaries</p>
-                                                <p class="tf-notify-row__text" id="notify-reports-text">Weekly progress, time tracking, and project reports.</p>
-                                            </div>
-
-                                            <span class="tf-switch">
-                                                <input
-                                                    id="notify-reports"
-                                                    class="tf-switch__input"
-                                                    type="checkbox"
-                                                    role="switch"
-                                                    name="reports"
-                                                    aria-labelledby="notify-reports-title"
-                                                    aria-describedby="notify-reports-text"
-                                                />
-                                            </span>
-                                        </li>
-                                    </ul>
-
-                                    <p class="tf-tip">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <circle cx="12" cy="12" r="9.5" />
-                                            <path d="M12 11v5.5" />
-                                            <path d="M12 7.6v.1" />
-                                        </svg>
-                                        <strong>Tip</strong>
-                                        <span>Email delivery starts once TaskFlow is connected to its server. Your choices are saved now.</span>
-                                    </p>
-                                </form>
-
-                                <div class="tf-form-actions">
-                                    <p class="tf-form-actions__status" id="notifications-status" role="status" aria-live="polite"></p>
-
-                                    <button class="tf-button tf-button--secondary" type="button" data-action="cancel"
-                                        form="notifications-form">
-                                        <span class="tf-button__label">Cancel</span>
-                                    </button>
-
-                                    <button
-                                        class="tf-button tf-button--primary"
-                                        type="submit"
-                                        form="notifications-form"
-                                    >
-                                        <svg class="tf-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="m5 12.5 4.5 4.5L19 7.5" />
-                                        </svg>
-                                        <span class="tf-button__label">Save Changes</span>
-                                    </button>
+                    <form id="notifications-form" class="tf-notifications-form" novalidate>
+                    <div class="tf-settings__grid tf-settings__grid--notify">
+                        <section class="tf-settings-card" aria-labelledby="channels-title">
+                            <header class="tf-section-head">
+                                <h2 class="tf-section-head__title" id="channels-title">Notification Channels</h2>
+                                <p class="tf-section-head__text">Choose which channels you want to receive notifications on.</p>
+                            </header>
+                            <ul class="tf-setting-list tf-setting-list--notify">
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2" /><path d="M8.5 20.5h7M12 16.5v4" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="channel-inApp-title">In-App Notifications</h3>
+                                    <p class="tf-setting-row__text" id="channel-inApp-text">Updates inside TaskFlow.</p>
                                 </div>
-                            </section>
-                        </div>
+                                <span class="tf-switch"><input id="channel-inApp" class="tf-switch__input" type="checkbox" role="switch" name="channel-inApp" aria-labelledby="channel-inApp-title" aria-describedby="channel-inApp-text" /></span>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="m3 7.5 9 6 9-6" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="channel-email-title">Email Notifications</h3>
+                                    <p class="tf-setting-row__text" id="channel-email-text">Important updates sent to your email.</p>
+                                </div>
+                                <span class="tf-switch"><input id="channel-email" class="tf-switch__input" type="checkbox" role="switch" name="channel-email" aria-labelledby="channel-email-title" aria-describedby="channel-email-text" /></span>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="channel-push-title">Browser Notifications</h3>
+                                    <p class="tf-setting-row__text" id="channel-push-text">Get alerts on this device.</p><p class="tf-setting-row__note" id="channel-push-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v5.5M12 7.5v.01" /></svg>Permission not enabled.</p>
+                                </div>
+                                <span class="tf-switch"><input id="channel-push" class="tf-switch__input" type="checkbox" role="switch" name="channel-push" disabled aria-labelledby="channel-push-title" aria-describedby="channel-push-text" /></span>
+                            </li>
+                            </ul>
+                        </section>
+
+                        <section class="tf-settings-card" aria-labelledby="tasks-title">
+                            <header class="tf-section-head">
+                                <h2 class="tf-section-head__title" id="tasks-title">Task &amp; Project Updates</h2>
+                                <p class="tf-section-head__text">Get notified about key changes in your tasks and projects.</p>
+                            </header>
+                            <ul class="tf-setting-list tf-setting-list--notify">
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="m8 12.5 3 3 5-6" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="notify-taskAssignments-title">Task assignments</h3>
+                                    <p class="tf-setting-row__text" id="notify-taskAssignments-text">When you&rsquo;re assigned to a new task.</p>
+                                </div>
+                                <span class="tf-switch"><input id="notify-taskAssignments" class="tf-switch__input" type="checkbox" role="switch" name="taskAssignments" aria-labelledby="notify-taskAssignments-title" aria-describedby="notify-taskAssignments-text" /></span>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="notify-dueReminders-title">Due date reminders</h3>
+                                    <p class="tf-setting-row__text" id="notify-dueReminders-text">Reminders for upcoming or overdue tasks.</p>
+                                </div>
+                                <span class="tf-switch"><input id="notify-dueReminders" class="tf-switch__input" type="checkbox" role="switch" name="dueReminders" aria-labelledby="notify-dueReminders-title" aria-describedby="notify-dueReminders-text" /></span>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c2.5 0 4 2 5.5 5s3 5 5.5 5H21M3 17h3.5c1.2 0 2.2-.5 3-1.4M14.5 8.4c.8-.9 1.8-1.4 3-1.4H21M18 4l3 3-3 3M18 14l3 3-3 3" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="notify-statusChanges-title">Status changes</h3>
+                                    <p class="tf-setting-row__text" id="notify-statusChanges-text">When a task status is updated.</p>
+                                </div>
+                                <span class="tf-switch"><input id="notify-statusChanges" class="tf-switch__input" type="checkbox" role="switch" name="statusChanges" aria-labelledby="notify-statusChanges-title" aria-describedby="notify-statusChanges-text" /></span>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 16.5 9 5 9-5" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="notify-projectUpdates-title">Project updates</h3>
+                                    <p class="tf-setting-row__text" id="notify-projectUpdates-text">Important changes and progress in your projects.</p>
+                                </div>
+                                <span class="tf-switch"><input id="notify-projectUpdates" class="tf-switch__input" type="checkbox" role="switch" name="projectUpdates" aria-labelledby="notify-projectUpdates-title" aria-describedby="notify-projectUpdates-text" /></span>
+                            </li>
+                            </ul>
+                        </section>
+
+                        <section class="tf-settings-card" aria-labelledby="collab-title">
+                            <header class="tf-section-head">
+                                <h2 class="tf-section-head__title" id="collab-title">Collaboration &amp; Clients</h2>
+                                <p class="tf-section-head__text">Stay informed about interactions, invitations, and client activity.</p>
+                            </header>
+                            <ul class="tf-setting-list tf-setting-list--notify">
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5" /><path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.3 6.7" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="notify-mentions-title">Mentions &amp; comments</h3>
+                                    <p class="tf-setting-row__text" id="notify-mentions-text">When you&rsquo;re mentioned or someone comments on your work.</p>
+                                </div>
+                                <span class="tf-switch"><input id="notify-mentions" class="tf-switch__input" type="checkbox" role="switch" name="mentions" aria-labelledby="notify-mentions-title" aria-describedby="notify-mentions-text" /></span>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.9c2 .6 3.2 2.2 3.5 5.1" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="notify-teamInvitations-title">Team invitations</h3>
+                                    <p class="tf-setting-row__text" id="notify-teamInvitations-text">When you&rsquo;re invited to join a workspace or project.</p>
+                                </div>
+                                <span class="tf-switch"><input id="notify-teamInvitations" class="tf-switch__input" type="checkbox" role="switch" name="teamInvitations" aria-labelledby="notify-teamInvitations-title" aria-describedby="notify-teamInvitations-text" /></span>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3 12.5h18" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="notify-clientFeedback-title">Client feedback &amp; approvals</h3>
+                                    <p class="tf-setting-row__text" id="notify-clientFeedback-text">When a client adds feedback or approves a deliverable.</p>
+                                </div>
+                                <span class="tf-switch"><input id="notify-clientFeedback" class="tf-switch__input" type="checkbox" role="switch" name="clientFeedback" aria-labelledby="notify-clientFeedback-title" aria-describedby="notify-clientFeedback-text" /></span>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="notify-deliverableReviews-title">Deliverable review requests</h3>
+                                    <p class="tf-setting-row__text" id="notify-deliverableReviews-text">When a deliverable is sent for your review.</p>
+                                </div>
+                                <span class="tf-switch"><input id="notify-deliverableReviews" class="tf-switch__input" type="checkbox" role="switch" name="deliverableReviews" aria-labelledby="notify-deliverableReviews-title" aria-describedby="notify-deliverableReviews-text" /></span>
+                            </li>
+                            </ul>
+                        </section>
+
+                        <section class="tf-settings-card" aria-labelledby="schedule-title">
+                            <header class="tf-section-head">
+                                <h2 class="tf-section-head__title" id="schedule-title">Notification Schedule</h2>
+                                <p class="tf-section-head__text">Control the frequency and timing of your notifications.</p>
+                            </header>
+                            <ul class="tf-setting-list tf-setting-list--notify">
+                                <li class="tf-setting-row tf-setting-row--notify">
+                                    <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="m3 7.5 9 6 9-6" /></svg></span>
+                                    <div class="tf-setting-row__body">
+                                        <h3 class="tf-setting-row__title" id="digest-title">Email digest</h3>
+                                        <p class="tf-setting-row__text">How often to receive a summary of updates.</p>
+                                    </div>
+                                    <div class="tf-pill-switch" role="radiogroup" aria-labelledby="digest-title">
+                                        <label class="tf-pill-switch__option"><input class="tf-pill-switch__input" type="radio" name="digest" value="daily" /><span class="tf-pill-switch__label">Daily</span></label>
+                                        <label class="tf-pill-switch__option"><input class="tf-pill-switch__input" type="radio" name="digest" value="weekly" /><span class="tf-pill-switch__label">Weekly</span></label>
+                                        <label class="tf-pill-switch__option"><input class="tf-pill-switch__input" type="radio" name="digest" value="off" /><span class="tf-pill-switch__label">Off</span></label>
+                                    </div>
+                                </li>
+                                <li class="tf-setting-row tf-setting-row--notify">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="notify-quietHours-title">Quiet hours</h3>
+                                    <p class="tf-setting-row__text" id="notify-quietHours-text">Pause non-urgent notifications during selected hours.</p>
+                                </div>
+                                <span class="tf-switch"><input id="notify-quietHours" class="tf-switch__input" type="checkbox" role="switch" name="quietHours" aria-labelledby="notify-quietHours-title" aria-describedby="notify-quietHours-text" /></span>
+                            </li>
+                            </ul>
+
+                            <div class="tf-notify-preview" aria-label="Notification preview">
+                                <h3 class="tf-setting-row__title">Notification Preview</h3>
+                                <p class="tf-setting-row__text">See an example of how your notifications will look.</p>
+                                <div class="tf-notify-preview__item">
+                                    <span class="tf-setting-row__icon tf-setting-row__icon--small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="m8 12.5 3 3 5-6" /></svg></span>
+                                    <div>
+                                        <p class="tf-setting-row__title">New task assigned</p>
+                                        <p class="tf-setting-row__text">You&rsquo;ve been assigned to &ldquo;Update project requirements&rdquo;.</p>
+                                    </div>
+                                    <time>Nov 12, 2026 &middot; 14:30</time>
+                                </div>
+                            </div>
+                        </section>
                     </div>
+
+                    <div class="tf-form-actions tf-form-actions--bar">
+                        <button class="tf-button tf-button--secondary tf-button--reset" type="button" id="reset-notifications">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" /></svg>
+                            Reset to Defaults
+                        </button>
+
+                        <p class="tf-form-actions__status tf-visually-hidden" id="notifications-status" role="status" aria-live="polite"></p>
+
+                        <button class="tf-button tf-button--secondary" type="button" data-action="cancel"><span class="tf-button__label">Cancel</span></button>
+                        <button class="tf-button tf-button--primary" type="submit"><span class="tf-button__label">Save Notifications</span></button>
+                    </div>
+                    </form>
                 </main>
             </div>
         </div>
 
 
+        <script type="module" src="../../../js/pages/settings/settings-shell.js"></script>
         <script type="module" src="../../../js/pages/settings/notifications.js"></script>
     </body>
 </html>
