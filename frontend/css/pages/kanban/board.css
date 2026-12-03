@@ -1,0 +1,937 @@
+/* TaskFlow — Page-specific styles (06-kanban-board) */
+
+/* ==========================================================================
+   5. PAGE HEADER & TOOLBAR CONTROLS
+   ========================================================================== */
+.board-page-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px 28px 28px;
+    gap: 16px;
+}
+
+.page-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.page-heading-group h1 {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--tf-heading);
+}
+
+.page-subtitle {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--tf-slate);
+}
+
+.page-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Project Selector Pill */
+.project-select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.project-select-icon {
+    position: absolute;
+    left: 13px;
+    width: 16px;
+    height: 16px;
+    color: var(--tf-charcoal);
+    pointer-events: none;
+}
+
+.project-select {
+    appearance: none;
+    min-height: 40px;
+    padding: 0 36px 0 36px;
+    border: 1px solid var(--tf-border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--tf-surface-card);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--tf-charcoal);
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+}
+
+.select-chevron {
+    position: absolute;
+    right: 12px;
+    width: 15px;
+    height: 15px;
+    color: var(--tf-slate);
+    pointer-events: none;
+}
+
+/* Segmented View Switcher (List | Board) */
+.view-switcher {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border: 1px solid var(--tf-border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--tf-surface-card);
+    box-shadow: var(--shadow-card);
+}
+
+.view-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tf-charcoal);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.view-switch-btn:hover:not(.is-active) {
+    background-color: var(--tf-cream-canvas);
+}
+
+.view-switch-btn.is-active {
+    background-color: var(--tf-sage-primary);
+    color: var(--tf-white);
+    font-weight: 600;
+}
+
+/* Board Settings Secondary Button */
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--tf-border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--tf-surface-card);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--tf-charcoal);
+    box-shadow: var(--shadow-card);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-outline:hover {
+    background-color: var(--tf-surface-subtle);
+    border-color: var(--tf-border-strong);
+}
+
+/* Filter Toolbar Container */
+.filter-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--tf-border-subtle);
+    border-radius: 16px;
+    background-color: var(--tf-surface-subtle);
+    box-shadow: var(--shadow-card);
+}
+
+.filter-controls-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex: 1;
+}
+
+.filter-search-box {
+    position: relative;
+    flex: 1 1 210px;
+    max-width: 260px;
+}
+
+.filter-search-box svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--tf-slate);
+    pointer-events: none;
+}
+
+.filter-search-box input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 35px;
+    border: 1px solid var(--tf-border-subtle);
+    border-radius: var(--radius-pill);
+    background-color: var(--tf-surface-card);
+    font-size: 13px;
+    color: var(--tf-charcoal);
+}
+
+.filter-search-box input::placeholder {
+    color: var(--tf-slate);
+}
+
+.filter-pill-select {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.filter-pill-icon {
+    position: absolute;
+    left: 12px;
+    width: 14px;
+    height: 14px;
+    color: var(--tf-slate);
+    pointer-events: none;
+}
+
+.filter-pill-select select {
+    appearance: none;
+    height: 38px;
+    padding: 0 32px 0 33px;
+    border: 1px solid var(--tf-border-subtle);
+    border-radius: var(--radius-pill);
+    background-color: var(--tf-surface-card);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tf-charcoal);
+    cursor: pointer;
+}
+
+.filter-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-reset-filters {
+    min-height: 38px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tf-charcoal);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn-reset-filters:hover {
+    background-color: rgba(17, 42, 36, 0.05);
+    color: var(--tf-heading);
+}
+
+.btn-create-task {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: var(--tf-forest-action);
+    color: var(--tf-white);
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(30, 77, 59, 0.25);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-create-task:hover {
+    background-color: var(--tf-forest-action-hover);
+}
+
+.btn-create-task:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================================================
+   6. 4-COLUMN KANBAN BOARD GRID & COLUMNS
+   ========================================================================== */
+.kanban-board-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(260px, 1fr));
+    gap: 16px;
+    align-items: start;
+    flex: 1;
+}
+
+.kanban-column {
+    display: flex;
+    flex-direction: column;
+    min-height: 540px;
+    padding: 0 0 12px;
+    border: 1px solid rgba(229, 223, 213, 0.85);
+    border-radius: var(--radius-xl);
+    background-color: #FBF9F5;
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.kanban-column.is-drag-over {
+    border-color: var(--tf-sage-bright);
+    background-color: #F2F9F4;
+}
+
+.kanban-column.is-wip-exceeded {
+    border-color: var(--tf-terracotta);
+}
+
+/* Tinted Column Header Bar matching approved screenshot */
+.column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px 14px;
+    border-top-left-radius: 19px;
+    border-top-right-radius: 19px;
+}
+
+.kanban-column[data-col="todo"] .column-header {
+    background-color: var(--col-todo-bg);
+}
+
+.kanban-column[data-col="in_progress"] .column-header {
+    background-color: var(--col-progress-bg);
+}
+
+.kanban-column[data-col="in_review"] .column-header {
+    background-color: var(--col-review-bg);
+}
+
+.kanban-column[data-col="done"] .column-header {
+    background-color: var(--col-done-bg);
+}
+
+.column-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.column-status-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.column-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--tf-heading);
+    white-space: nowrap;
+}
+
+.column-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tf-charcoal);
+}
+
+.column-wip-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tf-slate);
+}
+
+.column-wip-tag.is-warning {
+    color: var(--tf-terracotta-text);
+}
+
+.column-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--tf-charcoal);
+    transition: background-color var(--transition-fast);
+}
+
+.column-menu-btn:hover {
+    background-color: rgba(17, 42, 36, 0.08);
+}
+
+/* Add Task Full-Width Soft Button inside each column */
+.column-add-wrap {
+    padding: 10px 12px 6px;
+}
+
+.btn-column-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--tf-sage-soft-border);
+    border-radius: 10px;
+    background-color: var(--tf-sage-soft-btn);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tf-heading);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-column-add:hover {
+    background-color: #DFECE4;
+    border-color: #C5DDD0;
+}
+
+/* Card List Container */
+.column-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    flex: 1;
+    min-height: 180px;
+    padding: 6px 12px 4px;
+}
+
+/* Drop Target Dashed Placeholder */
+.drop-placeholder {
+    height: 112px;
+    border: 2px dashed var(--tf-sage-bright);
+    border-radius: 16px;
+    background-color: rgba(76, 175, 123, 0.08);
+    pointer-events: none;
+}
+
+/* Empty Column State */
+.empty-column-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px 16px;
+    margin-top: 4px;
+    border: 1.5px dashed var(--tf-border-subtle);
+    border-radius: 14px;
+    color: var(--tf-slate);
+    font-size: 12.5px;
+}
+
+.empty-column-state svg {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 8px;
+    color: var(--tf-slate-muted);
+}
+
+/* ==========================================================================
+   7. TASK CARDS (Pixel-Matched to Reference Screenshot)
+   ========================================================================== */
+.task-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 14px 14px 13px;
+    border: 1px solid var(--tf-border-subtle);
+    border-radius: 16px;
+    background-color: var(--tf-surface-card);
+    box-shadow: var(--shadow-card);
+    cursor: grab;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.task-card:hover {
+    border-color: #CFC7BA;
+    box-shadow: var(--shadow-card-hover);
+}
+
+.task-card:active {
+    cursor: grabbing;
+}
+
+.task-card.is-dragging {
+    opacity: 0.92;
+    transform: rotate(-2.5deg) scale(1.02);
+    border-color: var(--tf-sage-bright);
+    box-shadow: 0 16px 32px rgba(59, 130, 88, 0.22);
+    z-index: 20;
+}
+
+.task-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.task-card-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+}
+
+.drag-grip-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #9CA3AF;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.task-card:hover .drag-grip-icon,
+.task-card:focus-within .drag-grip-icon {
+    opacity: 1;
+}
+
+.task-card-title-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--tf-charcoal);
+    cursor: pointer;
+}
+
+.task-card-title-btn:hover {
+    color: var(--tf-forest-action);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.task-kebab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: -4px -6px 0 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--tf-slate);
+    flex-shrink: 0;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.task-kebab-btn:hover,
+.task-kebab-btn[aria-expanded="true"] {
+    background-color: #EDF3EF;
+    color: var(--tf-heading);
+}
+
+.task-key {
+    margin-top: -4px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--tf-slate);
+    letter-spacing: 0.01em;
+}
+
+/* Priority & Assignees Row */
+.task-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.priority-badge svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.priority-high {
+    background-color: var(--tf-terracotta-bg);
+    color: var(--tf-terracotta-text);
+}
+
+.priority-medium {
+    background-color: var(--tf-amber-bg);
+    color: var(--tf-amber-text);
+}
+
+.priority-low {
+    background-color: var(--tf-low-bg);
+    color: var(--tf-low-text);
+}
+
+/* Assignee Initials Avatars */
+.assignee-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.avatar-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-pill);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.avatar-as {
+    background-color: #D9EFE2;
+    color: #1B4D38;
+}
+
+.avatar-mk {
+    background-color: #E3DDF6;
+    color: #3D2E7C;
+}
+
+.avatar-mr {
+    background-color: #123B31;
+    color: #FFFFFF;
+}
+
+/* Due Date & Checklist Counter Row */
+.task-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--tf-charcoal);
+}
+
+.due-date-item,
+.checklist-count-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #374151;
+}
+
+.due-date-item svg,
+.checklist-count-item svg {
+    width: 14px;
+    height: 14px;
+    color: var(--tf-slate);
+    flex-shrink: 0;
+}
+
+/* Checklist Progress Bar */
+.checklist-progress-track {
+    width: 100%;
+    height: 5px;
+    border-radius: var(--radius-pill);
+    background-color: #E5E7EB;
+    overflow: hidden;
+}
+
+.checklist-progress-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background-color: #2E9E4B;
+    transition: width 220ms ease;
+}
+
+/* Label Tag Pill (e.g. Design, Setup, Planning) */
+.task-labels-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 1px;
+}
+
+.label-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.label-design {
+    background-color: #DFF2E5;
+    color: #256B45;
+}
+
+.label-setup {
+    background-color: #E5E8F0;
+    color: #3E4C66;
+}
+
+.label-planning {
+    background-color: #F4E6D6;
+    color: #8A5328;
+}
+
+.label-default {
+    background-color: #ECEAE4;
+    color: #475569;
+}
+
+/* ==========================================================================
+   8. FLOATING CARD CONTEXT MENU (Move to..., Edit Task, Copy Link, Archive)
+   ========================================================================== */
+.card-context-menu {
+    position: fixed;
+    z-index: 60;
+    min-width: 176px;
+    padding: 6px;
+    border: 1px solid var(--tf-border-subtle);
+    border-radius: 14px;
+    background-color: var(--tf-surface-card);
+    box-shadow: var(--shadow-floating);
+}
+
+.card-context-menu[hidden] {
+    display: none;
+}
+
+.context-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tf-charcoal);
+    text-align: left;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.context-menu-btn:hover,
+.context-menu-btn:focus-visible {
+    background-color: #E7F4EC;
+    color: var(--tf-forest-action);
+}
+
+.context-menu-btn-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.context-menu-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.context-menu-btn.is-danger:hover {
+    background-color: var(--tf-terracotta-bg);
+    color: var(--tf-terracotta-text);
+}
+
+.move-submenu {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--tf-border-subtle);
+}
+
+.move-submenu[hidden] {
+    display: none;
+}
+
+/* ==========================================================================
+   9. SYNCHRONIZED LIST VIEW (Cross-view consistency with Board)
+   ========================================================================== */
+.list-view-card {
+    border: 1px solid var(--tf-border-subtle);
+    border-radius: var(--radius-xl);
+    background-color: var(--tf-surface-card);
+    box-shadow: var(--shadow-card);
+    overflow-x: auto;
+}
+
+.list-view-card[hidden],
+.kanban-board-grid[hidden] {
+    display: none;
+}
+
+.tasks-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13.5px;
+}
+
+.tasks-table th {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--tf-border-subtle);
+    background-color: var(--tf-surface-subtle);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tf-slate);
+}
+
+.tasks-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--tf-border-subtle);
+    vertical-align: middle;
+}
+
+.tasks-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.tasks-table tbody tr:hover {
+    background-color: #FAF8F3;
+}
+
+/* ==========================================================================
+   10. EMPTY / NO-RESULTS BOARD STATE
+   ========================================================================== */
+.empty-board-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
+    border: 1.5px dashed var(--tf-border-strong);
+    border-radius: var(--radius-xl);
+    background-color: var(--tf-surface-subtle);
+    text-align: center;
+}
+
+.empty-board-banner[hidden] {
+    display: none;
+}
+
+.empty-board-banner h2 {
+    margin: 12px 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--tf-heading);
+}
+
+.empty-board-banner p {
+    margin: 0 0 18px;
+    max-width: 420px;
+    color: var(--tf-slate);
+}
+
+/* ==========================================================================
+   13. RESPONSIVE ADAPTATIONS (1920 -> 1280 -> 1024 -> 768 -> 360px)
+   ========================================================================== */
+@media (max-width: 1279px) {
+    .kanban-board-grid {
+        grid-template-columns: repeat(2, minmax(260px, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .app-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .app-main {
+        margin-left: 0;
+        border-radius: 0;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .topbar {
+        padding: 12px 16px;
+    }
+
+    .board-page-content {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 680px) {
+    .kanban-board-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .global-search {
+        display: none;
+    }
+
+    .form-row-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-search-box {
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

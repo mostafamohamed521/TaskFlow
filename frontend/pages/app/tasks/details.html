@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Task Details (TASK-128)</title>
+    <!-- Inter Typography from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+    <link rel="stylesheet" href="../../../css/foundation/base.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+    <link rel="stylesheet" href="../../../css/components/tasks.css">
+    <link rel="stylesheet" href="../../../css/pages/tasks/details.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Decorative Forest Curves -->
+        <div class="sidebar-waves" aria-hidden="true">
+            <svg width="244" height="100%" viewBox="0 0 244 1080" preserveAspectRatio="none" fill="none">
+                <path d="M-30 160 C 60 110, 140 240, 244 190 L 244 430 C 125 480, 40 350, -30 400 Z" fill="rgba(76, 175, 123, 0.06)"/>
+                <path d="M-30 740 C 70 680, 150 820, 244 760 L 244 1080 L -30 1080 Z" fill="rgba(76, 175, 123, 0.08)"/>
+            </svg>
+        </div>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- ======================================================================
+             LEFT SIDEBAR (Mostafa's Shared App Shell)
+             ====================================================================== -->
+        <aside class="app-sidebar" id="appSidebar" aria-label="Main navigation">
+            <div class="sidebar-top-group">
+                <a href="#overview" class="brand-logo" data-route="Overview" aria-label="TaskFlow Home">
+                    <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="tfTopBar" x1="6" y1="12" x2="42" y2="7" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38A169"/>
+                                <stop offset="55%" stop-color="#68D391"/>
+                                <stop offset="100%" stop-color="#9AE6B4"/>
+                            </linearGradient>
+                            <linearGradient id="tfStemVert" x1="20" y1="15" x2="20" y2="43" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="50%" stop-color="#FBD38D"/>
+                                <stop offset="100%" stop-color="#ED8936"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M14 21C14 18.2 16.2 16 19 16H33C35.2 16 37 17.8 37 20C37 22.2 35.2 24 33 24H23V39C23 41.2 21.2 43 19 43C16.8 43 15 41.2 15 39L14 21Z" fill="url(#tfStemVert)"/>
+                        <path d="M7 13.5C7 11.1 8.8 9.1 11.2 8.8L38.2 5.4C40.9 5.1 43.2 7.2 43.2 9.9C43.2 12.2 41.5 14.1 39.2 14.4L12.2 17.8C9.5 18.1 7 16 7 13.5Z" fill="url(#tfTopBar)"/>
+                    </svg>
+                    <div class="brand-wordmark">
+                        <span class="brand-name">Task<span>Flow</span></span>
+                        <span class="brand-tagline">Plan &bull; Organize &bull; Achieve</span>
+                    </div>
+                </a>
+
+                <nav class="sidebar-nav" aria-label="Workspace navigation">
+                    <a href="#overview" class="nav-link" data-route="Overview">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 10.5L12 3l9 7.5"/>
+                            <path d="M5 9.5V20h14V9.5"/>
+                        </svg>
+                        <span>Overview</span>
+                    </a>
+                    <a href="#projects" class="nav-link" data-route="Projects">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                            <polyline points="2 12 12 17 22 12"/>
+                            <polyline points="2 17 12 22 22 17"/>
+                        </svg>
+                        <span>Projects</span>
+                    </a>
+                    <a href="#tasks-details" class="nav-link is-active" aria-current="page" data-route="Tasks">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="4"/>
+                            <polyline points="8.5 12 11 14.5 16 9.5"/>
+                        </svg>
+                        <span>Tasks</span>
+                    </a>
+                    <a href="#calendar" class="nav-link" data-route="Calendar">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="3"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span>Calendar</span>
+                    </a>
+                    <a href="#time-tracking" class="nav-link" data-route="Time Tracking">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="13" r="8"/>
+                            <polyline points="12 9 12 13 15 15"/>
+                            <line x1="10" y1="2" x2="14" y2="2"/>
+                        </svg>
+                        <span>Time Tracking</span>
+                    </a>
+                    <a href="#team" class="nav-link" data-route="Team">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <span>Team</span>
+                    </a>
+                    <a href="#reports" class="nav-link" data-route="Reports">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="3"/>
+                            <line x1="8" y1="16" x2="8" y2="11"/>
+                            <line x1="12" y1="16" x2="12" y2="8"/>
+                            <line x1="16" y1="16" x2="16" y2="13"/>
+                        </svg>
+                        <span>Reports</span>
+                    </a>
+                    <a href="#settings" class="nav-link" data-route="Settings">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="workspace-popover" id="workspacePopover" hidden role="region" aria-label="Workspace role policy">
+                    <p class="popover-section-label">Demo Policy Mode</p>
+                    <button type="button" class="role-option-btn is-selected" data-role="editor">
+                        <span>
+                            <span class="role-option-title">Editor / Owner (Demo)</span>
+                            <span class="role-option-desc">Edit, comment, checklist &amp; archive</span>
+                        </span>
+                        <span aria-hidden="true">&#10003;</span>
+                    </button>
+                    <button type="button" class="role-option-btn" data-role="viewer">
+                        <span>
+                            <span class="role-option-title">Read-Only Observer</span>
+                            <span class="role-option-desc">Browse &amp; preview only</span>
+                        </span>
+                    </button>
+                </div>
+
+                <button type="button" class="workspace-card" id="workspaceSwitcherBtn" aria-expanded="false" aria-controls="workspacePopover">
+                    <span class="workspace-card-left">
+                        <span class="workspace-badge-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                            </svg>
+                        </span>
+                        <span class="workspace-meta">
+                            <span class="workspace-name">My Creative Studio</span>
+                            <span class="workspace-plan-pill" id="workspacePlanPill">Freelancer</span>
+                        </span>
+                    </span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ======================================================================
+             MAIN CONTENT CANVAS
+             ====================================================================== -->
+        <main class="main-canvas" id="mainContent">
+            <!-- Top Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="appSidebar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+
+                    <nav class="breadcrumbs" aria-label="Breadcrumb navigation">
+                        <a href="#projects" class="breadcrumb-link" data-route="Projects">Projects</a>
+                        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                        <a href="#restaurant-website" class="breadcrumb-link" id="breadcrumbProjectLink" data-route="Restaurant Website">Restaurant Website</a>
+                        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                        <a href="#tasks" class="breadcrumb-link" data-route="Tasks">Tasks</a>
+                        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                        <span class="breadcrumb-current" id="breadcrumbTaskKey" aria-current="page">TASK-128</span>
+                    </nav>
+                </div>
+
+                <div class="header-center">
+                    <div class="global-search-wrap">
+                        <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <label for="globalSearchInput" class="sr-only">Search projects, tasks</label>
+                        <input type="search" id="globalSearchInput" class="global-search-input" placeholder="Search projects, tasks..." autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button type="button" class="icon-circle-btn" id="notificationBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notificationPopover">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="notification-dot" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="user-menu-btn" id="userMenuBtn" aria-label="User account menu" aria-expanded="false" aria-controls="userMenuPopover">
+                        <span class="user-avatar-circle avatar-mr">MR</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+
+                    <div class="header-popover" id="notificationPopover" hidden role="region" aria-label="Task notifications">
+                        <div class="popover-header">
+                            <h2 class="popover-title">Notifications</h2>
+                            <span style="font-size: 11px; color: var(--tf-text-slate);">Demo</span>
+                        </div>
+                        <div class="notification-item">
+                            <strong>Jenna Diab</strong> moved TASK-128 to <em>In Review</em>.
+                            <span class="notification-time">Nov 12, 2026 at 5:18 PM</span>
+                        </div>
+                        <div class="notification-item">
+                            <strong>Rami Khoury</strong> uploaded <em>homepage-v2.fig</em>.
+                            <span class="notification-time">Nov 12, 2026 at 4:06 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="header-popover" id="userMenuPopover" hidden role="region" aria-label="Profile and demo actions">
+                        <div class="popover-header">
+                            <div>
+                                <h2 class="popover-title">Mostafa R.</h2>
+                                <span style="font-size: 12px; color: var(--tf-text-slate);">Current User (Demo)</span>
+                            </div>
+                        </div>
+                        <button type="button" class="menu-action-btn" id="resetTaskDemoBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="1 4 1 10 7 10"/>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                            </svg>
+                            <span>Reset TASK-128 Demo State</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Title -->
+            <div class="page-heading-row">
+                <h1 class="page-title" id="pageTitleHeading">Task Details</h1>
+            </div>
+
+            <!-- Task Hero Header Card -->
+            <section class="panel-card task-hero-card" aria-labelledby="taskHeroTitle">
+                <div class="task-hero-left">
+                    <div class="task-hero-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="3.5"/>
+                            <polyline points="8.5 12.5 11 15 16 9.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="task-hero-title" id="taskHeroTitle">Finalize homepage design</h2>
+                        <div class="task-hero-meta">
+                            <span id="heroTaskKey" style="font-weight: 600; color: var(--tf-text-charcoal);">TASK-128</span>
+                            <span class="meta-divider" aria-hidden="true">|</span>
+                            <span class="status-pill status-in-review" id="heroStatusBadge">In Review</span>
+                            <span class="meta-divider" aria-hidden="true">|</span>
+                            <span class="project-chip" id="heroProjectChip">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                <span id="heroProjectName">Restaurant Website</span>
+                            </span>
+                        </div>
+                        <p class="task-hero-subtitle" id="heroSubtitle">Polish and finalize the homepage design, ensure key CTAs are consistent, fix spacing, and complete responsive QA.</p>
+                    </div>
+                </div>
+
+                <div class="task-hero-actions">
+                    <button type="button" class="btn-edit-primary" id="openEditTaskBtn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        <span>Edit Task</span>
+                    </button>
+
+                    <button type="button" class="btn-action-secondary" id="copyTaskLinkBtn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        <span id="copyLinkLabel">Copy Link</span>
+                    </button>
+
+                    <button type="button" class="btn-action-archive" id="openArchiveTaskBtn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="4" rx="1.5"/>
+                            <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/>
+                            <line x1="10" y1="12" x2="14" y2="12"/>
+                        </svg>
+                        <span id="archiveBtnLabel">Archive</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 TWO-COLUMN WORKSPACE GRID
+                 ================================================================== -->
+            <div class="detail-workspace-grid">
+                <!-- LEFT COLUMN: Description + Checklist/Subtasks + Collaboration Tabs -->
+                <div class="left-main-stack">
+                    <div class="top-cards-split">
+                        <!-- Description Card -->
+                        <section class="panel-card section-card" aria-labelledby="descHeading">
+                            <div class="card-header-row">
+                                <div class="card-title-group">
+                                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="4" y="3" width="16" height="18" rx="2.5"/>
+                                        <line x1="8" y1="8" x2="16" y2="8"/>
+                                        <line x1="8" y1="12" x2="16" y2="12"/>
+                                        <line x1="8" y1="16" x2="12" y2="16"/>
+                                    </svg>
+                                    <h3 class="card-heading" id="descHeading">Description</h3>
+                                </div>
+                            </div>
+                            <p class="description-body" id="taskDescriptionBody"></p>
+                        </section>
+
+                        <!-- Checklist / Subtasks Card -->
+                        <section class="panel-card section-card" aria-labelledby="checklistHeading">
+                            <div class="card-header-row">
+                                <div class="card-title-group">
+                                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="4" y="4" width="16" height="16" rx="3.5"/>
+                                        <polyline points="8.5 12.5 11 15 16 9.5"/>
+                                    </svg>
+                                    <h3 class="card-heading" id="checklistHeading">Checklist / Subtasks</h3>
+                                </div>
+                                <span class="card-counter-text" id="checklistCounterLabel">3 of 5 complete</span>
+                            </div>
+
+                            <div class="checklist-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="checklistProgressBar">
+                                <div class="checklist-progress-fill" id="checklistProgressFill" style="width: 60%;"></div>
+                            </div>
+
+                            <ul class="checklist-items-list" id="checklistItemsList">
+                                <!-- Rendered dynamically via safe DOM methods -->
+                            </ul>
+
+                            <form class="checklist-add-form" id="addChecklistForm">
+                                <label for="newChecklistInput" class="sr-only">Add checklist item</label>
+                                <input type="text" id="newChecklistInput" class="checklist-add-input" placeholder="Add subtask item..." autocomplete="off">
+                                <button type="submit" class="btn-mini-add">+ Add</button>
+                            </form>
+                        </section>
+                    </div>
+
+                    <!-- Collaboration Tabs: Comments / Attachments / Activity -->
+                    <section class="panel-card section-card" aria-label="Task collaboration">
+                        <div class="collab-tabs-bar" role="tablist" aria-label="Collaboration sections">
+                            <button type="button" class="collab-tab-btn is-active" role="tab" aria-selected="true" data-collab-tab="comments" id="tabComments">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                <span id="commentsTabLabel">Comments (4)</span>
+                            </button>
+
+                            <button type="button" class="collab-tab-btn" role="tab" aria-selected="false" data-collab-tab="attachments" id="tabAttachments">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                                </svg>
+                                <span id="attachmentsTabLabel">Attachments (3)</span>
+                            </button>
+
+                            <button type="button" class="collab-tab-btn" role="tab" aria-selected="false" data-collab-tab="activity" id="tabActivity">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                </svg>
+                                <span>Activity</span>
+                            </button>
+                        </div>
+
+                        <!-- Tab Panel 1: Comments -->
+                        <div id="collabPanelComments" role="tabpanel" aria-labelledby="tabComments">
+                            <form class="comment-composer-box" id="commentComposerForm">
+                                <span class="avatar-circle avatar-mr" aria-hidden="true">MR</span>
+                                <label for="newCommentInput" class="sr-only">Add a comment</label>
+                                <input type="text" id="newCommentInput" class="comment-composer-input" placeholder="Add a comment..." autocomplete="off">
+                                <button type="button" class="composer-icon-btn" id="attachFromComposerBtn" aria-label="Add quick attachment note">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                                    </svg>
+                                </button>
+                                <button type="submit" class="composer-send-btn" aria-label="Post comment">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="22" y1="2" x2="11" y2="13"/>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                    </svg>
+                                </button>
+                            </form>
+
+                            <div class="comments-thread-list" id="commentsThreadList">
+                                <!-- Rendered dynamically via safe DOM methods -->
+                            </div>
+                        </div>
+
+                        <!-- Tab Panel 2: Attachments Tab View -->
+                        <div id="collabPanelAttachments" role="tabpanel" aria-labelledby="tabAttachments" hidden>
+                            <div id="tabAttachmentsList"></div>
+                            <form class="checklist-add-form" id="addAttachmentForm" style="margin-top: 12px;">
+                                <label for="newAttachmentNameInput" class="sr-only">Add file name to task attachments</label>
+                                <input type="text" id="newAttachmentNameInput" class="checklist-add-input" placeholder="Add local demo file reference (e.g. mobile-qa.png)..." autocomplete="off">
+                                <button type="submit" class="btn-mini-add">+ Attach</button>
+                            </form>
+                        </div>
+
+                        <!-- Tab Panel 3: Activity Tab View -->
+                        <div id="collabPanelActivity" role="tabpanel" aria-labelledby="tabActivity" hidden>
+                            <ul class="activity-timeline-list" id="tabActivityList"></ul>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- RIGHT COLUMN: Task Info, Time Tracking Slot, Activity Timeline, Attachments & Related Tasks -->
+                <aside class="right-rail-stack" aria-label="Task metadata and related items">
+                    <!-- Task Info Card -->
+                    <section class="panel-card section-card" aria-labelledby="taskInfoHeading">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                    <polyline points="2 12 12 17 22 12"/>
+                                    <polyline points="2 17 12 22 22 17"/>
+                                </svg>
+                                <h3 class="card-heading" id="taskInfoHeading">Task Info</h3>
+                            </div>
+                        </div>
+
+                        <div class="task-info-rows">
+                            <div class="info-field-row">
+                                <span class="info-field-label">Status</span>
+                                <div class="info-field-value" id="infoStatusSlot"></div>
+                            </div>
+
+                            <div class="info-field-row">
+                                <span class="info-field-label">Priority</span>
+                                <div class="info-field-value" id="infoPrioritySlot"></div>
+                            </div>
+
+                            <div class="info-field-row">
+                                <span class="info-field-label">Assignees</span>
+                                <div class="info-field-value" id="infoAssigneesSlot"></div>
+                            </div>
+
+                            <div class="info-field-row">
+                                <span class="info-field-label">Start Date</span>
+                                <div class="info-field-value" id="infoStartDateSlot"></div>
+                            </div>
+
+                            <div class="info-field-row">
+                                <span class="info-field-label">Due Date</span>
+                                <div class="info-field-value" id="infoDueDateSlot"></div>
+                            </div>
+
+                            <div class="info-field-row">
+                                <span class="info-field-label">Labels</span>
+                                <div class="info-field-value" id="infoLabelsSlot"></div>
+                            </div>
+
+                            <div class="info-field-row">
+                                <span class="info-field-label">Estimated Effort</span>
+                                <div class="info-field-value" id="infoEstimateSlot"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Time Tracking Slot (Ahd Integration Contract) -->
+                    <section class="panel-card section-card" aria-labelledby="timeTrackingHeading" data-timer-integration-slot>
+                        <div class="time-tracking-header">
+                            <div>
+                                <div class="card-title-group">
+                                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="13" r="8"/>
+                                        <polyline points="12 9 12 13 15 15"/>
+                                        <line x1="10" y1="2" x2="14" y2="2"/>
+                                    </svg>
+                                    <h3 class="card-heading" id="timeTrackingHeading">Time Tracking</h3>
+                                </div>
+                                <p class="time-tracking-sub">Managed in Time Tracking module.</p>
+                            </div>
+                            <button type="button" class="btn-open-timer" id="openTimerModuleBtn">
+                                <span>Open Timer</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    <polyline points="15 3 21 3 21 9"/>
+                                    <line x1="10" y1="14" x2="21" y2="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Activity Timeline Card -->
+                    <section class="panel-card section-card" aria-labelledby="activityTimelineHeading">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                </svg>
+                                <h3 class="card-heading" id="activityTimelineHeading">Activity Timeline</h3>
+                            </div>
+                        </div>
+                        <ul class="activity-timeline-list" id="railActivityTimeline">
+                            <!-- Rendered dynamically via safe DOM methods -->
+                        </ul>
+                    </section>
+
+                    <!-- Attachments Card -->
+                    <section class="panel-card section-card" aria-labelledby="railAttachmentsHeading">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                                </svg>
+                                <h3 class="card-heading" id="railAttachmentsHeading">Attachments (<span id="railAttachmentCount">3</span>)</h3>
+                            </div>
+                        </div>
+                        <div id="railAttachmentsList">
+                            <!-- Rendered dynamically via safe DOM methods -->
+                        </div>
+                    </section>
+
+                    <!-- Related Tasks / Dependencies Card -->
+                    <section class="panel-card section-card" aria-labelledby="relatedTasksHeading">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="18" cy="5" r="3"/>
+                                    <circle cx="6" cy="12" r="3"/>
+                                    <circle cx="18" cy="19" r="3"/>
+                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                </svg>
+                                <h3 class="card-heading" id="relatedTasksHeading">Related Tasks / Dependencies</h3>
+                            </div>
+                        </div>
+                        <div id="relatedTasksList">
+                            <!-- Rendered dynamically via safe DOM methods -->
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==========================================================================
+         ACCESSIBLE DIALOG 1: EDIT TASK MODAL
+         ========================================================================== -->
+    <dialog class="tf-dialog" id="editTaskDialog" aria-labelledby="editDialogTitle">
+        <div class="dialog-inner">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="editDialogTitle">Edit Task (TASK-128)</h2>
+                <button type="button" class="composer-icon-btn" id="closeEditDialogBtn" aria-label="Close edit dialog">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="editTaskForm" novalidate>
+                <div class="form-group">
+                    <label for="editTitleInput" class="form-label">Task Title *</label>
+                    <input type="text" id="editTitleInput" class="form-control" aria-describedby="editTitleError">
+                    <span class="field-error-text" id="editTitleError" hidden></span>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="editStatusSelect" class="form-label">Status</label>
+                        <select id="editStatusSelect" class="form-control">
+                            <option value="To Do">To Do</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="In Review">In Review</option>
+                            <option value="Done">Done</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editPrioritySelect" class="form-label">Priority</label>
+                        <select id="editPrioritySelect" class="form-control">
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="editStartDateInput" class="form-label">Start Date</label>
+                        <input type="date" id="editStartDateInput" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDueDateInput" class="form-label">Due Date</label>
+                        <input type="date" id="editDueDateInput" class="form-control" aria-describedby="editDueDateError">
+                        <span class="field-error-text" id="editDueDateError" hidden></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <span class="form-label">Assignees (Project Members)</span>
+                    <div class="assignees-checkbox-group" id="editAssigneesGroup"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editDescriptionInput" class="form-label">Description</label>
+                    <textarea id="editDescriptionInput" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="dialog-footer">
+                    <button type="button" class="btn-action-secondary" id="cancelEditTaskBtn">Cancel</button>
+                    <button type="submit" class="btn-edit-primary" id="saveEditTaskBtn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- ==========================================================================
+         ACCESSIBLE DIALOG 2: ARCHIVE CONFIRMATION MODAL
+         ========================================================================== -->
+    <dialog class="tf-dialog" id="archiveTaskDialog" aria-labelledby="archiveDialogTitle">
+        <div class="dialog-inner">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="archiveDialogTitle">Archive Task (Demo / Local)</h2>
+                <button type="button" class="composer-icon-btn" id="closeArchiveDialogBtn" aria-label="Close archive dialog">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <p style="margin: 0 0 16px 0; font-size: 13.5px; color: var(--tf-text-body);" id="archiveDialogMessage">
+                Archiving moves TASK-128 out of active task lists and Kanban boards in this local demo while preserving its full history.
+            </p>
+            <div class="dialog-footer">
+                <button type="button" class="btn-action-secondary" id="cancelArchiveBtn">Cancel</button>
+                <button type="button" class="btn-action-archive" id="confirmArchiveBtn">Confirm Archive</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ==========================================================================
+         ACCESSIBLE DIALOG 3: ATTACHMENT PREVIEW MODAL
+         ========================================================================== -->
+    <dialog class="tf-dialog" id="attachmentPreviewDialog" aria-labelledby="attachmentPreviewTitle">
+        <div class="dialog-inner">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="attachmentPreviewTitle">File Preview</h2>
+                <button type="button" class="composer-icon-btn" id="closeAttachmentDialogBtn" aria-label="Close file preview">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="attachmentPreviewBody" style="font-size: 13.5px; color: var(--tf-text-body); margin-bottom: 16px;"></div>
+            <div class="dialog-footer">
+                <button type="button" class="btn-action-secondary" id="doneAttachmentPreviewBtn">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Live Status Toast Container -->
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ==========================================================================
+         ES6 VANILLA JAVASCRIPT MODULE
+         ========================================================================== -->
+
+    <script type="module" src="../../../js/pages/tasks/details.js"></script>
+</body>
+</html>

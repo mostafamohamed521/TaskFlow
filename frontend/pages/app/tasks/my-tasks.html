@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — My Tasks | Personal Task Management</title>
+    <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+    <link rel="stylesheet" href="../../../css/foundation/base.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+    <link rel="stylesheet" href="../../../css/components/tasks.css">
+    <link rel="stylesheet" href="../../../css/pages/tasks/my-tasks.css">
+</head>
+<body>
+    <!-- Inline SVG Line Icon & Brand Mark Definitions (Zero Emojis, Zero External Requests) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="tfLogoTopBar" x1="8%" y1="12%" x2="96%" y2="88%">
+                <stop offset="0%" stop-color="#A7F3C8" />
+                <stop offset="48%" stop-color="#4CAF7B" />
+                <stop offset="100%" stop-color="#228B5E" />
+            </linearGradient>
+            <linearGradient id="tfLogoTopSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2E7D5B" />
+                <stop offset="100%" stop-color="#134E39" />
+            </linearGradient>
+            <linearGradient id="tfLogoTopGloss" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+                <stop offset="65%" stop-color="#D1FAE5" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="tfLogoStem" x1="10%" y1="0%" x2="90%" y2="100%">
+                <stop offset="0%" stop-color="#1A6B4E" />
+                <stop offset="100%" stop-color="#0B3B2B" />
+            </linearGradient>
+            <linearGradient id="tfLogoRibbonFace" x1="25%" y1="5%" x2="65%" y2="95%">
+                <stop offset="0%" stop-color="#FFFDF9" />
+                <stop offset="42%" stop-color="#FDE8BE" />
+                <stop offset="76%" stop-color="#F9A84D" />
+                <stop offset="100%" stop-color="#EA6C14" />
+            </linearGradient>
+            <linearGradient id="tfLogoRibbonEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FBBF64" />
+                <stop offset="52%" stop-color="#EA7317" />
+                <stop offset="100%" stop-color="#C2410C" />
+            </linearGradient>
+            <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5" />
+                <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+                <path d="M9.5 20v-6h5v6" />
+            </symbol>
+            <symbol id="icon-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 12 12 17 22 12" />
+                <polyline points="2 17 12 22 22 17" />
+            </symbol>
+            <symbol id="icon-check-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <path d="m8.5 12 2.5 2.5 5-5" />
+            </symbol>
+            <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+            </symbol>
+            <symbol id="icon-calendar-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <line x1="12" y1="13.5" x2="12" y2="16.5" />
+                <circle cx="12" cy="19" r="0.6" fill="currentColor" />
+            </symbol>
+            <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 14" />
+            </symbol>
+            <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </symbol>
+            <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <line x1="8" y1="17" x2="8" y2="13" />
+                <line x1="12" y1="17" x2="12" y2="9" />
+                <line x1="16" y1="17" x2="16" y2="11" />
+            </symbol>
+            <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </symbol>
+            <symbol id="icon-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2.5" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+            </symbol>
+            <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.35" y2="16.35" />
+            </symbol>
+            <symbol id="icon-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </symbol>
+            <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+            </symbol>
+            <symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m8.5 12 2.5 2.5 4.8-4.8" />
+            </symbol>
+            <symbol id="icon-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <circle cx="12" cy="16" r="0.6" fill="currentColor" />
+            </symbol>
+            <symbol id="icon-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </symbol>
+            <symbol id="icon-chevrons-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 11 12 6 7 11" />
+                <polyline points="17 18 12 13 7 18" />
+            </symbol>
+            <symbol id="icon-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+            </symbol>
+            <symbol id="icon-more-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="5" r="1.2" fill="currentColor" />
+                <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+                <circle cx="12" cy="19" r="1.2" fill="currentColor" />
+            </symbol>
+            <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                <line x1="19" y1="5" x2="14.5" y2="9.5" />
+            </symbol>
+            <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="13 6 19 12 13 18" />
+            </symbol>
+            <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </symbol>
+            <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </symbol>
+            <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <div class="app-shell">
+        <!-- Left Sidebar (#0D2C26) -->
+        <aside class="app-sidebar" id="appSidebar" aria-label="Primary Workspace Navigation">
+            <div class="sidebar-top">
+                <a href="#my-tasks" class="brand-lockup" aria-label="TaskFlow Home">
+                    <svg class="brand-mark" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+                        <!-- Recessed Deep Forest Vertical Stem Behind Intersection -->
+                        <path d="M19.2 15.5L26.8 14.6V37.2L19.2 38.2V15.5Z" fill="url(#tfLogoStem)" />
+
+                        <!-- Lower Curved 3D Ribbon Hook (3D Bevel Edge + Cream-to-Amber Sweeping Face) -->
+                        <path d="M14.4 22.8C14.4 20.6 16.0 18.8 18.2 18.5L31.4 16.9C35.2 16.4 38.4 19.3 38.4 23.1C38.4 26.6 35.7 29.5 32.2 29.9L25.6 30.7V41.2C25.6 43.4 23.9 45.2 21.8 45.5L17.6 46.0C15.8 46.2 14.4 44.8 14.4 43.0V22.8Z" fill="url(#tfLogoRibbonEdge)" />
+                        <path d="M13.2 21.2C13.2 19.1 14.8 17.4 16.9 17.1L30.2 15.5C33.8 15.1 36.8 17.8 36.8 21.4C36.8 24.6 34.4 27.3 31.2 27.7L22.8 28.7V39.6C22.8 41.6 21.3 43.3 19.3 43.5L16.2 43.9C14.5 44.1 13.2 42.8 13.2 41.1V21.2Z" fill="url(#tfLogoRibbonFace)" />
+                        <path d="M15.6 19.2L30.0 17.5C32.4 17.2 34.4 19.0 34.4 21.4C34.4 23.3 33.0 25.0 31.1 25.3L20.4 26.6V39.4C20.4 40.7 19.4 41.8 18.1 42.0L15.6 42.3V19.2Z" fill="#FFFBEB" opacity="0.48" />
+
+                        <!-- Upper Angled 3D Mint-to-Emerald Bar (Lower Extrusion + Main Face + Gloss Highlight) -->
+                        <path d="M6.4 14.8L41.2 10.6C43.2 10.4 45.0 11.9 45.0 13.9V15.4C45.0 17.2 43.6 18.7 41.8 18.9L7.0 23.1C5.0 23.3 3.2 21.8 3.2 19.8V18.2C3.2 16.4 4.6 15.0 6.4 14.8Z" fill="url(#tfLogoTopSide)" />
+                        <path d="M6.0 9.6L40.8 5.4C43.1 5.1 45.1 6.9 45.1 9.2V10.8C45.1 12.8 43.6 14.5 41.6 14.7L6.8 18.9C4.5 19.2 2.5 17.4 2.5 15.1V13.2C2.5 11.3 4.0 9.8 6.0 9.6Z" fill="url(#tfLogoTopBar)" />
+                        <path d="M7.6 8.2L40.2 4.3C42.0 4.1 43.5 5.3 43.8 7.0L6.2 11.5C6.5 9.8 7.0 8.7 7.6 8.2Z" fill="url(#tfLogoTopGloss)" />
+                    </svg>
+                    <span class="brand-divider" aria-hidden="true"></span>
+                    <div class="brand-text-group">
+                        <span class="brand-name">Task<span>Flow</span></span>
+                        <span class="brand-tagline">Plan • Organize • Achieve</span>
+                    </div>
+                </a>
+
+                <nav class="sidebar-nav" id="sidebarNav">
+                    <button type="button" class="nav-item" data-nav="overview">
+                        <svg><use href="#icon-home" /></svg>
+                        <span>Overview</span>
+                    </button>
+                    <button type="button" class="nav-item" data-nav="projects">
+                        <svg><use href="#icon-layers" /></svg>
+                        <span>Projects</span>
+                    </button>
+                    <button type="button" class="nav-item is-active" data-nav="tasks" aria-current="page">
+                        <svg><use href="#icon-check-square" /></svg>
+                        <span>Tasks</span>
+                    </button>
+                    <button type="button" class="nav-item" data-nav="calendar">
+                        <svg><use href="#icon-calendar" /></svg>
+                        <span>Calendar</span>
+                    </button>
+                    <button type="button" class="nav-item" data-nav="time-tracking">
+                        <svg><use href="#icon-clock" /></svg>
+                        <span>Time Tracking</span>
+                    </button>
+                    <button type="button" class="nav-item" data-nav="team">
+                        <svg><use href="#icon-users" /></svg>
+                        <span>Team</span>
+                    </button>
+                    <button type="button" class="nav-item" data-nav="reports">
+                        <svg><use href="#icon-chart" /></svg>
+                        <span>Reports</span>
+                    </button>
+                    <button type="button" class="nav-item" data-nav="settings">
+                        <svg><use href="#icon-settings" /></svg>
+                        <span>Settings</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="workspace-switcher-wrap">
+                <div class="workspace-menu" id="workspaceMenu" role="menu" aria-label="Select Workspace">
+                    <button type="button" class="workspace-option is-selected" data-ws-name="My Creative Studio" data-ws-role="Freelancer">
+                        <span>My Creative Studio</span>
+                        <span class="workspace-role-pill">Freelancer</span>
+                    </button>
+                    <button type="button" class="workspace-option" data-ws-name="Globiq Client Hub" data-ws-role="Lead Designer">
+                        <span>Globiq Client Hub</span>
+                        <span class="workspace-role-pill">Lead</span>
+                    </button>
+                </div>
+
+                <button type="button" class="workspace-card" id="workspaceSwitcherBtn" aria-expanded="false" aria-haspopup="menu">
+                    <span class="workspace-card-left">
+                        <span class="workspace-icon-box">
+                            <svg width="18" height="18"><use href="#icon-briefcase" /></svg>
+                        </span>
+                        <span class="workspace-meta">
+                            <span class="workspace-title" id="currentWorkspaceName">My Creative Studio</span>
+                            <span class="workspace-role-pill" id="currentWorkspaceRole">Freelancer</span>
+                        </span>
+                    </span>
+                    <svg width="16" height="16" aria-hidden="true"><use href="#icon-chevron-down" /></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Off-White Canvas (#FCFAF6) -->
+        <div class="app-main-wrapper">
+            <main class="app-canvas" id="mainContent">
+                <!-- Top Header Bar -->
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu">
+                            <svg width="20" height="20"><use href="#icon-menu" /></svg>
+                        </button>
+
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+                            <button type="button" class="breadcrumb-link" id="breadcrumbHomeBtn" aria-label="Home">
+                                <svg width="15" height="15"><use href="#icon-home" /></svg>
+                            </button>
+                            <span class="breadcrumb-sep">/</span>
+                            <button type="button" class="breadcrumb-link" id="breadcrumbTasksBtn">Tasks</button>
+                            <span class="breadcrumb-sep">/</span>
+                            <span class="breadcrumb-current" id="breadcrumbCurrent">My Tasks</span>
+                        </nav>
+                    </div>
+
+                    <div class="topbar-right">
+                        <div class="global-search">
+                            <svg class="global-search-icon" width="16" height="16"><use href="#icon-search" /></svg>
+                            <input type="search" class="global-search-input" id="globalSearchInput" placeholder="Search projects, tasks..." aria-label="Search projects and tasks">
+                        </div>
+
+                        <button type="button" class="icon-circle-btn" id="notificationsBtn" aria-label="Notifications" aria-expanded="false">
+                            <svg width="19" height="19"><use href="#icon-bell" /></svg>
+                            <span class="notification-dot" id="notificationDot"></span>
+                        </button>
+
+                        <button type="button" class="user-menu-btn" id="userMenuBtn" aria-label="User profile MR" aria-expanded="false">
+                            <span class="user-avatar">MR</span>
+                            <svg width="15" height="15"><use href="#icon-chevron-down" /></svg>
+                        </button>
+
+                        <div class="topbar-popover" id="notificationsPopover" role="region" aria-label="Recent notifications">
+                            <div class="popover-header">
+                                <span>Notifications</span>
+                                <button type="button" class="task-project-btn" id="markReadBtn">Mark read</button>
+                            </div>
+                            <div class="popover-item">
+                                <strong>Finalize homepage design</strong> is due today (Nov 23, 2026).
+                                <span class="popover-item-time">Restaurant Website • 18m ago</span>
+                            </div>
+                            <div class="popover-item">
+                                <strong>Address client feedback (V1)</strong> is marked overdue.
+                                <span class="popover-item-time">Menu Design • 2h ago</span>
+                            </div>
+                        </div>
+
+                        <div class="topbar-popover" id="userPopover" role="region" aria-label="Signed-in user profile">
+                            <div class="popover-header">
+                                <span>Mariam R. (MR)</span>
+                                <span class="drawer-demo-tag">Local Demo</span>
+                            </div>
+                            <p style="font-size:12.5px; color:var(--tf-slate);">
+                                Personal task inbox synchronized across tabs, filters, and drawers in local demo state.
+                            </p>
+                            <button type="button" class="btn-secondary-subtle" id="resetDemoBtn" style="width:100%;">
+                                Reset Demo Tasks
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Page Title & "+ New Task" Action -->
+                <section class="page-header" aria-labelledby="pageTitle">
+                    <div class="page-title-block">
+                        <h1 class="page-title" id="pageTitle">My Tasks</h1>
+                        <p class="page-subtitle">Stay focused on the work assigned to you.</p>
+                    </div>
+
+                    <button type="button" class="btn-primary-sage" id="openNewTaskBtn">
+                        <svg width="16" height="16"><use href="#icon-plus" /></svg>
+                        <span>+ New Task</span>
+                    </button>
+                </section>
+
+                <!-- Quick Stat Strip (4 Cards) -->
+                <section class="stat-grid" aria-label="Task workload summary">
+                    <button type="button" class="stat-card" data-stat-filter="today">
+                        <span class="stat-icon-badge stat-icon-badge--today">
+                            <svg width="21" height="21"><use href="#icon-calendar" /></svg>
+                        </span>
+                        <span class="stat-content">
+                            <span class="stat-value" id="statDueToday">2</span>
+                            <span class="stat-label">Due Today</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="stat-card" data-stat-filter="upcoming">
+                        <span class="stat-icon-badge stat-icon-badge--upcoming">
+                            <svg width="21" height="21"><use href="#icon-calendar" /></svg>
+                        </span>
+                        <span class="stat-content">
+                            <span class="stat-value" id="statUpcoming">3</span>
+                            <span class="stat-label">Upcoming</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="stat-card" data-stat-filter="overdue">
+                        <span class="stat-icon-badge stat-icon-badge--overdue">
+                            <svg width="21" height="21"><use href="#icon-calendar-alert" /></svg>
+                        </span>
+                        <span class="stat-content">
+                            <span class="stat-value" id="statOverdue">1</span>
+                            <span class="stat-label">Overdue</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="stat-card" data-stat-filter="completed">
+                        <span class="stat-icon-badge stat-icon-badge--completed">
+                            <svg width="21" height="21"><use href="#icon-check-circle" /></svg>
+                        </span>
+                        <span class="stat-content">
+                            <span class="stat-value" id="statCompleted">6</span>
+                            <span class="stat-label">Completed</span>
+                        </span>
+                    </button>
+                </section>
+
+                <!-- Two-Column Workspace Split (~68% Main Left + ~32% Right Rail) -->
+                <div class="workspace-split">
+                    <section class="task-panel" aria-label="Assigned tasks list">
+                        <div class="task-tabs-bar">
+                            <div class="task-tabs-list" role="tablist" aria-label="Task schedule buckets">
+                                <button type="button" class="task-tab is-active" role="tab" aria-selected="true" data-tab="today" id="tabToday">
+                                    <svg width="16" height="16"><use href="#icon-calendar" /></svg>
+                                    <span>Today (<span id="tabCountToday">2</span>)</span>
+                                </button>
+                                <button type="button" class="task-tab" role="tab" aria-selected="false" data-tab="upcoming" id="tabUpcoming">
+                                    <svg width="16" height="16"><use href="#icon-calendar" /></svg>
+                                    <span>Upcoming (<span id="tabCountUpcoming">3</span>)</span>
+                                </button>
+                                <button type="button" class="task-tab" role="tab" aria-selected="false" data-tab="overdue" id="tabOverdue">
+                                    <svg width="16" height="16"><use href="#icon-alert-circle" /></svg>
+                                    <span>Overdue (<span id="tabCountOverdue">1</span>)</span>
+                                </button>
+                                <button type="button" class="task-tab" role="tab" aria-selected="false" data-tab="completed" id="tabCompleted">
+                                    <svg width="16" height="16"><use href="#icon-check-circle" /></svg>
+                                    <span>Completed (<span id="tabCountCompleted">6</span>)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="task-filters-row">
+                            <div class="filter-search-box">
+                                <svg class="filter-search-icon" width="15" height="15"><use href="#icon-search" /></svg>
+                                <input type="search" class="filter-input" id="taskSearchInput" placeholder="Search my tasks..." aria-label="Search my tasks">
+                            </div>
+
+                            <div class="filter-select-wrap">
+                                <select class="filter-select" id="projectFilterSelect" aria-label="Filter by project">
+                                    <option value="all">Project: All</option>
+                                    <option value="proj-restaurant">Project: Restaurant Website</option>
+                                    <option value="proj-menu">Project: Menu Design</option>
+                                    <option value="proj-globiq">Project: Globiq MVP</option>
+                                </select>
+                                <svg class="filter-select-chevron" width="15" height="15"><use href="#icon-chevron-down" /></svg>
+                            </div>
+
+                            <div class="filter-select-wrap">
+                                <select class="filter-select" id="priorityFilterSelect" aria-label="Filter by priority">
+                                    <option value="all">Priority: All</option>
+                                    <option value="High">Priority: High</option>
+                                    <option value="Medium">Priority: Medium</option>
+                                    <option value="Low">Priority: Low</option>
+                                </select>
+                                <svg class="filter-select-chevron" width="15" height="15"><use href="#icon-chevron-down" /></svg>
+                            </div>
+                        </div>
+
+                        <div class="task-groups-container" id="taskGroupsContainer" aria-live="polite"></div>
+                    </section>
+
+                    <!-- Right Rail -->
+                    <aside class="right-rail" aria-label="Focus Today and Upcoming Deadlines">
+                        <section class="rail-card" aria-labelledby="focusTodayHeading">
+                            <div class="rail-card-header">
+                                <svg class="rail-card-icon"><use href="#icon-target" /></svg>
+                                <div class="rail-card-title-group">
+                                    <h2 class="rail-card-title" id="focusTodayHeading">Focus Today</h2>
+                                    <p class="rail-card-subtitle">Your top priorities for today.</p>
+                                </div>
+                            </div>
+                            <div class="focus-list" id="focusTodayList"></div>
+                        </section>
+
+                        <section class="rail-card" aria-labelledby="upcomingDeadlinesHeading">
+                            <div class="rail-card-header">
+                                <svg class="rail-card-icon"><use href="#icon-calendar" /></svg>
+                                <div class="rail-card-title-group">
+                                    <h2 class="rail-card-title" id="upcomingDeadlinesHeading">Upcoming Deadlines</h2>
+                                    <p class="rail-card-subtitle">Next important due dates.</p>
+                                </div>
+                            </div>
+
+                            <div class="deadline-timeline" id="upcomingDeadlinesList"></div>
+
+                            <button type="button" class="btn-calendar-cta" id="viewCalendarBtn">
+                                <svg width="17" height="17"><use href="#icon-calendar" /></svg>
+                                <span>View My Calendar</span>
+                                <svg width="16" height="16"><use href="#icon-arrow-right" /></svg>
+                            </button>
+                        </section>
+                    </aside>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="backdrop-overlay" id="backdropOverlay"></div>
+
+    <!-- Slide-Over Task Details / Create / Edit Drawer -->
+    <aside class="task-drawer" id="taskDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
+        <div class="drawer-header">
+            <div class="drawer-header-meta">
+                <span id="drawerModeLabel">Task Details</span>
+                <span class="drawer-demo-tag">Local Demo</span>
+            </div>
+            <button type="button" class="icon-circle-btn" id="closeDrawerBtn" aria-label="Close drawer">
+                <svg width="18" height="18"><use href="#icon-x" /></svg>
+            </button>
+        </div>
+
+        <form class="drawer-body" id="taskForm" novalidate>
+            <h2 class="dialog-title" id="drawerHeading" style="margin-bottom:0;">Task Details</h2>
+
+            <div class="form-field">
+                <label class="form-label" for="fieldTitle">Task Title</label>
+                <input type="text" class="form-control" id="fieldTitle" name="title" required aria-describedby="errorTitle" placeholder="Enter task title">
+                <span class="field-error" id="errorTitle" role="alert"></span>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-field">
+                    <label class="form-label" for="fieldProject">Project</label>
+                    <select class="form-control" id="fieldProject" name="projectId">
+                        <option value="proj-restaurant">Restaurant Website</option>
+                        <option value="proj-menu">Menu Design</option>
+                        <option value="proj-globiq">Globiq MVP</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label" for="fieldDueDate">Due Date</label>
+                    <input type="date" class="form-control" id="fieldDueDate" name="dueDate" required aria-describedby="errorDueDate">
+                    <span class="field-error" id="errorDueDate" role="alert"></span>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-field">
+                    <label class="form-label" for="fieldStatus">Status</label>
+                    <select class="form-control" id="fieldStatus" name="status">
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="In Review">In Review</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label" for="fieldPriority">Priority</label>
+                    <select class="form-control" id="fieldPriority" name="priority">
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="fieldDescription">Description</label>
+                <textarea class="form-control" id="fieldDescription" name="description" rows="4" placeholder="Add task details or deliverable notes..."></textarea>
+            </div>
+
+            <div class="drawer-section-box">
+                <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                    <span style="color:var(--tf-slate);">Assignee</span>
+                    <strong>Mariam R. (MR)</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                    <span style="color:var(--tf-slate);">Storage Scope</span>
+                    <span style="color:var(--tf-sage-dark); font-weight:600;">Browser Local Demo</span>
+                </div>
+            </div>
+        </form>
+
+        <div class="drawer-footer">
+            <button type="button" class="btn-danger" id="drawerDeleteBtn">Delete</button>
+            <div style="display:flex; gap:10px; margin-left:auto;">
+                <button type="button" class="btn-secondary-subtle" id="cancelDrawerBtn">Cancel</button>
+                <button type="submit" form="taskForm" class="btn-primary-sage" id="saveTaskBtn">Save Task</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Native Confirmation Dialog -->
+    <dialog class="tf-dialog" id="confirmDialog" aria-labelledby="confirmDialogTitle" aria-describedby="confirmDialogDesc">
+        <h3 class="dialog-title" id="confirmDialogTitle">Remove Task?</h3>
+        <p class="dialog-desc" id="confirmDialogDesc">This removes the task from your local demo list.</p>
+        <div class="dialog-actions">
+            <button type="button" class="btn-secondary-subtle" id="confirmCancelBtn">Cancel</button>
+            <button type="button" class="btn-danger" id="confirmAcceptBtn">Remove Task</button>
+        </div>
+    </dialog>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="../../../js/pages/tasks/my-tasks.js"></script>
+</body>
+</html>
