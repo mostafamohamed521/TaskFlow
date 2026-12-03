@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Checklists — TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+    <link rel="stylesheet" href="../../../css/foundation/base.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+    <link rel="stylesheet" href="../../../css/components/tasks.css">
+    <link rel="stylesheet" href="../../../css/pages/tasks/detail-sections.css">
+</head>
+<body data-checklist-root>
+    <div class="sidebar-backdrop" data-sidebar-backdrop></div>
+
+    <div class="app-shell">
+        <aside class="app-sidebar" data-app-sidebar aria-label="Main Navigation">
+            <div>
+                <div class="brand-block">
+                    <a href="#overview" class="brand-link">
+                        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                            <rect x="2" y="2" width="22" height="8" rx="4" fill="#4CAF7B" />
+                            <rect x="13" y="10" width="7" height="22" rx="3.5" fill="#4CAF7B" />
+                            <rect x="12" y="16" width="20" height="8" rx="4" fill="#E88B38" />
+                        </svg>
+                        <span>
+                            <span class="brand-name">Task<span>Flow</span></span>
+                            <span class="brand-tagline">Plan &bull; Organize &bull; Achieve</span>
+                        </span>
+                    </a>
+                </div>
+
+                <nav aria-label="Primary Sidebar">
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#overview" class="nav-item-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+                                <span>Overview</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#projects" class="nav-item-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></svg>
+                                <span>Projects</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#checklists" class="nav-item-link is-active" aria-current="page">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 11 2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg>
+                                <span>Tasks</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#calendar" class="nav-item-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                                <span>Calendar</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#time-tracking" class="nav-item-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2h5"/></svg>
+                                <span>Time Tracking</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#team" class="nav-item-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <span>Team</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#reports" class="nav-item-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17v-5M12 17V7M16 17v-3"/></svg>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#settings" class="nav-item-link">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="workspace-switcher">
+                <div class="workspace-meta">
+                    <span class="workspace-icon-box" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                    </span>
+                    <div>
+                        <div class="workspace-title" data-workspace-name>My Creative Studio</div>
+                        <span class="workspace-badge" data-workspace-badge>Freelancer</span>
+                    </div>
+                </div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+            </div>
+        </aside>
+
+        <div class="app-main-column">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="mobile-menu-btn"
+                        data-mobile-menu-btn
+                        aria-label="Open navigation menu"
+                        aria-expanded="false"
+                    >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                    </button>
+
+                    <div class="global-search-box">
+                        <span class="global-search-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        </span>
+                        <label for="globalSearchInput" class="visually-hidden">Search checklist items</label>
+                        <input
+                            id="globalSearchInput"
+                            type="search"
+                            class="global-search-input"
+                            placeholder="Search projects, tasks..."
+                            data-global-search
+                        />
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" class="icon-action-btn" aria-label="Notifications (local demo)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="notification-dot" aria-hidden="true"></span>
+                    </button>
+
+                    <div class="user-profile-pill">
+                        <span class="user-avatar-circle">MR</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                </div>
+            </header>
+
+            <main class="checklist-page-container">
+                <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                    <a href="#overview" class="breadcrumb-link">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+                    </a>
+                    <span aria-hidden="true">/</span>
+                    <a href="#projects" class="breadcrumb-link">Projects</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="#projects" class="breadcrumb-link" data-breadcrumb-project>Restaurant Website</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="#tasks" class="breadcrumb-link">Tasks</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="#task-details" class="breadcrumb-link" data-breadcrumb-task-id>TASK-128</a>
+                    <span aria-hidden="true">/</span>
+                    <span class="breadcrumb-current">Checklist</span>
+                </nav>
+
+                <div class="page-header-block">
+                    <h1 class="page-title">Task Checklists</h1>
+                    <p class="page-subtitle" data-page-subtitle>Track every step of Finalize homepage design.</p>
+                </div>
+
+                <section class="parent-task-summary-bar" aria-label="Parent Task Summary">
+                    <span class="parent-task-id-pill">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/></svg>
+                        <span data-summary-task-id>TASK-128</span>
+                    </span>
+                    <strong class="parent-task-title" data-summary-task-title>Finalize homepage design</strong>
+                    <span class="summary-meta-chip status-chip-review">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+                        <span data-summary-status>In Review</span>
+                    </span>
+                    <span class="summary-meta-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></svg>
+                        <span data-summary-project>Restaurant Website</span>
+                    </span>
+                    <span class="summary-meta-chip priority-chip-high">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V4m0 1h15l-3 5 3 5H4"/></svg>
+                        <span data-summary-priority>High</span>
+                    </span>
+                    <span class="summary-meta-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        <span data-summary-due-date>Due Nov 23, 2026</span>
+                    </span>
+                </section>
+
+                <div class="checklist-workspace-grid">
+                    <div class="checklist-left-stack">
+                        <section class="surface-card" aria-labelledby="checklistCardHeading">
+                            <div class="card-header-row">
+                                <div class="card-title-group">
+                                    <span class="card-title-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 11 2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg>
+                                    </span>
+                                    <h2 id="checklistCardHeading" class="card-title">Checklist / Subtasks</h2>
+                                </div>
+                            </div>
+
+                            <div class="progress-summary-line">
+                                <div class="progress-track">
+                                    <div class="progress-fill" data-progress-fill style="width: 60%;"></div>
+                                </div>
+                                <span class="progress-label" data-progress-label>3 of 5 complete (60%)</span>
+                            </div>
+
+                            <div class="checklist-group" data-completed-group>
+                                <button
+                                    type="button"
+                                    class="group-toggle-btn"
+                                    data-toggle-completed
+                                    aria-expanded="true"
+                                >
+                                    <span class="group-chevron" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                                    </span>
+                                    <span data-completed-count>Completed (3)</span>
+                                </button>
+                                <ul class="checklist-items-list" data-completed-list></ul>
+                            </div>
+
+                            <div class="checklist-group" data-remaining-group>
+                                <button
+                                    type="button"
+                                    class="group-toggle-btn"
+                                    data-toggle-remaining
+                                    aria-expanded="true"
+                                >
+                                    <span class="group-chevron" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                                    </span>
+                                    <span data-remaining-count>Remaining (2)</span>
+                                </button>
+                                <ul class="checklist-items-list" data-remaining-list></ul>
+                            </div>
+
+                            <div class="empty-state-box" data-empty-state hidden>
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 12h8"/></svg>
+                                <h3 class="empty-state-title">No checklist items yet</h3>
+                                <p class="empty-state-desc">Break this task down into clear steps to track progress accurately.</p>
+                                <button type="button" class="btn-primary-sage" data-empty-add-btn>+ Add First Item</button>
+                            </div>
+
+                            <form class="quick-add-form" data-quick-add-form novalidate>
+                                <div class="quick-add-input-wrap">
+                                    <label for="quickAddInput" class="visually-hidden">New checklist item text</label>
+                                    <input
+                                        id="quickAddInput"
+                                        type="text"
+                                        class="quick-add-input"
+                                        placeholder="Add checklist item..."
+                                        aria-describedby="quickAddError"
+                                        data-quick-add-input
+                                    />
+                                    <p id="quickAddError" class="field-error-text" role="alert" data-quick-add-error></p>
+                                </div>
+                                <button type="submit" class="btn-primary-sage">+ Add Item</button>
+                            </form>
+                        </section>
+
+                        <section class="surface-card" aria-labelledby="activityCardHeading">
+                            <div class="card-header-row">
+                                <div class="card-title-group">
+                                    <span class="card-title-icon" style="color: var(--color-charcoal);" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                                    </span>
+                                    <div>
+                                        <h2 id="activityCardHeading" class="card-title">Checklist Activity</h2>
+                                        <p class="card-subtitle">A history of changes to this checklist.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul class="activity-list" data-activity-list></ul>
+                        </section>
+                    </div>
+
+                    <aside class="checklist-right-stack" aria-label="Task Metrics and Details">
+                        <section class="surface-card" aria-labelledby="progressCardHeading">
+                            <div class="card-header-row">
+                                <div>
+                                    <div class="card-title-group">
+                                        <span class="card-title-icon" aria-hidden="true">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 20v-6M12 20V4M18 20v-9"/></svg>
+                                        </span>
+                                        <h2 id="progressCardHeading" class="card-title">Task Progress</h2>
+                                    </div>
+                                    <p class="card-subtitle">Checklist completion for this task.</p>
+                                </div>
+                            </div>
+
+                            <div class="donut-layout">
+                                <div class="donut-chart-wrap">
+                                    <svg width="112" height="112" viewBox="0 0 112 112" style="position:absolute;inset:0;transform:rotate(-90deg);" aria-hidden="true">
+                                        <circle cx="56" cy="56" r="42" fill="none" stroke="#E6F4EC" stroke-width="11" />
+                                        <circle
+                                            cx="56"
+                                            cy="56"
+                                            r="42"
+                                            fill="none"
+                                            stroke="#2E7D32"
+                                            stroke-width="11"
+                                            stroke-linecap="round"
+                                            stroke-dasharray="263.89"
+                                            stroke-dashoffset="105.56"
+                                            data-donut-ring
+                                        />
+                                    </svg>
+                                    <div class="donut-center-label">
+                                        <span class="donut-percent-value" data-donut-percent>60%</span>
+                                        <span class="donut-percent-caption">Checklist</span>
+                                    </div>
+                                </div>
+
+                                <table class="progress-breakdown-table" aria-label="Checklist counts">
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="legend-dot legend-dot--completed" aria-hidden="true"></span>Completed</td>
+                                            <td data-stat-completed>3</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="legend-dot legend-dot--remaining" aria-hidden="true"></span>Remaining</td>
+                                            <td data-stat-remaining>2</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="legend-dot legend-dot--total" aria-hidden="true"></span>Total Items</td>
+                                            <td data-stat-total>5</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section class="surface-card" aria-labelledby="taskInfoHeading">
+                            <div class="card-header-row">
+                                <div>
+                                    <div class="card-title-group">
+                                        <span class="card-title-icon" style="color: var(--color-slate);" aria-hidden="true">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                        </span>
+                                        <h2 id="taskInfoHeading" class="card-title">Task Information</h2>
+                                    </div>
+                                    <p class="card-subtitle">Key details for the parent task.</p>
+                                </div>
+                            </div>
+
+                            <div class="info-rows-list">
+                                <div class="info-row-item">
+                                    <span class="info-row-key">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h6"/></svg>
+                                        Status
+                                    </span>
+                                    <span class="info-row-value">
+                                        <span class="summary-meta-chip status-chip-review" data-info-status>In Review</span>
+                                    </span>
+                                </div>
+
+                                <div class="info-row-item">
+                                    <span class="info-row-key">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                        Assignees
+                                    </span>
+                                    <div class="assignee-stack" data-info-assignees></div>
+                                </div>
+
+                                <div class="info-row-item">
+                                    <span class="info-row-key">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                                        Due Date
+                                    </span>
+                                    <span class="info-row-value" data-info-due-date>Nov 23, 2026</span>
+                                </div>
+
+                                <div class="info-row-item">
+                                    <span class="info-row-key">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></svg>
+                                        Project
+                                    </span>
+                                    <a href="#projects" class="info-row-value project-inline-link" data-info-project>Restaurant Website</a>
+                                </div>
+                            </div>
+                        </section>
+
+                        <a href="#task-details" class="btn-secondary-outline back-to-details-btn" data-back-to-details>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                            <span>Back to Task Details</span>
+                        </a>
+                    </aside>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <dialog class="app-dialog" data-delete-dialog aria-labelledby="deleteDialogTitle">
+        <h2 id="deleteDialogTitle" class="dialog-title">Remove checklist item?</h2>
+        <p class="dialog-desc">
+            Are you sure you want to remove <strong data-delete-item-title></strong>? This updates local demo state.
+        </p>
+        <div class="dialog-actions">
+            <button type="button" class="btn-secondary-outline" data-cancel-delete-btn>Cancel</button>
+            <button type="button" class="btn-danger-solid" data-confirm-delete-btn>Remove Item</button>
+        </div>
+    </dialog>
+
+    <dialog class="app-dialog" data-edit-dialog aria-labelledby="editDialogTitle">
+        <form data-edit-form novalidate>
+            <h2 id="editDialogTitle" class="dialog-title">Edit checklist item</h2>
+            <label for="editItemInput" class="dialog-desc" style="display:block;">Update the checklist step title:</label>
+            <input
+                id="editItemInput"
+                type="text"
+                class="quick-add-input"
+                aria-describedby="editItemError"
+                data-edit-input
+            />
+            <p id="editItemError" class="field-error-text" role="alert" data-edit-error></p>
+            <div class="dialog-actions">
+                <button type="button" class="btn-secondary-outline" data-cancel-edit-btn>Cancel</button>
+                <button type="submit" class="btn-primary-sage">Save Changes</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="../../../js/pages/tasks/checklists.js"></script>
+</body>
+</html>

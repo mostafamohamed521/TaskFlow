@@ -1,0 +1,930 @@
+/* TaskFlow — Page-specific styles (01-all-tasks) */
+
+/* ==========================================================================
+   5. PAGE HEADER ROW & VIEW SWITCHER
+   ========================================================================== */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 8px 0 20px;
+}
+
+.page-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--tf-forest-dark);
+}
+
+.task-count-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 11px;
+    border-radius: var(--tf-radius-pill);
+    background-color: var(--tf-sage-light);
+    color: var(--tf-sage-dark);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.page-subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--tf-slate);
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.view-segmented {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius-md);
+    background-color: var(--tf-surface);
+    box-shadow: var(--tf-shadow-xs);
+}
+
+.view-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--tf-slate);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.view-seg-btn:hover {
+    color: var(--tf-charcoal);
+}
+
+.view-seg-btn.is-active {
+    background-color: var(--tf-sage-light);
+    color: var(--tf-forest);
+    font-weight: 600;
+}
+
+.btn-primary-forest {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--tf-radius-md);
+    background-color: var(--tf-forest);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(18, 59, 49, 0.22);
+    transition: background-color 0.16s ease, transform 0.1s ease;
+}
+
+.btn-primary-forest:hover {
+    background-color: var(--tf-forest-hover);
+}
+
+.btn-primary-forest:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================================================
+   6. FILTER TOOLBAR CARD (2-Row Structured Filter Controls)
+   ========================================================================== */
+.filter-card {
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius-lg);
+    background-color: var(--tf-surface);
+    box-shadow: var(--tf-shadow-sm);
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-row + .filter-row {
+    margin-top: 12px;
+}
+
+.filter-search-box {
+    position: relative;
+    flex: 1 1 250px;
+    min-width: 220px;
+}
+
+.filter-search-box svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--tf-slate);
+    pointer-events: none;
+}
+
+.filter-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 14px 0 38px;
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius-pill);
+    background-color: var(--tf-off-white);
+    color: var(--tf-charcoal);
+    font-size: 13.5px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.filter-search-input:focus {
+    outline: none;
+    border-color: var(--tf-sage);
+    background-color: var(--tf-surface);
+    box-shadow: 0 0 0 3px var(--tf-ring);
+}
+
+.filter-pill-select {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 34px 0 14px;
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius-pill);
+    background-color: var(--tf-surface);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.filter-pill-select:hover {
+    border-color: var(--tf-sage-green);
+    background-color: var(--tf-off-white);
+}
+
+.filter-pill-select:focus-within {
+    border-color: var(--tf-sage);
+    box-shadow: 0 0 0 3px var(--tf-ring);
+}
+
+.filter-pill-icon {
+    display: inline-flex;
+    margin-right: 8px;
+    color: var(--tf-slate);
+    pointer-events: none;
+}
+
+.filter-pill-label {
+    margin-right: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tf-slate);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.filter-pill-select select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    padding-right: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tf-charcoal);
+    cursor: pointer;
+}
+
+.filter-pill-select select:focus {
+    outline: none;
+}
+
+.filter-pill-chevron {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--tf-slate);
+    pointer-events: none;
+}
+
+.reset-filters-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--tf-radius-md);
+    background: transparent;
+    color: var(--tf-sage-dark);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+}
+
+.reset-filters-btn:hover {
+    background-color: var(--tf-sage-light);
+}
+
+/* ==========================================================================
+   7. BULK SELECTION BAR (Matches Screenshot Pale Sage Green Bar)
+   ========================================================================== */
+.bulk-bar {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    margin-bottom: 16px;
+    border: 1px solid var(--tf-sage-green);
+    border-radius: var(--tf-radius-lg);
+    background-color: var(--tf-light-green);
+}
+
+.bulk-bar.is-visible {
+    display: flex;
+}
+
+.bulk-bar-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.bulk-count-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 14px;
+    border-right: 1px solid var(--tf-sage-green);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--tf-primary-forest);
+}
+
+.bulk-indeterminate-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background-color: var(--tf-dark-green);
+    color: var(--tf-off-white);
+}
+
+.bulk-action-group {
+    position: relative;
+}
+
+.bulk-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--tf-warm-beige);
+    border-radius: var(--tf-radius-pill);
+    background-color: var(--tf-off-white);
+    color: var(--tf-charcoal);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--tf-shadow-xs);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.bulk-pill-btn:hover {
+    border-color: var(--tf-sage-green);
+    background-color: var(--tf-off-white);
+}
+
+.bulk-pill-btn svg.accent-icon {
+    color: var(--tf-sage-green);
+}
+
+.bulk-pill-btn svg.archive-icon {
+    color: var(--tf-terracotta);
+}
+
+.bulk-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--tf-radius-md);
+    background: transparent;
+    color: var(--tf-forest);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.bulk-clear-btn:hover {
+    background-color: rgba(18, 59, 49, 0.08);
+}
+
+/* ==========================================================================
+   8. TASK TABLE CARD & PAGINATION FOOTER
+   ========================================================================== */
+.table-card {
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius-xl);
+    background-color: var(--tf-surface);
+    box-shadow: var(--tf-shadow-sm);
+    overflow: hidden;
+}
+
+.table-scroll-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tasks-table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tasks-table thead {
+    background-color: var(--tf-warm-beige);
+    border-bottom: 1px solid var(--tf-warm-beige);
+}
+
+.tasks-table th {
+    padding: 14px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tf-charcoal);
+    white-space: nowrap;
+}
+
+.tasks-table th:first-child,
+.tasks-table td:first-child {
+    width: 48px;
+    padding-left: 20px;
+    padding-right: 8px;
+}
+
+.tasks-table th:last-child,
+.tasks-table td:last-child {
+    padding-right: 20px;
+    text-align: right;
+}
+
+.tasks-table tbody tr {
+    border-bottom: 1px solid var(--tf-border-subtle);
+    transition: background-color 0.14s ease;
+}
+
+.tasks-table tbody tr:hover {
+    background-color: var(--tf-off-white);
+}
+
+.tasks-table tbody tr.is-selected {
+    background-color: var(--tf-light-green);
+}
+
+.tasks-table tbody tr.is-selected:hover {
+    background-color: var(--tf-light-green);
+}
+
+.tasks-table tbody tr.is-selected {
+    background-color: #F0F9F3;
+}
+
+.tasks-table tbody tr.is-selected:hover {
+    background-color: #E7F5EC;
+}
+
+.tasks-table td {
+    padding: 13px 14px;
+    vertical-align: middle;
+    font-size: 13.5px;
+    color: var(--tf-charcoal);
+}
+
+/* Custom Accessible Checkbox */
+.tf-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-grid;
+    place-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 1.5px solid var(--tf-slate-gray);
+    border-radius: 5px;
+    background-color: var(--tf-off-white);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tf-checkbox:hover {
+    border-color: var(--tf-sage-green);
+}
+
+.tf-checkbox:checked {
+    border-color: var(--tf-dark-green);
+    background-color: var(--tf-dark-green);
+}
+
+.tf-checkbox:checked::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background-color: var(--tf-off-white);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.task-title-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tf-charcoal);
+    text-align: left;
+}
+
+.task-title-btn:hover {
+    color: var(--tf-sage-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.project-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--tf-slate);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.project-cell svg {
+    width: 16px;
+    height: 16px;
+    color: var(--tf-sage-dark);
+    flex-shrink: 0;
+}
+
+/* Status Pill Badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+    padding: 4px 12px;
+    border-radius: var(--tf-radius-pill);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-badge[data-status="In Review"] {
+    background-color: var(--tf-amber-bg);
+    color: var(--tf-amber-text);
+}
+
+.status-badge[data-status="In Progress"] {
+    background-color: var(--tf-indigo-bg);
+    color: var(--tf-indigo-text);
+}
+
+.status-badge[data-status="To Do"] {
+    background-color: var(--tf-slate-bg);
+    color: #475569;
+}
+
+.status-badge[data-status="Done"] {
+    background-color: var(--tf-sage-light);
+    color: var(--tf-sage-dark);
+}
+
+/* Priority Pill Badges */
+.priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--tf-radius-pill);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.priority-badge[data-priority="Urgent"] {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+.priority-badge[data-priority="High"] {
+    background-color: var(--tf-terracotta-bg);
+    color: var(--tf-terracotta-text);
+}
+
+.priority-badge[data-priority="Medium"] {
+    background-color: var(--tf-amber-bg);
+    color: var(--tf-amber-text);
+}
+
+.priority-badge[data-priority="Low"] {
+    background-color: var(--tf-sage-light);
+    color: var(--tf-sage-dark);
+}
+
+/* Assignee Avatars */
+.assignee-stack {
+    display: inline-flex;
+    align-items: center;
+}
+
+.assignee-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--tf-charcoal);
+}
+
+.assignee-chip + .assignee-chip {
+    margin-left: -6px;
+}
+
+/* Due Date Cell */
+.due-date-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--tf-charcoal);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.due-date-cell svg {
+    width: 15px;
+    height: 15px;
+    color: var(--tf-slate);
+    flex-shrink: 0;
+}
+
+.due-date-cell.is-overdue {
+    color: var(--tf-terracotta-text);
+    font-weight: 600;
+}
+
+/* Subtasks Progress */
+.subtasks-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 115px;
+}
+
+.subtasks-ratio {
+    min-width: 26px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tf-charcoal);
+}
+
+.subtasks-track {
+    flex: 1;
+    width: 68px;
+    height: 7px;
+    border-radius: var(--tf-radius-pill);
+    background-color: var(--tf-warm-beige);
+    overflow: hidden;
+}
+
+.subtasks-fill {
+    height: 100%;
+    border-radius: var(--tf-radius-pill);
+    background-color: var(--tf-sage-green);
+    transition: width 0.25s ease;
+}
+
+/* Row Actions */
+.row-actions {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.row-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--tf-charcoal);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.row-icon-btn:hover {
+    background-color: var(--tf-sage-light);
+    color: var(--tf-forest);
+}
+
+/* Table Footer & Pagination */
+.table-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+    background-color: var(--tf-surface);
+}
+
+.pagination-summary {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--tf-charcoal);
+}
+
+.pagination-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid var(--tf-border);
+    border-radius: 9px;
+    background-color: var(--tf-surface);
+    color: var(--tf-charcoal);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.page-btn:hover:not(:disabled):not(.is-active) {
+    border-color: var(--tf-sage);
+    background-color: var(--tf-off-white);
+}
+
+.page-btn.is-active {
+    border-color: var(--tf-sage-dark);
+    background-color: var(--tf-sage-dark);
+    color: #FFFFFF;
+}
+
+.page-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+.page-size-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 28px 0 12px;
+    margin-left: 6px;
+    border: 1px solid var(--tf-border);
+    border-radius: 9px;
+    background-color: var(--tf-surface);
+}
+
+.page-size-wrap select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tf-charcoal);
+    cursor: pointer;
+}
+
+.page-size-wrap select:focus {
+    outline: none;
+}
+
+/* ==========================================================================
+   9. KANBAN BOARD VIEW (Synced with Same Store)
+   ========================================================================== */
+.kanban-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(250px, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.kanban-col {
+    padding: 14px;
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius-lg);
+    background-color: #FBF9F5;
+    min-height: 460px;
+}
+
+.kanban-col.is-drag-over {
+    border-color: var(--tf-sage);
+    background-color: var(--tf-sage-tint);
+}
+
+.kanban-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--tf-border-subtle);
+}
+
+.kanban-col-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: var(--tf-radius-pill);
+    background-color: var(--tf-surface);
+    border: 1px solid var(--tf-border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tf-slate);
+}
+
+.kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kanban-card {
+    padding: 14px;
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius-md);
+    background-color: var(--tf-surface);
+    box-shadow: var(--tf-shadow-xs);
+    cursor: grab;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.kanban-card:hover {
+    border-color: #C7D8CE;
+    box-shadow: var(--tf-shadow-sm);
+}
+
+.kanban-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.kanban-card-title {
+    display: block;
+    margin: 0 0 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tf-charcoal);
+    text-align: left;
+}
+
+.kanban-card-title:hover {
+    color: var(--tf-sage-dark);
+}
+
+.kanban-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--tf-border-subtle);
+}
+
+.kanban-move-btns {
+    display: inline-flex;
+    gap: 4px;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE BREAKPOINTS (1920 -> 1440 -> 1024 -> 768 -> 360px)
+   ========================================================================== */
+@media (max-width: 1180px) {
+    .kanban-grid {
+        grid-template-columns: repeat(2, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .app-sidebar.is-mobile-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-backdrop.is-visible {
+        display: block;
+    }
+
+    .app-main-viewport {
+        margin-left: 0;
+        border-radius: 0;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .global-search {
+        width: 210px;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-main-container {
+        padding: 14px 14px 28px;
+    }
+
+    .global-search {
+        display: none;
+    }
+
+    .page-title {
+        font-size: 23px;
+    }
+
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .kanban-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
