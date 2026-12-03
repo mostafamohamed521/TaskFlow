@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Archived Tasks</title>
+    <!-- Inter Typography from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+    <link rel="stylesheet" href="../../../css/foundation/base.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+    <link rel="stylesheet" href="../../../css/components/tasks.css">
+    <link rel="stylesheet" href="../../../css/pages/tasks/archived.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Organic Forest Background Waves -->
+        <div class="sidebar-waves" aria-hidden="true">
+            <svg width="260" height="100%" viewBox="0 0 260 1080" preserveAspectRatio="none" fill="none">
+                <path d="M-40 160 C 60 110, 140 240, 260 190 L 260 440 C 130 490, 40 360, -40 410 Z" fill="rgba(76, 175, 123, 0.06)"/>
+                <path d="M-30 740 C 70 680, 160 820, 260 760 L 260 1080 L -30 1080 Z" fill="rgba(76, 175, 123, 0.08)"/>
+            </svg>
+        </div>
+
+        <!-- Mobile Drawer Backdrop -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- ======================================================================
+             LEFT NAVIGATION SIDEBAR (Mostafa's Shared App Shell)
+             ====================================================================== -->
+        <aside class="app-sidebar" id="appSidebar" aria-label="Main workspace navigation">
+            <div class="sidebar-top-group">
+                <!-- TaskFlow 3D Ribbon Logo & Wordmark -->
+                <a href="#overview" class="brand-logo" data-nav-item="Overview" aria-label="TaskFlow Home">
+                    <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="tfTopBar" x1="6" y1="12" x2="42" y2="7" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38A169"/>
+                                <stop offset="55%" stop-color="#68D391"/>
+                                <stop offset="100%" stop-color="#9AE6B4"/>
+                            </linearGradient>
+                            <linearGradient id="tfStemVert" x1="20" y1="15" x2="20" y2="43" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="50%" stop-color="#FBD38D"/>
+                                <stop offset="100%" stop-color="#ED8936"/>
+                            </linearGradient>
+                            <linearGradient id="tfStemShade" x1="14" y1="18" x2="18" y2="42" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#E2E8F0"/>
+                                <stop offset="100%" stop-color="#DD6B20"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Lower F-stem ribbon -->
+                        <path d="M14 21C14 18.2 16.2 16 19 16H33C35.2 16 37 17.8 37 20C37 22.2 35.2 24 33 24H23V39C23 41.2 21.2 43 19 43C16.8 43 15 41.2 15 39L14 21Z" fill="url(#tfStemVert)"/>
+                        <path d="M14 21C14 19 15.4 17.4 17.3 16.5V42.4C15.9 41.7 15 40.4 15 39L14 21Z" fill="url(#tfStemShade)" opacity="0.7"/>
+                        <!-- Upper T-bar floating capsule -->
+                        <path d="M7 13.5C7 11.1 8.8 9.1 11.2 8.8L38.2 5.4C40.9 5.1 43.2 7.2 43.2 9.9C43.2 12.2 41.5 14.1 39.2 14.4L12.2 17.8C9.5 18.1 7 16 7 13.5Z" fill="url(#tfTopBar)"/>
+                    </svg>
+                    <div class="brand-wordmark">
+                        <span class="brand-name">Task<span>Flow</span></span>
+                        <span class="brand-tagline">Plan &bull; Organize &bull; Achieve</span>
+                    </div>
+                </a>
+
+                <!-- Primary App Navigation -->
+                <nav class="sidebar-nav" aria-label="Primary modules">
+                    <a href="#overview" class="nav-link" data-nav-item="Overview">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 10.5L12 3l9 7.5"/>
+                            <path d="M5 9.5V20h14V9.5"/>
+                        </svg>
+                        <span>Overview</span>
+                    </a>
+                    <a href="#projects" class="nav-link" data-nav-item="Projects">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                            <polyline points="2 12 12 17 22 12"/>
+                            <polyline points="2 17 12 22 22 17"/>
+                        </svg>
+                        <span>Projects</span>
+                    </a>
+                    <a href="#tasks-archived" class="nav-link is-active" aria-current="page" data-nav-item="Tasks">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="4"/>
+                            <polyline points="8.5 12 11 14.5 16 9.5"/>
+                        </svg>
+                        <span>Tasks</span>
+                    </a>
+                    <a href="#calendar" class="nav-link" data-nav-item="Calendar">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="3"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span>Calendar</span>
+                    </a>
+                    <a href="#time-tracking" class="nav-link" data-nav-item="Time Tracking">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="13" r="8"/>
+                            <polyline points="12 9 12 13 15 15"/>
+                            <line x1="10" y1="2" x2="14" y2="2"/>
+                        </svg>
+                        <span>Time Tracking</span>
+                    </a>
+                    <a href="#team" class="nav-link" data-nav-item="Team">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <span>Team</span>
+                    </a>
+                    <a href="#reports" class="nav-link" data-nav-item="Reports">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="3"/>
+                            <line x1="8" y1="16" x2="8" y2="11"/>
+                            <line x1="12" y1="16" x2="12" y2="8"/>
+                            <line x1="16" y1="16" x2="16" y2="13"/>
+                        </svg>
+                        <span>Reports</span>
+                    </a>
+                    <a href="#settings" class="nav-link" data-nav-item="Settings">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Workspace Switcher & Demo Role Policy Selector -->
+            <div class="sidebar-footer">
+                <div class="workspace-popover" id="workspacePopover" hidden role="region" aria-label="Workspace and demo role permissions">
+                    <p class="popover-section-label">Demo Policy &amp; Permissions</p>
+                    <button type="button" class="role-option-btn is-selected" data-role-select="owner">
+                        <span>
+                            <span class="role-option-title">Workspace Owner (Full)</span>
+                            <span class="role-option-desc">Restore &amp; permanent delete enabled</span>
+                        </span>
+                        <span aria-hidden="true">&#10003;</span>
+                    </button>
+                    <button type="button" class="role-option-btn" data-role-select="member">
+                        <span>
+                            <span class="role-option-title">Team Member (Restore Only)</span>
+                            <span class="role-option-desc">Can restore; delete disabled by policy</span>
+                        </span>
+                    </button>
+                    <button type="button" class="role-option-btn" data-role-select="viewer">
+                        <span>
+                            <span class="role-option-title">Client / Viewer (Read-Only)</span>
+                            <span class="role-option-desc">Browse only; restore &amp; delete locked</span>
+                        </span>
+                    </button>
+                </div>
+
+                <button type="button" class="workspace-card" id="workspaceSwitcherBtn" aria-expanded="false" aria-controls="workspacePopover">
+                    <span class="workspace-card-left">
+                        <span class="workspace-badge-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                            </svg>
+                        </span>
+                        <span class="workspace-meta">
+                            <span class="workspace-name">My Creative Studio</span>
+                            <span class="workspace-plan-pill" id="workspacePlanBadge">Freelancer</span>
+                        </span>
+                    </span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ======================================================================
+             MAIN CONTENT CANVAS (Warm Cream Surface)
+             ====================================================================== -->
+        <main class="main-canvas" id="mainContent">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="appSidebar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+
+                    <!-- Breadcrumb Trail -->
+                    <nav class="breadcrumbs" aria-label="Breadcrumb">
+                        <a href="#overview" class="breadcrumb-link" data-nav-item="Overview" aria-label="Home">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 10.5L12 3l9 7.5"/>
+                                <path d="M5 9.5V20h14V9.5"/>
+                            </svg>
+                        </a>
+                        <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+                        <a href="#tasks-active" class="breadcrumb-link" data-nav-item="Active Tasks">Tasks</a>
+                        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                        <span class="breadcrumb-current" aria-current="page">Archived Tasks</span>
+                    </nav>
+                </div>
+
+                <!-- Global Search Input -->
+                <div class="header-center">
+                    <div class="global-search-wrap">
+                        <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <label for="globalSearchInput" class="sr-only">Search projects, tasks</label>
+                        <input
+                            type="search"
+                            id="globalSearchInput"
+                            class="global-search-input"
+                            placeholder="Search projects, tasks..."
+                            autocomplete="off"
+                        >
+                    </div>
+                </div>
+
+                <!-- Notifications & User Profile Menu -->
+                <div class="header-right">
+                    <button type="button" class="icon-circle-btn" id="notificationBtn" aria-label="View notifications" aria-expanded="false" aria-controls="notificationPopover">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="notification-dot" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="user-menu-btn" id="userMenuBtn" aria-label="User account menu" aria-expanded="false" aria-controls="userMenuPopover">
+                        <span class="user-avatar-circle">MR</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+
+                    <!-- Notification Popover -->
+                    <div class="header-popover" id="notificationPopover" hidden role="region" aria-label="Recent archive notifications">
+                        <div class="popover-header">
+                            <h2 class="popover-title">Workspace Activity</h2>
+                            <span style="font-size: 11.5px; color: var(--tf-text-slate);">Demo Feed</span>
+                        </div>
+                        <div class="notification-item">
+                            <strong>Alaa Salem</strong> archived <em>Update landing page copy</em> (TSK-0487).
+                            <span class="notification-time">Nov 18, 2026 &bull; 2:24 PM</span>
+                        </div>
+                        <div class="notification-item">
+                            <strong>Maya Khan</strong> archived <em>Review old navigation concept</em> (TSK-0482).
+                            <span class="notification-time">Nov 16, 2026 &bull; 11:10 AM</span>
+                        </div>
+                    </div>
+
+                    <!-- User Profile & Demo Controls Popover -->
+                    <div class="header-popover" id="userMenuPopover" hidden role="region" aria-label="Account and demo options">
+                        <div class="popover-header">
+                            <div>
+                                <h2 class="popover-title">Mostafa R.</h2>
+                                <span style="font-size: 12px; color: var(--tf-text-slate);" id="activeRoleSummary">Role: Workspace Owner</span>
+                            </div>
+                        </div>
+                        <button type="button" class="menu-action-btn" id="resetDemoDataBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="1 4 1 10 7 10"/>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                            </svg>
+                            <span>Reset Demo Archive (12 tasks)</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Heading & Date Range Selector -->
+            <section class="page-header" aria-labelledby="pageHeading">
+                <div class="page-title-group">
+                    <h1 class="page-title" id="pageHeading">Archived Tasks</h1>
+                    <p class="page-subtitle">Review and restore tasks that have been archived.</p>
+                </div>
+
+                <div class="date-range-wrapper">
+                    <button type="button" class="date-range-btn" id="dateRangeToggleBtn" aria-label="Filter by date preset">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="3"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span id="dateRangeLabel">Nov 1 &ndash; Nov 12, 2026</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 TWO-COLUMN WORKSPACE GRID
+                 ================================================================== -->
+            <div class="workspace-grid">
+                <!-- LEFT COLUMN: Archive Banner, Filters, Table & Pagination -->
+                <section class="panel-card archive-list-panel" aria-label="Archived tasks list">
+                    <!-- Explanatory Banner -->
+                    <div class="archive-info-banner" role="note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="4" rx="1.5"/>
+                            <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/>
+                            <line x1="10" y1="12" x2="14" y2="12"/>
+                        </svg>
+                        <span>Archived tasks are hidden from active task lists and Kanban boards.</span>
+                    </div>
+
+                    <!-- Search & Multi-Facet Filter Toolbar -->
+                    <form class="filter-toolbar" id="archiveFilterForm" role="search" aria-label="Filter archived tasks">
+                        <div class="filter-search-box">
+                            <svg class="filter-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <label for="archiveSearchInput" class="sr-only">Search archived tasks</label>
+                            <input
+                                type="search"
+                                id="archiveSearchInput"
+                                class="filter-input"
+                                placeholder="Search archived tasks..."
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <!-- Project Filter -->
+                        <div class="filter-select-wrap">
+                            <svg class="filter-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <label for="projectFilterSelect" class="sr-only">Filter by project</label>
+                            <select id="projectFilterSelect" class="filter-select">
+                                <option value="all">All Projects</option>
+                                <option value="Restaurant Website">Restaurant Website</option>
+                                <option value="TaskFlow Web App">TaskFlow Web App</option>
+                                <option value="Brand Refresh">Brand Refresh</option>
+                            </select>
+                            <svg class="filter-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+
+                        <!-- Archived By Filter -->
+                        <div class="filter-select-wrap">
+                            <svg class="filter-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <label for="archivedByFilterSelect" class="sr-only">Filter by who archived the task</label>
+                            <select id="archivedByFilterSelect" class="filter-select">
+                                <option value="all">All Archived By</option>
+                                <option value="Alaa Salem">Alaa Salem</option>
+                                <option value="Maya Khan">Maya Khan</option>
+                                <option value="Mostafa R.">Mostafa R.</option>
+                            </select>
+                            <svg class="filter-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+
+                        <!-- Date & Status Filter -->
+                        <div class="filter-select-wrap">
+                            <svg class="filter-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="18" rx="3"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <label for="dateFilterSelect" class="sr-only">Filter by archived date or status</label>
+                            <select id="dateFilterSelect" class="filter-select">
+                                <option value="all">All Dates</option>
+                                <option value="nov-13-20">Nov 13 &ndash; Nov 20, 2026</option>
+                                <option value="nov-1-12">Nov 1 &ndash; Nov 12, 2026</option>
+                                <option value="oct-2026">October 2026</option>
+                                <option value="status-Done">Status: Done</option>
+                                <option value="status-In Review">Status: In Review</option>
+                                <option value="status-To Do">Status: To Do</option>
+                                <option value="status-In Progress">Status: In Progress</option>
+                            </select>
+                            <svg class="filter-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+
+                        <button type="button" class="reset-filters-btn" id="resetFiltersBtn">Reset Filters</button>
+                    </form>
+
+                    <!-- Bulk Selection Toolbar (Appears when rows are checked) -->
+                    <div class="bulk-action-bar" id="bulkActionBar" hidden>
+                        <span class="bulk-count-text" id="bulkCountText">0 tasks selected</span>
+                        <div class="bulk-buttons">
+                            <button type="button" class="btn-primary-forest" style="min-height: 36px; padding: 6px 12px; font-size: 12.5px;" id="bulkRestoreBtn">
+                                Restore Selected
+                            </button>
+                            <button type="button" class="btn-danger-outline" style="width: auto; margin-bottom: 0; min-height: 36px; padding: 6px 12px;" id="bulkDeleteBtn">
+                                Delete Selected
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Semantic Data Table -->
+                    <div class="table-scroll-container" id="tableContainer">
+                        <table class="archive-table" aria-label="Archived tasks">
+                            <thead>
+                                <tr>
+                                    <th scope="col">
+                                        <input type="checkbox" class="tf-checkbox" id="selectAllCheckbox" aria-label="Select all visible archived tasks">
+                                    </th>
+                                    <th scope="col">
+                                        <button type="button" class="sort-btn" data-sort-key="title" aria-label="Sort by task name">
+                                            <span>Task</span>
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <polyline points="7 15 12 20 17 15"/>
+                                                <polyline points="7 9 12 4 17 9"/>
+                                            </svg>
+                                        </button>
+                                    </th>
+                                    <th scope="col">
+                                        <button type="button" class="sort-btn" data-sort-key="project" aria-label="Sort by project">
+                                            <span>Project</span>
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <polyline points="7 15 12 20 17 15"/>
+                                                <polyline points="7 9 12 4 17 9"/>
+                                            </svg>
+                                        </button>
+                                    </th>
+                                    <th scope="col">Previous Status</th>
+                                    <th scope="col">Archived By</th>
+                                    <th scope="col">
+                                        <button type="button" class="sort-btn" data-sort-key="archivedTimestamp" aria-label="Sort by archived date">
+                                            <span>Archived On</span>
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <polyline points="7 15 12 20 17 15"/>
+                                                <polyline points="7 9 12 4 17 9"/>
+                                            </svg>
+                                        </button>
+                                    </th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="archiveTableBody">
+                                <!-- Rendered dynamically via ES6 JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty / No-Results State -->
+                    <div class="empty-state-box" id="emptyStateBox" hidden>
+                        <div class="empty-state-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="4" rx="1.5"/>
+                                <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/>
+                                <line x1="10" y1="12" x2="14" y2="12"/>
+                            </svg>
+                        </div>
+                        <h2 class="empty-state-title" id="emptyStateTitle">No matching archived tasks</h2>
+                        <p class="empty-state-desc" id="emptyStateDesc">Try adjusting your search query or clearing active filters to see archived items.</p>
+                        <button type="button" class="btn-primary-forest" id="emptyStateActionBtn">Reset Filters</button>
+                    </div>
+
+                    <!-- Table Pagination Footer -->
+                    <div class="table-footer" id="tableFooter">
+                        <span class="pagination-summary" id="paginationSummary" aria-live="polite">Showing 1&ndash;4 of 12 archived tasks</span>
+                        <nav class="pagination-controls" id="paginationControls" aria-label="Archive table pagination">
+                            <!-- Pagination buttons injected dynamically -->
+                        </nav>
+                    </div>
+                </section>
+
+                <!-- RIGHT COLUMN: Archived Task Read-Only Preview Card -->
+                <aside class="panel-card preview-panel" id="previewPanel" aria-labelledby="previewCardHeading">
+                    <div class="preview-header">
+                        <h2 class="preview-header-title" id="previewCardHeading">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#145338" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                <polyline points="2 12 12 17 22 12"/>
+                                <polyline points="2 17 12 22 22 17"/>
+                            </svg>
+                            <span>Archived Task</span>
+                        </h2>
+                        <button type="button" class="preview-close-btn" id="closePreviewBtn" aria-label="Close task preview">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Active Task Read-Only Details Body -->
+                    <div id="previewContentBody">
+                        <!-- Read-Only Banner -->
+                        <div class="readonly-pill">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <span>Read-only view. This task is archived.</span>
+                        </div>
+
+                        <!-- Task Title & ID -->
+                        <div class="preview-task-identity">
+                            <div class="preview-task-badge" aria-hidden="true">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="5" width="16" height="15" rx="3"/>
+                                    <path d="M9 3h6"/>
+                                    <polyline points="9 12.5 11 14.5 15.5 10"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="preview-task-title" id="previewTaskTitle">Update landing page copy</h3>
+                                <span class="preview-task-key" id="previewTaskId">TSK-0487</span>
+                            </div>
+                        </div>
+
+                        <!-- Metadata Properties -->
+                        <div class="preview-meta-list">
+                            <div class="preview-meta-row">
+                                <span class="preview-meta-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span>Original Project</span>
+                                </span>
+                                <span class="preview-meta-value" id="previewProject">Restaurant Website</span>
+                            </div>
+
+                            <div class="preview-meta-row">
+                                <span class="preview-meta-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="9 12 11 14 15 10"/>
+                                    </svg>
+                                    <span>Original Status</span>
+                                </span>
+                                <span class="preview-meta-value" id="previewStatusSlot">
+                                    <span class="status-badge status-done">Done</span>
+                                </span>
+                            </div>
+
+                            <div class="preview-meta-row">
+                                <span class="preview-meta-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                    <span>Archived By</span>
+                                </span>
+                                <span class="preview-meta-value" id="previewArchivedBy">Alaa Salem</span>
+                            </div>
+
+                            <div class="preview-meta-row">
+                                <span class="preview-meta-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="4" width="18" height="18" rx="3"/>
+                                        <line x1="16" y1="2" x2="16" y2="6"/>
+                                        <line x1="8" y1="2" x2="8" y2="6"/>
+                                        <line x1="3" y1="10" x2="21" y2="10"/>
+                                    </svg>
+                                    <span>Archived On</span>
+                                </span>
+                                <span class="preview-meta-value" id="previewArchivedOn">Nov 18, 2026, 2:24 PM</span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="preview-description-block">
+                            <h4 class="preview-section-heading">Description</h4>
+                            <p class="preview-description-text" id="previewDescription">
+                                Update the landing page copy with the latest product positioning and key benefits.
+                            </p>
+                        </div>
+
+                        <!-- Primary Actions -->
+                        <div class="preview-actions-row">
+                            <button type="button" class="btn-primary-forest" id="previewRestoreBtn">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="1 4 1 10 7 10"/>
+                                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                                </svg>
+                                <span>Restore Task</span>
+                            </button>
+
+                            <button type="button" class="btn-secondary-outline" id="previewViewDetailsBtn">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <span>View Details</span>
+                            </button>
+                        </div>
+
+                        <!-- Policy-Controlled Permanent Delete Action -->
+                        <button type="button" class="btn-danger-outline" id="previewPermanentDeleteBtn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="3 6 5 6 21 6"/>
+                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                                <path d="M10 11v6"/>
+                                <path d="M14 11v6"/>
+                            </svg>
+                            <span id="permanentDeleteBtnLabel">Delete Permanently (Demo)</span>
+                        </button>
+
+                        <!-- Helper Callout -->
+                        <div class="preview-helper-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <span>Restoring will return this task to its original project with the same details and status. No duplicate will be created.</span>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder when user dismisses preview -->
+                    <div class="preview-empty-placeholder" id="previewEmptyPlaceholder" hidden>
+                        <p style="font-weight: 600; color: var(--tf-text-heading); margin-bottom: 6px;">No archived task selected</p>
+                        <p style="font-size: 13px; margin: 0;">Select any row or click the eye icon in the archive list to inspect its read-only details.</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==========================================================================
+         ACCESSIBLE DIALOG 1: RESTORE CONFIRMATION MODAL
+         ========================================================================== -->
+    <dialog class="tf-dialog" id="restoreConfirmDialog" aria-labelledby="restoreDialogTitle">
+        <div class="dialog-inner">
+            <div class="dialog-header">
+                <div class="dialog-title-wrap">
+                    <div class="dialog-icon-circle is-green" aria-hidden="true">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="1 4 1 10 7 10"/>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="dialog-title" id="restoreDialogTitle">Restore Archived Task</h2>
+                        <p class="dialog-subtitle" id="restoreDialogSubtitle">Local Demo State Update</p>
+                    </div>
+                </div>
+                <button type="button" class="preview-close-btn" data-close-dialog="restoreConfirmDialog" aria-label="Close dialog">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="dialog-body">
+                <p id="restoreDialogMessage" style="margin: 0;">
+                    Are you sure you want to restore this task to its active Kanban board and task list?
+                </p>
+                <div class="dialog-callout" id="restoreDialogMeta">
+                    <!-- Populated safely with textContent -->
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="btn-secondary-outline" data-close-dialog="restoreConfirmDialog">Cancel</button>
+                <button type="button" class="btn-primary-forest" id="confirmRestoreSubmitBtn">Confirm Restore</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ==========================================================================
+         ACCESSIBLE DIALOG 2: PERMANENT DELETE CONFIRMATION MODAL
+         ========================================================================== -->
+    <dialog class="tf-dialog" id="deleteConfirmDialog" aria-labelledby="deleteDialogTitle">
+        <div class="dialog-inner">
+            <div class="dialog-header">
+                <div class="dialog-title-wrap">
+                    <div class="dialog-icon-circle is-danger" aria-hidden="true">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                            <path d="M10 11v6"/>
+                            <path d="M14 11v6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="dialog-title" id="deleteDialogTitle">Permanent Delete (Demo Only)</h2>
+                        <p class="dialog-subtitle">Removes item from local browser archive store</p>
+                    </div>
+                </div>
+                <button type="button" class="preview-close-btn" data-close-dialog="deleteConfirmDialog" aria-label="Close dialog">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="dialog-body">
+                <p id="deleteDialogMessage" style="margin: 0;">
+                    This will remove the archived record from your local demo session. No remote server deletion occurs.
+                </p>
+                <div class="dialog-callout" id="deleteDialogMeta"></div>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="btn-secondary-outline" data-close-dialog="deleteConfirmDialog">Cancel</button>
+                <button type="button" class="btn-danger-solid" id="confirmDeleteSubmitBtn">Delete from Archive</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ==========================================================================
+         ACCESSIBLE DIALOG 3: FULL TASK DETAILS READ-ONLY MODAL
+         ========================================================================== -->
+    <dialog class="tf-dialog dialog-wide" id="fullDetailsDialog" aria-labelledby="detailsDialogTitle">
+        <div class="dialog-inner">
+            <div class="dialog-header">
+                <div class="dialog-title-wrap">
+                    <div class="dialog-icon-circle is-green" aria-hidden="true">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="5" width="16" height="15" rx="3"/>
+                            <polyline points="9 12.5 11 14.5 15.5 10"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="dialog-title" id="detailsDialogTitle">Task Details</h2>
+                        <p class="dialog-subtitle" id="detailsDialogSubtitle">Read-Only Archive Record</p>
+                    </div>
+                </div>
+                <button type="button" class="preview-close-btn" data-close-dialog="fullDetailsDialog" aria-label="Close task details">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="dialog-body" id="fullDetailsBody">
+                <!-- Safely populated via DOM helpers -->
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="btn-secondary-outline" data-close-dialog="fullDetailsDialog">Close</button>
+                <button type="button" class="btn-primary-forest" id="detailsModalRestoreBtn">Restore to Project</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ARIA Live Toast Notifications -->
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="../../../js/pages/tasks/archived.js"></script>
+</body>
+</html>

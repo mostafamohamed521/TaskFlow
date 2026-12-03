@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Edit Task</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+    <link rel="stylesheet" href="../../../css/components/tasks.css">
+    <link rel="stylesheet" href="../../../css/pages/tasks/editor.css">
+</head>
+<body>
+    <div class="tf-shell" data-task-root>
+        <div class="tf-backdrop" data-mobile-backdrop></div>
+
+        <!-- Sidebar -->
+        <aside class="tf-sidebar" data-sidebar aria-label="Primary Sidebar Navigation">
+            <div class="tf-sidebar__top">
+                <a class="tf-brand" href="?taskId=TASK-128">
+                    <!-- TaskFlow Brand Mark SVG (Green & Terracotta T-Mark) -->
+                    <svg class="tf-brand__logo" viewBox="0 0 48 48" width="36" height="36" role="img" aria-label="TaskFlow logo">
+                        <defs>
+                            <linearGradient id="tfGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#6EE7A8" />
+                                <stop offset="100%" stop-color="#2E7D32" />
+                            </linearGradient>
+                            <linearGradient id="tfWarmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F7C58B" />
+                                <stop offset="55%" stop-color="#E59A54" />
+                                <stop offset="100%" stop-color="#C96F4A" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M9 10 C9 7.8 11.2 6.5 13.2 7.4 L37.5 18.2 C40.2 19.4 40.5 23.2 38 24.8 L31.5 29 L19.5 23.5 L19.5 18.5 L11.5 15 C9.9 14.3 9 12.3 9 10 Z" fill="url(#tfGreenGrad)" />
+                        <path d="M20 20.5 L28 24.2 L28 38.5 C28 40.8 25.4 42.1 23.5 40.8 L18.8 37.6 C17.7 36.8 17 35.6 17 34.2 L17 24.5 Z" fill="#123B31" opacity="0.22" />
+                        <path d="M21 20.5 L37.5 27.8 C39.8 28.8 40.2 31.9 38.2 33.4 L28.2 40.8 C26.2 42.2 23.5 40.8 23.5 38.3 L23.5 29.5 L19.5 27.7 Z" fill="url(#tfWarmGrad)" />
+                    </svg>
+                    <span class="tf-brand__text">
+                        <span class="tf-brand__name">Task<span class="tf-brand__name-accent">Flow</span></span>
+                        <span class="tf-brand__tagline">Plan &bull; Organize &bull; Achieve</span>
+                    </span>
+                </a>
+
+                <nav class="tf-nav" aria-label="Main Menu">
+                    <a class="tf-nav__item" href="#overview" data-demo-nav="Overview">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+                        </svg>
+                        <span>Overview</span>
+                    </a>
+
+                    <a class="tf-nav__item" href="#projects" data-demo-nav="Projects">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+                        </svg>
+                        <span>Projects</span>
+                    </a>
+
+                    <a class="tf-nav__item tf-nav__item--active" href="?taskId=TASK-128" aria-current="page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2" />
+                            <path d="M8 10h8M8 15h5" />
+                        </svg>
+                        <span>Tasks</span>
+                    </a>
+
+                    <a class="tf-nav__item" href="#calendar" data-demo-nav="Calendar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2" />
+                            <path d="M16 3v4M8 3v4M3 10h18" />
+                        </svg>
+                        <span>Calendar</span>
+                    </a>
+
+                    <a class="tf-nav__item" href="#time-tracking" data-demo-nav="Time Tracking">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                        </svg>
+                        <span>Time Tracking</span>
+                    </a>
+
+                    <a class="tf-nav__item" href="#team" data-demo-nav="Team">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <span>Team</span>
+                    </a>
+
+                    <a class="tf-nav__item" href="#reports" data-demo-nav="Reports">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2" />
+                            <path d="M8 16v-4M12 16V9M16 16v-2" />
+                        </svg>
+                        <span>Reports</span>
+                    </a>
+
+                    <a class="tf-nav__item" href="#settings" data-demo-nav="Settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="tf-workspace-box">
+                <button type="button" class="tf-workspace-btn" data-workspace-trigger aria-expanded="false" aria-haspopup="listbox">
+                    <span class="tf-workspace-btn__left">
+                        <span class="tf-workspace-btn__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="8" width="18" height="12" rx="2" />
+                                <path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                            </svg>
+                        </span>
+                        <span class="tf-workspace-btn__meta">
+                            <span class="tf-workspace-btn__name" data-workspace-name>My Creative Studio</span>
+                            <span class="tf-workspace-btn__badge" data-workspace-badge>Freelancer</span>
+                        </span>
+                    </span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="tf-workspace-menu" role="listbox" data-workspace-menu hidden></div>
+            </div>
+        </aside>
+
+        <!-- Main Column -->
+        <div class="tf-main-wrapper">
+            <header class="tf-topbar">
+                <div class="tf-topbar__left">
+                    <button type="button" class="tf-mobile-menu-btn" data-mobile-menu-btn aria-label="Open navigation menu" aria-expanded="false">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M3 6h18M3 12h18M3 18h18" />
+                        </svg>
+                    </button>
+
+                    <div class="tf-search-box">
+                        <svg class="tf-search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m21 21-4.35-4.35" />
+                        </svg>
+                        <label class="sr-only" for="global-search-input">Search projects and tasks</label>
+                        <input id="global-search-input" class="tf-search-box__input" type="search" placeholder="Search projects, tasks..." data-global-search>
+                    </div>
+                </div>
+
+                <div class="tf-topbar__right">
+                    <button type="button" class="tf-icon-btn" aria-label="Notifications (demo/local)" data-notifications-btn>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                    </button>
+
+                    <button type="button" class="tf-avatar-btn" aria-label="User profile menu" data-profile-btn>
+                        <span class="tf-avatar-circle" data-user-initials>AS</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <main class="tf-content" data-page-main>
+                <nav class="tf-breadcrumb" aria-label="Breadcrumb">
+                    <a class="tf-breadcrumb__link" href="#overview" data-breadcrumb-nav="Overview">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+                        </svg>
+                    </a>
+                    <span class="tf-breadcrumb__sep" aria-hidden="true">&rsaquo;</span>
+                    <a class="tf-breadcrumb__link" href="#projects" data-breadcrumb-nav="Projects">Projects</a>
+                    <span class="tf-breadcrumb__sep" aria-hidden="true">&rsaquo;</span>
+                    <a class="tf-breadcrumb__link" href="#restaurant-website" data-breadcrumb-project data-breadcrumb-nav="Restaurant Website">Restaurant Website</a>
+                    <span class="tf-breadcrumb__sep" aria-hidden="true">&rsaquo;</span>
+                    <a class="tf-breadcrumb__link" href="#tasks" data-breadcrumb-nav="Tasks">Tasks</a>
+                    <span class="tf-breadcrumb__sep" aria-hidden="true">&rsaquo;</span>
+                    <a class="tf-breadcrumb__link" href="#task-details" data-breadcrumb-task-id data-breadcrumb-nav="Task Details">TASK-128</a>
+                    <span class="tf-breadcrumb__sep" aria-hidden="true">&rsaquo;</span>
+                    <span class="tf-breadcrumb__current">Edit Task</span>
+                </nav>
+
+                <div class="tf-page-header">
+                    <h1 class="tf-page-header__title">Edit Task</h1>
+                    <p class="tf-page-header__subtitle">Update task details and keep everyone aligned.</p>
+                </div>
+
+                <div class="tf-editor-layout">
+                    <div class="tf-editor-main">
+                        <form class="tf-editor-card" data-task-form novalidate>
+                            <div class="tf-editor-card__header">
+                                <div class="tf-editor-card__id-group">
+                                    <span class="tf-task-key">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <rect x="4" y="4" width="16" height="16" rx="2" />
+                                            <path d="M8 9h8M8 13h5" />
+                                        </svg>
+                                        <span data-header-task-id>TASK-128</span>
+                                    </span>
+                                    <h2 class="tf-editor-card__live-title" data-header-task-title>Finalize homepage design</h2>
+                                </div>
+
+                                <span class="tf-dirty-pill" data-dirty-badge>
+                                    <span class="tf-dirty-pill__dot" aria-hidden="true"></span>
+                                    <span data-dirty-badge-text>Unsaved changes</span>
+                                </span>
+                            </div>
+
+                            <div class="tf-field">
+                                <label class="tf-label" for="task-title-input">
+                                    <span>Task Title</span>
+                                    <span class="tf-label__req" aria-hidden="true">*</span>
+                                </label>
+                                <input id="task-title-input" name="title" class="tf-input" type="text" data-field="title" aria-describedby="err-title">
+                                <p id="err-title" class="tf-field-error" data-error-for="title" hidden></p>
+                            </div>
+
+                            <div class="tf-field">
+                                <label class="tf-label" for="task-description-input">Description</label>
+                                <div class="tf-editor-box">
+                                    <div class="tf-editor-toolbar" role="toolbar" aria-label="Description formatting">
+                                        <button type="button" class="tf-toolbar-btn" data-format="bold" title="Bold" aria-label="Bold">
+                                            <strong>B</strong>
+                                        </button>
+                                        <button type="button" class="tf-toolbar-btn" data-format="italic" title="Italic" aria-label="Italic">
+                                            <em>I</em>
+                                        </button>
+                                        <button type="button" class="tf-toolbar-btn" data-format="underline" title="Underline" aria-label="Underline">
+                                            <span style="text-decoration: underline;">U</span>
+                                        </button>
+                                        <span class="tf-toolbar-divider" aria-hidden="true"></span>
+                                        <button type="button" class="tf-toolbar-btn" data-format="bullet" title="Bullet list" aria-label="Bullet list">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <circle cx="5" cy="7" r="1.2" fill="currentColor" />
+                                                <circle cx="5" cy="12" r="1.2" fill="currentColor" />
+                                                <circle cx="5" cy="17" r="1.2" fill="currentColor" />
+                                                <path d="M9 7h11M9 12h11M9 17h11" />
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="tf-toolbar-btn" data-format="numbered" title="Numbered list" aria-label="Numbered list">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <path d="M4 6h1v4M4 10h2M4 15h2l-2 3h2" />
+                                                <path d="M10 7h10M10 12h10M10 17h10" />
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="tf-toolbar-btn" data-format="link" title="Insert reference note" aria-label="Insert reference note">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <textarea id="task-description-input" name="description" class="tf-textarea" rows="3" data-field="description"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="tf-row-3">
+                                <div class="tf-field">
+                                    <label class="tf-label" for="task-project-select">
+                                        <span>Project</span>
+                                        <span class="tf-label__req" aria-hidden="true">*</span>
+                                    </label>
+                                    <select id="task-project-select" name="projectId" class="tf-select" data-field="projectId" aria-describedby="err-projectId">
+                                        <option value="prj-restaurant">Restaurant Website</option>
+                                        <option value="prj-mobile-app">Mobile Ordering App</option>
+                                    </select>
+                                    <p id="err-projectId" class="tf-field-error" data-error-for="projectId" hidden></p>
+                                </div>
+
+                                <div class="tf-field">
+                                    <label class="tf-label" for="task-status-select">
+                                        <span>Status</span>
+                                        <span class="tf-label__req" aria-hidden="true">*</span>
+                                    </label>
+                                    <select id="task-status-select" name="status" class="tf-select" data-field="status" aria-describedby="err-status">
+                                        <option value="To Do">To Do</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="In Review">In Review</option>
+                                        <option value="Done">Done</option>
+                                    </select>
+                                    <p id="err-status" class="tf-field-error" data-error-for="status" hidden></p>
+                                </div>
+
+                                <div class="tf-field">
+                                    <label class="tf-label" for="task-priority-select">
+                                        <span>Priority</span>
+                                        <span class="tf-label__req" aria-hidden="true">*</span>
+                                    </label>
+                                    <select id="task-priority-select" name="priority" class="tf-select" data-field="priority" aria-describedby="err-priority">
+                                        <option value="Low">Low</option>
+                                        <option value="Medium">Medium</option>
+                                        <option value="High">High</option>
+                                    </select>
+                                    <p id="err-priority" class="tf-field-error" data-error-for="priority" hidden></p>
+                                </div>
+                            </div>
+
+                            <div class="tf-row-3">
+                                <div class="tf-field">
+                                    <span class="tf-label" id="assignees-label">
+                                        <span>Assignees</span>
+                                        <span class="tf-label__req" aria-hidden="true">*</span>
+                                    </span>
+                                    <div class="tf-chips-box" aria-labelledby="assignees-label" data-assignees-container>
+                                        <span data-assignees-list style="display: contents;"></span>
+                                        <select class="tf-inline-select" aria-label="Add assignee" data-add-assignee-select>
+                                            <option value="">+ Add</option>
+                                        </select>
+                                    </div>
+                                    <p id="err-assigneeIds" class="tf-field-error" data-error-for="assigneeIds" hidden></p>
+                                </div>
+
+                                <div class="tf-field">
+                                    <label class="tf-label" for="task-start-date">Start Date</label>
+                                    <div class="tf-input-icon-wrap">
+                                        <svg class="tf-input-icon-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <rect x="3" y="5" width="18" height="16" rx="2" />
+                                            <path d="M16 3v4M8 3v4M3 10h18" />
+                                        </svg>
+                                        <input id="task-start-date" name="startDate" class="tf-input tf-input--with-icon" type="date" data-field="startDate" aria-describedby="err-startDate">
+                                    </div>
+                                    <p id="err-startDate" class="tf-field-error" data-error-for="startDate" hidden></p>
+                                </div>
+
+                                <div class="tf-field">
+                                    <label class="tf-label" for="task-due-date">
+                                        <span>Due Date</span>
+                                        <span class="tf-label__req" aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="tf-input-icon-wrap">
+                                        <svg class="tf-input-icon-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <rect x="3" y="5" width="18" height="16" rx="2" />
+                                            <path d="M16 3v4M8 3v4M3 10h18" />
+                                        </svg>
+                                        <input id="task-due-date" name="dueDate" class="tf-input tf-input--with-icon" type="date" data-field="dueDate" aria-describedby="err-dueDate">
+                                    </div>
+                                    <p id="err-dueDate" class="tf-field-error" data-error-for="dueDate" hidden></p>
+                                </div>
+                            </div>
+
+                            <div class="tf-row-2">
+                                <div class="tf-field">
+                                    <span class="tf-label" id="labels-label">Labels</span>
+                                    <div class="tf-labels-row" aria-labelledby="labels-label">
+                                        <div class="tf-labels-row__list" data-labels-list></div>
+                                        <select class="tf-inline-select" aria-label="Add label" data-add-label-select>
+                                            <option value="">+ Label</option>
+                                            <option value="Design">Design</option>
+                                            <option value="Homepage">Homepage</option>
+                                            <option value="Client Review">Client Review</option>
+                                            <option value="Responsive">Responsive</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="tf-field">
+                                    <label class="tf-label" for="task-estimate-input">Estimated Effort (minutes)</label>
+                                    <div class="tf-input-icon-wrap">
+                                        <svg class="tf-input-icon-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" />
+                                            <path d="M12 7v5l3 2" />
+                                        </svg>
+                                        <input id="task-estimate-input" name="estimatedMinutes" class="tf-input tf-input--with-icon" type="number" min="0" step="15" data-field="estimatedMinutes" aria-describedby="err-estimatedMinutes">
+                                    </div>
+                                    <p id="err-estimatedMinutes" class="tf-field-error" data-error-for="estimatedMinutes" hidden></p>
+                                </div>
+                            </div>
+
+                            <section class="tf-checklist" aria-label="Task Checklist">
+                                <div class="tf-checklist__header">
+                                    <div class="tf-checklist__meta">
+                                        <h3 class="tf-checklist__title">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                                <path d="m8 12 2.5 2.5L16 9" />
+                                            </svg>
+                                            <span>Checklist</span>
+                                        </h3>
+                                        <span class="tf-checklist__count" data-checklist-count>3/5 complete</span>
+                                        <div class="tf-progress-track" aria-hidden="true">
+                                            <div class="tf-progress-fill" data-checklist-progress style="width: 60%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="tf-btn-add-item" data-toggle-add-checklist>
+                                        <span aria-hidden="true">+</span>
+                                        <span>Add Item</span>
+                                    </button>
+                                </div>
+
+                                <div class="tf-checklist__items" data-checklist-list></div>
+
+                                <div class="tf-checklist-add-inline" data-checklist-add-box hidden>
+                                    <label class="sr-only" for="new-checklist-item-input">New checklist item text</label>
+                                    <input id="new-checklist-item-input" class="tf-input" type="text" placeholder="Enter checklist item..." data-new-checklist-input>
+                                    <button type="button" class="tf-btn tf-btn--secondary" data-confirm-add-checklist>Add</button>
+                                </div>
+                            </section>
+                        </form>
+
+                        <div class="tf-action-bar" role="region" aria-label="Task editor actions">
+                            <div class="tf-action-bar__status" data-footer-status>
+                                <span class="tf-dirty-pill__dot" aria-hidden="true"></span>
+                                <strong>Unsaved changes</strong>
+                                <span>You have unsaved changes to this task.</span>
+                            </div>
+
+                            <div class="tf-action-bar__buttons">
+                                <button type="button" class="tf-btn tf-btn--secondary" data-cancel-btn>Cancel</button>
+                                <button type="button" class="tf-btn tf-btn--primary" data-save-btn>Save Changes</button>
+                                <button type="button" class="tf-btn tf-btn--danger-outline" data-archive-btn>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="4" width="18" height="4" rx="1" />
+                                        <path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8" />
+                                        <path d="M10 12h4" />
+                                    </svg>
+                                    <span data-archive-label>Archive Task</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="tf-sidebar-stack" aria-label="Task Summary and Activity">
+                        <section class="tf-side-card">
+                            <div class="tf-side-card__header">
+                                <svg class="tf-side-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M12 10v6M12 7h.01" />
+                                </svg>
+                                <h2 class="tf-side-card__title">Task Summary</h2>
+                            </div>
+
+                            <dl class="tf-summary-list" data-task-summary></dl>
+                        </section>
+
+                        <section class="tf-side-card">
+                            <div class="tf-side-card__header">
+                                <svg class="tf-side-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                                    <path d="M3 3v5h5" />
+                                    <path d="M12 7v5l3 2" />
+                                </svg>
+                                <h2 class="tf-side-card__title">Recent Changes</h2>
+                            </div>
+
+                            <div class="tf-activity-list" data-recent-activity></div>
+
+                            <a class="tf-view-all-link" href="#full-activity" data-view-all-activity>
+                                <span>View Full Activity</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </section>
+                    </aside>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <dialog class="tf-dialog" data-confirm-dialog aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+        <div class="tf-dialog__body">
+            <h2 id="dialog-title" class="tf-dialog__title" data-dialog-title>Confirm Action</h2>
+            <p id="dialog-desc" class="tf-dialog__desc" data-dialog-desc>Are you sure you want to continue?</p>
+        </div>
+        <div class="tf-dialog__footer">
+            <button type="button" class="tf-btn tf-btn--secondary" data-dialog-cancel>Keep Editing</button>
+            <button type="button" class="tf-btn tf-btn--primary" data-dialog-confirm>Confirm</button>
+        </div>
+    </dialog>
+
+    <div class="tf-toast" role="status" aria-live="polite" data-toast hidden></div>
+
+    <script type="module" src="../../../js/pages/tasks/edit.js"></script>
+</body>
+</html>

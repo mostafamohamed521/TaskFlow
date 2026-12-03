@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Attachments — TASK-128 | TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+    <link rel="stylesheet" href="../../../css/components/tasks.css">
+    <link rel="stylesheet" href="../../../css/pages/tasks/detail-sections.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- ======================================================================
+             DARK FOREST SIDEBAR
+             ====================================================================== -->
+        <aside class="sidebar" id="appSidebar" aria-label="Primary Workspace Navigation">
+            <a href="#overview" class="brand-logo">
+                <!-- TaskFlow Geometric T-Mark SVG -->
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M7 9.5C7 7.567 8.567 6 10.5 6H31.5C33.433 6 35 7.567 35 9.5C35 11.433 33.433 13 31.5 13H10.5C8.567 13 7 11.433 7 9.5Z" fill="#6EE7A8"/>
+                    <path d="M14 16H27L22 23H14V16Z" fill="#34A86F"/>
+                    <path d="M14 16H21V32.5C21 34.433 19.433 36 17.5 36C15.567 36 14 34.433 14 32.5V16Z" fill="#F59E0B"/>
+                </svg>
+                <div class="brand-text-group">
+                    <span class="brand-name">Task<span>Flow</span></span>
+                    <span class="brand-tagline">Plan • Organize • Achieve</span>
+                </div>
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span>Overview</span>
+                </a>
+                <a href="#projects" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    <span>Projects</span>
+                </a>
+                <a href="#tasks" class="nav-item active" aria-current="page">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <span>Tasks</span>
+                </a>
+                <a href="#calendar" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Calendar</span>
+                </a>
+                <a href="#time-tracking" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Time Tracking</span>
+                </a>
+                <a href="#team" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Team</span>
+                </a>
+                <a href="#reports" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="17" x2="8" y2="11"/><line x1="12" y1="17" x2="12" y2="7"/><line x1="16" y1="17" x2="16" y2="13"/></svg>
+                    <span>Reports</span>
+                </a>
+                <a href="#settings" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="workspace-switcher">
+                <button type="button" class="workspace-btn" aria-label="Switch workspace: My Creative Studio">
+                    <div class="workspace-info">
+                        <span class="workspace-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </span>
+                        <div>
+                            <span class="workspace-title">My Creative Studio</span>
+                            <span class="workspace-badge">Freelancer</span>
+                        </div>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ======================================================================
+             MAIN OFF-WHITE CANVAS
+             ====================================================================== -->
+        <main class="main-canvas">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+
+                    <nav class="breadcrumbs" aria-label="Breadcrumb">
+                        <a href="#projects">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                            <span>Projects</span>
+                        </a>
+                        <span class="sep">/</span>
+                        <a href="#restaurant-website">Restaurant Website</a>
+                        <span class="sep">/</span>
+                        <a href="#tasks">Tasks</a>
+                        <span class="sep">/</span>
+                        <a href="#task-128">TASK-128</a>
+                        <span class="sep">/</span>
+                        <span class="current" aria-current="page">Attachments</span>
+                    </nav>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <label for="globalSearchInput" class="sr-only">Search projects, tasks, or attachments</label>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="search" id="globalSearchInput" class="search-input" placeholder="Search projects, tasks...">
+                    </div>
+
+                    <button type="button" class="icon-btn" aria-label="Notifications">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="notif-dot" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="user-profile-btn" aria-label="User menu: MR">
+                        <span class="avatar-circle">MR</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Heading -->
+            <div class="page-header">
+                <h1 class="page-title">Task Attachments</h1>
+                <p class="page-subtitle">Manage and preview files related to Finalize homepage design.</p>
+            </div>
+
+            <!-- Task Context Bar -->
+            <section class="task-context-bar" aria-label="Task Summary">
+                <div class="context-primary">
+                    <span class="task-id-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        TASK-128
+                    </span>
+                    <span class="v-divider" aria-hidden="true"></span>
+                    <span class="task-title-text">Finalize homepage design</span>
+                </div>
+
+                <div class="context-meta">
+                    <span class="meta-pill status-review">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/></svg>
+                        In Review
+                    </span>
+                    <span class="meta-pill priority-high">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                        High
+                    </span>
+                    <span class="v-divider" aria-hidden="true"></span>
+                    <span class="meta-pill due-date">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Due Nov 23, 2026
+                    </span>
+                </div>
+            </section>
+
+            <!-- Main Two-Column Grid -->
+            <div class="workspace-grid">
+                <!-- Left Column: Dropzone + File List -->
+                <section class="card" aria-labelledby="attachmentsHeading">
+                    <div class="attachments-header">
+                        <h2 class="attachments-title" id="attachmentsHeading">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                            <span id="attachmentCountLabel">Attachments (4)</span>
+                        </h2>
+
+                        <div class="sort-control">
+                            <label for="sortSelect" class="sr-only">Sort attachments</label>
+                            <select id="sortSelect" class="sort-select">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="name">Name (A–Z)</option>
+                                <option value="size">Largest First</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dropzone -->
+                    <div class="dropzone" id="dropzone" role="region" aria-label="Upload local demo files">
+                        <input type="file" id="fileInput" class="sr-only" accept=".png,.jpg,.jpeg,.pdf,.zip" multiple>
+                        <div class="dropzone-main">
+                            <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                                <polyline points="12 13 12 21"/>
+                                <polyline points="9 16 12 13 15 16"/>
+                            </svg>
+                            <span class="dropzone-text">Drop files here or</span>
+                            <button type="button" class="btn-browse" id="browseBtn">Browse Files</button>
+                        </div>
+                        <p class="dropzone-subtext">Demo files stay in this browser session.</p>
+                        <div class="dropzone-note-row">
+                            <label for="fileDescriptionInput" class="sr-only">Optional file description</label>
+                            <input type="text" id="fileDescriptionInput" class="file-note-input" placeholder="Optional note for next uploaded file (e.g., Header revision v3)">
+                        </div>
+                    </div>
+
+                    <!-- Validation / Feedback Banner -->
+                    <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+                        <span id="statusBannerText"></span>
+                        <button type="button" class="close-preview-btn" id="dismissBannerBtn" aria-label="Dismiss message">✕</button>
+                    </div>
+
+                    <!-- Files Table -->
+                    <div class="table-wrapper">
+                        <table class="attachments-table" aria-describedby="attachmentCountLabel">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Size</th>
+                                    <th scope="col">Added By</th>
+                                    <th scope="col">Date Added</th>
+                                    <th scope="col"><span class="sr-only">Actions</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="attachmentsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="empty-state" id="emptyState">
+                        <p><strong>No matching attachments in this session.</strong></p>
+                        <p>Drop a PNG, JPG, PDF, or ZIP file above to preview it locally.</p>
+                    </div>
+
+                    <!-- Local Demo Disclaimer -->
+                    <div class="disclaimer-footer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        <span>Files are previewed locally; uploads require backend integration.</span>
+                    </div>
+                </section>
+
+                <!-- Right Column: Preview Card, Upload Guidelines, Task Info -->
+                <aside class="right-rail" aria-label="Attachment Inspector and Task Metadata">
+                    <!-- Selected File Preview Card -->
+                    <section class="rail-card" id="previewCard" aria-labelledby="previewFileName">
+                        <div class="preview-header">
+                            <div class="preview-title-wrap">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                <span id="previewFileName">homepage-v2.png</span>
+                            </div>
+                            <button type="button" class="close-preview-btn" id="resetPreviewBtn" aria-label="Close active preview">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="preview-stage" id="previewStage" tabindex="0" role="button" aria-label="Open full-size image preview">
+                            <img id="previewImage" src="" alt="Preview of homepage-v2.png">
+                        </div>
+
+                        <div class="preview-meta-line" id="previewMetaLine">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            <span id="previewMetaText">PNG Image • 3.4 MB • 1920 × 1080</span>
+                        </div>
+                    </section>
+
+                    <!-- Upload Guidelines Card -->
+                    <section class="rail-card" aria-labelledby="guidelinesHeading">
+                        <h3 class="rail-heading" id="guidelinesHeading">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <span>Upload Guidelines</span>
+                        </h3>
+                        <ul class="guidelines-list">
+                            <li>Maximum file size: 20 MB per file</li>
+                            <li>Allowed file types: PNG, JPG, PDF, ZIP</li>
+                            <li>Files are previewed in this session only</li>
+                            <li>Use clear, descriptive file names</li>
+                        </ul>
+                    </section>
+
+                    <!-- Task Information Card -->
+                    <section class="rail-card" aria-labelledby="taskInfoHeading">
+                        <h3 class="rail-heading" id="taskInfoHeading">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            <span>Task Information</span>
+                        </h3>
+                        <div class="info-rows">
+                            <div class="info-row">
+                                <span class="info-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                                    Task
+                                </span>
+                                <span class="info-value">TASK-128</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                    Project
+                                </span>
+                                <span class="info-value">Restaurant Website</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+                                    Status
+                                </span>
+                                <span class="info-badge-review">In Review</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                                    Priority
+                                </span>
+                                <span class="info-badge-high">High</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                    Due Date
+                                </span>
+                                <span class="info-value">Nov 23, 2026</span>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==========================================================================
+         IMAGE PREVIEW DIALOG (LIGHTBOX)
+         ========================================================================== -->
+    <dialog id="lightboxDialog" aria-labelledby="lightboxTitle">
+        <div class="dialog-lightbox">
+            <div class="preview-header">
+                <h3 id="lightboxTitle" class="attachments-title">homepage-v2.png</h3>
+                <button type="button" class="close-preview-btn" id="closeLightboxBtn" aria-label="Close preview dialog">✕</button>
+            </div>
+            <img id="lightboxImage" class="lightbox-img" src="" alt="Full size attachment preview">
+            <div class="preview-header">
+                <span id="lightboxMeta" class="dropzone-subtext"></span>
+                <button type="button" class="btn-secondary" id="closeLightboxFooterBtn">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ==========================================================================
+         DELETE CONFIRMATION DIALOG
+         ========================================================================== -->
+    <dialog id="deleteDialog" aria-labelledby="deleteDialogTitle">
+        <div class="dialog-box">
+            <h3 id="deleteDialogTitle" class="attachments-title">Remove local demo attachment?</h3>
+            <p id="deleteDialogDesc" class="page-subtitle" style="margin-top: 8px;">
+                This will remove the file from the current browser session list.
+            </p>
+            <div class="dialog-actions">
+                <button type="button" class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn">Remove File</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="../../../js/pages/tasks/attachments.js"></script>
+</body>
+</html>

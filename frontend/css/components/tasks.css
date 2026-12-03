@@ -1,0 +1,229 @@
+/* TaskFlow — Task-wide styles: status badges, avatars, dialogs, checklist */
+
+/* Status Pills */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.status-done {
+    background-color: var(--status-done-bg);
+    color: var(--status-done-text);
+}
+
+.status-in-review {
+    background-color: var(--status-review-bg);
+    color: var(--status-review-text);
+}
+
+.status-to-do {
+    background-color: var(--status-todo-bg);
+    color: var(--status-todo-text);
+}
+
+.status-in-progress {
+    background-color: var(--status-progress-bg);
+    color: var(--status-progress-text);
+}
+
+/* Archived By Avatar + Name */
+.archived-by-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.mini-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-as {
+    background-color: #D7F1E2;
+    color: #195E3A;
+}
+
+.avatar-mk {
+    background-color: #FBE4D2;
+    color: #8E441A;
+}
+
+.avatar-mr {
+    background-color: #DCE8F8;
+    color: #264B7A;
+}
+
+.archived-date-cell {
+    font-size: 13px;
+    color: var(--tf-text-body);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   9. ACCESSIBLE NATIVE <DIALOG> MODALS & TOAST NOTIFICATIONS
+   ========================================================================== */
+dialog.tf-dialog {
+    border: 1px solid var(--tf-border-warm);
+    border-radius: 22px;
+    background: var(--tf-card-pure);
+    color: var(--tf-text-charcoal);
+    padding: 0;
+    width: min(480px, calc(100vw - 32px));
+    box-shadow: 0 24px 48px -12px rgba(13, 44, 38, 0.28);
+}
+
+dialog.tf-dialog.dialog-wide {
+    width: min(620px, calc(100vw - 32px));
+}
+
+dialog.tf-dialog::backdrop {
+    background: rgba(13, 44, 38, 0.48);
+    backdrop-filter: blur(3px);
+}
+
+.dialog-inner {
+    padding: 24px;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.dialog-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dialog-icon-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dialog-icon-circle.is-green {
+    background: var(--tf-banner-green-bg);
+    color: #1D6E41;
+}
+
+.dialog-icon-circle.is-danger {
+    background: var(--tf-danger-bg);
+    color: var(--tf-danger-text);
+}
+
+.dialog-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--tf-text-heading);
+}
+
+.dialog-subtitle {
+    margin: 2px 0 0 0;
+    font-size: 12.5px;
+    color: var(--tf-text-slate);
+}
+
+.dialog-body {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--tf-text-body);
+    margin-bottom: 20px;
+}
+
+.dialog-callout {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--tf-canvas-bg);
+    border: 1px solid var(--tf-border-warm);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--tf-border-subtle);
+}
+
+.btn-danger-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 18px;
+    border-radius: 12px;
+    border: 1px solid #B42318;
+    background-color: #B42318;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.btn-danger-solid:hover {
+    background-color: #912018;
+}
+
+/* Checklist inside Full Details Modal */
+.detail-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detail-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--tf-canvas-bg);
+    font-size: 13px;
+}
+
+.detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.detail-tag {
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--tf-warm-beige);
+    border: 1px solid var(--tf-border-warm);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--tf-text-heading);
+}
