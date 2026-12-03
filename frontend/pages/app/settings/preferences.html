@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" class="tf-app-root">
+<html lang="en" data-theme="light" class="tf-app-root tf-app-v2 tf-dashboard-page tf-settings-page">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -29,6 +29,9 @@
         <link rel="stylesheet" href="../../../css/components/profile-summary.css" />
         <link rel="stylesheet" href="../../../css/pages/settings/preferences.css" />
         <link rel="stylesheet" href="../../../css/responsive/settings-responsive.css" />
+        <link rel="stylesheet" href="../../../css/layouts/app-shell-v2.css" />
+        <link rel="stylesheet" href="../../../css/pages/app/dashboard.css" />
+        <link rel="stylesheet" href="../../../css/pages/settings/settings-ui.css" />
     </head>
 
     <body>
@@ -36,14 +39,13 @@
 
         <div class="tf-app">
             <aside class="tf-sidebar" id="app-sidebar" aria-label="Main navigation">
-                <a class="tf-sidebar__brand" href="../../../index.html" aria-label="TaskFlow home">
-                    <img src="../../../public/assets/branding/logo-mark.png" width="50" height="60" alt="" />
-
-                    <span aria-hidden="true">
-                        <span class="tf-sidebar__brand-name">Task<span>Flow</span></span>
-                        <span class="tf-sidebar__tagline">Plan &middot; Organize &middot; Achieve</span>
-                    </span>
+                <a class="tf-sidebar__brand tf-logo-link tf-logo-link--on-dark-surface" href="../../../index.html" aria-label="TaskFlow home">
+                    <img class="tf-logo tf-logo--on-light tf-logo--sidebar" src="../../../public/assets/branding/logo.png" width="217" height="60" alt="TaskFlow — Plan, Organize, Achieve"><img class="tf-logo tf-logo--on-dark tf-logo--sidebar" src="../../../public/assets/branding/logo-light.png" width="217" height="60" alt="" aria-hidden="true">
                 </a>
+
+                <button class="tf-sidebar__close" type="button" id="sidebar-close" aria-label="Close navigation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                </button>
 
                 <nav>
                     <ul class="tf-sidebar__nav">
@@ -59,54 +61,62 @@
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/workspaces/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" />
+                                    <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" />
+                                    <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" />
+                                    <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" />
+                                </svg>
+                                Workspace
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/projects/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="m12 3 9 5-9 5-9-5Z" />
                                     <path d="m3 12.5 9 5 9-5" />
                                     <path d="m3 16.5 9 5 9-5" />
                                 </svg>
                                 Projects
-                                <span class="tf-visually-hidden">(coming soon)</span>
-                            </span>
+                            </a>
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/tasks/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
                                     <path d="m8 12.3 3 3 5.5-6" />
                                 </svg>
                                 Tasks
-                                <span class="tf-visually-hidden">(coming soon)</span>
-                            </span>
+                            </a>
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/calendar/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
                                     <path d="M3.5 10h17" />
                                     <path d="M8 3v4M16 3v4" />
                                 </svg>
                                 Calendar
-                                <span class="tf-visually-hidden">(coming soon)</span>
-                            </span>
+                            </a>
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/time-tracking/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <circle cx="12" cy="13.5" r="7.5" />
                                     <path d="M12 9.5v4l2.5 1.5" />
                                     <path d="M9.5 2.5h5" />
                                 </svg>
                                 Time Tracking
-                                <span class="tf-visually-hidden">(coming soon)</span>
-                            </span>
+                            </a>
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/team/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <circle cx="9" cy="8" r="3.5" />
                                     <path d="M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3" />
@@ -114,20 +124,30 @@
                                     <path d="M18 14.9c2 .6 3.2 2.2 3.5 5.1" />
                                 </svg>
                                 Team
-                                <span class="tf-visually-hidden">(coming soon)</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <span class="tf-sidebar__link tf-sidebar__link--soon" id="nav-clients" aria-disabled="true" title="Clients is coming soon" data-route="../clients/index.html" data-route-status="pending">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="7" width="18" height="13" rx="2.5" />
+                                    <path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" />
+                                    <path d="M3 12.5h18" />
+                                    <path d="M10.5 12.5v2h3v-2" />
+                                </svg>
+                                Clients
                             </span>
                         </li>
 
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true" title="Coming soon">
+                            <a class="tf-sidebar__link" href="../../../pages/app/reports/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
                                     <path d="M14 3v5h5" />
                                     <path d="M9 17v-2M12 17v-4M15 17v-6" />
                                 </svg>
                                 Reports
-                                <span class="tf-visually-hidden">(coming soon)</span>
-                            </span>
+                            </a>
                         </li>
 
                         <li>
@@ -147,7 +167,7 @@
                         class="tf-workspace-switch__button"
                         type="button"
                         id="workspace-menu-button"
-                        aria-haspopup="true"
+                        aria-haspopup="dialog"
                         aria-expanded="false"
                         aria-controls="workspace-menu"
                     >
@@ -169,24 +189,55 @@
                         </svg>
                     </button>
 
-                    <div class="tf-menu tf-menu--up" id="workspace-menu" hidden>
-                        <div class="tf-menu__header">
-                            <p class="tf-menu__title">Your workspaces</p>
+                    <div
+                        class="tf-workspace-menu"
+                        id="workspace-menu"
+                        role="dialog"
+                        aria-labelledby="workspace-menu-title"
+                        hidden
+                    >
+                        <header class="tf-workspace-menu__header">
+                            <h2 class="tf-workspace-menu__title" id="workspace-menu-title">Switch Workspace</h2>
+                            <p class="tf-workspace-menu__text">Choose where you want to work.</p>
+                        </header>
+
+                        <div class="tf-workspace-menu__search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20.5 20.5-4.5-4.5" />
+                            </svg>
+
+                            <label class="tf-visually-hidden" for="workspace-search">Search workspaces</label>
+                            <input
+                                id="workspace-search"
+                                type="search"
+                                placeholder="Search workspaces..."
+                                autocomplete="off"
+                                aria-controls="workspace-list"
+                            />
                         </div>
 
-                        <a class="tf-menu__item tf-menu__item--current" href="../../../pages/app/dashboard/index.html">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m5 12.5 4.5 4.5L19 7.5" />
-                            </svg>
-                            <span data-shell="workspaceName">My Workspace</span>
-                        </a>
+                        <p class="tf-workspace-menu__label">
+                            Your workspaces
+                            <span class="tf-workspace-menu__count" id="workspace-count">0</span>
+                        </p>
 
-                        <a class="tf-menu__item" href="../../../pages/onboarding/choose-workspace-type.html">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M12 5v14M5 12h14" />
-                            </svg>
-                            Create a new workspace
-                        </a>
+                        <ul class="tf-workspace-list" id="workspace-list" role="listbox" aria-label="Your workspaces"></ul>
+
+                        <p class="tf-workspace-menu__empty" id="workspace-empty" hidden>No workspaces match your search.</p>
+
+                        <div class="tf-workspace-menu__actions">
+                            <a class="tf-workspace-menu__create" href="../../../pages/onboarding/choose-workspace-type.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                                Create Workspace
+                            </a>
+
+                            <button class="tf-workspace-menu__manage" type="button" id="workspace-view-all">Manage workspaces</button>
+                        </div>
+
+                        <p class="tf-visually-hidden" id="workspace-status" role="status" aria-live="polite"></p>
                     </div>
                 </div>
             </aside>
@@ -206,12 +257,19 @@
                         </svg>
                     </button>
 
-                    <form class="tf-search" id="app-search" role="search">
-                        <label class="tf-visually-hidden" for="app-search-input">Search settings</label>
-                        <svg class="tf-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="11" cy="11" r="7" />
-                            <path d="m20.5 20.5-4.5-4.5" />
+                    <nav class="tf-breadcrumb" aria-label="Breadcrumb">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3.2" />
+                            <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" />
                         </svg>
+                        <a href="profile.html">Settings</a>
+                        <span aria-hidden="true">/</span>
+                        <span aria-current="page">Preferences</span>
+                    </nav>
+
+                    <form class="tf-search" id="app-search" role="search" autocomplete="off">
+                        <label class="tf-visually-hidden" for="app-search-input">Search</label>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-search__icon"><circle cx="11" cy="11" r="7" /><path d="m20.5 20.5-4.5-4.5" /></svg>
 
                         <input
                             id="app-search-input"
@@ -220,20 +278,22 @@
                             name="query"
                             placeholder="Search projects, tasks..."
                             autocomplete="off"
-                            list="app-search-suggestions"
+                            aria-controls="search-results"
+                            aria-expanded="false"
                         />
 
-                        <datalist id="app-search-suggestions">
-                            <option value="Profile"></option>
-                            <option value="Security"></option>
-                            <option value="Change Password"></option>
-                            <option value="Change Email"></option>
-                            <option value="Preferences"></option>
-                            <option value="Theme"></option>
-                            <option value="Notifications"></option>
-                            <option value="Account Management"></option>
-                            <option value="Data &amp; Privacy"></option>
-                        </datalist>
+                        <button class="tf-search__clear" type="button" id="app-search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+
+                        <div class="tf-menu tf-search-panel" id="search-results" hidden>
+                            <div class="tf-search-panel__field">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20.5 20.5-4.5-4.5" /></svg>
+                                <input class="tf-search-panel__input" id="search-panel-input" type="search" placeholder="Search projects, tasks..." autocomplete="off" aria-label="Search projects and tasks" />
+                                <kbd class="tf-search-panel__esc">Esc</kbd>
+                            </div>
+                            <div class="tf-search-panel__body" id="search-results-body"></div>
+                            <a class="tf-search-panel__all" id="search-view-all" href="../../../pages/app/tasks/index.html">View all results <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></a>
+                            <p class="tf-search-panel__hint">Press Enter to open &nbsp;&middot;&nbsp; &uarr; &darr; Navigate</p>
+                        </div>
                     </form>
 
                     <div class="tf-topbar__actions">
@@ -250,15 +310,28 @@
                                 <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" />
                                 <path d="M10 20.5a2 2 0 0 0 4 0" />
                             </svg>
+                            <span class="tf-icon-trigger__dot" aria-hidden="true"></span>
                         </button>
 
-                        <div class="tf-menu" id="notifications-menu" hidden>
-                            <div class="tf-menu__header">
-                                <p class="tf-menu__title">Notifications</p>
+                        <div class="tf-menu tf-menu--notifications" id="notifications-menu" hidden>
+                            <div class="tf-notice-head">
+                                <h2 class="tf-notice-head__title">Notifications</h2>
+                                <span class="tf-notice-head__count" id="notifications-count">0 unread</span>
+                                <button class="tf-notice-head__read" type="button" id="notifications-read-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>Mark all as read</button>
                             </div>
 
-                            <p class="tf-menu__empty">You&rsquo;re all caught up. New activity will appear here.</p>
+                            <div class="tf-notice-tabs" role="tablist" aria-label="Notification filter" data-notice-tabs>
+                                <button class="tf-notice-tabs__tab" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+                                <button class="tf-notice-tabs__tab" type="button" role="tab" aria-selected="false" data-filter="unread">Unread</button>
+                            </div>
+
+                            <div class="tf-notice-scroll" id="notifications-list"></div>
+
+                            <p class="tf-menu__empty" id="notifications-empty" hidden>You&rsquo;re all caught up. New activity will appear here.</p>
+
+                            <a class="tf-notice-all" href="../../../pages/app/settings/notifications.html">View all notifications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></a>
                         </div>
+
 
                         <span class="tf-topbar__divider" aria-hidden="true"></span>
 
@@ -277,398 +350,231 @@
                             </svg>
                         </button>
 
-                        <div class="tf-menu" id="profile-menu" hidden>
-                            <div class="tf-menu__header">
-                                <p class="tf-menu__title" data-shell="name">User</p>
-                                <p class="tf-menu__subtitle" data-shell="email"></p>
+                        <div class="tf-menu tf-menu--account" id="profile-menu" hidden>
+                            <div class="tf-account-card">
+                                <span class="tf-account-card__avatar" data-shell="avatar">U</span>
+                                <div class="tf-account-card__text">
+                                    <p class="tf-account-card__name" data-shell="name">User</p>
+                                    <p class="tf-account-card__email" data-shell="email"></p>
+                                    <span class="tf-account-card__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.3 2.8 2.8L16 9.5" /></svg>Verified account</span>
+                                </div>
                             </div>
 
-                            <a class="tf-menu__item" href="../../../pages/app/settings/profile.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="8" r="4" />
-                                    <path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" />
-                                </svg>
-                                My Profile
-                            </a>
+                            <p class="tf-menu__label">Account</p>
+                            <a class="tf-menu__item" href="../../../pages/app/settings/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" /></svg><span>My Profile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
+                            <a class="tf-menu__item" href="../../../pages/app/settings/account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2.8h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.6a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.6a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.700v-.2a2 2 0 0 0-2-2Z" /><circle cx="12" cy="12" r="3" /></svg><span>Account Settings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
+                            <a class="tf-menu__item" href="../../../pages/app/settings/notifications.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg><span>Notification Settings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
 
-                            <a class="tf-menu__item" href="../../../pages/app/settings/account.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m12 3 9 5-9 5-9-5Z" />
-                                    <path d="m3 12.5 9 5 9-5" />
-                                    <path d="m3 16.5 9 5 9-5" />
-                                </svg>
-                                Account Management
-                            </a>
+                            <p class="tf-menu__label">Workspace</p>
+                            <a class="tf-menu__item tf-menu__item--workspace" href="../../../pages/app/dashboard/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5" /><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 13h18" /></svg><span class="tf-menu__stack"><strong data-shell="workspaceName">My Workspace</strong><small data-shell="workspaceType">Personal</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
+                            <button class="tf-menu__item" type="button" id="menu-switch-workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 16.5 9 5 9-5" /></svg><span>Switch Workspace</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></button>
 
-                            <button class="tf-menu__item tf-menu__item--danger" type="button" id="sign-out-button">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M10 3.5H5.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2H10" />
-                                    <path d="M20.5 12h-11" />
-                                    <path d="m16.5 8 4 4-4 4" />
-                                </svg>
-                                Sign Out
-                            </button>
+                            <div class="tf-menu__divider"></div>
+                            <button class="tf-menu__item tf-menu__item--danger" type="button" id="sign-out-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5H5.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2H10" /><path d="M20.5 12h-11" /><path d="m16.5 8 4 4-4 4" /></svg><span>Sign Out</span></button>
+
+                            <p class="tf-menu__footer">TaskFlow &middot; Plan &middot; Organize &middot; Achieve</p>
                         </div>
                     </div>
                 </header>
 
                 <main class="tf-settings" id="settings-content">
                     <header class="tf-settings__header">
-                        <div>
-                            <h1 class="tf-settings__title">My Profile</h1>
-                            <p class="tf-settings__subtitle">Manage your personal information, security, and preferences.</p>
-                        </div>
+                        <h1 class="tf-settings__title">Preferences</h1>
+                        <p class="tf-settings__subtitle">Personalize how TaskFlow looks and works for you.</p>
                     </header>
 
-                    <div class="tf-settings__grid">
-                        <aside class="tf-profile-card" aria-label="Profile summary">
-                            <div class="tf-profile-card__photo">
-                                <div class="tf-profile-card__avatar" data-summary="avatar" aria-hidden="true">U</div>
+                    <nav class="tf-settings-tabs" aria-label="Settings sections">
+                        <a class="tf-settings-tabs__link" href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" /></svg>My Profile</a>
+                        <a class="tf-settings-tabs__link" href="security.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5" /><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" /></svg>Security</a>
+                        <a class="tf-settings-tabs__link" href="preferences.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>Preferences</a>
+                        <a class="tf-settings-tabs__link" href="notifications.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg>Notifications</a>
+                        <a class="tf-settings-tabs__link" href="account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19M6 15h4" /></svg>Account</a>
+                        <a class="tf-settings-tabs__link" href="data-privacy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6Z" /><path d="m8.8 12.2 2.3 2.3 4.2-4.6" /></svg>Data &amp; Privacy</a>
+                    </nav>
 
-                                <a class="tf-profile-card__camera" href="profile.html#profile-photo-input" title="Change photo">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
-                                        <circle cx="12" cy="13" r="3.5" />
-                                    </svg>
-                                    <span class="tf-visually-hidden">Change profile photo</span>
-                                </a>
+                    <form id="preferences-form" class="tf-preferences-form" novalidate>
+                    <div class="tf-settings__grid tf-settings__grid--prefs">
+                        <section class="tf-settings-card" aria-labelledby="appearance-title">
+                            <header class="tf-section-head">
+                                <h2 class="tf-section-head__title" id="appearance-title">Appearance</h2>
+                                <p class="tf-section-head__text">Choose how TaskFlow looks and feels on your device.</p>
+                            </header>
+
+                            <div class="tf-theme-tiles" role="radiogroup" aria-label="Theme">
+                                <label class="tf-theme-tile">
+                                        <input id="theme-light" class="tf-theme-tile__input" type="radio" name="theme" value="light" />
+                                        <span class="tf-theme-tile__box">
+                                            <span class="tf-theme-tile__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+                                            <strong>Light</strong>
+                                            <span>A clean, bright experience.</span>
+                                        </span>
+                                    </label>
+                                <label class="tf-theme-tile">
+                                        <input id="theme-dark" class="tf-theme-tile__input" type="radio" name="theme" value="dark" />
+                                        <span class="tf-theme-tile__box">
+                                            <span class="tf-theme-tile__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+                                            <strong>Dark</strong>
+                                            <span>A focused, low-light experience.</span>
+                                        </span>
+                                    </label>
+                                <label class="tf-theme-tile">
+                                        <input id="theme-system" class="tf-theme-tile__input" type="radio" name="theme" value="system" />
+                                        <span class="tf-theme-tile__box">
+                                            <span class="tf-theme-tile__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2" /><path d="M8.5 20.5h7M12 16.5v4" /></svg>
+                                            <strong>System</strong>
+                                            <span>Match your device&rsquo;s theme.</span>
+                                        </span>
+                                    </label>
                             </div>
 
-                            <h2 class="tf-profile-card__name" data-summary="name">User</h2>
-                            <p class="tf-profile-card__email" data-summary="email"></p>
-
-                            <span class="tf-role-badge" data-summary="roleBadge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m3 7.5 4.5 4 4.5-6 4.5 6 4.5-4-2 11H5Z" />
-                                </svg>
-                                <span data-summary="role">Member</span>
-                            </span>
-
-                            <hr class="tf-profile-card__divider" />
-
-                            <ul class="tf-profile-card__facts">
-                                <li class="tf-profile-card__fact" data-fact="workspaceName">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M4.5 21V4.5a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5V21" />
-                                        <path d="M15.5 9H18a1.5 1.5 0 0 1 1.5 1.5V21" />
-                                        <path d="M3 21h18" />
-                                        <path d="M8 7h1M11.5 7h1M8 10.5h1M11.5 10.5h1M8 14h1M11.5 14h1" />
-                                    </svg>
-                                    <span data-summary="workspaceName"></span>
-                                </li>
-
-                                <li class="tf-profile-card__fact" data-fact="workspaceType">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <rect x="3" y="7" width="18" height="13" rx="2.5" />
-                                        <path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" />
-                                        <path d="M3 12.5h18" />
-                                    </svg>
-                                    <span data-summary="workspaceType"></span>
-                                </li>
-
-                                <li class="tf-profile-card__fact" data-fact="location">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M12 21.5s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12Z" />
-                                        <circle cx="12" cy="9.5" r="2.5" />
-                                    </svg>
-                                    <span data-summary="location"></span>
-                                </li>
-
-                                <li class="tf-profile-card__fact" data-fact="timeZone">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9.5" />
-                                        <path d="M2.5 12h19" />
-                                        <path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5S14.6 18.9 12 21.5C9.4 18.9 8.1 15.7 8.1 12S9.4 5.1 12 2.5Z" />
-                                    </svg>
-                                    <span data-summary="timeZone"></span>
-                                </li>
-                            </ul>
-                        </aside>
-
-                        <div class="tf-settings__main">
-                            <nav class="tf-settings-tabs" aria-label="Settings sections">
-                                <a class="tf-settings-tabs__link" href="profile.html">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="12" cy="8" r="4" />
-                                        <path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" />
-                                    </svg>
-                                    Profile
-                                </a>
-
-                                <a class="tf-settings-tabs__link" href="security.html">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <rect x="4" y="10.5" width="16" height="10.5" rx="2.5" />
-                                        <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
-                                    </svg>
-                                    Security
-                                </a>
-
-                                <a class="tf-settings-tabs__link" href="preferences.html" aria-current="page">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
-                                        <circle cx="16" cy="6" r="2" />
-                                        <circle cx="10" cy="12" r="2" />
-                                        <circle cx="18" cy="18" r="2" />
-                                    </svg>
-                                    Preferences
-                                </a>
-
-                                <a class="tf-settings-tabs__link" href="notifications.html">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" />
-                                        <path d="M10 20.5a2 2 0 0 0 4 0" />
-                                    </svg>
-                                    Notifications
-                                </a>
-                            </nav>
-
-
-                            <form id="preferences-form" class="tf-preferences-form" novalidate>
-                                <section class="tf-settings-card" aria-labelledby="preferences-title">
-                                    <header class="tf-section-head">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <circle cx="12" cy="12" r="3" />
-                                            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
-                                        </svg>
-
-                                        <div>
-                                            <h2 class="tf-section-head__title" id="preferences-title">App Preferences</h2>
-                                            <p class="tf-section-head__text">Customize your TaskFlow experience to fit your workflow.</p>
-                                        </div>
-                                    </header>
-
-                                    <ul class="tf-setting-list">
-                                        <li class="tf-setting-row tf-setting-row--compact">
-                                            <span class="tf-setting-row__icon" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <circle cx="12" cy="12" r="9" />
-                                                    <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
-                                                </svg>
-                                            </span>
-
-                                            <div>
-                                                <h3 class="tf-setting-row__title" id="pref-theme-title">Theme</h3>
-                                                <p class="tf-setting-row__text">Choose your preferred appearance.</p>
-                                            </div>
-
-                                            <div class="tf-setting-row__control">
-                                                <fieldset class="tf-theme-switch" aria-labelledby="pref-theme-title">
-                                                    <div class="tf-segmented tf-segmented--theme">
-                                                        <span class="tf-segmented__option">
-                                                            <input id="theme-light" class="tf-segmented__input" type="radio" name="theme" value="light" />
-                                                            <label class="tf-segmented__label" for="theme-light">
-                                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                                    <circle cx="12" cy="12" r="4" />
-                                                                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-                                                                </svg>
-                                                                Light
-                                                            </label>
-                                                        </span>
-                                                        <span class="tf-segmented__option">
-                                                            <input id="theme-dark" class="tf-segmented__input" type="radio" name="theme" value="dark" />
-                                                            <label class="tf-segmented__label" for="theme-dark">
-                                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                                    <path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.6 6.6 0 0 0 10 10Z" />
-                                                                </svg>
-                                                                Dark
-                                                            </label>
-                                                        </span>
-                                                        <span class="tf-segmented__option">
-                                                            <input id="theme-system" class="tf-segmented__input" type="radio" name="theme" value="system" />
-                                                            <label class="tf-segmented__label" for="theme-system">
-                                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                                    <rect x="2.5" y="4" width="19" height="12.5" rx="2" />
-                                                                    <path d="M8 20.5h8M12 16.5v4" />
-                                                                </svg>
-                                                                System
-                                                            </label>
-                                                        </span>
-                                                    </div>
-                                                </fieldset>
-                                            </div>
-                                        </li>
-
-                                        <li class="tf-setting-row tf-setting-row--compact">
-                                            <span class="tf-setting-row__icon" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <circle cx="12" cy="12" r="9.5" />
-                                                    <path d="M2.5 12h19" />
-                                                    <path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5S14.6 18.9 12 21.5C9.4 18.9 8.1 15.7 8.1 12S9.4 5.1 12 2.5Z" />
-                                                </svg>
-                                            </span>
-
-                                            <div>
-                                                <h3 class="tf-setting-row__title" id="pref-language-title">Language</h3>
-                                                <p class="tf-setting-row__text">Choose the app display language.</p>
-                                            </div>
-
-                                            <div class="tf-setting-row__control">
-                                                <select id="pref-language" class="tf-input tf-select tf-pref-select" name="language" aria-labelledby="pref-language-title">
-                                                    <option value="en">English</option>
-                                                    <option value="ar" disabled>Arabic (coming soon)</option>
-                                                </select>
-                                            </div>
-                                        </li>
-
-                                        <li class="tf-setting-row tf-setting-row--compact">
-                                            <span class="tf-setting-row__icon" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <circle cx="12" cy="12" r="9.5" />
-                                                    <path d="M12 7v5l3.5 2" />
-                                                </svg>
-                                            </span>
-
-                                            <div>
-                                                <h3 class="tf-setting-row__title" id="pref-timezone-title">Time Zone</h3>
-                                                <p class="tf-setting-row__text">Set your local time zone for accurate scheduling.</p>
-                                            </div>
-
-                                            <div class="tf-setting-row__control">
-                                                <select id="pref-timezone" class="tf-input tf-select tf-pref-select" name="timeZone" aria-labelledby="pref-timezone-title">
-                                                    <option value="Africa/Cairo">(UTC+02:00) Cairo</option>
-                                                    <option value="Europe/London">(UTC+00:00) London</option>
-                                                    <option value="Europe/Berlin">(UTC+01:00) Berlin</option>
-                                                    <option value="Asia/Riyadh">(UTC+03:00) Riyadh</option>
-                                                    <option value="Asia/Dubai">(UTC+04:00) Dubai</option>
-                                                    <option value="Asia/Kolkata">(UTC+05:30) Kolkata</option>
-                                                    <option value="America/New_York">(UTC−05:00) New York</option>
-                                                    <option value="America/Los_Angeles">(UTC−08:00) Los Angeles</option>
-                                                </select>
-                                            </div>
-                                        </li>
-
-                                        <li class="tf-setting-row tf-setting-row--compact">
-                                            <span class="tf-setting-row__icon" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                                                    <path d="M3.5 10h17" />
-                                                    <path d="M8 3v4M16 3v4" />
-                                                </svg>
-                                            </span>
-
-                                            <div>
-                                                <h3 class="tf-setting-row__title" id="pref-date-title">Date &amp; Time Format</h3>
-                                                <p class="tf-setting-row__text">Choose how dates and time are displayed.</p>
-                                            </div>
-
-                                            <div class="tf-setting-row__control">
-                                                <select id="pref-date-format" class="tf-input tf-select tf-pref-select" name="dateFormat" aria-labelledby="pref-date-title">
-                                                    <option value="DD MMM, YYYY">DD MMM, YYYY</option>
-                                                    <option value="DD/MM/YYYY">DD/MM/YYYY</option>
-                                                    <option value="MM/DD/YYYY">MM/DD/YYYY</option>
-                                                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
-                                                </select>
-
-                                                <select id="pref-time-format" class="tf-input tf-select tf-pref-select" name="timeFormat" aria-labelledby="pref-date-title">
-                                                    <option value="12">12-hour</option>
-                                                    <option value="24">24-hour</option>
-                                                </select>
-
-                                                <p class="tf-pref-example" id="pref-date-example" aria-live="polite"></p>
-                                            </div>
-                                        </li>
-
-                                        <li class="tf-setting-row tf-setting-row--compact">
-                                            <span class="tf-setting-row__icon" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                                                    <path d="M3.5 10h17" />
-                                                    <path d="M8 3v4M16 3v4" />
-                                                </svg>
-                                            </span>
-
-                                            <div>
-                                                <h3 class="tf-setting-row__title" id="pref-week-title">Start of Week</h3>
-                                                <p class="tf-setting-row__text">Select which day your week starts on.</p>
-                                            </div>
-
-                                            <div class="tf-setting-row__control">
-                                                <select id="pref-week" class="tf-input tf-select tf-pref-select" name="weekStart" aria-labelledby="pref-week-title">
-                                                    <option value="saturday">Saturday</option>
-                                                    <option value="sunday">Sunday</option>
-                                                    <option value="monday">Monday</option>
-                                                </select>
-                                            </div>
-                                        </li>
-
-                                        <li class="tf-setting-row tf-setting-row--compact">
-                                            <span class="tf-setting-row__icon" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-                                                    <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-                                                    <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-                                                    <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
-                                                </svg>
-                                            </span>
-
-                                            <div>
-                                                <h3 class="tf-setting-row__title" id="pref-default-view-title">Default View</h3>
-                                                <p class="tf-setting-row__text">Choose your default landing page.</p>
-                                            </div>
-
-                                            <div class="tf-setting-row__control">
-                                                <select id="pref-default-view" class="tf-input tf-select tf-pref-select" name="defaultView" aria-labelledby="pref-default-view-title">
-                                                    <option value="overview">Overview (Dashboard)</option>
-                                                    <option value="tasks" disabled>My Tasks (coming soon)</option>
-                                                    <option value="projects" disabled>Projects (coming soon)</option>
-                                                </select>
-                                            </div>
-                                        </li>
-
-                                        <li class="tf-setting-row tf-setting-row--compact">
-                                            <span class="tf-setting-row__icon" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
-                                                    <path d="m3 7 9 6 9-6" />
-                                                </svg>
-                                            </span>
-
-                                            <div>
-                                                <h3 class="tf-setting-row__title" id="pref-digest-title">Email Digest</h3>
-                                                <p class="tf-setting-row__text">Receive a summary of your activity by email. Saved as a preference; delivery needs the TaskFlow server.</p>
-                                            </div>
-
-                                            <div class="tf-setting-row__control">
-                                                <span class="tf-switch">
-                                                    <input
-                                                        id="pref-digest"
-                                                        class="tf-switch__input"
-                                                        type="checkbox"
-                                                        role="switch"
-                                                        name="emailDigest"
-                                                        aria-labelledby="pref-digest-title"
-                                                    />
-                                                </span>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </section>
-
-                                <div class="tf-form-actions tf-form-actions--plain">
-                                    <p class="tf-form-actions__status" id="preferences-status" role="status" aria-live="polite"></p>
-
-                                    <button class="tf-button tf-button--secondary" type="button" data-action="cancel">
-                                        <span class="tf-button__label">Cancel</span>
-                                    </button>
-
-                                    <button
-                                        class="tf-button tf-button--primary"
-                                        type="submit"
-                                    >
-                                        <svg class="tf-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="m5 12.5 4.5 4.5L19 7.5" />
-                                        </svg>
-                                        <span class="tf-button__label">Save Preferences</span>
-                                    </button>
+                            <div class="tf-density">
+                                <div>
+                                    <h3 class="tf-setting-row__title">Display Density</h3>
+                                    <p class="tf-setting-row__text">Control the spacing and size of elements across the app.</p>
                                 </div>
-                            </form>
-                        </div>
+                                <div class="tf-pill-switch " role="radiogroup" aria-label="density">
+                    <label class="tf-pill-switch__option"><input class="tf-pill-switch__input" type="radio" id="density-comfortable" name="density" value="comfortable" /><span class="tf-pill-switch__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="1.4" /><circle cx="12" cy="6" r="1.4" /><circle cx="18" cy="6" r="1.4" /><circle cx="6" cy="12" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="18" cy="12" r="1.4" /><circle cx="6" cy="18" r="1.4" /><circle cx="12" cy="18" r="1.4" /><circle cx="18" cy="18" r="1.4" /></svg>Comfortable</span></label>
+                    <label class="tf-pill-switch__option"><input class="tf-pill-switch__input" type="radio" id="density-compact" name="density" value="compact" /><span class="tf-pill-switch__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>Compact</span></label>
                     </div>
+                            </div>
+                        </section>
+
+                        <section class="tf-settings-card" aria-labelledby="experience-title">
+                            <header class="tf-section-head">
+                                <h2 class="tf-section-head__title" id="experience-title">Workspace Experience</h2>
+                                <p class="tf-section-head__text">Customize your TaskFlow experience in this workspace.</p>
+                            </header>
+
+                            <ul class="tf-setting-list tf-setting-list--rows">
+                            <li class="tf-setting-row tf-setting-row--select">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5h4v5" /></svg></span>
+                                <h3 class="tf-setting-row__title" id="pref-default-view-title">Start page</h3>
+                                <select id="pref-default-view" class="tf-input tf-select tf-pref-select" name="defaultView" aria-labelledby="pref-default-view-title">
+                                <option value="overview">Overview</option>
+                    <option value="tasks" disabled>My Tasks (coming soon)</option>
+                    <option value="projects" disabled>Projects (coming soon)</option>
+                                </select>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--compact">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="m8 12.5 3 3 5-6" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="pref-completed-title">Show completed tasks</h3>
+                                    <p class="tf-setting-row__text" id="pref-completed-text">Display completed tasks in task lists and boards.</p>
+                                </div>
+                                <span class="tf-switch"><input id="pref-completed" class="tf-switch__input" type="checkbox" role="switch" name="showCompleted" aria-labelledby="pref-completed-title" aria-describedby="pref-completed-text" /></span>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--compact">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6Z" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="pref-motion-title">Reduce animations</h3>
+                                    <p class="tf-setting-row__text" id="pref-motion-text">Minimize motion and transitions across the app.</p>
+                                </div>
+                                <span class="tf-switch"><input id="pref-motion" class="tf-switch__input" type="checkbox" role="switch" name="reduceMotion" aria-labelledby="pref-motion-title" aria-describedby="pref-motion-text" /></span>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--compact">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5" /><path d="M9.5 4v16" /></svg></span>
+                                <div class="tf-setting-row__body">
+                                    <h3 class="tf-setting-row__title" id="pref-sidebar-title">Keep sidebar expanded</h3>
+                                    <p class="tf-setting-row__text" id="pref-sidebar-text">Always show the sidebar while using TaskFlow.</p>
+                                </div>
+                                <span class="tf-switch"><input id="pref-sidebar" class="tf-switch__input" type="checkbox" role="switch" name="keepSidebar" aria-labelledby="pref-sidebar-title" aria-describedby="pref-sidebar-text" /></span>
+                            </li>
+                            </ul>
+                        </section>
+
+                        <section class="tf-settings-card" aria-labelledby="localization-title">
+                            <header class="tf-section-head">
+                                <h2 class="tf-section-head__title" id="localization-title">Localization</h2>
+                                <p class="tf-section-head__text">Set your language, time zone, and how dates and time are displayed.</p>
+                            </header>
+
+                            <ul class="tf-setting-list tf-setting-list--rows">
+                            <li class="tf-setting-row tf-setting-row--select">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.5 18.4 12 21c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z" /></svg></span>
+                                <h3 class="tf-setting-row__title" id="pref-language-title">Language</h3>
+                                <select id="pref-language" class="tf-input tf-select tf-pref-select" name="language" aria-labelledby="pref-language-title">
+                                <option value="en">English</option>
+                    <option value="ar" disabled>Arabic (coming soon)</option>
+                                </select>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--select">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+                                <h3 class="tf-setting-row__title" id="pref-timezone-title">Time Zone</h3>
+                                <select id="pref-timezone" class="tf-input tf-select tf-pref-select" name="timeZone" aria-labelledby="pref-timezone-title">
+                                <option value="Africa/Cairo">(UTC+02:00) Cairo</option>
+                    <option value="Europe/London">(UTC+00:00) London</option>
+                    <option value="Europe/Berlin">(UTC+01:00) Berlin</option>
+                    <option value="Asia/Riyadh">(UTC+03:00) Riyadh</option>
+                    <option value="Asia/Dubai">(UTC+04:00) Dubai</option>
+                    <option value="Asia/Kolkata">(UTC+05:30) Kolkata</option>
+                    <option value="America/New_York">(UTC−05:00) New York</option>
+                    <option value="America/Los_Angeles">(UTC−08:00) Los Angeles</option>
+                                </select>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--select">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg></span>
+                                <h3 class="tf-setting-row__title" id="pref-date-format-title">Date Format</h3>
+                                <select id="pref-date-format" class="tf-input tf-select tf-pref-select" name="dateFormat" aria-labelledby="pref-date-format-title">
+                                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                    <option value="DD MMM, YYYY">DD MMM, YYYY</option>
+                    <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                </select>
+                            </li>
+                            <li class="tf-setting-row tf-setting-row--select">
+                                <span class="tf-setting-row__icon tf-setting-row__icon--plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+                                <h3 class="tf-setting-row__title" id="pref-time-format-title">Time Format</h3>
+                                <div class="tf-pill-switch tf-pill-switch--wide" role="radiogroup" aria-label="timeFormat">
+                    <label class="tf-pill-switch__option"><input class="tf-pill-switch__input" type="radio" id="time-format-12" name="timeFormat" value="12" /><span class="tf-pill-switch__label">12-hour</span></label>
+                    <label class="tf-pill-switch__option"><input class="tf-pill-switch__input" type="radio" id="time-format-24" name="timeFormat" value="24" /><span class="tf-pill-switch__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>24-hour</span></label>
+                    </div>
+                            </li>
+                            </ul>
+                        </section>
+
+                        <section class="tf-settings-card tf-pref-preview" aria-labelledby="preview-title">
+                            <header class="tf-section-head tf-pref-preview__head">
+                                <div>
+                                    <h2 class="tf-section-head__title" id="preview-title">Preferences Preview</h2>
+                                    <p class="tf-section-head__text">A quick preview of your current preferences.</p>
+                                </div>
+                                <div class="tf-pref-preview__chips" aria-live="polite">
+                                    <span class="tf-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg><span id="preview-theme">Light</span></span>
+                                    <span class="tf-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17" /></svg><span id="preview-date">DD/MM/YYYY</span></span>
+                                    <span class="tf-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg><span id="preview-time">24-hour</span></span>
+                                </div>
+                            </header>
+
+                            <div class="tf-pref-preview__task">
+                                <span class="tf-pref-preview__box" aria-hidden="true"></span>
+                                <span class="tf-pref-preview__name">Review project requirements</span>
+                                <span class="tf-pill tf-pill--purple">In Progress</span>
+                                <span class="tf-pref-preview__when" id="pref-date-example"></span>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="tf-form-actions tf-form-actions--bar">
+                        <button class="tf-button tf-button--secondary tf-button--reset" type="button" id="reset-preferences">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" /></svg>
+                            Reset to Defaults
+                        </button>
+
+                        <p class="tf-form-actions__status tf-visually-hidden" id="preferences-status" role="status" aria-live="polite"></p>
+
+                        <button class="tf-button tf-button--secondary" type="button" data-action="cancel"><span class="tf-button__label">Cancel</span></button>
+                        <button class="tf-button tf-button--primary" type="submit"><span class="tf-button__label">Save Preferences</span></button>
+                    </div>
+                    </form>
                 </main>
             </div>
         </div>
 
 
+        <script type="module" src="../../../js/pages/settings/settings-shell.js"></script>
         <script type="module" src="../../../js/pages/settings/preferences.js"></script>
     </body>
 </html>

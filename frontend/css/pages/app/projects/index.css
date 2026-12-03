@@ -1,0 +1,10 @@
+/* Sizing comes from the shared reading scale in ../ahmed.css. */
+/* Project card layout (the markup in js/pages/app/projects/index.js expects these rows). */
+.tfx .pcard{padding:1.1rem 1.4rem}
+.tfx .pcard .ph{display:flex;align-items:flex-start;gap:1.1rem}
+.tfx .pcard h3{margin:0 0 0.2rem;display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap}
+.tfx .pcard .meta{display:flex;align-items:center;flex-wrap:wrap;gap:0.6rem 1.6rem;margin:0.7rem 0 0.7rem}
+.tfx .pcard .meta>span{display:inline-flex;align-items:center;gap:0.55rem;font-size:1.148rem;color:#374151}
+.tfx .pcard .pr{display:flex;align-items:center;flex-wrap:wrap;gap:0.6rem 0.9rem;padding-top:0.7rem;border-top:1px solid var(--line)}
+.tfx .pcard .pr .prog{flex:1 1 9rem;min-width:9rem}
+.tfx .pcard .pr b{font-size:1.148rem}
