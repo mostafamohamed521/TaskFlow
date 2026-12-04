@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Edit Client</title>
+  <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+  <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+  <link rel="stylesheet" href="../../../css/components/controls.css">
+  <link rel="stylesheet" href="../../../css/pages/clients/clients-list.css">
+  <link rel="stylesheet" href="../../../css/pages/clients/client-screens.css">
+</head>
+<body>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="primarySidebar" aria-expanded="false"><i data-lucide="menu"></i></button>
+  <button class="sidebar-overlay" id="sidebarOverlay" type="button" aria-label="Close navigation" tabindex="-1"></button>
+  <div class="app-shell">
+    <aside class="sidebar" id="primarySidebar" aria-label="Primary navigation">
+      <a class="brand" href="index.html"><img src="../../../assets/images/logo.jpeg" alt="TaskFlow — Plan, Organize, Achieve"></a>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+      <button class="workspace-switcher" type="button"><span class="workspace-avatar"><i data-lucide="briefcase-business"></i></span><span class="workspace-copy"><strong>My Creative Studio</strong><span>Freelancer</span></span><i class="workspace-chevron" data-lucide="chevron-down"></i></button>
+    </aside>
+    <section class="app-main">
+      <header class="topbar"><div class="topbar-search"><i data-lucide="search"></i><span>Search projects, tasks...</span></div><div class="topbar-actions"><button class="icon-button notification-button" type="button"><i data-lucide="bell"></i><span class="notification-dot"></span></button><button class="profile-button" type="button"><span class="profile-avatar">MR</span><i data-lucide="chevron-down"></i></button></div></header>
+      <main class="screen-page"><div class="create-center"><div class="edit-heading"><div><nav class="breadcrumbs"><i data-lucide="house"></i><span>Clients</span><b>/</b><strong>Edit Client</strong></nav><h1>Edit Client</h1><p>Update contact information and linked projects.</p></div></div><form class="edit-card" id="editClientForm"></form></div></main>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="../../../js/services/mock/clients-service.js"></script>
+  <script src="../../../js/taskflow-icons.js"></script>
+  <script src="../../../js/pages/clients/client-pages-common.js"></script>
+  <script src="../../../js/pages/clients/edit-client.js"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Clients</title>
+  <link rel="stylesheet" href="../../../css/foundation/tokens.css">
+  <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+  <link rel="stylesheet" href="../../../css/components/controls.css">
+  <link rel="stylesheet" href="../../../css/pages/clients/clients-list.css">
+</head>
+<body>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="primarySidebar" aria-expanded="false">
+    <i data-lucide="menu"></i>
+  </button>
+  <button class="sidebar-overlay" id="sidebarOverlay" type="button" aria-label="Close navigation" tabindex="-1"></button>
+  <div class="app-shell">
+    <aside class="sidebar" id="primarySidebar" aria-label="Primary navigation">
+      <a class="brand" href="#" aria-label="TaskFlow overview">
+        <img src="../../../assets/images/logo.jpeg" alt="TaskFlow — Plan, Organize, Achieve">
+      </a>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item" type="button" data-nav="Overview">
+          <i data-lucide="house"></i>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="Projects">
+          <i data-lucide="layers-3"></i>
+          <span>Projects</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="Tasks">
+          <i data-lucide="square-check-big"></i>
+          <span>Tasks</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="Calendar">
+          <i data-lucide="calendar-days"></i>
+          <span>Calendar</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="Time Tracking">
+          <i data-lucide="clock-3"></i>
+          <span>Time Tracking</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="Team">
+          <i data-lucide="users"></i>
+          <span>Team</span>
+        </button>
+        <button class="nav-item active" type="button" data-nav="Clients" aria-current="page">
+          <i data-lucide="users-round"></i>
+          <span>Clients</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="Reports">
+          <i data-lucide="chart-no-axes-column-increasing"></i>
+          <span>Reports</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="Settings">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <button class="workspace-switcher" type="button" aria-label="Switch workspace">
+        <span class="workspace-avatar">
+          <i data-lucide="briefcase-business"></i>
+        </span>
+        <span class="workspace-copy">
+          <strong>My Creative Studio</strong>
+          <span>Freelancer</span>
+        </span>
+        <i class="workspace-chevron" data-lucide="chevron-down"></i>
+      </button>
+    </aside>
+
+    <section class="app-main">
+      <header class="topbar">
+        <div class="topbar-search">
+          <i data-lucide="search"></i>
+          <span>Search projects, tasks...</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button notification-button" type="button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notification-dot" aria-hidden="true"></span>
+          </button>
+          <button class="profile-button" type="button" aria-label="Open profile menu">
+            <span class="profile-avatar">MR</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-heading">
+          <div class="heading-copy">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <i data-lucide="house"></i>
+              <span>Clients</span>
+              <b>/</b>
+              <strong>All Clients</strong>
+            </nav>
+            <div class="title-line">
+              <h1>Clients List</h1>
+              <span class="count-badge" id="clientCountBadge">8 Clients</span>
+            </div>
+            <p>Manage your workspace clients and their related projects.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button secondary" id="exportButton" type="button">
+              <i data-lucide="download"></i>
+              <span>Export</span>
+            </button>
+            <button class="button primary" id="addClientButton" type="button">
+              <i data-lucide="plus"></i>
+              <span>Add Client</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="summary-cards" aria-label="Client summary">
+          <article class="summary-card">
+            <span class="summary-icon sage"><i data-lucide="users"></i></span>
+            <div>
+              <strong id="totalClientsSummary">8</strong>
+              <span>Total Clients</span>
+            </div>
+          </article>
+          <article class="summary-card">
+            <span class="summary-icon green"><i data-lucide="circle-check-big"></i></span>
+            <div>
+              <strong id="activeClientsSummary">6</strong>
+              <span>Active Clients</span>
+            </div>
+          </article>
+          <article class="summary-card">
+            <span class="summary-icon amber"><i data-lucide="mail"></i></span>
+            <div>
+              <strong id="pendingInvitationsSummary">2</strong>
+              <span>Pending Invitations</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="table-card">
+          <div class="toolbar" aria-label="Client table controls">
+            <label class="search-field" for="clientSearch">
+              <i data-lucide="search"></i>
+              <input id="clientSearch" type="search" placeholder="Search clients by name, company...">
+            </label>
+            <label class="filter-field" for="statusFilter">
+              <span>Status:</span>
+              <select id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="invited">Invited</option>
+                <option value="archived">Archived</option>
+              </select>
+            </label>
+            <label class="filter-field" for="relationshipFilter">
+              <span>Relationship:</span>
+              <select id="relationshipFilter">
+                <option value="all">All Types</option>
+                <option value="corporate">Corporate</option>
+                <option value="business">Business</option>
+                <option value="agency">Agency</option>
+              </select>
+            </label>
+            <label class="filter-field project-filter" for="projectFilter">
+              <span>Linked Project:</span>
+              <select id="projectFilter">
+                <option value="all">All</option>
+              </select>
+            </label>
+            <button class="reset-button" id="resetFilters" type="button">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="check-column"><input id="selectAll" type="checkbox" aria-label="Select all clients"></th>
+                  <th><button class="sort-button" type="button" data-sort="name">Client <i data-lucide="arrow-up-down"></i></button></th>
+                  <th>Company</th>
+                  <th>Contact</th>
+                  <th>Linked Projects</th>
+                  <th>Status</th>
+                  <th><button class="sort-button" type="button" data-sort="createdAt">Created At <i data-lucide="arrow-up-down"></i></button></th>
+                  <th>Last Activity</th>
+                  <th class="actions-heading">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="clientsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="client-card-list" id="clientCardList" aria-label="Clients"></div>
+
+          <footer class="table-footer">
+            <span id="resultsCount">Showing 1 - 8 of 8 clients</span>
+            <div class="pagination">
+              <button class="page-arrow" id="previousPage" type="button" aria-label="Previous page">
+                <i data-lucide="chevron-left"></i>
+              </button>
+              <div id="pageNumbers" class="page-numbers"></div>
+              <button class="page-arrow" id="nextPage" type="button" aria-label="Next page">
+                <i data-lucide="chevron-right"></i>
+              </button>
+              <label class="page-size" for="pageSize">
+                <select id="pageSize">
+                  <option value="8">8 per page</option>
+                  <option value="5">5 per page</option>
+                  <option value="10">10 per page</option>
+                </select>
+              </label>
+            </div>
+          </footer>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="addClientModal" role="presentation" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="addClientTitle">
+      <header class="modal-header">
+        <div class="modal-heading">
+          <span class="modal-icon"><i data-lucide="user-plus"></i></span>
+          <div>
+            <h2 id="addClientTitle">Add Client</h2>
+            <p>Create a new client contact for this workspace.</p>
+          </div>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close add client dialog">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+      <form id="addClientForm" novalidate>
+        <div class="modal-body">
+          <section class="form-section">
+            <h3><i data-lucide="user-round"></i> Contact Information</h3>
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Full Name <b>*</b></span>
+                <span class="input-with-icon">
+                  <i data-lucide="user-round"></i>
+                  <input name="name" type="text" required placeholder="Rachel Coleman">
+                </span>
+                <small class="field-error"></small>
+              </label>
+              <label class="form-field">
+                <span>Job Title or Role (optional)</span>
+                <span class="input-with-icon">
+                  <i data-lucide="briefcase-business"></i>
+                  <input name="jobTitle" type="text" placeholder="Marketing Director">
+                </span>
+              </label>
+              <label class="form-field">
+                <span>Email Address <b>*</b></span>
+                <span class="input-with-icon">
+                  <i data-lucide="mail"></i>
+                  <input name="email" type="email" required placeholder="rachel.coleman@example.com">
+                </span>
+                <small class="field-error"></small>
+              </label>
+              <label class="form-field">
+                <span>Phone Number</span>
+                <span class="input-with-icon">
+                  <i data-lucide="phone"></i>
+                  <input name="phone" type="tel" placeholder="+20 111 456 7788">
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3><i data-lucide="building-2"></i> Business Information</h3>
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Company / Business Name <b>*</b></span>
+                <span class="input-with-icon">
+                  <i data-lucide="building-2"></i>
+                  <input name="company" type="text" required placeholder="BrightWave Studio">
+                </span>
+                <small class="field-error"></small>
+              </label>
+              <label class="form-field">
+                <span>Relationship Type</span>
+                <span class="input-with-icon">
+                  <i data-lucide="network"></i>
+                  <select name="relationship">
+                    <option value="corporate">Corporate</option>
+                    <option value="business">Business</option>
+                    <option value="agency">Agency</option>
+                  </select>
+                </span>
+              </label>
+              <label class="form-field full-span">
+                <span>Notes (optional)</span>
+                <textarea name="notes" maxlength="500" placeholder="Primary point of contact for the website redesign and ongoing marketing work."></textarea>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h3><i data-lucide="folder"></i> Linked Projects</h3>
+            <label class="project-select" for="modalProjectSelect">
+              <i data-lucide="search"></i>
+              <select id="modalProjectSelect" name="projects" multiple size="4" aria-label="Linked projects">
+                <option value="Restaurant Website" selected>Restaurant Website</option>
+                <option value="Menu Design" selected>Menu Design</option>
+                <option value="Brand Identity">Brand Identity</option>
+              </select>
+            </label>
+            <p class="project-helper"><i data-lucide="circle-alert"></i> Link one or more projects from this workspace. You can update them later.</p>
+            <p class="demo-note"><i data-lucide="info"></i> Creating a client contact does not automatically send a portal invitation. You can invite this client to a project later.</p>
+            <label class="checkbox-row">
+              <input name="inviteLater" type="checkbox">
+              <span>Invite to portal later</span>
+            </label>
+          </section>
+        </div>
+        <footer class="modal-footer">
+          <button class="button secondary" type="button" data-close-modal>Cancel</button>
+          <button class="button primary" type="submit">
+            <i data-lucide="plus"></i>
+            <span>Save Client</span>
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-label="Notifications"></div>
+
+  <script src="../../../js/services/mock/clients-service.js"></script>
+  <script src="../../../js/taskflow-icons.js"></script>
+  <script src="../../../js/pages/clients/client-pages-common.js"></script>
+  <script src="../../../js/pages/clients/clients-list.js"></script>
+</body>
+</html>
