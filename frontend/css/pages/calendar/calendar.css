@@ -207,7 +207,7 @@ body {
 .tf-topbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     height: 88px;
     padding: 0 20px 0 33px;
     border-bottom: 1px solid #F0E9E0;
@@ -218,9 +218,10 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    width: 485px;
+    width: 370px;
     max-width: 100%;
     height: 46px;
+    margin-left: auto;
     padding: 0 18px;
     border: 1px solid #E3DFD9;
     border-radius: 14px;
@@ -250,6 +251,21 @@ body {
     display: flex;
     align-items: center;
     gap: 28px;
+}
+
+.tf-topbar__actions {
+    flex: none;
+    margin-left: 24px;
+}
+
+.tf-avatar {
+    flex: 0 0 46px;
+}
+
+.tf-avatar-button > svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
 }
 
 .tf-icon-button,
@@ -1046,7 +1062,12 @@ body {
     .tf-search {
         width: auto;
         flex: 1;
+        margin-left: 0;
         margin-right: 12px;
+    }
+
+    .tf-topbar__actions {
+        margin-left: 0;
     }
 
     .tf-user {

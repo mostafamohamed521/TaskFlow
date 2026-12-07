@@ -10,7 +10,7 @@ import {
     formatDurationShort,
     formatTimeRange,
     getDateKey
-} from '../../modules/dates/date-utils.js';
+} from '../../modules/dates/ahd-date-utils.js';
 
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const SKELETON_ROW_COUNT = 4;

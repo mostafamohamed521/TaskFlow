@@ -1,8 +1,8 @@
-import { ACME_WORKSPACE_ID, DEMO_USER_ID, listAuthorizedProjects } from '../../services/mock/workspace-projects.js';
-import { tasks } from '../../services/mock/tasks.js';
+import { projects } from '../../services/mock/workspace-projects.js';
+import { tasks as sourceTasks } from '../../services/mock/tasks.js';
 import { milestones } from '../../services/mock/milestones.js';
 import { buildReport, buildCsv, DATE_RANGES, STATUS_KEYS, STATUS_LABELS } from '../../modules/reports/project-progress-metrics.js';
-import { format } from '../../modules/dates/date-utils.js';
+import { format } from '../../modules/dates/ahd-date-utils.js';
 
 const RING_LENGTH = 351.86;
 const DONUT_RADIUS = 42.5;
@@ -10,7 +10,11 @@ const DONUT_LENGTH = 2 * Math.PI * DONUT_RADIUS;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const EXPORT_FILE_NAME = 'taskflow-project-progress-DEMO.csv';
 
-const authorizedProjects = listAuthorizedProjects(ACME_WORKSPACE_ID, DEMO_USER_ID);
+const authorizedProjects = projects;
+const tasks = sourceTasks.map((task) => ({
+    ...task,
+    status: task.completedAt ? 'done' : task.dueDate < '2026-11-12' ? 'todo' : 'in_progress'
+}));
 const state = { projectId: 'all', status: 'all', rangeId: DATE_RANGES[0].id };
 let currentReport = null;
 
