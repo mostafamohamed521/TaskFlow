@@ -11,7 +11,7 @@
  * shared services by ID instead.
  */
 
-import { zonedDateTimeToIso } from '../modules/dates/date-utils.js';
+import { zonedDateTimeToIso } from '../modules/dates/ahd-date-utils.js';
 
 const TIME_ENTRIES_KEY = 'taskflow.demo.timeEntries';
 const ACTIVE_TIMER_KEY = 'taskflow.demo.activeTimer';
@@ -128,13 +128,13 @@ function isValidTimer(timer) {
  * Every row below is one task; minutesByDay lists Monday to Sunday.
  */
 const SEED_WEEK_DAYS = [
-    '2026-11-23',
-    '2026-11-24',
-    '2026-11-25',
-    '2026-11-26',
-    '2026-11-27',
-    '2026-11-28',
-    '2026-11-29'
+    '2026-11-09',
+    '2026-11-10',
+    '2026-11-11',
+    '2026-11-12',
+    '2026-11-13',
+    '2026-11-14',
+    '2026-11-15'
 ];
 
 const SEED_ROWS = [

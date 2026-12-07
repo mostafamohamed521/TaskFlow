@@ -14,25 +14,25 @@
 const savedDependencies = [
     {
         id: 'DEP-001',
-        projectId: 'prj-oncology',
-        predecessorTaskId: 'tsk-120',
-        successorTaskId: 'tsk-121',
+        projectId: 'p-oncology',
+        predecessorTaskId: 't-p-oncology-1',
+        successorTaskId: 't-p-oncology-2',
         type: 'FS',
         createdOn: '2026-11-10'
     },
     {
         id: 'DEP-002',
-        projectId: 'prj-oncology',
-        predecessorTaskId: 'tsk-121',
-        successorTaskId: 'tsk-122',
+        projectId: 'p-oncology',
+        predecessorTaskId: 't-p-oncology-2',
+        successorTaskId: 't-p-oncology-3',
         type: 'FS',
         createdOn: '2026-11-11'
     },
     {
         id: 'DEP-003',
-        projectId: 'prj-oncology',
-        predecessorTaskId: 'tsk-122',
-        successorTaskId: 'tsk-123',
+        projectId: 'p-oncology',
+        predecessorTaskId: 't-p-oncology-3',
+        successorTaskId: 't-p-oncology-4',
         type: 'FS',
         createdOn: '2026-11-12'
     }
