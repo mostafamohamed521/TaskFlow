@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow SDK example — Time tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" onerror="window.TASKFLOW_CONFIG={apiBaseUrl:'',loginPage:'auth.html'}"></script>
+</head>
+<body>
+<header><h1>TaskFlow</h1><a href="auth.html">Auth</a><a href="workspace-projects.html">Workspaces</a><a href="kanban.html">Kanban</a><a href="time-tracker.html">Time</a><a href="clients-deliverables.html">Clients</a><a href="dashboard.html">Dashboard</a></header>
+<main>
+  <section>
+    <h2>Timer</h2>
+    <div class="timer" id="clock">00:00:00</div>
+    <p class="status" id="timer-info">No timer running.</p>
+    <div class="row">
+      <div><label>Project<select id="project"></select></label></div>
+      <div><label>Description<input id="desc"></label></div>
+      <div><label><input id="billable" type="checkbox" style="width:auto"> Billable</label></div>
+    </div>
+    <button id="start">Start</button> <button class="secondary" id="pause">Pause</button>
+    <button class="secondary" id="resume">Resume</button> <button id="stop">Stop</button>
+    <p class="status" id="timer-status"></p>
+  </section>
+
+  <section>
+    <h2>This week</h2>
+    <table><thead><tr><th>Day</th><th>Total</th><th>Billable</th></tr></thead><tbody id="sheet"></tbody></table>
+    <h2 style="margin-top:16px">Recent entries</h2>
+    <table><thead><tr><th>Start (local)</th><th>Project</th><th>Duration</th><th>Description</th></tr></thead><tbody id="entries"></tbody></table>
+  </section>
+</main>
+<script type="module">
+  import { api, setStatus, describeError, guardSubmit, esc } from './shared.js';
+  let timer = null;
+  const clock = document.getElementById('clock');
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+  async function loadTimer() {
+    timer = (await api.time.activeTimer()).active; // server state survives page reloads
+    document.getElementById('timer-info').textContent = timer ? `${timer.status}: ${timer.projectName}${timer.taskTitle ? ' / ' + timer.taskTitle : ''}` : 'No timer running.';
+  }
+  setInterval(() => { clock.textContent = api.time.formatDuration(api.time.liveSeconds(timer)); }, 500);
+
+  async function loadProjects() {
+    const page = await api.projects.listAll({ pageSize: 100 });
+    document.getElementById('project').innerHTML = page.items.map((p) => `<option value="${p.id}">${esc(p.workspaceName)} / ${esc(p.name)}</option>`).join('');
+  }
+
+  async function loadSheet() {
+    const today = new Date(); const from = new Date(today); from.setDate(today.getDate() - 6);
+    const iso = (d) => d.toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
+    const sheet = await api.time.timesheet({ from: iso(from), to: iso(today), timeZone: tz });
+    document.getElementById('sheet').innerHTML = sheet.days.map((d) =>
+      `<tr><td>${d.date}</td><td>${api.time.formatDuration(d.totalSeconds)}</td><td>${api.time.formatDuration(d.billableSeconds)}</td></tr>`).join('');
+    const entries = await api.time.entries({ pageSize: 10 });
+    document.getElementById('entries').innerHTML = entries.items.length ? entries.items.map((e) =>
+      `<tr><td>${new Date(e.startedAt).toLocaleString()}</td><td>${esc(e.projectName)}</td><td>${api.time.formatDuration(e.durationSeconds)}</td><td>${esc(e.description ?? '')}</td></tr>`).join('')
+      : '<tr><td colspan="4" class="empty">No time tracked yet.</td></tr>';
+  }
+
+  const status = document.getElementById('timer-status');
+  const act = (btn, fn) => btn.addEventListener('click', () => guardSubmit(btn, async () => {
+    try { await fn(); setStatus(status, ''); } catch (e) { setStatus(status, describeError(e), true); }
+    await loadTimer(); await loadSheet();
+  }));
+  act(document.getElementById('start'), () => api.time.start({ projectId: document.getElementById('project').value, description: document.getElementById('desc').value, isBillable: document.getElementById('billable').checked }));
+  act(document.getElementById('pause'), () => api.time.pause());
+  act(document.getElementById('resume'), () => api.time.resume());
+  act(document.getElementById('stop'), () => api.time.stop());
+
+  await Promise.all([loadTimer(), loadProjects(), loadSheet()]).catch((e) => setStatus(status, describeError(e), true));
+</script>
+</body>
+</html>
