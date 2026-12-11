@@ -2,6 +2,7 @@ using TaskFlow.Api.Common.Time;
 using TaskFlow.Api.Domain;
 using TaskFlow.Api.Modules.Calendar.Domain;
 using TaskFlow.Api.Modules.Gantt.Domain;
+using TaskFlow.Api.Modules.Reports;
 using TaskFlow.Api.Modules.TimeTracking.Domain;
 
 var passed = 0;
@@ -136,5 +137,68 @@ Check(GanttScheduleRules.Validate(tasks[2]).StartDate is null,
 ExpectDomainViolation(
     () => GanttScheduleRules.Validate(tasks[0] with { StartDate = new DateOnly(2026, 11, 3) }),
     "Gantt task start cannot follow due date");
+
+ExpectDomainViolation(
+    () => TimerPauseAccountingRules.EnsureNoDuplicateActiveTimer(
+        [
+            new TimerSessionSnapshot
+            {
+                SessionId = Guid.NewGuid(),
+                UserId = userId,
+                ProjectId = projectId,
+                StartedAtUtc = start,
+                Status = TimerSessionStatus.Running
+            }
+        ],
+        userId),
+    "Duplicate active timer for same user is rejected");
+
+var pauseSession = new TimerSessionSnapshot
+{
+    SessionId = Guid.NewGuid(),
+    UserId = userId,
+    ProjectId = projectId,
+    StartedAtUtc = start,
+    Status = TimerSessionStatus.Running,
+    Pauses = [new TimerPauseInterval(start.AddMinutes(10), start.AddMinutes(20))]
+};
+Check(TimerPauseAccountingRules.CalculateActiveDuration(pauseSession, start.AddHours(1)) == TimeSpan.FromMinutes(50),
+    "Pause accounting excludes paused interval");
+
+var reportService = new ReportAggregationService();
+var accessContext = new ReportAccessContext
+{
+    RequesterUserId = userId,
+    WorkspaceId = workspaceId,
+    AccessibleProjectIds = new HashSet<Guid>([projectId]),
+    WorkspaceMemberUserIds = new HashSet<Guid>([userId]),
+    IsWorkspaceManagerOrAdmin = false
+};
+var reportRange = new ReportQueryRange
+{
+    FromUtc = start,
+    ToUtc = start.AddDays(1),
+    Page = 1,
+    PageSize = 25
+};
+var foreignEntryBatch = new ReportInputBatch
+{
+    Tasks = [],
+    TimeEntries =
+    [
+        new ReportTimeEntrySlice
+        {
+            EntryId = Guid.NewGuid(),
+            UserId = otherUserId,
+            ProjectId = projectId,
+            StartedAtUtc = start.AddHours(1),
+            EndedAtUtc = start.AddHours(2),
+            IsBillable = true
+        }
+    ]
+};
+var overview = await reportService.GetOverviewAsync(accessContext, reportRange, foreignEntryBatch);
+Check(overview.TotalTrackedHours == 0.0 && overview.CompletionRatePercent == 0.0,
+    "Reports exclude foreign workspace users and handle zero denominators safely");
 
 Console.WriteLine($"All {passed} domain checks passed.");
