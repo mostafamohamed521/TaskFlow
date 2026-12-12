@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="tf-auth-root">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="robots" content="noindex" />
+
+        <title>Complete Your Profile — TaskFlow</title>
+
+        <link rel="icon" href="../../public/assets/branding/logo-mark.png" type="image/png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+        <link rel="stylesheet" href="../../css/foundation/tokens.css" />
+        <link rel="stylesheet" href="../../css/foundation/base.css" />
+        <link rel="stylesheet" href="../../css/layouts/auth-layout.css" />
+        <link rel="stylesheet" href="../../css/components/buttons.css" />
+        <link rel="stylesheet" href="../../css/components/form-fields.css" />
+        <link rel="stylesheet" href="../../css/components/form-feedback.css" />
+        <link rel="stylesheet" href="../../css/layouts/onboarding-layout.css" />
+        <link rel="stylesheet" href="../../css/components/progress-stepper.css" />
+        <link rel="stylesheet" href="../../css/pages/onboarding/profile-setup.css" />
+        <link rel="stylesheet" href="../../css/responsive/auth-responsive.css" />
+        <link rel="stylesheet" href="../../css/responsive/onboarding-responsive.css" />
+        <link rel="stylesheet" href="../../css/components/brand-lockup.css">
+</head>
+
+    <body>
+        <div class="tf-auth tf-auth--onboarding tf-auth--setup">
+            <aside class="tf-auth__brand">
+                <a class="tf-brand tf-logo-link tf-logo-link--on-dark-surface" href="../../index.html" aria-label="TaskFlow home">
+                    <img class="tf-brand-lockup tf-logo tf-logo--auth" src="../../public/assets/branding/taskflow-gradient-lockup.png" width="2172" height="724" alt="TaskFlow — Plan, Organize, Achieve">
+                </a>
+
+                <div class="tf-auth__brand-copy">
+                    <h2 class="tf-auth__brand-title">
+                        Tell Us<br />
+                        <em>About Yourself</em>
+                    </h2>
+
+                    <span class="tf-onboarding__accent" aria-hidden="true"></span>
+
+                    <p class="tf-auth__brand-text">
+                        This helps us create a more<br />
+                        personalized and productive<br />
+                        workspace for you.
+                    </p>
+                </div>
+
+                <img
+                    class="tf-auth__illustration"
+                    src="../../public/assets/illustrations/onboarding/profile.png"
+                    width="780"
+                    height="750"
+                    alt=""
+                />
+            </aside>
+
+            <main class="tf-auth__panel" id="main-content">
+                <div class="tf-auth__content tf-setup">
+                    <nav class="tf-stepper-wrap" aria-label="Setup progress">
+                        <ol class="tf-stepper">
+                            <li class="tf-stepper__step tf-stepper__step--complete">
+                                <span class="tf-stepper__marker" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                                </span>
+                                <span class="tf-stepper__label">Workspace <span class="tf-visually-hidden">(completed)</span></span>
+                            </li>
+                            <li class="tf-stepper__step tf-stepper__step--current" aria-current="step">
+                                <span class="tf-stepper__marker" aria-hidden="true">2</span>
+                                <span class="tf-stepper__label">Profile</span>
+                            </li>
+                            <li class="tf-stepper__step ">
+                                <span class="tf-stepper__marker" aria-hidden="true">3</span>
+                                <span class="tf-stepper__label">Preferences</span>
+                            </li>
+                            <li class="tf-stepper__step ">
+                                <span class="tf-stepper__marker" aria-hidden="true">4</span>
+                                <span class="tf-stepper__label">Get Started</span>
+                            </li>
+                        </ol>
+                    </nav>
+
+                    <header class="tf-auth__header">
+                        <h1 class="tf-auth__title">Complete Your Profile</h1>
+                        <p class="tf-auth__subtitle">Add a few details about yourself to personalize your TaskFlow experience.</p>
+                    </header>
+
+                    <form id="profile-form" class="tf-setup-form" novalidate>
+                        <div class="tf-profile-layout">
+                            <div class="tf-avatar-picker">
+                                <div class="tf-avatar-picker__circle" id="avatar-preview">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2" /><path d="M3.8 21c.6-4.2 3.8-6.6 8.2-6.6s7.6 2.4 8.2 6.6Z" /></svg>
+                                    <img id="avatar-image" alt="" hidden />
+                                    <label class="tf-avatar-picker__camera" for="avatar-input">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.2-2h6.6l1.2 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5Z" /><circle cx="12" cy="12.8" r="3.2" /></svg>
+                                        <span class="tf-visually-hidden">Upload photo</span>
+                                    </label>
+                                </div>
+                                <input id="avatar-input" class="tf-visually-hidden" type="file" accept="image/png,image/jpeg,image/webp" />
+                                <p class="tf-avatar-picker__caption"><strong>Upload Photo</strong><span>(Optional)</span></p>
+                            </div>
+
+                            <div class="tf-profile-fields">
+                                <div class="tf-field">
+                                    <label class="tf-field__label" for="profile-name">Full Name <span class="tf-required" aria-hidden="true">*</span></label>
+                                    <div class="tf-input-wrap"><svg class="tf-input-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" /></svg><input id="profile-name" class="tf-input" type="text" name="fullName" autocomplete="name" placeholder="Your full name" required aria-describedby="profile-name-error" /></div>
+                                    <p class="tf-field__error" id="profile-name-error" aria-live="polite"></p>
+                                </div>
+
+                                <div class="tf-field">
+                                    <label class="tf-field__label" for="profile-email">Email Address</label>
+                                    <div class="tf-input-wrap"><svg class="tf-input-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" /><path d="m3 7 9 6 9-6" /></svg><input id="profile-email" class="tf-input" type="email" name="email" readonly placeholder="you@example.com" /></div>
+                                </div>
+
+                                <div class="tf-field">
+                                    <label class="tf-field__label" for="profile-job">Job Title <span class="tf-field__optional">(Optional)</span></label>
+                                    <div class="tf-input-wrap"><svg class="tf-input-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" /><path d="M3 13h18" /></svg><input id="profile-job" class="tf-input" type="text" name="jobTitle" autocomplete="organization-title" placeholder="e.g., Project Engineer" maxlength="80" /></div>
+                                </div>
+
+                                <div class="tf-field">
+                                    <label class="tf-field__label" for="profile-country">Country</label>
+                                    <div class="tf-input-wrap"><svg class="tf-input-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.4" /></svg><select id="profile-country" class="tf-input tf-select" name="country" autocomplete="country-name">
+                                        <option value="Egypt" selected>Egypt</option>
+                                        <option value="Saudi Arabia">Saudi Arabia</option>
+                                        <option value="United Arab Emirates">United Arab Emirates</option>
+                                        <option value="Kuwait">Kuwait</option>
+                                        <option value="Qatar">Qatar</option>
+                                        <option value="Jordan">Jordan</option>
+                                        <option value="Morocco">Morocco</option>
+                                        <option value="Algeria">Algeria</option>
+                                        <option value="Tunisia">Tunisia</option>
+                                        <option value="United States">United States</option>
+                                        <option value="United Kingdom">United Kingdom</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="Germany">Germany</option>
+                                        <option value="France">France</option>
+                                        <option value="India">India</option>
+                                        <option value="Other">Other</option>
+                                    </select></div>
+                                </div>
+
+                                <div class="tf-field tf-field--full">
+                                    <label class="tf-field__label" for="profile-bio">Bio <span class="tf-field__optional">(Optional)</span></label>
+                                    <div class="tf-input-wrap tf-input-wrap--top"><svg class="tf-input-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8Z" /><path d="M14 3.5V8h4.5" /><path d="M9 12.5h6M9 16h6" /></svg><textarea id="profile-bio" class="tf-input tf-textarea" name="bio" rows="3" maxlength="250" data-counter="bio-count" placeholder="Tell us a bit about yourself, your work, or your goals..."></textarea></div>
+                                    <p class="tf-setup-counter" id="bio-count" aria-live="off">0 / 250</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tf-setup-footer">
+                            <a class="tf-button tf-button--secondary" href="create-workspace.html" id="profile-back"><svg class="tf-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5" /><path d="m11 6-6 6 6 6" /></svg><span class="tf-button__label">Back</span></a>
+                            <button class="tf-button tf-button--primary" type="submit"><span class="tf-button__label">Continue to Preferences</span><svg class="tf-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg></button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+
+        <script type="module" src="../../js/pages/onboarding/complete-profile.js"></script>
+    </body>
+</html>
