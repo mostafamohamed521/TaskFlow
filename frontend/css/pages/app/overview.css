@@ -1,32 +1,792 @@
 /* ========================================
-   OVERVIEW (temporary workspace home)
-   An honest empty state until the Projects / Tasks
-   modules exist. No invented numbers.
+   OVERVIEW DASHBOARD
+   Stat cards, task progress donut, project status,
+   recent tasks and productivity chart.
 ======================================== */
 
-.tf-overview {
+.tf-dashboard {
+    display: grid;
+    gap: 1.25rem;
+
+    width: 100%;
+}
+
+.tf-dashboard__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    margin-top: 0.5rem;
+}
+
+
+/* ========================================
+   DATE RANGE
+======================================== */
+
+.tf-range {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    min-height: 3.25rem;
+    padding: 0 1rem;
+
+    border: 1px solid var(--tf-app-card-border);
+    border-radius: 0.875rem;
+
+    background-color: var(--tf-app-card-solid);
+    box-shadow: var(--tf-app-shadow);
+}
+
+.tf-range__icon,
+.tf-range__chevron {
+    flex: none;
+
+    width: 1.625rem;
+    height: 1.625rem;
+
+    color: var(--tf-text-primary);
+    pointer-events: none;
+}
+
+.tf-range__label {
+    font-size: 1.2rem;
+    font-weight: 500;
+    white-space: nowrap;
+
+    color: var(--tf-ink);
+    pointer-events: none;
+}
+
+/* The native select covers the control so it stays fully accessible. */
+.tf-range__select {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+
+    opacity: 0;
+    cursor: pointer;
+}
+
+.tf-range:focus-within {
+    box-shadow: var(--tf-focus-ring);
+}
+
+
+/* ========================================
+   STAT CARDS
+======================================== */
+
+.tf-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.tf-stat {
+    --tf-stat-color: var(--tf-olive);
+    --tf-stat-tint: var(--tf-tint-green);
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 1.125rem;
+
+    padding: 1.125rem 1.25rem;
+
+    border: 1px solid var(--tf-app-card-border);
+    border-radius: 1.375rem;
+
+    background-color: var(--tf-app-card);
+    box-shadow: var(--tf-app-shadow);
+}
+
+.tf-stat--purple {
+    --tf-stat-color: #7C4DDB;
+    --tf-stat-tint: #EEE7FB;
+}
+
+.tf-stat--red {
+    --tf-stat-color: #D2343B;
+    --tf-stat-tint: #FCE4E4;
+}
+
+.tf-stat__icon {
+    flex: none;
+
+    display: grid;
+    place-items: center;
+
+    width: 4.25rem;
+    height: 4.25rem;
+
+    border-radius: 50%;
+
+    color: var(--tf-stat-color);
+    background-color: var(--tf-stat-tint);
+}
+
+.tf-stat__icon svg {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.tf-stat__value {
+    margin: 0;
+
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+
+    color: var(--tf-ink);
+}
+
+.tf-stat__label {
+    margin: 0.25rem 0 0;
+
+    font-size: 1.35rem;
+
+    color: var(--tf-text-primary);
+}
+
+.tf-stat__delta {
+    position: absolute;
+    top: 1.125rem;
+    right: 1rem;
+
+    padding: 0.25rem 0.625rem;
+
+    border-radius: 999px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    color: var(--tf-olive);
+    background-color: var(--tf-tint-green-soft);
+}
+
+.tf-stat__delta--down {
+    color: #D2343B;
+    background-color: #FCE4E4;
+}
+
+
+/* ========================================
+   CARDS
+======================================== */
+
+.tf-dashboard__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
 }
 
-.tf-overview__empty {
-    display: grid;
-    justify-items: center;
+.tf-dash-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 1.25rem 1.5rem;
+
+    border: 1px solid var(--tf-app-card-border);
+    border-radius: 1.375rem;
+
+    background-color: var(--tf-app-card);
+    box-shadow: var(--tf-app-shadow);
+}
+
+.tf-dash-card__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+
+    margin-bottom: 1rem;
+}
+
+.tf-dash-card__icon {
+    flex: none;
+
+    width: 2.75rem;
+    height: 2.75rem;
+
+    color: var(--tf-olive);
+}
+
+.tf-dash-card__titles {
+    flex: 1;
+    min-width: 0;
+}
+
+.tf-dash-card__title {
+    margin: 0;
+
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+
+    color: var(--tf-ink);
+}
+
+.tf-dash-card__text {
+    margin: 0.125rem 0 0;
+
+    font-size: 1.15rem;
+
+    color: var(--tf-text-secondary);
+}
+
+.tf-dash-select {
+    min-height: 2.75rem;
+    padding: 0 2.5rem 0 1rem;
+
+    border: 1px solid var(--tf-app-card-border);
+    border-radius: 0.75rem;
+
+    font: inherit;
+    font-size: 1.1rem;
+
+    color: var(--tf-ink);
+    background-color: var(--tf-app-card-solid);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F2D29' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.25rem;
+
+    appearance: none;
+    cursor: pointer;
+}
+
+.tf-dash-select:focus-visible {
+    outline: none;
+    box-shadow: var(--tf-focus-ring);
+}
+
+.tf-view-all {
+    display: inline-flex;
+    align-items: center;
     gap: 0.5rem;
 
-    padding: 2rem 1.5rem;
+    padding: 0.375rem 0.5rem;
+
+    border: 0;
+    border-radius: 0.5rem;
+
+    font: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    color: var(--tf-olive);
+    background: none;
+
+    cursor: pointer;
+}
+
+.tf-view-all svg {
+    width: 1.375rem;
+    height: 1.375rem;
+}
+
+.tf-view-all:hover {
+    background-color: var(--tf-tint-green-soft);
+}
+
+.tf-view-all:focus-visible {
+    outline: none;
+    box-shadow: var(--tf-focus-ring);
+}
+
+
+/* ========================================
+   TASK PROGRESS (donut + legend)
+======================================== */
+
+.tf-progress {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+
+    padding: 0.5rem 0 0.5rem 1.5rem;
+}
+
+.tf-donut {
+    position: relative;
+
+    width: 13.5rem;
+    height: 13.5rem;
+}
+
+.tf-donut__svg {
+    width: 100%;
+    height: 100%;
+
+    transform: rotate(-90deg);
+}
+
+.tf-donut__track,
+.tf-donut__value {
+    fill: none;
+    stroke-width: 11;
+}
+
+.tf-donut__track {
+    stroke: #E9E4DC;
+}
+
+.tf-donut__value {
+    stroke: var(--tf-app-green);
+    stroke-linecap: round;
+
+    transition: stroke-dasharray 500ms ease;
+}
+
+.tf-donut__label {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-content: center;
+
+    margin: 0;
 
     text-align: center;
 }
 
-.tf-overview__art {
-    width: 16rem;
+.tf-donut__percent {
+    font-size: 3.25rem;
+    font-weight: 800;
+    line-height: 1;
+
+    color: var(--tf-ink);
+}
+
+.tf-donut__caption {
+    margin-top: 0.375rem;
+
+    font-size: 1.15rem;
+
+    color: var(--tf-text-primary);
+}
+
+.tf-legend {
+    display: grid;
+    gap: 1.625rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.tf-legend__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+
+    font-size: 1.35rem;
+
+    color: var(--tf-text-primary);
+}
+
+.tf-legend__swatch {
+    width: 1.25rem;
+    height: 1.25rem;
+
+    border-radius: 0.25rem;
+}
+
+.tf-legend__value strong {
+    color: var(--tf-ink);
+}
+
+
+/* ========================================
+   PROJECT STATUS
+======================================== */
+
+.tf-project-list {
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid var(--tf-app-card-border);
+    border-radius: 0.875rem;
+
+    list-style: none;
+}
+
+.tf-project {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 10.5rem 3.5rem;
+    gap: 1rem;
+    align-items: center;
+
+    padding: 0.875rem 1rem;
+}
+
+.tf-project + .tf-project {
+    border-top: 1px solid var(--tf-app-row-border);
+}
+
+.tf-project__icon {
+    display: grid;
+    place-items: center;
+
+    width: 2.5rem;
+    height: 2.5rem;
+
+    border-radius: 0.5rem;
+}
+
+.tf-project__icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.tf-project__name {
+    overflow: hidden;
+
+    font-size: 1.4rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-decoration: none;
+
+    color: var(--tf-ink);
+}
+
+a.tf-project__name:hover {
+    text-decoration: underline;
+}
+
+.tf-bar {
+    display: block;
+
+    height: 0.75rem;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background-color: #E9E4DC;
+}
+
+.tf-bar__fill {
+    display: block;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    transition: width 500ms ease;
+}
+
+.tf-project__percent {
+    font-size: 1.15rem;
+    text-align: right;
+
+    color: var(--tf-text-primary);
+}
+
+
+/* ========================================
+   RECENT TASKS
+======================================== */
+
+.tf-task-list {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.tf-task {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 6.25rem 4.25rem;
+    gap: 1rem;
+    align-items: center;
+
+    padding: 0.7rem 0.75rem;
+
+    border-radius: 0.5rem;
+}
+
+.tf-task + .tf-task {
+    border-top: 1px solid var(--tf-app-row-border);
+}
+
+.tf-task--done {
+    background-color: var(--tf-tint-green-soft);
+}
+
+.tf-task__check {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.tf-task__title {
+    overflow: hidden;
+
+    font-size: 1.1rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    color: var(--tf-ink);
+}
+
+.tf-task--done .tf-task__title {
+    color: var(--tf-text-secondary);
+}
+
+.tf-task__status {
+    justify-self: center;
+
+    padding: 0.25rem 0.75rem;
+
+    border-radius: 999px;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tf-task__status--done {
+    color: #1D6B36;
+    background-color: #DCEFD8;
+}
+
+.tf-task__status--progress {
+    color: #6D3FC4;
+    background-color: #EEE7FB;
+}
+
+.tf-task__status--todo {
+    color: var(--tf-text-primary);
+    background-color: #ECE8E1;
+}
+
+.tf-task__due {
+    font-size: 1rem;
+    text-align: right;
+
+    color: var(--tf-text-primary);
+}
+
+
+/* ========================================
+   PRODUCTIVITY LINE CHART
+======================================== */
+
+.tf-line-chart {
+    margin: 0;
+}
+
+.tf-line-chart__svg {
+    display: block;
+
+    width: 100%;
     height: auto;
 }
 
-.tf-overview__empty .tf-section-head__text {
-    max-width: 40rem;
+.tf-line-chart__grid {
+    stroke: var(--tf-app-row-border);
+    stroke-width: 1;
 }
 
-.tf-overview .tf-action-list {
-    margin-bottom: 0;
+.tf-line-chart__axis-label {
+    font-family: inherit;
+    font-size: 13px;
+
+    fill: var(--tf-text-primary);
+}
+
+.tf-line-chart__area {
+    fill: url(#productivity-gradient);
+}
+
+.tf-line-chart__line {
+    fill: none;
+    stroke: var(--tf-app-green);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.tf-line-chart__point {
+    fill: var(--tf-app-card-solid);
+    stroke: var(--tf-app-green);
+    stroke-width: 3;
+}
+
+
+/* ========================================
+   DARK THEME TWEAKS
+======================================== */
+
+.tf-app-root[data-theme="dark"] .tf-stat--purple {
+    --tf-stat-tint: rgba(124, 77, 219, 0.2);
+    --tf-stat-color: #B79CF3;
+}
+
+.tf-app-root[data-theme="dark"] .tf-stat--red,
+.tf-app-root[data-theme="dark"] .tf-stat__delta--down {
+    --tf-stat-tint: rgba(210, 52, 59, 0.2);
+    --tf-stat-color: #F28B8F;
+
+    color: #F28B8F;
+    background-color: rgba(210, 52, 59, 0.2);
+}
+
+.tf-app-root[data-theme="dark"] .tf-stat--red .tf-stat__icon {
+    color: #F28B8F;
+}
+
+.tf-app-root[data-theme="dark"] .tf-donut__track,
+.tf-app-root[data-theme="dark"] .tf-bar {
+    stroke: rgba(245, 239, 230, 0.12);
+    background-color: rgba(245, 239, 230, 0.12);
+}
+
+.tf-app-root[data-theme="dark"] .tf-donut__value,
+.tf-app-root[data-theme="dark"] .tf-line-chart__line,
+.tf-app-root[data-theme="dark"] .tf-line-chart__point {
+    stroke: #5CC38D;
+}
+
+.tf-app-root[data-theme="dark"] .tf-task__status--done {
+    color: #9FE0B5;
+    background-color: rgba(76, 175, 123, 0.2);
+}
+
+.tf-app-root[data-theme="dark"] .tf-task__status--progress {
+    color: #C7B2F7;
+    background-color: rgba(124, 77, 219, 0.22);
+}
+
+.tf-app-root[data-theme="dark"] .tf-task__status--todo {
+    color: var(--tf-text-primary);
+    background-color: rgba(245, 239, 230, 0.1);
+}
+
+.tf-app-root[data-theme="dark"] .tf-dash-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E7E1D8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1280px) {
+    .tf-progress {
+        gap: 1.5rem;
+        padding-left: 0.5rem;
+    }
+
+    .tf-project {
+        grid-template-columns: 2.5rem minmax(0, 1fr) 7rem 3rem;
+    }
+}
+
+@media (max-width: 1100px) {
+    .tf-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tf-dashboard__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .tf-dashboard__header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tf-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-dash-card {
+        padding: 1rem;
+    }
+
+    .tf-dash-card__head {
+        flex-wrap: wrap;
+    }
+
+    .tf-dash-card__title {
+        font-size: 1.4rem;
+    }
+
+    .tf-progress {
+        grid-template-columns: 1fr;
+        justify-items: center;
+
+        padding: 0;
+    }
+
+    .tf-legend {
+        width: 100%;
+    }
+
+    .tf-project {
+        grid-template-columns: 2.25rem minmax(0, 1fr) 3rem;
+    }
+
+    .tf-project .tf-bar {
+        grid-column: 2 / -1;
+        grid-row: 2;
+    }
+
+    .tf-task {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .tf-task__due {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-donut__value,
+    .tf-bar__fill {
+        transition: none;
+    }
+}
+
+
+/* Stat cards open the matching task list. */
+.tf-stat {
+    position: relative;
+}
+
+.tf-stat__link {
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+}
+
+.tf-stat__link:hover {
+    box-shadow: 0 0 0 2px var(--tf-app-green);
+}
+
+.tf-stat__link:focus-visible {
+    outline: none;
+    box-shadow: var(--tf-focus-ring);
 }
