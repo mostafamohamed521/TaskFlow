@@ -8,11 +8,13 @@
     margin-top: auto;
     margin-bottom: 7.5rem;
     max-width: 22rem;
+    padding-left: 0;
 }
 
 .tf-auth--onboarding .tf-auth__brand-title {
     font-size: 2.75rem;
     line-height: 1.12;
+    letter-spacing: -0.025em;
 }
 
 .tf-auth--onboarding .tf-auth__brand-text {
