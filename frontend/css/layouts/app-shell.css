@@ -1,201 +1,729 @@
-/*
- * App shell: sidebar + topbar. Shared layout (owner: Mostafa).
- * Minimal fallback added so this page runs standalone; merge, do not duplicate.
- */
+/* ========================================
+   APP SHELL
+   Dark sidebar + warm main area with a curved edge,
+   topbar with search, notifications and profile menu.
+   Sizes are in rem; the root font size scales with the
+   viewport (see "APP ROOT SCALE").
+======================================== */
 
-.tf-shell-sidebar {
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: var(--tf-sidebar-width);
+/* ========================================
+   APP ROOT SCALE
+======================================== */
+
+@media (min-width: 1025px) {
+    .tf-app-root {
+        font-size: clamp(9.5px, min(0.95vw, 1.41vh), 15.5px);
+    }
+}
+
+@media (max-width: 1024px) {
+    .tf-app-root {
+        font-size: 14px;
+    }
+}
+
+.tf-app-root body {
+    color: var(--tf-text-primary);
+    background-color: var(--tf-brand-bg);
+}
+
+
+/* ========================================
+   LAYOUT GRID
+======================================== */
+
+.tf-app {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+
+/* Desktop: the sidebar stays fixed and only the
+   right-hand area scrolls. */
+@media (min-width: 1025px) {
+    .tf-app {
+        height: 100vh;
+        height: 100dvh;
+
+        overflow: hidden;
+    }
+
+    .tf-app__main {
+        height: 100vh;
+        height: 100dvh;
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.tf-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
     display: flex;
     flex-direction: column;
-    background: linear-gradient(180deg, var(--tf-forest) 0%, var(--tf-dark-forest) 100%);
-    color: #FFFFFF;
+
+    height: 100vh;
+    height: 100dvh;
+    margin-right: -3rem;
+    padding: 1.5rem 3.5rem 1.25rem 1.5rem;
+
     overflow-y: auto;
+
+    color: var(--tf-text-on-brand);
+    background:
+        radial-gradient(90% 40% at 0% 100%, rgba(11, 116, 50, 0.28), rgba(11, 116, 50, 0) 70%),
+        var(--tf-app-sidebar);
 }
 
+.tf-sidebar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
 
-.tf-shell-brand {
-    padding: 28px 24px 26px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
+    margin: 0 0 3.25rem 1rem;
 
-
-.tf-shell-brand__link {
     color: #FFFFFF;
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
     text-decoration: none;
 }
 
-
-.tf-shell-nav {
-    display: grid;
-    gap: 4px;
-    padding: 18px 14px;
+.tf-sidebar__brand img {
+    width: auto;
+    height: 3.75rem;
 }
 
+.tf-sidebar__brand-name {
+    display: block;
 
-.tf-shell-nav__link {
+    font-size: 2.15rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.tf-sidebar__brand-name span {
+    color: var(--tf-mint);
+}
+
+.tf-sidebar__tagline {
+    display: block;
+
+    margin-top: 0.375rem;
+
+    font-size: 0.85rem;
+    white-space: nowrap;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+
+    color: rgba(245, 239, 230, 0.9);
+}
+
+.tf-sidebar__nav {
+    display: grid;
+    gap: 0.5rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.tf-sidebar__link {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 14px 16px;
-    border-radius: var(--tf-radius-sm);
-    color: #FFFFFF;
-    font-size: 16px;
+    gap: 1.25rem;
+
+    min-height: 3.9rem;
+    padding: 0 1.5rem;
+
+    border-radius: 1rem;
+
+    font-size: 1.5rem;
     font-weight: 500;
     text-decoration: none;
+
+    color: #FFFFFF;
 }
 
+.tf-sidebar__link svg {
+    flex: none;
 
-.tf-shell-nav__link:hover {
-    background: rgba(255, 255, 255, 0.08);
+    width: 2rem;
+    height: 2rem;
 }
 
-
-.tf-shell-nav__link--active {
-    background: var(--tf-sage);
-    color: var(--tf-dark-forest);
+a.tf-sidebar__link:hover {
+    background-color: rgba(255, 255, 255, 0.07);
 }
 
-
-.tf-shell-main {
-    margin-left: var(--tf-sidebar-width);
-    min-height: 100vh;
-    background: var(--tf-offwhite);
-}
-
-
-.tf-shell-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 22px 30px 16px;
-    border-bottom: 1px solid var(--tf-border);
-}
-
-
-.tf-shell-search {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: min(100%, 422px);
-    padding: 0 18px;
-    height: 46px;
-    border: 1px solid var(--tf-border);
-    border-radius: 999px;
-    background: var(--tf-beige);
-    color: var(--tf-slate);
-}
-
-
-.tf-shell-search input {
-    flex: 1;
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    font-size: 15px;
-    color: var(--tf-charcoal);
-}
-
-
-.tf-shell-search input:focus {
-    outline: none;
-}
-
-
-.tf-shell-search:focus-within {
-    outline: 3px solid var(--tf-sage);
+a.tf-sidebar__link:focus-visible {
+    outline: 2px solid var(--tf-mint);
     outline-offset: 2px;
 }
 
+.tf-sidebar__link[aria-current="page"] {
+    font-weight: 600;
 
-.tf-shell-topbar__actions {
+    color: #FFFFFF;
+    background: var(--tf-app-sidebar-active);
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.18);
+}
+
+/* Modules that are not built yet: shown dimmed, not links. */
+.tf-sidebar__link--soon {
+    color: rgba(245, 239, 230, 0.86);
+    cursor: default;
+}
+
+
+/* Workspace card (bottom of sidebar) */
+
+.tf-workspace-switch {
+    position: relative;
+
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+
+.tf-workspace-switch__button {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 0.875rem;
+
+    width: 100%;
+    padding: 0.875rem 1rem;
+
+    border: 1px solid rgba(245, 239, 230, 0.22);
+    border-radius: 1rem;
+
+    font: inherit;
+    text-align: left;
+
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.05);
+
+    cursor: pointer;
+}
+
+.tf-workspace-switch__button:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+.tf-workspace-switch__button:focus-visible {
+    outline: 2px solid var(--tf-mint);
+    outline-offset: 2px;
+}
+
+.tf-workspace-switch__icon {
+    flex: none;
+
+    display: grid;
+    place-items: center;
+
+    width: 3rem;
+    height: 3rem;
+
+    border-radius: 0.75rem;
+
+    background-color: rgba(76, 175, 123, 0.25);
+}
+
+.tf-workspace-switch__icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.tf-workspace-switch__text {
+    display: grid;
+    gap: 0.375rem;
+
+    min-width: 0;
+}
+
+.tf-workspace-switch__name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.tf-workspace-switch__type {
+    justify-self: start;
+
+    padding: 0.125rem 0.625rem;
+
+    border-radius: 0.375rem;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    color: #0F3B24;
+    background-color: #A8D49F;
+}
+
+.tf-workspace-switch__chevron {
+    flex: none;
+
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-left: auto;
 }
 
 
-.tf-shell-workspace,
-.tf-shell-iconbutton {
+/* ========================================
+   MAIN AREA (curved edge over the sidebar)
+======================================== */
+
+.tf-app__main {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 1.5rem 2rem 2.5rem 3rem;
+
+    background:
+        radial-gradient(40% 30% at 100% 0%, var(--tf-app-blob), transparent 70%),
+        radial-gradient(40% 30% at 100% 100%, var(--tf-app-blob), transparent 70%),
+        var(--tf-app-bg);
+
+    border-radius: 4rem 0 0 4rem / 12rem 0 0 12rem;
+}
+
+
+/* ========================================
+   TOPBAR
+======================================== */
+
+.tf-topbar {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    min-height: 3.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.tf-icon-trigger.tf-topbar__menu-button {
+    display: none;
+}
+
+.tf-breadcrumbs ol {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    font-size: 1.1rem;
+
+    color: var(--tf-text-secondary);
+}
+
+.tf-breadcrumbs li {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.tf-breadcrumbs li + li::before {
+    content: "";
+
+    width: 0.5rem;
+    height: 0.5rem;
+
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+
+    transform: rotate(45deg);
+}
+
+.tf-breadcrumbs a {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    height: 46px;
-    padding: 0 16px;
-    border: 1px solid var(--tf-border);
-    border-radius: var(--tf-radius-sm);
-    background: var(--tf-offwhite);
-    color: var(--tf-charcoal);
+
+    color: inherit;
+    text-decoration: none;
+}
+
+.tf-breadcrumbs a:hover {
+    color: var(--tf-olive);
+}
+
+.tf-breadcrumbs svg {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.tf-breadcrumbs [aria-current="page"] {
+    font-weight: 600;
+    color: var(--tf-ink);
+}
+
+.tf-search {
+    position: relative;
+
+    width: min(26rem, 36vw);
+    margin-left: auto;
+}
+
+.tf-search__icon {
+    position: absolute;
+    top: 50%;
+    left: 1.25rem;
+
+    width: 1.75rem;
+    height: 1.75rem;
+
+    color: var(--tf-text-primary);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.tf-search__input {
+    width: 100%;
+    height: 3.5rem;
+    padding: 0 1.5rem 0 4rem;
+
+    border: 1px solid var(--tf-app-card-border);
+    border-radius: 999px;
+
     font: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
+    font-size: 1.05rem;
+
+    color: var(--tf-text-primary);
+    background-color: var(--tf-app-card);
 }
 
-
-.tf-shell-iconbutton {
-    width: 46px;
-    justify-content: center;
-    padding: 0;
-    border-radius: 50%;
+.tf-search__input::placeholder {
+    color: var(--tf-text-secondary);
 }
 
+.tf-search__input:focus {
+    outline: none;
+    border-color: var(--tf-sage);
+    box-shadow: var(--tf-focus-ring);
+}
 
-.tf-shell-avatar {
-    width: 42px;
-    height: 42px;
+.tf-topbar__actions {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tf-icon-trigger {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 3.5rem;
+    height: 3.5rem;
+
     border: 0;
     border-radius: 50%;
-    background: var(--tf-forest);
-    color: #FFFFFF;
-    font: inherit;
-    font-size: 18px;
-    font-weight: 600;
+
+    color: var(--tf-text-primary);
+    background: transparent;
+
     cursor: pointer;
 }
 
+.tf-icon-trigger svg {
+    width: 2rem;
+    height: 2rem;
+}
 
-@media (max-width: 900px) {
-    .tf-shell-sidebar {
-        position: static;
-        width: auto;
-        flex-direction: row;
-        align-items: center;
-        overflow-x: auto;
-    }
+.tf-icon-trigger:hover {
+    background-color: var(--tf-tint-green-soft);
+}
 
-    .tf-shell-brand {
-        padding: 14px 18px;
-        border-bottom: 0;
-    }
+.tf-icon-trigger:focus-visible {
+    outline: none;
+    box-shadow: var(--tf-focus-ring);
+}
 
-    .tf-shell-nav {
-        display: flex;
-        padding: 8px;
-    }
+.tf-icon-trigger__dot {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.625rem;
 
-    .tf-shell-nav__link {
-        padding: 10px 14px;
-        font-size: 14px;
-        white-space: nowrap;
-    }
+    width: 0.625rem;
+    height: 0.625rem;
 
-    .tf-shell-main {
-        margin-left: 0;
-        min-height: 0;
-    }
+    border: 2px solid var(--tf-app-bg);
+    border-radius: 50%;
 
-    .tf-shell-topbar {
-        padding: 14px 16px;
-    }
+    background-color: #E5484D;
+}
 
-    .tf-shell-workspace {
-        display: none;
-    }
+.tf-topbar__divider {
+    width: 1px;
+    height: 2rem;
+
+    background-color: var(--tf-app-card-border);
+}
+
+.tf-avatar-button {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+
+    padding: 0;
+
+    border: 0;
+
+    font: inherit;
+
+    color: var(--tf-text-primary);
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.tf-avatar-button:focus-visible {
+    outline: none;
+}
+
+.tf-avatar-button:focus-visible .tf-avatar {
+    box-shadow: var(--tf-focus-ring);
+}
+
+.tf-avatar-button > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.tf-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 3.875rem;
+    height: 3.875rem;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    font-size: 1.4rem;
+    font-weight: 700;
+
+    color: #FFFFFF;
+    background: linear-gradient(180deg, #1F6A3A 0%, #0F4A26 100%);
+}
+
+.tf-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* ========================================
+   DROPDOWN MENUS (notifications, profile, workspace)
+======================================== */
+
+.tf-menu {
+    position: absolute;
+    top: calc(100% + 0.625rem);
+    right: 0;
+    z-index: 20;
+
+    min-width: 16rem;
+    padding: 0.5rem;
+
+    border: 1px solid var(--tf-app-card-border);
+    border-radius: 0.875rem;
+
+    background-color: var(--tf-app-card-solid);
+    box-shadow: 0 1rem 2.5rem rgba(13, 44, 38, 0.18);
+}
+
+.tf-menu[hidden] {
+    display: none;
+}
+
+.tf-menu--up {
+    top: auto;
+    bottom: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+}
+
+.tf-menu__header {
+    padding: 0.625rem 0.75rem;
+
+    border-bottom: 1px solid var(--tf-app-row-border);
+}
+
+.tf-menu__title {
+    margin: 0;
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    color: var(--tf-ink);
+}
+
+.tf-menu__subtitle {
+    margin: 0.125rem 0 0;
+
+    font-size: 0.9rem;
+
+    color: var(--tf-text-secondary);
+    word-break: break-all;
+}
+
+.tf-menu__empty {
+    margin: 0;
+    padding: 1rem 0.75rem;
+
+    font-size: 0.95rem;
+
+    color: var(--tf-text-secondary);
+}
+
+.tf-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+
+    border: 0;
+    border-radius: 0.5rem;
+
+    font: inherit;
+    font-size: 1rem;
+    text-align: left;
+    text-decoration: none;
+
+    color: var(--tf-text-primary);
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.tf-menu__item svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.tf-menu__item:hover,
+.tf-menu__item:focus-visible {
+    outline: none;
+    background-color: var(--tf-tint-green-soft);
+}
+
+.tf-menu__item--current {
+    font-weight: 600;
+}
+
+.tf-menu__item--danger {
+    color: var(--tf-danger);
+}
+
+
+/* ========================================
+   THEME TOGGLE (light / dark)
+======================================== */
+
+.tf-theme-toggle .tf-theme-toggle__sun {
+    display: none;
+}
+
+.tf-app-root[data-theme="dark"] .tf-theme-toggle .tf-theme-toggle__sun {
+    display: block;
+}
+
+.tf-app-root[data-theme="dark"] .tf-theme-toggle .tf-theme-toggle__moon {
+    display: none;
+}
+
+
+/* ========================================
+   NOTIFICATIONS MENU
+======================================== */
+
+.tf-menu__header--row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.tf-menu__link {
+    padding: 0;
+
+    border: 0;
+
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    color: var(--tf-olive);
+    background: none;
+    cursor: pointer;
+}
+
+.tf-menu__link[hidden],
+.tf-icon-trigger__dot[hidden] {
+    display: none;
+}
+
+.tf-notice-list {
+    margin: 0;
+    padding: 0.25rem 0;
+
+    list-style: none;
+}
+
+.tf-notice {
+    display: grid;
+    gap: 0.125rem;
+
+    padding: 0.625rem 0.75rem;
+
+    border-radius: 0.5rem;
+
+    font-size: 0.95rem;
+    text-decoration: none;
+
+    color: var(--tf-text-secondary);
+}
+
+.tf-notice:hover {
+    background-color: var(--tf-tint-green);
+}
+
+.tf-notice--unread {
+    font-weight: 600;
+
+    color: var(--tf-ink);
+}
+
+.tf-notice__time {
+    font-size: 0.85rem;
+    font-weight: 400;
+
+    color: var(--tf-text-muted);
 }
