@@ -1,3 +1,4 @@
+import { formatClock } from '../../modules/time-tracking/duration-utils.js';
 /*
  * Active Timer page controller.
  *
@@ -12,13 +13,7 @@ import {
     formatShortDate
 } from '../../modules/dates/date-utils.js';
 
-import {
-    TASK_OPTIONS,
-    formatTaskLabel,
-    getTaskOptionById
-} from '../../data/time-entries.js';
-
-import {
+import { TASK_OPTIONS, formatTaskLabel, getTaskOptionById,
     beginReview,
     cancelReview,
     commitReview,
@@ -28,7 +23,7 @@ import {
     startTimer,
     switchTimerTask,
     updateTimerDetails
-} from '../../modules/time-tracking/timer-service.js';
+} from './timer-service.js';
 
 
 const TICK_INTERVAL_MS = 250;
@@ -164,7 +159,7 @@ function getTaskDisplayName(elements, timer) {
     if (timer) {
         const task = getTaskOptionById(timer.taskId);
 
-        return task ? formatTaskLabel(task) : 'Unknown task';
+        return task ? formatTaskLabel(task) : (timer.taskId ? 'Unknown task' : 'No task (project timer)');
     }
 
     const selectedTask = getTaskOptionById(elements.taskSelect.value);
@@ -191,7 +186,7 @@ function renderPanel(elements, timer) {
 
     elements.panel.dataset.state = statusKey;
     elements.statusLabel.textContent = STATUS_LABELS[statusKey];
-    elements.elapsed.textContent = formatDuration(timer ? timer.durationSeconds : 0);
+    elements.elapsed.textContent = formatClock(timer ? timer.durationSeconds : 0);
     elements.taskName.textContent = getTaskDisplayName(elements, timer);
 }
 
@@ -233,8 +228,8 @@ function renderSessionInfo(elements, timer) {
     const statusKey = timer ? timer.status : 'idle';
 
     elements.infoStarted.textContent = timer ? formatClockTime(timer.startedAt) : '--:--';
-    elements.infoDate.textContent = timer ? formatShortDate(timer.startedAt) : 'No session';
-    elements.infoElapsed.textContent = formatDuration(timer ? timer.durationSeconds : 0);
+    elements.infoDate.textContent = timer ? formatShortDate(timer.startedAt.slice(0, 10)) : 'No session';
+    elements.infoElapsed.textContent = formatClock(timer ? timer.durationSeconds : 0);
     elements.infoStatus.textContent = STATUS_LABELS[statusKey];
     elements.infoStatus.dataset.state = statusKey;
 }
@@ -580,12 +575,12 @@ function bindEvents(elements, pageState) {
     elements.switchConfirm.addEventListener('click', () => handleSwitchConfirm(elements, pageState));
     elements.switchCancel.addEventListener('click', () => elements.switchDialog.close());
 
-    elements.searchForm.addEventListener('submit', (event) => {
+    elements.searchForm?.addEventListener('submit', (event) => {
         event.preventDefault();
         showToast(elements, pageState, 'Search is not connected in this demo.');
     });
 
-    elements.notificationsButton.addEventListener('click', () => {
+    elements.notificationsButton?.addEventListener('click', () => {
         showToast(elements, pageState, 'Notifications are not connected in this demo.');
     });
 
@@ -633,6 +628,7 @@ function init() {
     bindEvents(elements, pageState);
     render(elements, pageState);
     announceRecovery(elements, pageState);
+    if (new URLSearchParams(location.search).get('review') === '1') handleStop(elements, pageState);
 
     window.setInterval(() => render(elements, pageState), TICK_INTERVAL_MS);
 }
