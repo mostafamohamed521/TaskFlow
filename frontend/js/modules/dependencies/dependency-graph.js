@@ -4,10 +4,17 @@
  * A dependency is an edge: predecessorTaskId -> successorTaskId.
  */
 
+import { isApiMode } from '../../api/client.js';
+
 export const DEPENDENCY_TYPES = {
     FS: 'Finish-to-Start',
     SS: 'Start-to-Start'
 };
+
+/* The API stores finish-to-start links only. */
+if (isApiMode()) {
+    delete DEPENDENCY_TYPES.SS;
+}
 
 
 function buildSuccessorMap(dependencies) {
