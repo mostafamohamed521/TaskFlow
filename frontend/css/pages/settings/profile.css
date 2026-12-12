@@ -3,7 +3,7 @@
 ======================================== */
 
 .tf-profile-form {
-    gap: 1rem 2rem;
+    gap: 1.5rem 2.25rem;
 }
 
 .tf-profile-form > .tf-field__error:empty {
@@ -22,6 +22,9 @@
 }
 
 .tf-field__hint--small {
+    display: block;
+    margin-bottom: -1.25rem;
+
     font-size: 0.95rem;
 }
 
