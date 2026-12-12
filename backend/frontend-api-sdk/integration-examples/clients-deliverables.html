@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow SDK example — Clients &amp; Deliverables</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" onerror="window.TASKFLOW_CONFIG={apiBaseUrl:'',loginPage:'auth.html'}"></script>
+</head>
+<body>
+<header><h1>TaskFlow</h1><a href="auth.html">Auth</a><a href="workspace-projects.html">Workspaces</a><a href="kanban.html">Kanban</a><a href="time-tracker.html">Time</a><a href="clients-deliverables.html">Clients</a><a href="dashboard.html">Dashboard</a></header>
+<main>
+  <section>
+    <h2>Create client and share a project (workspace Owner/Admin)</h2>
+    <form id="client-create" class="row" novalidate>
+      <div><label>Workspace id<input name="workspaceId" id="ws-id" required></label><small data-error-for="workspaceId"></small></div>
+      <div><label>Display name<input name="displayName" required></label><small data-error-for="displayName"></small></div>
+      <div><label>Contact e-mail (also invited to the portal)<input name="contactEmail" type="email"></label><small data-error-for="contactEmail"></small></div>
+      <div><label>Project id to share<input name="projectId"></label></div>
+      <div><button>Create, invite &amp; share</button><p class="status" id="client-status"></p></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Deliverable: upload a version and publish (project manager)</h2>
+    <form id="deliverable" class="row" novalidate>
+      <div><label>Project id<input name="projectId" required></label></div>
+      <div><label>Title<input name="title" required></label><small data-error-for="title"></small></div>
+      <div><label>File<input name="file" type="file" required></label><small data-error-for="file"></small></div>
+      <div><button>Upload &amp; publish</button><p class="status" id="deliverable-status"></p></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Client portal (signed in as a client user)</h2>
+    <div id="portal"></div><p class="status" id="portal-status"></p>
+  </section>
+</main>
+<script type="module">
+  import { api, bindForm, setStatus, describeError, guardSubmit, esc } from './shared.js';
+
+  bindForm(document.getElementById('client-create'), document.getElementById('client-status'), async (d) => {
+    const client = await api.clients.create({ workspaceId: d.workspaceId, displayName: d.displayName, contactEmail: d.contactEmail });
+    if (d.contactEmail) await api.clients.invite(client.id, d.contactEmail);
+    if (d.projectId) await api.clients.grantProject(client.id, d.projectId);
+    return client;
+  });
+
+  const deliverableForm = document.getElementById('deliverable');
+  deliverableForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    guardSubmit(deliverableForm, async () => {
+      const status = document.getElementById('deliverable-status');
+      try {
+        const fd = new FormData(deliverableForm);
+        const d = await api.deliverables.create(fd.get('projectId'), { title: fd.get('title') });
+        const version = await api.deliverables.uploadVersion(d.id, fd.get('file'), 'Uploaded from example page');
+        await api.deliverables.publish(d.id, version.id);
+        setStatus(status, `Published version ${version.versionNumber}.`);
+      } catch (err) { setStatus(status, describeError(err), true); }
+    });
+  });
+
+  async function loadPortal() {
+    const status = document.getElementById('portal-status');
+    try {
+      const projects = await api.portal.projects();
+      if (!projects.length) { document.getElementById('portal').innerHTML = '<p class="empty">No projects are shared with you.</p>'; return; }
+      const blocks = await Promise.all(projects.map(async (p) => {
+        const detail = await api.portal.project(p.projectId);
+        const rows = detail.deliverables.map((d) => `<tr><td>${esc(d.title)}</td><td>${d.status}</td><td>v${d.publishedVersionNumber}</td>
+          <td>${d.status === 'InReview' ? `<button data-approve="${d.id}">Approve</button> <button class="secondary" data-changes="${d.id}">Request changes</button>` : ''}</td></tr>`).join('');
+        return `<h3>${esc(p.clientName)} — ${esc(p.name)}</h3><table><tbody>${rows || '<tr><td class="empty">Nothing published yet.</td></tr>'}</tbody></table>`;
+      }));
+      document.getElementById('portal').innerHTML = blocks.join('');
+    } catch (e) { setStatus(status, describeError(e), true); }
+  }
+
+  document.getElementById('portal').addEventListener('click', (e) => {
+    const id = e.target.dataset.approve || e.target.dataset.changes;
+    if (!id) return;
+    guardSubmit(e.target, async () => {
+      const status = document.getElementById('portal-status');
+      try {
+        const d = await api.portal.deliverable(id);
+        if (e.target.dataset.approve) await api.portal.approve(id, d.publishedVersionId);
+        else {
+          const comment = prompt('What should change?');
+          if (!comment) return;
+          await api.portal.requestChanges(id, d.publishedVersionId, comment);
+        }
+        setStatus(status, 'Review submitted.');
+        await loadPortal();
+      } catch (err) { setStatus(status, describeError(err), true); }
+    });
+  });
+
+  await loadPortal();
+</script>
+</body>
+</html>

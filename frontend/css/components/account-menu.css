@@ -1,0 +1,214 @@
+/* ========================================
+   ACCOUNT MENU
+   Avatar dropdown: profile card, links, workspace and sign out.
+======================================== */
+
+
+.tf-app-v2 .tf-menu--account {
+    top: calc(100% + 1.1rem);
+    right: -0.6rem;
+
+    width: 30.4rem;
+    padding: 1.7rem 1.6rem 1.2rem;
+}
+
+.tf-app-v2 .tf-account-card {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+
+    padding: 0 0.3rem 1.2rem;
+    margin-bottom: 0.5rem;
+
+    border-bottom: 1px solid var(--tfd-line);
+}
+
+.tf-app-v2 .tf-account-card__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+
+    width: 5.2rem;
+    height: 5.2rem;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    font-size: 1.8rem;
+    font-weight: 800;
+
+    color: #FFFFFF;
+    background: radial-gradient(circle at 30% 22%, #17612F, #02371B 72%);
+}
+
+.tf-app-v2 .tf-account-card__avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.tf-app-v2 .tf-account-card__text {
+    min-width: 0;
+}
+
+.tf-app-v2 .tf-account-card__name {
+    margin: 0;
+
+    overflow: hidden;
+
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: var(--tfd-ink);
+}
+
+.tf-app-v2 .tf-account-card__email {
+    margin: 0.1rem 0 0.4rem;
+
+    overflow: hidden;
+
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: var(--tfd-text-soft);
+}
+
+.tf-app-v2 .tf-account-card__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    padding: 0.25rem 0.8rem 0.25rem 0.5rem;
+
+    border-radius: 999px;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    color: var(--tfd-pill-ink);
+    background-color: var(--tfd-pill);
+}
+
+.tf-app-v2 .tf-account-card__badge svg {
+    width: 1.3rem;
+    height: 1.3rem;
+
+    stroke-width: 2.2;
+}
+
+.tf-app-v2 .tf-menu--account .tf-menu__label {
+    margin: 0.9rem 0.3rem 0.3rem;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+
+    color: var(--tfd-text-soft);
+}
+
+.tf-app-v2 .tf-menu--account .tf-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+
+    width: 100%;
+    min-height: 3.4rem;
+    padding: 0.55rem 0.7rem;
+
+    border-radius: 1rem;
+
+    font: inherit;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+
+    color: var(--tfd-ink);
+    background: none;
+}
+
+.tf-app-v2 .tf-menu--account .tf-menu__item > svg:first-child {
+    flex: none;
+
+    width: 2.1rem;
+    height: 2.1rem;
+}
+
+.tf-app-v2 .tf-menu--account .tf-menu__item > span:not(.tf-menu__stack) {
+    flex: 1;
+}
+
+.tf-app-v2 .tf-menu--account .tf-menu__chevron {
+    flex: none;
+
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-left: auto;
+
+    color: var(--tfd-text-soft);
+}
+
+.tf-app-v2 .tf-menu--account .tf-menu__item:hover,
+.tf-app-v2 .tf-menu--account .tf-menu__item:focus-visible {
+    background-color: var(--tfd-pill);
+}
+
+.tf-app-v2 .tf-menu__item--workspace {
+    min-height: 4.4rem !important;
+
+    background-color: var(--tfd-pill) !important;
+}
+
+.tf-app-v2 .tf-menu__stack {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+
+.tf-app-v2 .tf-menu__stack strong {
+    overflow: hidden;
+
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tf-app-v2 .tf-menu__stack small {
+    font-size: 1rem;
+
+    color: var(--tfd-text-soft);
+}
+
+.tf-app-v2 .tf-menu--account .tf-menu__divider {
+    height: 1px;
+    margin: 0.7rem 0.3rem;
+
+    background-color: var(--tfd-line);
+}
+
+.tf-app-v2 .tf-menu--account .tf-menu__item--danger {
+    color: #D9262B;
+}
+
+.tf-app-v2 .tf-menu--account .tf-menu__item--danger:hover {
+    background-color: rgba(217, 38, 43, 0.08);
+}
+
+.tf-app-v2 .tf-menu__footer {
+    margin: 0.8rem 0 0;
+    padding-top: 0.9rem;
+
+    border-top: 1px solid var(--tfd-line);
+
+    font-size: 0.95rem;
+    text-align: center;
+
+    color: var(--tfd-text-soft);
+}

@@ -1,4 +1,4 @@
-import { formatDisplayDate } from '../../modules/dates/date-utils.js';
+import { formatDisplayDate } from '../../modules/dates/ahd-date-utils.js';
 import { STATUS_LABELS } from '../../modules/milestones/milestone-metrics.js';
 
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';

@@ -10,9 +10,9 @@
  * Milestones are project-level: counted for the selected projects, not filtered by period or status.
  * Milestone % = completed milestones / total milestones. It is never merged into task completion.
  */
-import { DEMO_TODAY, addDays } from '../dates/date-utils.js';
+import { addDays } from '../dates/date-utils.js';
 
-export const REPORT_TODAY = DEMO_TODAY;
+export const REPORT_TODAY = '2026-11-12';
 export const UPCOMING_DAYS = 30;
 
 export const STATUS_KEYS = ['completed', 'in_progress', 'pending', 'overdue'];
@@ -25,10 +25,10 @@ export const STATUS_LABELS = {
 };
 
 export const DATE_RANGES = [
-    { id: 'nov-2025', label: 'Nov 1 \u2013 Nov 30, 2025', start: '2025-11-01', end: '2025-11-30' },
-    { id: 'oct-2025', label: 'Oct 1 \u2013 Oct 31, 2025', start: '2025-10-01', end: '2025-10-31' },
-    { id: 'dec-2025', label: 'Dec 1 \u2013 Dec 31, 2025', start: '2025-12-01', end: '2025-12-31' },
-    { id: 'q4-2025', label: 'Oct 1 \u2013 Dec 31, 2025', start: '2025-10-01', end: '2025-12-31' }
+    { id: 'nov-2026', label: 'Nov 1 \u2013 Nov 30, 2026', start: '2026-11-01', end: '2026-11-30' },
+    { id: 'oct-2026', label: 'Oct 1 \u2013 Oct 31, 2026', start: '2026-10-01', end: '2026-10-31' },
+    { id: 'dec-2026', label: 'Dec 1 \u2013 Dec 31, 2026', start: '2026-12-01', end: '2026-12-31' },
+    { id: 'q4-2026', label: 'Oct 1 \u2013 Dec 31, 2026', start: '2026-10-01', end: '2026-12-31' }
 ];
 
 
