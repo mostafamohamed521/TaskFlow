@@ -7,7 +7,7 @@
 import {
     getSession,
     signOut
-} from "../../services/mock/mock-auth-service.js";
+} from "../../services/auth-service.js";
 
 import { confirmDialog } from "../../modules/modal-manager.js";
 
@@ -66,7 +66,7 @@ async function handleSignOut() {
         return;
     }
 
-    signOut();
+    await signOut();
     window.location.href = `${base}auth/login.html`;
 }
 

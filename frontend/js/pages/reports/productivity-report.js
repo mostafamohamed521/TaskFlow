@@ -2,14 +2,22 @@ import { workspace, projects } from '../../services/mock/workspace-projects.js';
 import { tasks as allTasks } from '../../services/mock/tasks.js';
 import { timeEntries as allEntries } from '../../services/mock/time-entries.js';
 import { summarize } from '../../modules/reports/metrics.js';
-import { formatRange, formatShortDate, formatWeekday, formatHours } from '../../modules/dates/date-utils.js';
+import { formatRange, formatShortDate, formatWeekday, formatHours, addDays, DEMO_TODAY } from '../../modules/dates/date-utils.js';
+import { isApiMode } from '../../api/client.js';
 
-const RANGES = [
+const DEMO_RANGES = [
     { id: 'current', start: '2026-11-10', end: '2026-11-16' },
     { id: 'previous', start: '2026-11-03', end: '2026-11-09' },
     { id: 'empty', start: '2026-10-27', end: '2026-11-02' }
 ];
 const PROJECT_COLORS = ['#123B31', '#4CAF7B', '#C96F4A', '#F2A33C', '#8BBE82'];
+
+/* API mode: three consecutive real weeks ending today (the third was the "empty" demo state). */
+const RANGES = isApiMode() ? [
+    { id: 'current', start: addDays(DEMO_TODAY, -6), end: DEMO_TODAY },
+    { id: 'previous', start: addDays(DEMO_TODAY, -13), end: addDays(DEMO_TODAY, -7) },
+    { id: 'empty', start: addDays(DEMO_TODAY, -20), end: addDays(DEMO_TODAY, -14) }
+] : DEMO_RANGES;
 
 const isFirstUse = new URLSearchParams(window.location.search).get('state') === 'first-use';
 const tasks = isFirstUse ? [] : allTasks;
@@ -236,6 +244,35 @@ function renderProjectTable() {
     byId('tf-report-projects').innerHTML = visible.map(projectRow).filter(Boolean).join('');
 }
 
+function renderProjectDistribution() {
+    const rows=projects.filter(project=>state.projectId==='all'||project.id===state.projectId)
+        .map(project=>({project,summary:summarize({tasks,entries,range:getRange(),projectId:project.id})}));
+    const values=rows.map(row=>state.metric==='completed'?row.summary.completedCount:row.summary.seconds);
+    const total=values.reduce((sum,value)=>sum+value,0);
+    const swatches=['#08572e','#66bd84','#f4953e','#65a9b4','#6c59aa'];
+    let offset=0;
+    const stops=[];
+    const list=document.createElement('ul');
+    list.className='tf-ops-chart-legend';
+    rows.forEach(({project,summary},i)=>{
+        if(!values[i])return;
+        const color=swatches[i%swatches.length];
+        const next=offset+100*values[i]/total;
+        stops.push(`${color} ${offset}% ${next}%`);
+        offset=next;
+        const line=document.createElement('li');
+        line.style.borderInlineStart=`8px solid ${color}`;
+        line.textContent=`${project.name} · ${state.metric==='completed'?(summary.completionRate===null?'—':summary.completionRate+'%'):formatHours(summary.seconds)}`;
+        list.append(line);
+    });
+    const ring=document.createElement('div');
+    ring.className='tf-ops-donut';
+    ring.style.background=stops.length?`conic-gradient(${stops.join(',')})`:'#e6ded5';
+    const caption=document.createElement('strong');
+    caption.textContent=state.metric==='completed'?`${total} tasks`:formatHours(total);
+    ring.append(caption);
+    byId('tf-report-distribution').replaceChildren(ring,list);
+}
 function renderEstimateNote(summary) {
     const note = byId('tf-report-estimates');
 
@@ -276,7 +313,8 @@ function render() {
     renderKpis(summary);
     renderChart(summary);
     renderDataTable(summary);
-    renderProjectProductivity(summary);
+    renderInsights(summary);
+    renderProjectDistribution();
     renderProjectTable();
     renderEstimateNote(summary);
 
@@ -300,7 +338,7 @@ function exportDemoData() {
     link.click();
     URL.revokeObjectURL(link.href);
 
-    showToast('Demo data exported as CSV. Not real workspace data.');
+    showToast(isApiMode() ? 'Report exported as CSV.' : 'Demo data exported as CSV. Not real workspace data.');
 }
 
 function openProjectDialog(projectId) {

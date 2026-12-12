@@ -1,20 +1,33 @@
-import { projects } from '../../services/mock/workspace-projects.js';
-import { tasks } from '../../services/mock/tasks.js';
-import { listProjectMilestones, createMilestone, updateMilestone, deleteMilestone } from '../../services/mock/milestones.js';
+import { isApiMode, call } from '../../api/client.js';
+import { getActiveWorkspaceId } from '../../core/workspace-context.js';
+import { projects as mockProjects, WORKSPACE_ID, listWorkspaceProjects } from '../../services/mock/workspace-projects.js';
+import { tasks as mockTasks } from '../../services/mock/tasks.js';
+import { listProjectMilestones as listMockMilestones, createMilestone as createMockMilestone, updateMilestone as updateMockMilestone, deleteMilestone as deleteMockMilestone } from '../../services/mock/milestones.js';
 import { STATUS_LABELS, calculateProgress, getDisplayStatus, matchesFilter, summarize, validateMilestone } from '../../modules/milestones/milestone-model.js';
 import { format } from '../../modules/dates/ahd-date-utils.js';
 
+const apiMode = isApiMode();
 const RING_LENGTH = 301.6;
-const FILTER_LABELS = { all: 'All', upcoming: 'Upcoming', in_progress: 'In Progress', completed: 'Completed', overdue: 'Overdue' };
+const FILTER_LABELS = { all: 'All', upcoming: 'upcoming', completed: 'completed', overdue: 'overdue' };
+const STATUS_TO_API = { upcoming: 'Upcoming', in_progress: 'InProgress', completed: 'Completed', overdue: 'Missed' };
+const STATUS_FROM_API = { Upcoming: 'upcoming', InProgress: 'in_progress', Completed: 'completed', Missed: 'overdue' };
 
-const state = { projectId: 'p-oncology', filter: 'all', editingId: null, deletingId: null };
+let liveProjects = [];
+let liveTasks = [];
+let liveMilestones = [];
+
+const state = {
+    projectId: apiMode ? null : (mockProjects.some((project) => project.id === 'prj-oncology') ? 'prj-oncology' : (mockProjects[0]?.id ?? null)),
+    filter: 'all',
+    editingId: null,
+    deletingId: null
+};
 
 const byId = (id) => document.getElementById(id);
-const formatDate = (key) => format(key, { month: 'short', day: 'numeric', year: 'numeric' });
-const getProject = () => projects.find((project) => project.id === state.projectId);
-const getProjectTasks = () => tasks
-    .filter((task) => task.projectId === state.projectId)
-    .map((task) => ({ ...task, status: task.completedAt ? 'done' : 'todo' }));
+const formatDate = (key) => (key ? format(key, { month: 'short', day: 'numeric', year: 'numeric' }) : 'No due date');
+const currentProjects = () => (apiMode ? liveProjects : mockProjects);
+const getProject = () => currentProjects().find((project) => project.id === state.projectId) ?? { id: null, name: 'No project yet' };
+const getProjectTasks = () => (apiMode ? liveTasks : mockTasks).filter((task) => task.projectId === state.projectId);
 
 
 /* ---------- DOM helpers ---------- */
@@ -59,7 +72,18 @@ function showToast(message) {
 function getRows() {
     const projectTasks = getProjectTasks();
 
-    return listProjectMilestones(state.projectId)
+    if (apiMode) {
+        return liveMilestones
+            .slice()
+            .sort((a, b) => (a.dueDate || '9999-12-31').localeCompare(b.dueDate || '9999-12-31'))
+            .map((milestone) => ({
+                milestone,
+                progress: milestone.totalTasks ? milestone.progressPercent : calculateProgress(milestone, projectTasks),
+                status: getDisplayStatus(milestone)
+            }));
+    }
+
+    return listMockMilestones(state.projectId)
         .slice()
         .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
         .map((milestone) => ({
@@ -255,7 +279,64 @@ function readForm() {
 }
 
 
-function handleSubmit(event) {
+function mapApiMilestone(m, projectTasks) {
+    return {
+        id: m.id,
+        projectId: m.projectId,
+        title: m.title,
+        description: m.description ?? '',
+        dueDate: m.dueDate ?? '',
+        status: STATUS_FROM_API[m.status] || 'upcoming',
+        visibility: m.shareWithClient ? 'client' : 'internal',
+        shareWithClient: Boolean(m.shareWithClient),
+        totalTasks: m.totalTasks ?? 0,
+        completedTasks: m.completedTasks ?? 0,
+        progressPercent: m.progressPercent ?? 0,
+        rowVersion: m.rowVersion,
+        linkedTaskIds: projectTasks.filter((t) => t.milestoneId === m.id).map((t) => t.id)
+    };
+}
+
+async function loadLiveWorkspace() {
+    let wsId = getActiveWorkspaceId();
+    if (!wsId) {
+        const wsPage = await call((api) => api.workspaces.list({ page: 1, pageSize: 10 })).catch(() => ({ items: [] }));
+        wsId = wsPage?.items?.[0]?.id ?? null;
+    }
+    if (!wsId) {
+        liveProjects = [];
+        state.projectId = null;
+        return;
+    }
+    const res = await call((api) => api.projects.list(wsId, { page: 1, pageSize: 100, archived: false }));
+    liveProjects = (res?.items ?? []).map((p) => ({ id: p.id, name: p.name }));
+    if (!state.projectId || !liveProjects.some((p) => p.id === state.projectId)) {
+        state.projectId = liveProjects[0]?.id ?? null;
+    }
+}
+
+async function loadLiveProjectData(projectId) {
+    if (!projectId) {
+        liveTasks = [];
+        liveMilestones = [];
+        return;
+    }
+    const [tasksRes, msRes] = await Promise.all([
+        call((api) => api.tasks.list(projectId, { page: 1, pageSize: 100, archived: false })),
+        call((api) => api.projects.milestones(projectId))
+    ]);
+    liveTasks = (tasksRes?.items ?? []).map((t) => ({
+        id: t.id,
+        projectId: t.projectId ?? projectId,
+        title: t.title,
+        milestoneId: t.milestoneId ?? null,
+        status: t.status === 'Done' ? 'done' : 'todo',
+        rowVersion: t.rowVersion
+    }));
+    liveMilestones = (msRes ?? []).map((m) => mapApiMilestone(m, liveTasks));
+}
+
+async function handleSubmit(event) {
     event.preventDefault();
 
     const values = readForm();
@@ -269,14 +350,55 @@ function handleSubmit(event) {
 
     const saved = { ...values, title: values.title.trim() };
 
+    if (apiMode) {
+        if (!state.projectId) {
+            showToast('Create or select a project first.');
+            return;
+        }
+        try {
+            const payload = {
+                title: saved.title,
+                description: saved.description || null,
+                dueDate: saved.dueDate || null,
+                clearDueDate: !saved.dueDate,
+                status: STATUS_TO_API[saved.status] || 'Upcoming',
+                shareWithClient: saved.visibility === 'client'
+            };
+            let savedDto;
+            const prev = state.editingId ? liveMilestones.find((m) => m.id === state.editingId) : null;
+            if (state.editingId) {
+                savedDto = await call((api) => api.projects.updateMilestone(state.editingId, { ...payload, rowVersion: prev?.rowVersion }));
+            } else {
+                savedDto = await call((api) => api.projects.createMilestone(state.projectId, payload));
+            }
+            const targetId = savedDto?.id ?? state.editingId;
+            const wanted = new Set(saved.linkedTaskIds);
+            const previouslyLinked = new Set(prev?.linkedTaskIds ?? []);
+            for (const t of liveTasks) {
+                if (wanted.has(t.id) && !previouslyLinked.has(t.id)) {
+                    await call((api) => api.tasks.update(t.id, { milestoneId: targetId, rowVersion: t.rowVersion }));
+                } else if (!wanted.has(t.id) && previouslyLinked.has(t.id)) {
+                    await call((api) => api.tasks.update(t.id, { clearMilestone: true, rowVersion: t.rowVersion }));
+                }
+            }
+            await loadLiveProjectData(state.projectId);
+            byId('tf-ms-dialog').close();
+            showToast(state.editingId ? 'Milestone updated.' : 'Milestone added.');
+            render();
+        } catch (error) {
+            showToast(error?.message || 'Could not save milestone.');
+        }
+        return;
+    }
+
     if (state.editingId) {
-        updateMilestone(state.editingId, saved);
+        updateMockMilestone(state.editingId, saved);
     } else {
-        createMilestone({ ...saved, projectId: state.projectId });
+        createMockMilestone({ ...saved, projectId: state.projectId });
     }
 
     byId('tf-ms-dialog').close();
-    showToast(`${state.editingId ? 'Milestone updated' : 'Milestone added'} (demo data, this browser tab only).`);
+    showToast(`${state.editingId ? 'Milestone updated' : 'Milestone added'} (demo data, saved in this browser).`);
     render();
 }
 
@@ -292,8 +414,21 @@ function openConfirm(milestone) {
 }
 
 
-function handleDelete() {
-    deleteMilestone(state.deletingId);
+async function handleDelete() {
+    if (apiMode) {
+        try {
+            await call((api) => api.projects.deleteMilestone(state.deletingId));
+            await loadLiveProjectData(state.projectId);
+            byId('tf-ms-confirm').close();
+            showToast('Milestone deleted. Linked tasks were not changed.');
+            render();
+        } catch (error) {
+            showToast(error?.message || 'Could not delete milestone.');
+        }
+        return;
+    }
+
+    deleteMockMilestone(state.deletingId);
     byId('tf-ms-confirm').close();
     showToast('Milestone deleted. Linked tasks were not changed.');
     render();
@@ -308,9 +443,10 @@ function bindEvents() {
     byId('tf-ms-form').addEventListener('submit', handleSubmit);
     byId('tf-ms-confirm-delete').addEventListener('click', handleDelete);
 
-    byId('tf-ms-project').addEventListener('change', (event) => {
+    byId('tf-ms-project').addEventListener('change', async (event) => {
         state.projectId = event.target.value;
         state.filter = 'all';
+        if (apiMode) await loadLiveProjectData(state.projectId);
         render();
     });
 
@@ -328,24 +464,30 @@ function bindEvents() {
         const demo = event.target.closest('button[data-demo-message]');
 
         if (closer) closer.closest('dialog').close();
-        if (demo) showToast(demo.dataset.demoMessage);
+        if (!apiMode && demo) showToast(demo.dataset.demoMessage);
     });
 
-    document.querySelector('form[data-demo-message]').addEventListener('submit', (event) => {
+    document.querySelector('form[data-demo-message]')?.addEventListener('submit', (event) => {
         event.preventDefault();
-        showToast(event.target.dataset.demoMessage);
+        if (!apiMode) showToast(event.target.dataset.demoMessage);
     });
 }
 
 
 function populateProjects() {
     const select = byId('tf-ms-project');
+    const items = apiMode ? liveProjects : listWorkspaceProjects(WORKSPACE_ID);
 
-    projects.forEach((project) => select.append(new Option(project.name, project.id)));
-    select.value = state.projectId;
+    select.replaceChildren();
+    items.forEach((project) => select.append(new Option(project.name, project.id)));
+    if (state.projectId) select.value = state.projectId;
 }
 
 
+if (apiMode) {
+    await loadLiveWorkspace();
+    await loadLiveProjectData(state.projectId);
+}
 populateProjects();
 bindEvents();
 render();

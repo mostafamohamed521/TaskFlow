@@ -2,9 +2,10 @@
  * Team Workload Report page controller.
  * Wires mock data -> metrics -> DOM. Demo only: no backend, no real permissions.
  */
-import { projects } from '../../services/mock/workspace-projects.js';
-import { tasks as taskRecords } from '../../services/mock/tasks.js';
-import { getTimeEntries, members, CURRENT_USER } from '../../services/mock/time-entries.js';
+import { dateRanges, DEMO_TODAY } from '../../services/mock/workspace-projects.js';
+import { getTimeContext } from '../../modules/time-tracking/time-context.js';
+import { listTimeEntries } from '../../services/mock/mock-time-entries-service.js';
+import { getMembers, getProjects, getTasks } from '../../services/mock/mock-planning-seed.js';
 import { scenarios, applyScenario } from '../../services/mock/report-scenarios.js';
 import {
     CLASS_ORDER,
@@ -12,21 +13,17 @@ import {
     classifyTask,
     buildMemberRows,
     summarizeRows,
-    findOverloadedMembers
-} from '../../modules/reports/metrics.js';
-import { formatDate, formatMinutesAsHours } from '../../modules/dates/ahd-date-utils.js';
-import { formatHours } from '../../modules/dates/date-utils.js';
-
-const currentUserId = CURRENT_USER.id;
-const DEMO_TODAY = '2026-11-12';
-const dateRanges = [
-    { id: 'november', start: '2026-11-01', end: '2026-11-30' },
-    { id: 'last-7-days', start: '2026-11-06', end: '2026-11-12' },
-    { id: 'last-30-days', start: '2026-10-14', end: '2026-11-12' }
-];
-const formatRange = (range) => `${formatDate(range.start)} – ${formatDate(range.end)}`;
+    findOverloadedMembers,
+    getMaxBarTotal,
+    buildBarSegments
+} from '../../modules/reports/entry-workload-metrics.js';
+import { formatRange, formatDate, formatHours, formatMinutesAsHours } from '../../modules/dates/date-utils.js';
 
 
+const context = getTimeContext();
+const currentUserId = context?.memberId;
+const projects = context ? getProjects(context.workspaceId) : [];
+const members = context ? getMembers(context.workspaceId).filter(member=>context.canViewTeam||member.id===currentUserId) : [];
 const state = {
     scenarioId: 'balanced',
     memberId: 'all',
@@ -77,8 +74,8 @@ function getScenarioData() {
 
     return applyScenario(state.scenarioId, {
         members,
-        tasks,
-        entries: getTimeEntries(),
+        tasks: context ? getTasks(context.workspaceId) : [],
+        entries: context?.workspaceId ? listTimeEntries({workspaceId:context.workspaceId,memberId:context.canViewTeam?undefined:currentUserId}) : [],
         currentUserId
     });
 }
@@ -149,7 +146,7 @@ function renderFilters(scenarioData) {
 
     fillSelect(
         byId('tf-report-range'),
-        dateRanges.map((range) => ({ value: range.id, label: formatRange(range) })),
+        dateRanges.map((range) => ({ value: range.id, label: formatRange(range.from,range.to) })),
         state.rangeId
     );
 

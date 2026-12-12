@@ -1,5 +1,6 @@
-import { workspace, projects } from '../../services/mock/workspace-projects.js';
-import { tasks } from '../../services/mock/tasks.js';
+import { isApiMode } from '../../api/client.js';
+import { getWorkspace, listProjects, getProject } from '../../services/mock/workspace-projects.js';
+import { listTasks, getTask } from '../../services/mock/tasks.js';
 import { listDependencies, listAllDependencies, saveDependencies } from '../../services/mock/dependencies.js';
 import { getToday } from '../../modules/dates/ahd-date-utils.js';
 import { DEPENDENCY_TYPES, formatDependencyId, getNextDependencyNumber } from '../../modules/dependencies/dependency-graph.js';
@@ -417,12 +418,13 @@ function handleTableClick(event) {
 function handleSave() {
     saveDependencies(state.projectId, getDraft(state.projectId));
     renderSaveButton();
-    showToast('Changes saved to the demo data. Nothing is sent to a server.');
+    showToast(isApiMode() ? 'Dependencies saved.' : 'Changes saved to the demo data. Nothing is sent to a server.');
 }
 
 
 function handleGanttClick(event) {
     if (!hasAnyUnsavedChanges()) {
+        elements.ganttLink.href = '../gantt/index.html?project=' + encodeURIComponent(state.projectId);
         return;
     }
 
@@ -449,7 +451,7 @@ function initMobileMenu() {
     const menuButton = document.getElementById('tf-shell-menu-button');
     const sidebar = document.getElementById('tf-shell-sidebar');
 
-    menuButton.addEventListener('click', () => {
+    menuButton?.addEventListener('click', () => {
         const isOpen = sidebar.classList.toggle('is-open');
 
         menuButton.setAttribute('aria-expanded', String(isOpen));
@@ -471,7 +473,7 @@ function bindEvents() {
     elements.saveButton.addEventListener('click', handleSave);
     elements.ganttLink.addEventListener('click', handleGanttClick);
     document.addEventListener('click', handlePendingClick);
-    document.getElementById('tf-shell-search').addEventListener('submit', (event) => {
+    document.getElementById('tf-shell-search')?.addEventListener('submit', (event) => {
         event.preventDefault();
         showToast('Global search is part of the shared app shell and is not connected in this demo.');
     });
@@ -498,10 +500,11 @@ function init() {
     collectElements();
     state.isReadOnly = role === 'viewer';
     elements.readOnlyNotice.hidden = !state.isReadOnly;
-    renderProjectSelect(elements.projectSelect, projects, projects[0].id);
+    const project = projects.find(project=>project.id==='prj-website') ?? projects[0];
+    renderProjectSelect(elements.projectSelect, projects, project.id);
     bindEvents();
     initMobileMenu();
-    selectProject(projects[0].id);
+    selectProject(project.id);
 }
 
 

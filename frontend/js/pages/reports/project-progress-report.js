@@ -2,7 +2,8 @@ import { projects } from '../../services/mock/workspace-projects.js';
 import { tasks as sourceTasks } from '../../services/mock/tasks.js';
 import { milestones } from '../../services/mock/milestones.js';
 import { buildReport, buildCsv, DATE_RANGES, STATUS_KEYS, STATUS_LABELS } from '../../modules/reports/project-progress-metrics.js';
-import { format } from '../../modules/dates/ahd-date-utils.js';
+import {format,formatShortDate,listDateKeys} from '../../modules/dates/date-utils.js';
+import { isApiMode } from '../../api/client.js';
 
 const RING_LENGTH = 351.86;
 const DONUT_RADIUS = 42.5;
@@ -276,6 +277,52 @@ function renderLiveSummary(report) {
 }
 
 
+function renderProgressTrend(report) {
+    const range = DATE_RANGES.find(range=>range.id===state.rangeId);
+    const days = listDateKeys(range.start,range.end);
+    const ticks = days.filter((_,i)=>i===days.length-1 || i%Math.ceil(days.length/4)===0);
+    const area = document.getElementById('tf-pr-trend-chart');
+    if (!report.rows.length || ticks.length<2) {
+        area.textContent='No progress data for this selection.';
+        return;
+    }
+    const width=900,height=170;
+    const x=i=>52+i*(width-78)/(ticks.length-1);
+    const y=percent=>15+112*(1-percent/100);
+    const colors=['#03732d','#73ad75','#db7c27','#386caa','#8151a9'];
+    const node=(tag,attrs,text='')=>{
+        const element=document.createElementNS('http://www.w3.org/2000/svg',tag);
+        for(const [key,value] of Object.entries(attrs)) element.setAttribute(key,value);
+        element.textContent=text;
+        return element;
+    };
+    const svg=node('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':'Percentage of due tasks completed by project during the selected range'});
+    for(const value of [0,25,50,75,100]){
+        svg.append(node('line',{x1:52,x2:width-26,y1:y(value),y2:y(value),stroke:'#e5ddd4'}),
+            node('text',{x:12,y:y(value)+4,fill:'#405763','font-size':12},String(value)+'%'));
+    }
+    ticks.forEach((day,i)=>svg.append(node('text',{x:x(i),y:154,'text-anchor':'middle',fill:'#405763','font-size':12},formatShortDate(day))));
+    const legend=document.createElement('ul');
+    legend.className='tf-ops-chart-legend';
+    report.rows.forEach((row,index)=>{
+        const scoped=tasks.filter(task=>task.projectId===row.project.id&&task.dueDate>=range.start&&task.dueDate<=range.end);
+        const points=ticks.map((day,i)=>{
+            const due=scoped.filter(task=>task.dueDate<=day);
+            if(!due.length)return null;
+            const completed=due.filter(task=>task.completedAt?.slice(0,10)<=day).length;
+            return [x(i),y(completed/due.length*100)];
+        }).filter(Boolean);
+        if(!points.length)return;
+        const color=colors[index%colors.length];
+        svg.append(node('polyline',{points:points.join(' '),fill:'none',stroke:color,'stroke-width':2}));
+        for(const [cx,cy] of points)svg.append(node('circle',{cx,cy,r:3,fill:'white',stroke:color,'stroke-width':2}));
+        const label=document.createElement('li');
+        label.style.borderInlineStart=`8px solid ${color}`;
+        label.textContent=row.project.name;
+        legend.append(label);
+    });
+    area.replaceChildren(svg,legend);
+}
 function render() {
     currentReport = buildReport({ projects: authorizedProjects, tasks, milestones }, state);
 
@@ -286,6 +333,7 @@ function render() {
     byId('tf-pr-body').replaceChildren(...currentReport.rows.map(createRow));
     renderEmptyState(currentReport);
     renderCallout(currentReport);
+    renderProgressTrend(currentReport);
     renderLiveSummary(currentReport);
     byId('tf-pr-export').disabled = currentReport.rows.length === 0;
 }
@@ -305,7 +353,7 @@ function exportVisibleData() {
     link.remove();
     URL.revokeObjectURL(url);
 
-    showToast(`Exported ${currentReport.rows.length} project rows as demo data (${EXPORT_FILE_NAME}).`);
+    showToast(isApiMode() ? `Exported ${currentReport.rows.length} project rows (${EXPORT_FILE_NAME}).` : `Exported ${currentReport.rows.length} project rows as demo data (${EXPORT_FILE_NAME}).`);
 }
 
 
@@ -360,7 +408,7 @@ function bindEvents() {
         if (demo) showToast(demo.dataset.demoMessage);
     });
 
-    document.querySelector('form[data-demo-message]').addEventListener('submit', (event) => {
+    document.querySelector('form[data-demo-message]')?.addEventListener('submit', (event) => {
         event.preventDefault();
         showToast(event.target.dataset.demoMessage);
     });
