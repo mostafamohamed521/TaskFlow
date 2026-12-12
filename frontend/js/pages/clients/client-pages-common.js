@@ -36,7 +36,11 @@ function showToast(message) {
   }
   const toast = document.createElement("div");
   toast.className = "toast";
-  toast.innerHTML = `<i data-lucide="circle-check"></i><span>${message}</span>`;
+  const icon = document.createElement("i");
+  icon.dataset.lucide = "circle-check";
+  const span = document.createElement("span");
+  span.textContent = message;
+  toast.append(icon, span);
   region.append(toast);
   refreshIcons();
   window.setTimeout(() => toast.remove(), 3200);
@@ -81,7 +85,18 @@ document.addEventListener("click", (event) => {
 });
 function refreshProjectChips(picker) {
   if (!picker) return;
-  picker.querySelector(".project-chips").innerHTML = Array.from(picker.querySelectorAll("input[name='projects']:checked")).map((input) => `<span>${input.value}<button type="button" data-remove-project="${input.value}" aria-label="Remove ${input.value}">×</button></span>`).join("");
+  const host = picker.querySelector(".project-chips");
+  host.replaceChildren(...Array.from(picker.querySelectorAll("input[name='projects']:checked")).map((input) => {
+    const chip = document.createElement("span");
+    chip.textContent = input.value;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.removeProject = input.value;
+    btn.setAttribute("aria-label", `Remove ${input.value}`);
+    btn.textContent = "×";
+    chip.append(btn);
+    return chip;
+  }));
 }
 
 var numberedPageNames = {
