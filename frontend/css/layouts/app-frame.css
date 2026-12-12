@@ -1,0 +1,56 @@
+/* ========================================
+   APP FRAME
+   Root font scale (1rem = 16px at 1920 x 1080) and the sidebar + content grid.
+======================================== */
+
+/* ========================================
+   ROOT SCALE
+======================================== */
+
+@media (min-width: 1025px) {
+    .tf-app-root.tf-app-v2 {
+        font-size: clamp(9px, min(0.8333vw, 1.4815vh), 17px);
+    }
+}
+
+
+/* ========================================
+   DESKTOP SHELL (1025px and up)
+======================================== */
+
+@media (min-width: 1025px) {
+
+    /* The sidebar colour lives on the app wrapper so the popup can
+       float over the page, and the curved page edge reveals it. */
+    .tf-app-v2 .tf-app {
+        grid-template-columns: 17rem minmax(0, 1fr);
+
+        background:
+            radial-gradient(70% 22% at 0% 0%, rgba(2, 118, 54, 0.85), rgba(2, 118, 54, 0) 100%) 0 0 / 26rem 100% no-repeat,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 330' preserveAspectRatio='none'%3E%3Cpath d='M0 330V250C60 240 120 215 175 170C230 125 290 95 420 80V330Z' fill='%23046B33' fill-opacity='0.55'/%3E%3Cpath d='M0 330V290C70 285 140 262 210 225C280 188 340 170 420 168V330Z' fill='%23002B15' fill-opacity='0.55'/%3E%3C/svg%3E") 0 100% / 26rem 34% no-repeat,
+            linear-gradient(180deg, #003B1F 0%, #003219 38%, #00331B 100%);
+        background-color: #003219;
+    }
+
+    .tf-app-v2 .tf-sidebar {
+        z-index: 3;
+
+        margin-right: 0;
+        padding: 1.9rem 0 2.4rem 1.7rem;
+
+        overflow: visible;
+
+        background: none;
+    }
+
+    .tf-app-v2 .tf-app__main {
+        padding: 0.95rem 1.7rem 3rem 1.55rem;
+
+        border-radius: 2.75rem 0 0 2.75rem / 8rem 0 0 8rem;
+
+        background:
+            radial-gradient(40% 30% at 100% 0%, #FCEDE6, transparent 70%),
+            radial-gradient(40% 30% at 0% 100%, #FBEDE6, transparent 70%),
+            #FDF4F1;
+    }
+}
