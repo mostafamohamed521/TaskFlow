@@ -24,7 +24,7 @@
 | 05 | Timesheets | Full page | `frontend/pages/app/time-tracking/timesheets.html` |
 | 06 | Calendar | Full page | `frontend/pages/app/calendar/index.html` |
 | 07 | Create Calendar Event | Reusable modal or drawer plus optional direct route | `frontend/pages/app/calendar/create-event.html` |
-| 08 | Gantt Chart | Full page | `frontend/pages/app/scheduling/gantt.html` |
+| 08 | Gantt Chart | Full page | `frontend/pages/app/scheduling/gantt.html` (alias to `frontend/pages/app/gantt/index.html`) |
 | 09 | Milestones | Full page | `frontend/pages/app/scheduling/milestones.html` |
 | 10 | Task Dependencies | Focused page or tab within Gantt | `frontend/pages/app/scheduling/dependencies.html` |
 | 11 | Reports Overview | Full page | `frontend/pages/app/reports/index.html` |
@@ -32,6 +32,11 @@
 | 13 | Time Tracking Report | Full page | `frontend/pages/app/reports/time-tracking.html` |
 | 14 | Team Workload Report | Full page | `frontend/pages/app/reports/team-workload.html` |
 | 15 | Productivity Report | Full page | `frontend/pages/app/reports/productivity.html` |
+
+### ملاحظات مسارات التنفيذ الحالية
+
+- `calendar/create-event.html` يعيد استخدام نافذة إنشاء الحدث الموجودة في `calendar/index.html` بدل إنشاء نموذج ثانٍ.
+- `scheduling/gantt.html` هو المسار المعتمد ويحوّل إلى العرض الموجود في `gantt/index.html`. ملفات التنسيق والتحكم المنفصلة للعرض موجودة في `css/pages/scheduling/gantt-chart.css` و`js/pages/scheduling/gantt-chart.js`.
 
 **الإجمالي: 15 واجهة وظيفية = 15 UI prompt + 15 Frontend prompt.** العدد مش معناه بالضرورة 15 صفحة مستقلة لا يمكن دمجها؛ بعض النماذج يجب أن تكون Modal/Drawer وبعض الأجزاء يمكن أن تكون Tabs. كل برومبت يحدد صورة تصميم مستقلّة ونقطة دخول HTML اختيارية عند الحاجة.
 
@@ -97,4 +102,4 @@
 - [ ] لا يوجد Emojis أو Spaghetti Code أو روابط مكسورة.
 - [ ] تم اختبار 360–1920px وتوثيق الملفات المعدّلة.
 
-**الحزمة برومبتات ووثائق، وليست واجهات مبرمجة بالفعل.**
+البرومبتات والوثائق مرجع التنفيذ؛ ملفات الواجهات الفعلية موجودة تحت `frontend/` في المسارات أعلاه.

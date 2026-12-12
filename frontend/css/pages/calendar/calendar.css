@@ -852,7 +852,12 @@ body {
     .tf-search {
         width: auto;
         flex: 1;
+        margin-left: 0;
         margin-right: 12px;
+    }
+
+    .tf-topbar__actions {
+        margin-left: 0;
     }
 
     .tf-user {

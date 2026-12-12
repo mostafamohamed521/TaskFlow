@@ -10,3 +10,66 @@ svg{display:block}
 h1,h2,h3{margin:0}
 html{overflow-x:hidden;-webkit-text-size-adjust:100%}
 img,svg,video{max-width:100%}
+
+
+/* ========================================
+   TASKFLOW LOGO
+   Shared logo sizing by placement.
+======================================== */
+
+.tf-logo {
+    display: block;
+
+    width: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+.tf-logo-link {
+    display: inline-flex;
+    align-items: center;
+
+    text-decoration: none;
+}
+
+.tf-logo.tf-logo--public {
+    width: auto;
+    height: 46px;
+}
+
+.tf-logo.tf-logo--sidebar {
+    width: 15.5rem;
+}
+
+.tf-logo.tf-logo--auth {
+    width: min(28rem, 100%);
+}
+
+.tf-auth--onboarding .tf-logo.tf-logo--auth {
+    width: min(19.5rem, 100%);
+}
+
+/* Login and Register show a larger logo, as in the approved designs. */
+@media (min-width: 1025px) {
+    .tf-auth--split .tf-logo.tf-logo--auth {
+        width: min(33rem, 100%);
+    }
+}
+
+@media (max-width: 1024px) {
+    .tf-logo.tf-logo--auth,
+    .tf-auth--onboarding .tf-logo.tf-logo--auth {
+        width: 18rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .tf-logo.tf-logo--public {
+        height: 38px;
+    }
+
+    .tf-logo.tf-logo--auth,
+    .tf-auth--onboarding .tf-logo.tf-logo--auth {
+        width: 15rem;
+    }
+}

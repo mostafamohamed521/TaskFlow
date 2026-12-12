@@ -34,12 +34,23 @@ Then open <http://localhost:8000/>.
 | Responsive rules | `css/responsive/` |
 | Shared JS modules | `js/modules/` |
 | Onboarding state | `js/pages/onboarding/onboarding-state.js` |
-| Mock services (replace with API) | `js/services/mock/` |
+| Service facades (pick API or demo) | `js/services/*-service.js` |
+| API services / demo services | `js/services/api/`, `js/services/mock/` |
+| API client + SDK copy | `js/api/client.js`, `js/api/sdk/` |
+| Frontend checks | `tests/` |
 | Artwork | `public/assets/illustrations/` |
 
-Details: `../docs/`.
+Details: `../docs/` (integration: `../docs/frontend-integration/`).
 
-## Demo mode
+## API mode (default) and demo mode
+
+`js/data/api-config.js` decides. With `useApi: true` (default) the wired pages talk to the TaskFlow API at `baseUrl` (default `http://localhost:5080`) using cookie sign-in and
+CSRF; the other app pages keep their sample data and show a banner. With `useApi: false` everything runs as the original demo below. Which pages are wired:
+`../docs/frontend-integration/FRONTEND_PAGE_STATUS.md`. How it works and how to run both servers: `../docs/frontend-integration/FRONTEND_INTEGRATION_GUIDE.md`.
+
+Checks: `tests/run-all.sh` (see `../docs/testing/TESTING_GUIDE.md`).
+
+## Demo mode (useApi: false)
 
 There is no backend. Everything in `js/services/mock/` simulates outcomes:
 

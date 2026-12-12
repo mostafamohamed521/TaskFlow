@@ -8,19 +8,19 @@
     <!-- Shared tokens/app-shell (Mostafa) are linked here when present in the main project. -->
     <link rel="stylesheet" href="../../../css/pages/reports/time-tracking-report.css">
     <link rel="stylesheet" href="../../../css/layouts/app-sidebar.css">
+    <link rel="stylesheet" href="../../../css/pages/ahd-sidebar.css">
 </head>
 <body class="tf-time-body">
     <aside class="tf-time-sidebar" id="app-sidebar" data-unified-sidebar data-active="reports" aria-label="Main navigation">
-        <!-- MISSING ASSET: official TaskFlow logo. Text wordmark used as placeholder. -->
         <img src="../../../assets/images/brand/taskflow-logo-report.png" alt="TaskFlow" width="190" height="60">
         <nav>
-            <a href="../dashboard.html">Dashboard</a>
-            <a href="../projects.html">Projects</a>
-            <a href="../tasks.html">Tasks</a>
-            <a href="../time-tracking.html">Time Tracking</a>
-            <a href="time-tracking.html" aria-current="page">Reports</a>
-            <a href="../team.html">Team</a>
-            <a href="../settings.html">Settings</a>
+            <a href="../dashboard/index.html">Dashboard</a>
+            <a href="../projects/index.html">Projects</a>
+            <a href="../tasks/index.html">Tasks</a>
+            <a href="../time-tracking/index.html">Time Tracking</a>
+            <a href="index.html">Reports</a>
+            <a href="../team/index.html">Team</a>
+            <a href="../settings/profile.html">Settings</a>
         </nav>
 
         <p class="tf-time-workspace" id="workspaceName"></p>
@@ -36,7 +36,7 @@
 
         <main class="tf-time-content">
             <nav aria-label="Breadcrumb" class="tf-time-breadcrumb">
-                <a href="../dashboard.html">Home</a> / <a href="time-tracking.html">Reports</a> / <span>Time Tracking Report</span>
+                <a href="../dashboard/index.html">Home</a> / <a href="index.html">Reports</a> / <span>Time Tracking Report</span>
             </nav>
 
             <h1>Time Tracking Report</h1>
@@ -135,5 +135,6 @@
 
     <script type="module" src="../../../js/pages/reports/time-tracking-report.js"></script>
     <script type="module" src="../../../js/components/app-sidebar.js"></script>
+    <script type="module" src="../../../js/modules/ahd-sidebar.js"></script>
 </body>
 </html>
