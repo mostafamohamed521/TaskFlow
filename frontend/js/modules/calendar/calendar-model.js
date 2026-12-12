@@ -6,6 +6,12 @@ import { formatTime, listDateKeys } from '../dates/date-utils.js';
 import { WORKSPACE_ID, getProjectWorkspace } from '../../services/mock/workspace-projects.js';
 
 export const TYPE_LABELS = { task: 'Task Due', milestone: 'Milestone', event: 'Event' };
+const WORKSPACE_ID = projects[0]?.workspaceId;
+
+
+function getProjectWorkspace(projectId) {
+    return projects.find((project) => project.id === projectId)?.workspaceId ?? null;
+}
 
 
 export function buildItems() {

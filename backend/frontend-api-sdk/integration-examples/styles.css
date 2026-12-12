@@ -1,0 +1,33 @@
+/* Minimal demo styling using the TaskFlow design tokens. Example only — not the production TaskFlow UI. */
+:root {
+  --forest: #0D2C26; --dark-green: #123B31; --sage: #4CAF7B; --light-green: #E6F4EC;
+  --beige: #F5EFE6; --off-white: #FCFAF6; --terracotta: #C96F4A; --slate: #64748B; --charcoal: #1F2937;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--off-white); color: var(--charcoal); }
+header { background: var(--forest); color: #fff; padding: 14px 24px; display: flex; gap: 16px; align-items: center; }
+header a { color: var(--light-green); text-decoration: none; font-size: 14px; }
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
+section { background: #fff; border: 1px solid var(--light-green); border-radius: 12px; padding: 20px; }
+h1 { font-size: 18px; margin: 0; } h2 { font-size: 16px; margin: 0 0 12px; color: var(--dark-green); }
+label { display: block; font-size: 13px; color: var(--slate); margin: 8px 0 4px; }
+input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #d6dbd8; border-radius: 8px; font: inherit; }
+input[aria-invalid="true"] { border-color: var(--terracotta); }
+small[data-error-for] { color: var(--terracotta); display: block; min-height: 1em; }
+button { background: var(--sage); color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; font: inherit; cursor: pointer; margin-top: 10px; }
+button.secondary { background: var(--beige); color: var(--charcoal); }
+button[disabled] { opacity: .6; cursor: progress; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.status { font-size: 13px; color: var(--slate); min-height: 1.2em; }
+.status.error { color: var(--terracotta); }
+.empty { color: var(--slate); font-style: italic; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; } td, th { padding: 6px; border-bottom: 1px solid var(--light-green); text-align: left; }
+.board { display: flex; gap: 12px; overflow-x: auto; }
+.column { background: var(--beige); border-radius: 10px; min-width: 220px; padding: 10px; }
+.column h3 { font-size: 14px; margin: 0 0 8px; }
+.card { background: #fff; border-radius: 8px; padding: 8px; margin-bottom: 8px; border-left: 3px solid var(--sage); cursor: grab; font-size: 14px; }
+.card.dragging { opacity: .5; }
+.badge { background: var(--terracotta); color: #fff; border-radius: 999px; padding: 0 8px; font-size: 12px; }
+.bar { height: 10px; background: var(--sage); border-radius: 4px; }
+.timer { font-size: 32px; font-variant-numeric: tabular-nums; color: var(--forest); }

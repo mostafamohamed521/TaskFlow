@@ -21,7 +21,7 @@ import {
     getTodayKey,
     getWeekStartKey,
     shiftDateKey
-} from '../../modules/dates/date-utils.js';
+} from '../../modules/dates/ahd-date-utils.js';
 
 import { downloadTextFile } from '../../modules/time-tracking/entries-csv.js';
 import { buildTimesheet } from '../../modules/time-tracking/timesheet-metrics.js';

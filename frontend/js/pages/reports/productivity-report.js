@@ -9,6 +9,7 @@ const RANGES = [
     { id: 'previous', start: '2026-11-03', end: '2026-11-09' },
     { id: 'empty', start: '2026-10-27', end: '2026-11-02' }
 ];
+const PROJECT_COLORS = ['#123B31', '#4CAF7B', '#C96F4A', '#F2A33C', '#8BBE82'];
 
 const isFirstUse = new URLSearchParams(window.location.search).get('state') === 'first-use';
 const tasks = isFirstUse ? [] : allTasks;
@@ -62,11 +63,12 @@ function renderKpis(summary) {
 
     byId('tf-kpi-completed').textContent = summary.completedCount;
     byId('tf-kpi-completed-change').textContent = formatChange(summary.taskChange);
-    byId('tf-kpi-planned').textContent = summary.plannedCount;
     byId('tf-kpi-hours').textContent = formatHours(summary.seconds);
     byId('tf-kpi-hours-change').textContent = formatChange(summary.hoursChange);
-    byId('tf-kpi-rate').innerHTML = rate === null ? 'No plan baseline' : `Completed: <b>${rate}%</b>`;
-    byId('tf-kpi-rate-bar').style.width = `${rate || 0}%`;
+    byId('tf-kpi-rate').textContent = rate === null ? '—' : `${rate}%`;
+    byId('tf-kpi-rate-note').textContent = rate === null
+        ? 'No planned-task baseline'
+        : `${summary.completedCount} of ${summary.plannedCount} planned tasks`;
 }
 
 function chartValue(point) {
@@ -139,33 +141,74 @@ function renderDataTable(summary) {
         <tbody>${rows}</tbody>`;
 }
 
-function insightItem(icon, className, title, text) {
-    return `<li><span class="tf-report-insight-icon ${className}"><svg class="tf-icon"><use href="#${icon}"/></svg></span>`
-        + `<span><strong>${title}</strong>${text}</span></li>`;
+function renderProjectProductivity(summary) {
+    const visibleProjects = projects.filter((project) => {
+        return state.projectId === 'all' || project.id === state.projectId;
+    });
+    const rows = visibleProjects.map((project) => {
+        return {
+            project,
+            summary: summarize({ tasks, entries, range: getRange(), projectId: project.id })
+        };
+    }).filter(({ summary: projectSummary }) => {
+        return projectSummary.completedCount + projectSummary.plannedCount + projectSummary.seconds > 0;
+    });
+    const totalCompleted = rows.reduce((total, row) => total + row.summary.completedCount, 0);
+    const output = byId('tf-project-productivity');
+
+    if (rows.length === 0 || totalCompleted === 0) {
+        output.innerHTML = '<p class="tf-report-project-empty">No completed tasks are available for this project and period.</p>';
+        return;
+    }
+
+    let offset = 0;
+    const segments = rows.map((row, index) => {
+        const start = offset;
+        const share = row.summary.completedCount / totalCompleted * 100;
+
+        offset += share;
+
+        return `${PROJECT_COLORS[index % PROJECT_COLORS.length]} ${start}% ${offset}%`;
+    }).join(', ');
+    const rate = summary.completionRate === null ? '—' : `${summary.completionRate}%`;
+    const chartLabel = rows.map(({ project, summary: projectSummary }) => {
+        const projectRate = projectSummary.completionRate === null
+            ? 'no planned-task baseline'
+            : `${projectSummary.completionRate}% completion`;
+
+        return `${project.name}: ${projectSummary.completedCount} completed tasks, ${projectRate}`;
+    }).join('; ');
+    const projectRows = rows.map(({ project, summary: projectSummary }, index) => {
+        const projectRate = projectSummary.completionRate === null
+            ? '—'
+            : `${projectSummary.completionRate}%`;
+
+        return `<li><span class="tf-report-project-swatch" style="--tf-project-color:${PROJECT_COLORS[index % PROJECT_COLORS.length]}"></span>`
+            + `<span class="tf-report-project-name">${project.name}</span><strong>${projectRate}</strong></li>`;
+    }).join('');
+
+    output.innerHTML = `
+        <div class="tf-report-donut" role="img" aria-label="Completed tasks by project: ${chartLabel}"
+             style="--tf-project-chart: conic-gradient(${segments})">
+            <div class="tf-report-donut-center"><strong>${rate}</strong><span>Overall</span></div>
+        </div>
+        <ul class="tf-report-project-list">${projectRows}</ul>`;
 }
 
-function renderInsights(summary) {
-    const items = [];
-    const rate = summary.completionRate;
+function renderProjectTrend(summary, name) {
+    const values = summary.series.map((point) => point.completed);
+    const max = Math.max(1, ...values);
+    const points = values.map((value, index) => {
+        const x = values.length === 1 ? 50 : index / (values.length - 1) * 100;
+        const y = 30 - value / max * 26;
 
-    if (rate !== null && rate >= 90) {
-        items.push(insightItem('i-check', 'is-ok', 'On Track', 'You are meeting your planned workload for this period.'));
-    } else if (rate !== null) {
-        const open = summary.plannedCount - summary.completedCount;
+        return `${x},${y}`;
+    }).join(' ');
 
-        items.push(insightItem('i-list', '', 'Open planned tasks', `${open} planned tasks are still open in this period.`));
-    }
-
-    if (summary.taskChange !== null) {
-        const sign = summary.taskChange >= 0 ? '+' : '';
-        const verb = summary.taskChange >= 0 ? 'increased' : 'decreased';
-
-        items.push(insightItem('i-bar', '', `${sign}${summary.taskChange}%`, `Task completion ${verb} compared to the previous period.`));
-    }
-
-    items.push(insightItem('i-clock', '', formatHours(summary.seconds), 'Total logged hours in this period.'));
-
-    byId('tf-report-insights').innerHTML = items.join('');
+    return `<svg class="tf-report-sparkline" viewBox="0 0 100 34" role="img"`
+        + ` aria-label="${name} completed-task trend, ${formatRange(getRange().start, getRange().end)}">`
+        + `<polyline points="${points}" fill="none" stroke="#1E6B45" stroke-width="2.5" `
+        + 'stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 
 function projectRow(project) {
@@ -180,10 +223,10 @@ function projectRow(project) {
     return `<tr>
         <td><button type="button" class="tf-report-link" data-project="${project.id}">${project.name}</button></td>
         <td>${summary.completedCount}</td>
-        <td>${summary.plannedCount}</td>
+        <td>${formatHours(summary.seconds)}</td>
         <td><div class="tf-report-rate-cell"><span>${rate === null ? '-' : rate + '%'}</span>
             <div class="tf-report-bar"><span style="width:${rate || 0}%"></span></div></div></td>
-        <td>${formatHours(summary.seconds)}</td>
+        <td>${renderProjectTrend(summary, project.name)}</td>
     </tr>`;
 }
 
@@ -233,7 +276,7 @@ function render() {
     renderKpis(summary);
     renderChart(summary);
     renderDataTable(summary);
-    renderInsights(summary);
+    renderProjectProductivity(summary);
     renderProjectTable();
     renderEstimateNote(summary);
 

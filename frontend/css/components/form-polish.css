@@ -1,0 +1,83 @@
+/* =====================================================================
+   Drop-downs and date/time fields – one polished look on every app page
+   ===================================================================== */
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) select:not([multiple]):not([size]) {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 40px;
+    padding: 0 38px 0 14px;
+    border: 1px solid #d9cfc9;
+    border-radius: 12px;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23256D3B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    color: #142c25;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    text-overflow: ellipsis;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) select:not([multiple]):not([size]):hover { border-color: #9cc7a8; background-color: #fbfffb; }
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) select:not([multiple]):not([size]):focus,
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) select:not([multiple]):not([size]):focus-visible {
+    outline: none;
+    border-color: #2e8b4e;
+    box-shadow: 0 0 0 3px rgba(46, 139, 78, .22);
+}
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) select:disabled { opacity: .6; cursor: not-allowed; background-color: #f4efec; }
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) select option { font-size: 14px; padding: 8px 12px; color: #142c25; background: #fff; }
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) select option:checked { background: #e2f0da; color: #0b4029; }
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) select option:disabled { color: #98a39e; }
+
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="date"],
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="time"],
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="datetime-local"],
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="month"],
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="week"] {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid #d9cfc9;
+    border-radius: 12px;
+    background-color: #fff;
+    color: #142c25;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease;
+    accent-color: #147633;
+    color-scheme: light;
+}
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="date"]:hover, :is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="time"]:hover, :is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="datetime-local"]:hover { border-color: #9cc7a8; }
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="date"]:focus, :is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="time"]:focus, :is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="datetime-local"]:focus {
+    outline: none; border-color: #2e8b4e; box-shadow: 0 0 0 3px rgba(46, 139, 78, .22);
+}
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="date"]::-webkit-calendar-picker-indicator,
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="time"]::-webkit-calendar-picker-indicator,
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    opacity: .75;
+    filter: invert(26%) sepia(60%) saturate(700%) hue-rotate(95deg) brightness(.9);
+}
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="date"]::-webkit-calendar-picker-indicator:hover,
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="time"]::-webkit-calendar-picker-indicator:hover,
+:is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover { opacity: 1; background: #e2f0da; }
+[data-theme="dark"] :is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) select { background-color: #14231e; color: #e8f3ec; border-color: #2c4a3d; }
+[data-theme="dark"] :is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) select option { background: #14231e; color: #e8f3ec; }
+[data-theme="dark"] :is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="date"], [data-theme="dark"] :is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="time"], [data-theme="dark"] :is(main, dialog, [role="dialog"], .modal, [class*="modal"], [class*="drawer"]) input[type="datetime-local"] { background-color: #14231e; color: #e8f3ec; border-color: #2c4a3d; color-scheme: dark; }
+
+/* calendar "Create Event" dialog: tidy two-column grid */
+dialog.tf-dialog form .tf-time-row { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px 14px; align-items: start !important; }
+dialog.tf-dialog form .tf-time-row > label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; color: #142c25; }
+dialog.tf-dialog form .tf-time-row > label.tf-allday-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-weight: 500; }
+dialog.tf-dialog form input:not([type="checkbox"]), dialog.tf-dialog form textarea, dialog.tf-dialog form select { width: 100%; box-sizing: border-box; }
+dialog.tf-dialog form textarea { border: 1px solid #d9cfc9; border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 14px; }
+dialog.tf-dialog form input:not([type="checkbox"]):not([type="date"]):not([type="time"]) { min-height: 40px; border: 1px solid #d9cfc9; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 14px; }
+dialog.tf-dialog form input[type="checkbox"] { width: 18px; height: 18px; accent-color: #147633; }

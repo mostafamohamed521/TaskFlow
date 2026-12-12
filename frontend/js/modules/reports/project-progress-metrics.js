@@ -13,7 +13,7 @@
 import { DEMO_TODAY, addDays, formatShortDate } from '../dates/date-utils.js';
 import { isApiMode } from '../../api/client.js';
 
-export const REPORT_TODAY = DEMO_TODAY;
+export const REPORT_TODAY = '2026-11-12';
 export const UPCOMING_DAYS = 30;
 
 export const STATUS_KEYS = ['completed', 'in_progress', 'pending', 'overdue'];

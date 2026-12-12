@@ -1,7 +1,7 @@
-import { getWorkspace, listProjects, getProject } from '../../services/mock/workspace-projects.js';
-import { listTasks, getTask } from '../../services/mock/tasks.js';
+import { workspace, projects } from '../../services/mock/workspace-projects.js';
+import { tasks } from '../../services/mock/tasks.js';
 import { listDependencies, listAllDependencies, saveDependencies } from '../../services/mock/dependencies.js';
-import { getToday } from '../../modules/dates/date-utils.js';
+import { getToday } from '../../modules/dates/ahd-date-utils.js';
 import { DEPENDENCY_TYPES, formatDependencyId, getNextDependencyNumber } from '../../modules/dependencies/dependency-graph.js';
 import { validateNewDependency } from '../../modules/dependencies/dependency-validation.js';
 import {
@@ -25,7 +25,7 @@ const WARNING_TITLES = {
 };
 
 const DEFAULT_SELECTIONS = {
-    'prj-oncology': { predecessorTaskId: 'tsk-120', successorTaskId: 'tsk-121' }
+    'p-oncology': { predecessorTaskId: 't-p-oncology-1', successorTaskId: 't-p-oncology-2' }
 };
 
 const state = {
@@ -39,6 +39,31 @@ const state = {
 };
 
 const elements = {};
+
+
+function getWorkspace() {
+    return workspace;
+}
+
+
+function listProjects(workspaceId) {
+    return projects.filter((project) => project.workspaceId === workspaceId);
+}
+
+
+function getProject(projectId) {
+    return projects.find((project) => project.id === projectId) ?? null;
+}
+
+
+function listTasks(projectId) {
+    return tasks.filter((task) => task.projectId === projectId);
+}
+
+
+function getTask(taskId) {
+    return tasks.find((task) => task.id === taskId) ?? null;
+}
 
 
 function collectElements() {

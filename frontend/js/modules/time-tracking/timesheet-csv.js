@@ -7,7 +7,7 @@
  */
 
 import { escapeCsvValue } from './entries-csv.js';
-import { padTwo } from '../dates/date-utils.js';
+import { padTwo } from '../dates/ahd-date-utils.js';
 
 
 export function formatMinutesForCsv(totalMinutes) {
