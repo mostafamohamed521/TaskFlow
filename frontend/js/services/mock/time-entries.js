@@ -32,3 +32,11 @@ function buildEntries(item) {
 }
 
 export const timeEntries = HOURS.flatMap(buildEntries);
+
+/* API mode: the sample entries are replaced by the workspace's real time entries. */
+if ((await import('../../api/client.js')).isApiMode()) {
+    const module = await import('../api/live-time-data.js');
+    const live = await module.hydrate().catch(() => null);
+
+    if (live) timeEntries.splice(0, timeEntries.length, ...module.toReportEntries(live));
+}
