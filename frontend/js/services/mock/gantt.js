@@ -203,8 +203,9 @@
     lastFocus = document.activeElement;
     document.getElementById('dTitle').textContent = i.title;
     var st = STATUS[i.status];
-    var pre = deps.filter(function (e) { return e.suc === id; }).map(function (e) { return byId[e.pre].title; });
-    var suc = deps.filter(function (e) { return e.pre === id; }).map(function (e) { return byId[e.suc].title; });
+    var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+    var pre = deps.filter(function (e) { return e.suc === id; }).map(function (e) { return esc(byId[e.pre].title); });
+    var suc = deps.filter(function (e) { return e.pre === id; }).map(function (e) { return esc(byId[e.suc].title); });
     var kind = i.type === 'milestone' ? 'Milestone' : i.type === 'group' ? 'Phase' : 'Task';
     var rows = [['Type', kind], [i.type === 'milestone' ? 'Due date' : 'Start', fmt(d(i.start))]];
     if (i.type !== 'milestone') rows.push(['End', fmt(d(i.end))]);

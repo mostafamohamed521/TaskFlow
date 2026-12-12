@@ -79,7 +79,7 @@ export async function preparePhoto(file) {
 }
 
 
-export async function saveProfile(email, profile, timeZone) {
+export async function saveProfile(email, profile, timeZone, language) {
     await wait();
 
     const settings = getAccountSettings(email);
@@ -87,7 +87,8 @@ export async function saveProfile(email, profile, timeZone) {
     saveSettingsSection(email, "profile", profile);
     saveSettingsSection(email, "preferences", {
         ...settings.preferences,
-        timeZone
+        timeZone,
+        language: language || settings.preferences.language
     });
 
     updateSession({ name: profile.fullName });

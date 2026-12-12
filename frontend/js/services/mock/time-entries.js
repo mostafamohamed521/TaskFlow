@@ -59,22 +59,11 @@ function buildEntries(item, projectIndex) {
 }
 
 export const timeEntries = HOURS.flatMap(buildEntries);
-export const WORKSPACE = { id: WORKSPACE_ID, name: workspace.name };
-export const CURRENT_USER = {
-    id: 'member-ahd',
-    name: members[0].name,
-    role: 'manager'
-};
-export const MEMBERS = members;
-export const PROJECTS = projects;
-export const TASKS = tasks;
 
+/* API mode: the sample entries are replaced by the workspace's real time entries. */
+if ((await import('../../api/client.js')).isApiMode()) {
+    const module = await import('../api/live-time-data.js');
+    const live = await module.hydrate().catch(() => null);
 
-export function getTimeEntries() {
-    return [...timeEntries];
-}
-
-
-export function findById(collection, id) {
-    return collection.find((item) => item.id === id) ?? null;
+    if (live) timeEntries.splice(0, timeEntries.length, ...module.toReportEntries(live));
 }

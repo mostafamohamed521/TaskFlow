@@ -11,6 +11,7 @@
 ======================================== */
 
 import { memberIdFromEmail, workspaceIdFromName } from "../../modules/time-tracking/time-context.js";
+import { isApiMode } from "../../api/client.js";
 
 
 const CREATIVE_STUDIO_ID = workspaceIdFromName("My Creative Studio");
@@ -176,8 +177,15 @@ const TASKS = [
 ];
 
 
-export function getWorkspaces() {
-    return structuredClone(WORKSPACES);
+/* API mode: the demo arrays are replaced by the workspace's real members, projects and tasks. */
+if (isApiMode()) {
+    const live = await (await import("../api/live-time-data.js")).hydrate().catch(() => null);
+
+    if (live) {
+        MEMBERS.splice(0, MEMBERS.length, ...live.members);
+        PROJECTS.splice(0, PROJECTS.length, ...live.projects);
+        TASKS.splice(0, TASKS.length, ...live.tasks);
+    }
 }
 
 
