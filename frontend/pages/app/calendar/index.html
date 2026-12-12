@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" class="tf-app-root tf-app-v2">
+<html lang="en" data-theme="light" class="tf-app-root tf-app-v2 tf-reference-app tf-operations-page">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -31,15 +31,17 @@
         <link rel="stylesheet" href="../../../css/pages/app/modules.css" />
         <link rel="stylesheet" href="../../../css/responsive/settings-responsive.css" />
         <link rel="stylesheet" href="../../../css/layouts/app-shell-v2.css" />
-    </head>
+        <link rel="stylesheet" href="../../../css/components/brand-lockup.css">
+<link rel="stylesheet" href="../../../css/pages/calendar/calendar.css"><link rel="stylesheet" href="../../../css/layouts/reference-app.css"><link rel="stylesheet" href="../../../css/pages/app/operations.css">
+        <link rel="stylesheet" href="../../../css/components/form-polish.css" /></head>
 
     <body data-module="calendar">
         <a class="tf-visually-hidden" href="#settings-content">Skip to content</a>
 
         <div class="tf-app">
             <aside class="tf-sidebar" id="app-sidebar" aria-label="Main navigation">
-                <a class="tf-sidebar__brand tf-logo-link tf-logo-link--on-dark-surface" href="../../../index.html" aria-label="TaskFlow home">
-                    <img class="tf-logo tf-logo--on-light tf-logo--sidebar" src="../../../public/assets/branding/logo.png" width="217" height="60" alt="TaskFlow — Plan, Organize, Achieve"><img class="tf-logo tf-logo--on-dark tf-logo--sidebar" src="../../../public/assets/branding/logo-light.png" width="217" height="60" alt="" aria-hidden="true">
+                <a class="tf-sidebar__brand tf-logo-link tf-logo-link--on-dark-surface" href="../dashboard/index.html" aria-label="TaskFlow Overview">
+                    <img class="tf-brand-lockup tf-logo tf-logo--sidebar" src="../../../public/assets/branding/taskflow-gradient-lockup.png" width="2172" height="724" alt="TaskFlow — Plan, Organize, Achieve">
                 </a>
 
                 <button class="tf-sidebar__close" type="button" id="sidebar-close" aria-label="Close navigation">
@@ -47,115 +49,65 @@
                 </button>
 
                 <nav>
-                    <ul class="tf-sidebar__nav">
+                    <ul class="tf-sidebar__nav dashboard-nav">
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/dashboard/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M3.5 11 12 4l8.5 7" />
-                                    <path d="M5.5 9.5V20h13V9.5" />
-                                    <path d="M10 20v-5.5h4V20" />
-                                </svg>
-                                Overview
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7" /><path d="M5.5 9.5V20h13V9.5" /><path d="M10 20v-5.5h4V20" /></svg>
+                                <span>Overview</span>
                             </a>
                         </li>
-
-                        <li>
-                            <a class="tf-sidebar__link" href="../../../pages/app/workspaces/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" />
-                                    <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" />
-                                    <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" />
-                                    <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" />
-                                </svg>
-                                Workspace
-                            </a>
-                        </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/projects/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m12 3 9 5-9 5-9-5Z" />
-                                    <path d="m3 12.5 9 5 9-5" />
-                                    <path d="m3 16.5 9 5 9-5" />
-                                </svg>
-                                Projects
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 16.5 9 5 9-5" /></svg>
+                                <span>Projects</span>
                             </a>
                         </li>
-
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/workspaces/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+                                <span>Workspace</span>
+                            </a>
+                        </li>
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/tasks/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
-                                    <path d="m8 12.3 3 3 5.5-6" />
-                                </svg>
-                                Tasks
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="m8 12.3 3 3 5.5-6" /></svg>
+                                <span>Tasks</span>
                             </a>
                         </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/calendar/index.html" aria-current="page">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                                    <path d="M3.5 10h17" />
-                                    <path d="M8 3v4M16 3v4" />
-                                </svg>
-                                Calendar
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17" /><path d="M8 3v4M16 3v4" /></svg>
+                                <span>Calendar</span>
                             </a>
                         </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/time-tracking/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="13.5" r="7.5" />
-                                    <path d="M12 9.5v4l2.5 1.5" />
-                                    <path d="M9.5 2.5h5" />
-                                </svg>
-                                Time Tracking
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" /><path d="M12 9.5v4l2.5 1.5" /><path d="M9.5 2.5h5" /></svg>
+                                <span>Time Tracking</span>
                             </a>
                         </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/team/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3.5" />
-                                    <path d="M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3" />
-                                    <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
-                                    <path d="M18 14.9c2 .6 3.2 2.2 3.5 5.1" />
-                                </svg>
-                                Team
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" /><path d="M18 14.9c2 .6 3.2 2.2 3.5 5.1" /></svg>
+                                <span>Team</span>
                             </a>
                         </li>
-
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" id="nav-clients" aria-disabled="true" title="Clients is coming soon" data-route="../clients/index.html" data-route-status="pending">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3" y="7" width="18" height="13" rx="2.5" />
-                                    <path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" />
-                                    <path d="M3 12.5h18" />
-                                    <path d="M10.5 12.5v2h3v-2" />
-                                </svg>
-                                Clients
-                            </span>
+                            <a class="tf-sidebar__link" href="../../../pages/app/clients/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" /><path d="M3 12.5h18" /><path d="M10.5 12.5v2h3v-2" /></svg>
+                                <span>Clients</span>
+                            </a>
                         </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/reports/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
-                                    <path d="M14 3v5h5" />
-                                    <path d="M9 17v-2M12 17v-4M15 17v-6" />
-                                </svg>
-                                Reports
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5" /><path d="M9 17v-2M12 17v-4M15 17v-6" /></svg>
+                                <span>Reports</span>
                             </a>
                         </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/settings/profile.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="3" />
-                                    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
-                                </svg>
-                                Settings
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
+                                <span>Settings</span>
                             </a>
                         </li>
                     </ul>
@@ -366,29 +318,53 @@
                     </div>
                 </header>
 
-                <main class="tf-dashboard tf-module" id="settings-content">
-                    <header class="tf-dashboard__header">
-                        <div>
-                            <h1 class="tf-settings__title">Calendar</h1>
-                            <p class="tf-settings__subtitle">See what is due and when.</p>
-                        </div>
-                    </header>
-                    <section class="tf-dash-card">
-                        <div class="tf-module-bar">
-                            <h2 class="tf-dash-card__title" id="calendar-title" aria-live="polite"></h2>
-                            <div class="tf-module-bar__group">
-                                <button class="tf-button tf-button--secondary" type="button" id="calendar-prev" aria-label="Previous month"><span class="tf-button__label">Prev</span></button>
-                                <button class="tf-button tf-button--secondary" type="button" id="calendar-today"><span class="tf-button__label">Today</span></button>
-                                <button class="tf-button tf-button--secondary" type="button" id="calendar-next" aria-label="Next month"><span class="tf-button__label">Next</span></button>
-                            </div>
-                        </div>
-
-                        <div class="tf-calendar" id="module-list" role="grid" aria-labelledby="calendar-title"></div>
-                    </section>
-                </main>
+                <main class="tf-calendar-page" id="settings-content">
+    <a class="tf-breadcrumb" href="../dashboard/index.html">← Back to Dashboard</a>
+    <header class="tf-calendar-heading"><div><h1>Calendar</h1><p>View your tasks, deadlines, and events in one place.</p></div></header>
+    <div class="tf-toolbar">
+        <button id="tf-today" type="button">Today</button>
+        <div class="tf-period"><button id="tf-prev" type="button" aria-label="Previous period">‹</button><strong id="tf-period-label"></strong><button id="tf-next" type="button" aria-label="Next period">›</button></div>
+        <div class="tf-segmented" id="tf-view-switch" aria-label="Calendar view"><button type="button" data-view="month">Month</button><button type="button" data-view="week">Week</button><button type="button" data-view="day">Day</button></div>
+        <select class="tf-select" id="tf-filter-project" aria-label="Project"></select>
+        <select class="tf-select" id="tf-filter-type" aria-label="Event type"><option value="all">All Event Types</option><option value="task">Tasks</option><option value="milestone">Milestones</option><option value="event">Events</option></select>
+        <button id="tf-create-event" class="tf-button-solid" type="button">＋ Create Event</button>
+    </div>
+    <div class="tf-calendar-layout">
+        <aside class="tf-calendar-side">
+            <section class="tf-card tf-mini"><header class="tf-mini-head"><strong id="tf-mini-title"></strong><button id="tf-mini-prev" type="button" aria-label="Previous month">‹</button><button id="tf-mini-next" type="button" aria-label="Next month">›</button></header><table id="tf-mini-table" class="tf-mini-table" aria-label="Choose a date"></table></section>
+            <section class="tf-card tf-upcoming"><header class="tf-mini-head"><strong>Upcoming Items</strong><button id="tf-view-all" type="button">View All →</button></header><ul id="tf-upcoming-list"></ul></section>
+        </aside>
+        <section class="tf-calendar">
+            <div id="tf-grid-region" class="tf-grid-scroll"><div id="tf-weekdays" class="tf-weekdays"></div><div id="tf-grid" class="tf-grid"></div></div>
+            <ul id="tf-agenda" class="tf-agenda" aria-label="Agenda"></ul>
+            <div id="tf-empty" class="tf-empty" hidden><strong id="tf-empty-title"></strong><p id="tf-empty-text"></p><button id="tf-reset-filters" type="button">Reset filters</button></div>
+        </section>
+    </div>
+    <dialog class="tf-dialog" id="tf-create-dialog" aria-labelledby="tf-create-heading">
+        <header><h2 id="tf-create-heading">Create Event</h2><button type="button" data-close aria-label="Close">×</button></header>
+        <p>Add a meeting, reminder, or other event to your calendar.</p>
+        <form id="tf-create-form">
+            <label>Event Title *<input id="tf-event-title" name="title" placeholder="Team Sync Meeting" maxlength="120" required><small id="tf-error-title" class="tf-error"></small></label>
+            <label>Description (Optional)<textarea name="description" maxlength="500" rows="2"></textarea></label>
+            <div class="tf-time-row">
+                <label>Start Date *<input id="tf-event-date" type="date" name="date" required><small id="tf-error-date" class="tf-error"></small></label>
+                <label>Start Time *<input type="time" name="start" value="10:00" required></label>
+                <label>End Date *<input type="date" name="endDate" required></label>
+                <label>End Time *<input id="tf-event-end" type="time" name="end" value="11:00" required></label>
+                <label class="tf-allday-row"><input type="checkbox" name="allDay"> All Day</label>
+            </div>
+            <p class="tf-error" id="tf-error-end" aria-live="polite"></p>
+            <div class="tf-time-row"><label>Project<select id="tf-event-project" name="projectId"><option value="">No project</option></select></label><label>Event Type<select name="type"><option>Meeting</option><option>Reminder</option><option>Other</option></select></label></div>
+            <label>Location / Meeting URL (Optional)<input name="location" maxlength="250" placeholder="Add location or meeting link..."></label>
+            <div class="tf-dialog-actions"><button type="button" data-close>Cancel</button><button class="tf-button-solid">Create Event</button></div>
+        </form>
+    </dialog>
+    <dialog class="tf-dialog" id="tf-details-dialog" aria-labelledby="tf-details-title"><header><h2 id="tf-details-title"></h2><button type="button" data-close aria-label="Close">×</button></header><dl id="tf-details-body" class="tf-details"></dl></dialog>
+    <div id="tf-toast" class="tf-toast" role="status"></div>
+</main>
             </div>
         </div>
 
-        <script type="module" src="../../../js/pages/app/modules.js"></script>
+        <script type="module" src="../../../js/pages/app/ahmed-shell.js"></script><script type="module" src="../../../js/pages/calendar/calendar.js"></script>
     </body>
 </html>
