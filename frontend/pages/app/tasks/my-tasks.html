@@ -1,16 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="light" class="tf-app-root tf-app-v2 tf-reference-app" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow — My Tasks | Personal Task Management</title>
-    <link rel="stylesheet" href="../../../css/foundation/tokens.css">
-    <link rel="stylesheet" href="../../../css/foundation/base.css">
-    <link rel="stylesheet" href="../../../css/layouts/app-shell.css">
+        <link rel="stylesheet" href="../../../css/foundation/tokens.css" />
+        <link rel="stylesheet" href="../../../css/foundation/base.css" />
+        <link rel="stylesheet" href="../../../css/components/buttons.css" />
+        <link rel="stylesheet" href="../../../css/components/form-fields.css" />
+        <link rel="stylesheet" href="../../../css/components/password-fields.css" />
+        <link rel="stylesheet" href="../../../css/components/form-feedback.css" />
+        <link rel="stylesheet" href="../../../css/components/toggles.css" />
+        <link rel="stylesheet" href="../../../css/components/segmented-control.css" />
+        <link rel="stylesheet" href="../../../css/components/modal.css" />
+        <link rel="stylesheet" href="../../../css/layouts/app-shell.css" />
+        <link rel="stylesheet" href="../../../css/layouts/settings-layout.css" />
+        <link rel="stylesheet" href="../../../css/components/settings-navigation.css" />
+        <link rel="stylesheet" href="../../../css/components/profile-summary.css" />
+        <link rel="stylesheet" href="../../../css/pages/app/overview.css" />
+        <link rel="stylesheet" href="../../../css/pages/app/modules.css" />
+        <link rel="stylesheet" href="../../../css/responsive/settings-responsive.css" />
+        <link rel="stylesheet" href="../../../css/layouts/app-shell-v2.css" />
+        <link rel="stylesheet" href="../../../css/components/brand-lockup.css" />
+        <link rel="stylesheet" href="../../../css/layouts/reference-app.css" />
+        <link rel="stylesheet" href="../../../css/components/task-breadcrumbs.css" />
     <link rel="stylesheet" href="../../../css/components/tasks.css">
     <link rel="stylesheet" href="../../../css/pages/tasks/my-tasks.css">
+    <link rel="icon" href="../../../public/assets/branding/logo-mark.png" type="image/png">
+    <link rel="stylesheet" href="../../../css/pages/tasks/reference.css">
+    <link rel="stylesheet" href="../../../css/pages/tasks/task-subpages.css">
+    <link rel="stylesheet" href="../../../css/layouts/app-shell-unify.css">
+    <link rel="stylesheet" href="../../../css/pages/tasks/task-comfort.css">
+        <link rel="stylesheet" href="../../../css/components/form-polish.css" />
 </head>
-<body>
+<body data-task-reference data-module="tasks">
     <!-- Inline SVG Line Icon & Brand Mark Definitions (Zero Emojis, Zero External Requests) -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
@@ -157,161 +180,293 @@
         </defs>
     </svg>
 
-    <div class="app-shell">
+    <div class="tf-app">
         <!-- Left Sidebar (#0D2C26) -->
-        <aside class="app-sidebar" id="appSidebar" aria-label="Primary Workspace Navigation">
-            <div class="sidebar-top">
-                <a href="#my-tasks" class="brand-lockup" aria-label="TaskFlow Home">
-                    <svg class="brand-mark" viewBox="0 0 52 52" fill="none" aria-hidden="true">
-                        <!-- Recessed Deep Forest Vertical Stem Behind Intersection -->
-                        <path d="M19.2 15.5L26.8 14.6V37.2L19.2 38.2V15.5Z" fill="url(#tfLogoStem)" />
-
-                        <!-- Lower Curved 3D Ribbon Hook (3D Bevel Edge + Cream-to-Amber Sweeping Face) -->
-                        <path d="M14.4 22.8C14.4 20.6 16.0 18.8 18.2 18.5L31.4 16.9C35.2 16.4 38.4 19.3 38.4 23.1C38.4 26.6 35.7 29.5 32.2 29.9L25.6 30.7V41.2C25.6 43.4 23.9 45.2 21.8 45.5L17.6 46.0C15.8 46.2 14.4 44.8 14.4 43.0V22.8Z" fill="url(#tfLogoRibbonEdge)" />
-                        <path d="M13.2 21.2C13.2 19.1 14.8 17.4 16.9 17.1L30.2 15.5C33.8 15.1 36.8 17.8 36.8 21.4C36.8 24.6 34.4 27.3 31.2 27.7L22.8 28.7V39.6C22.8 41.6 21.3 43.3 19.3 43.5L16.2 43.9C14.5 44.1 13.2 42.8 13.2 41.1V21.2Z" fill="url(#tfLogoRibbonFace)" />
-                        <path d="M15.6 19.2L30.0 17.5C32.4 17.2 34.4 19.0 34.4 21.4C34.4 23.3 33.0 25.0 31.1 25.3L20.4 26.6V39.4C20.4 40.7 19.4 41.8 18.1 42.0L15.6 42.3V19.2Z" fill="#FFFBEB" opacity="0.48" />
-
-                        <!-- Upper Angled 3D Mint-to-Emerald Bar (Lower Extrusion + Main Face + Gloss Highlight) -->
-                        <path d="M6.4 14.8L41.2 10.6C43.2 10.4 45.0 11.9 45.0 13.9V15.4C45.0 17.2 43.6 18.7 41.8 18.9L7.0 23.1C5.0 23.3 3.2 21.8 3.2 19.8V18.2C3.2 16.4 4.6 15.0 6.4 14.8Z" fill="url(#tfLogoTopSide)" />
-                        <path d="M6.0 9.6L40.8 5.4C43.1 5.1 45.1 6.9 45.1 9.2V10.8C45.1 12.8 43.6 14.5 41.6 14.7L6.8 18.9C4.5 19.2 2.5 17.4 2.5 15.1V13.2C2.5 11.3 4.0 9.8 6.0 9.6Z" fill="url(#tfLogoTopBar)" />
-                        <path d="M7.6 8.2L40.2 4.3C42.0 4.1 43.5 5.3 43.8 7.0L6.2 11.5C6.5 9.8 7.0 8.7 7.6 8.2Z" fill="url(#tfLogoTopGloss)" />
-                    </svg>
-                    <span class="brand-divider" aria-hidden="true"></span>
-                    <div class="brand-text-group">
-                        <span class="brand-name">Task<span>Flow</span></span>
-                        <span class="brand-tagline">Plan • Organize • Achieve</span>
-                    </div>
+        <aside class="tf-sidebar" id="app-sidebar" aria-label="Main navigation">
+                <a class="tf-sidebar__brand tf-logo-link tf-logo-link--on-dark-surface" href="../dashboard/index.html" aria-label="TaskFlow Overview">
+                    <img class="tf-brand-lockup tf-logo tf-logo--sidebar" src="../../../public/assets/branding/taskflow-gradient-lockup.png" width="2172" height="724" alt="TaskFlow — Plan, Organize, Achieve">
                 </a>
 
-                <nav class="sidebar-nav" id="sidebarNav">
-                    <button type="button" class="nav-item" data-nav="overview">
-                        <svg><use href="#icon-home" /></svg>
-                        <span>Overview</span>
-                    </button>
-                    <button type="button" class="nav-item" data-nav="projects">
-                        <svg><use href="#icon-layers" /></svg>
-                        <span>Projects</span>
-                    </button>
-                    <button type="button" class="nav-item is-active" data-nav="tasks" aria-current="page">
-                        <svg><use href="#icon-check-square" /></svg>
-                        <span>Tasks</span>
-                    </button>
-                    <button type="button" class="nav-item" data-nav="calendar">
-                        <svg><use href="#icon-calendar" /></svg>
-                        <span>Calendar</span>
-                    </button>
-                    <button type="button" class="nav-item" data-nav="time-tracking">
-                        <svg><use href="#icon-clock" /></svg>
-                        <span>Time Tracking</span>
-                    </button>
-                    <button type="button" class="nav-item" data-nav="team">
-                        <svg><use href="#icon-users" /></svg>
-                        <span>Team</span>
-                    </button>
-                    <button type="button" class="nav-item" data-nav="reports">
-                        <svg><use href="#icon-chart" /></svg>
-                        <span>Reports</span>
-                    </button>
-                    <button type="button" class="nav-item" data-nav="settings">
-                        <svg><use href="#icon-settings" /></svg>
-                        <span>Settings</span>
-                    </button>
-                </nav>
-            </div>
-
-            <div class="workspace-switcher-wrap">
-                <div class="workspace-menu" id="workspaceMenu" role="menu" aria-label="Select Workspace">
-                    <button type="button" class="workspace-option is-selected" data-ws-name="My Creative Studio" data-ws-role="Freelancer">
-                        <span>My Creative Studio</span>
-                        <span class="workspace-role-pill">Freelancer</span>
-                    </button>
-                    <button type="button" class="workspace-option" data-ws-name="Globiq Client Hub" data-ws-role="Lead Designer">
-                        <span>Globiq Client Hub</span>
-                        <span class="workspace-role-pill">Lead</span>
-                    </button>
-                </div>
-
-                <button type="button" class="workspace-card" id="workspaceSwitcherBtn" aria-expanded="false" aria-haspopup="menu">
-                    <span class="workspace-card-left">
-                        <span class="workspace-icon-box">
-                            <svg width="18" height="18"><use href="#icon-briefcase" /></svg>
-                        </span>
-                        <span class="workspace-meta">
-                            <span class="workspace-title" id="currentWorkspaceName">My Creative Studio</span>
-                            <span class="workspace-role-pill" id="currentWorkspaceRole">Freelancer</span>
-                        </span>
-                    </span>
-                    <svg width="16" height="16" aria-hidden="true"><use href="#icon-chevron-down" /></svg>
+                <button class="tf-sidebar__close" type="button" id="sidebar-close" aria-label="Close navigation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
                 </button>
-            </div>
-        </aside>
+
+                <nav>
+                    <ul class="tf-sidebar__nav dashboard-nav">
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/dashboard/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7" /><path d="M5.5 9.5V20h13V9.5" /><path d="M10 20v-5.5h4V20" /></svg>
+                                <span>Overview</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/projects/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 16.5 9 5 9-5" /></svg>
+                                <span>Projects</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/workspaces/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+                                <span>Workspace</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/tasks/index.html" aria-current="page">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="m8 12.3 3 3 5.5-6" /></svg>
+                                <span>Tasks</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/calendar/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17" /><path d="M8 3v4M16 3v4" /></svg>
+                                <span>Calendar</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/time-tracking/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" /><path d="M12 9.5v4l2.5 1.5" /><path d="M9.5 2.5h5" /></svg>
+                                <span>Time Tracking</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/team/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" /><path d="M18 14.9c2 .6 3.2 2.2 3.5 5.1" /></svg>
+                                <span>Team</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/clients/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" /><path d="M3 12.5h18" /><path d="M10.5 12.5v2h3v-2" /></svg>
+                                <span>Clients</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/reports/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5" /><path d="M9 17v-2M12 17v-4M15 17v-6" /></svg>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/settings/profile.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="tf-workspace-switch">
+                    <button
+                        class="tf-workspace-switch__button"
+                        type="button"
+                        id="workspace-menu-button"
+                        aria-haspopup="dialog"
+                        aria-expanded="false"
+                        aria-controls="workspace-menu"
+                    >
+                        <span class="tf-workspace-switch__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="7" width="18" height="13" rx="2.5" />
+                                <path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" />
+                                <path d="M3 12.5h18" />
+                            </svg>
+                        </span>
+
+                        <span class="tf-workspace-switch__text">
+                            <span class="tf-workspace-switch__name" data-shell="workspaceName">My Workspace</span>
+                            <span class="tf-workspace-switch__type" data-shell="workspaceType">Personal</span>
+                        </span>
+
+                        <svg class="tf-workspace-switch__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+
+                    <div
+                        class="tf-workspace-menu"
+                        id="workspace-menu"
+                        role="dialog"
+                        aria-labelledby="workspace-menu-title"
+                        hidden
+                    >
+                        <header class="tf-workspace-menu__header">
+                            <h2 class="tf-workspace-menu__title" id="workspace-menu-title">Switch Workspace</h2>
+                            <p class="tf-workspace-menu__text">Choose where you want to work.</p>
+                        </header>
+
+                        <div class="tf-workspace-menu__search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20.5 20.5-4.5-4.5" />
+                            </svg>
+
+                            <label class="tf-visually-hidden" for="workspace-search">Search workspaces</label>
+                            <input
+                                id="workspace-search"
+                                type="search"
+                                placeholder="Search workspaces..."
+                                autocomplete="off"
+                                aria-controls="workspace-list"
+                            />
+                        </div>
+
+                        <p class="tf-workspace-menu__label">
+                            Your workspaces
+                            <span class="tf-workspace-menu__count" id="workspace-count">0</span>
+                        </p>
+
+                        <ul class="tf-workspace-list" id="workspace-list" role="listbox" aria-label="Your workspaces"></ul>
+
+                        <p class="tf-workspace-menu__empty" id="workspace-empty" hidden>No workspaces match your search.</p>
+
+                        <div class="tf-workspace-menu__actions">
+                            <a class="tf-workspace-menu__create" href="../../../pages/onboarding/choose-workspace-type.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                                Create Workspace
+                            </a>
+
+                            <button class="tf-workspace-menu__manage" type="button" id="workspace-view-all">Manage workspaces</button>
+                        </div>
+
+                        <p class="tf-visually-hidden" id="workspace-status" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+            </aside>
 
         <!-- Main Off-White Canvas (#FCFAF6) -->
-        <div class="app-main-wrapper">
-            <main class="app-canvas" id="mainContent">
+        <div class="tf-app__main">
                 <!-- Top Header Bar -->
-                <header class="topbar">
-                    <div class="topbar-left">
-                        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu">
-                            <svg width="20" height="20"><use href="#icon-menu" /></svg>
+                <header class="tf-topbar">
+                    <button
+                        class="tf-icon-trigger tf-topbar__menu-button"
+                        type="button"
+                        id="sidebar-toggle"
+                        aria-controls="app-sidebar"
+                        aria-expanded="false"
+                        aria-label="Open navigation"
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16" />
+                        </svg>
+                    </button>
+                    <nav class="tf-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../dashboard/index.html" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a></li><li><a href="index.html">Tasks</a></li><li><span aria-current="page" id="breadcrumbCurrent">My Tasks</span></li></ol></nav>
+
+
+                    <form class="tf-search" id="app-search" role="search" autocomplete="off">
+                        <label class="tf-visually-hidden" for="app-search-input">Search</label>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-search__icon"><circle cx="11" cy="11" r="7" /><path d="m20.5 20.5-4.5-4.5" /></svg>
+
+                        <input
+                            id="app-search-input"
+                            class="tf-search__input"
+                            type="search"
+                            name="query"
+                            placeholder="Search projects, tasks..."
+                            autocomplete="off"
+                            aria-controls="search-results"
+                            aria-expanded="false"
+                        />
+
+                        <button class="tf-search__clear" type="button" id="app-search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+
+                        <div class="tf-menu tf-search-panel" id="search-results" hidden>
+                            <div class="tf-search-panel__field">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20.5 20.5-4.5-4.5" /></svg>
+                                <input class="tf-search-panel__input" id="search-panel-input" type="search" placeholder="Search projects, tasks..." autocomplete="off" aria-label="Search projects and tasks" />
+                                <kbd class="tf-search-panel__esc">Esc</kbd>
+                            </div>
+                            <div class="tf-search-panel__body" id="search-results-body"></div>
+                            <a class="tf-search-panel__all" id="search-view-all" href="../../../pages/app/tasks/index.html">View all results <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></a>
+                            <p class="tf-search-panel__hint">Press Enter to open &nbsp;&middot;&nbsp; &uarr; &darr; Navigate</p>
+                        </div>
+                    </form>
+
+                    <div class="tf-topbar__actions">
+                        <button
+                            class="tf-icon-trigger"
+                            type="button"
+                            id="notifications-button"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            aria-controls="notifications-menu"
+                            aria-label="Notifications"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" />
+                                <path d="M10 20.5a2 2 0 0 0 4 0" />
+                            </svg>
+                            <span class="tf-icon-trigger__dot" aria-hidden="true"></span>
                         </button>
 
-                        <nav class="breadcrumb" aria-label="Breadcrumb">
-                            <button type="button" class="breadcrumb-link" id="breadcrumbHomeBtn" aria-label="Home">
-                                <svg width="15" height="15"><use href="#icon-home" /></svg>
-                            </button>
-                            <span class="breadcrumb-sep">/</span>
-                            <button type="button" class="breadcrumb-link" id="breadcrumbTasksBtn">Tasks</button>
-                            <span class="breadcrumb-sep">/</span>
-                            <span class="breadcrumb-current" id="breadcrumbCurrent">My Tasks</span>
-                        </nav>
-                    </div>
+                        <div class="tf-menu tf-menu--notifications" id="notifications-menu" hidden>
+                            <div class="tf-notice-head">
+                                <h2 class="tf-notice-head__title">Notifications</h2>
+                                <span class="tf-notice-head__count" id="notifications-count">0 unread</span>
+                                <button class="tf-notice-head__read" type="button" id="notifications-read-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>Mark all as read</button>
+                            </div>
 
-                    <div class="topbar-right">
-                        <div class="global-search">
-                            <svg class="global-search-icon" width="16" height="16"><use href="#icon-search" /></svg>
-                            <input type="search" class="global-search-input" id="globalSearchInput" placeholder="Search projects, tasks..." aria-label="Search projects and tasks">
+                            <div class="tf-notice-tabs" role="tablist" aria-label="Notification filter" data-notice-tabs>
+                                <button class="tf-notice-tabs__tab" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+                                <button class="tf-notice-tabs__tab" type="button" role="tab" aria-selected="false" data-filter="unread">Unread</button>
+                            </div>
+
+                            <div class="tf-notice-scroll" id="notifications-list"></div>
+
+                            <p class="tf-menu__empty" id="notifications-empty" hidden>You&rsquo;re all caught up. New activity will appear here.</p>
+
+                            <a class="tf-notice-all" href="../../../pages/app/settings/notifications.html">View all notifications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></a>
                         </div>
 
-                        <button type="button" class="icon-circle-btn" id="notificationsBtn" aria-label="Notifications" aria-expanded="false">
-                            <svg width="19" height="19"><use href="#icon-bell" /></svg>
-                            <span class="notification-dot" id="notificationDot"></span>
+
+                        <span class="tf-topbar__divider" aria-hidden="true"></span>
+
+                        <button
+                            class="tf-avatar-button"
+                            type="button"
+                            id="profile-menu-button"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            aria-controls="profile-menu"
+                            aria-label="Open profile menu"
+                        >
+                            <span class="tf-avatar" data-shell="avatar">U</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
                         </button>
 
-                        <button type="button" class="user-menu-btn" id="userMenuBtn" aria-label="User profile MR" aria-expanded="false">
-                            <span class="user-avatar">MR</span>
-                            <svg width="15" height="15"><use href="#icon-chevron-down" /></svg>
-                        </button>
+                        <div class="tf-menu tf-menu--account" id="profile-menu" hidden>
+                            <div class="tf-account-card">
+                                <span class="tf-account-card__avatar" data-shell="avatar">U</span>
+                                <div class="tf-account-card__text">
+                                    <p class="tf-account-card__name" data-shell="name">User</p>
+                                    <p class="tf-account-card__email" data-shell="email"></p>
+                                    <span class="tf-account-card__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.3 2.8 2.8L16 9.5" /></svg>Verified account</span>
+                                </div>
+                            </div>
 
-                        <div class="topbar-popover" id="notificationsPopover" role="region" aria-label="Recent notifications">
-                            <div class="popover-header">
-                                <span>Notifications</span>
-                                <button type="button" class="task-project-btn" id="markReadBtn">Mark read</button>
-                            </div>
-                            <div class="popover-item">
-                                <strong>Finalize homepage design</strong> is due today (Nov 23, 2026).
-                                <span class="popover-item-time">Restaurant Website • 18m ago</span>
-                            </div>
-                            <div class="popover-item">
-                                <strong>Address client feedback (V1)</strong> is marked overdue.
-                                <span class="popover-item-time">Menu Design • 2h ago</span>
-                            </div>
-                        </div>
+                            <p class="tf-menu__label">Account</p>
+                            <a class="tf-menu__item" href="../../../pages/app/settings/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" /></svg><span>My Profile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
+                            <a class="tf-menu__item" href="../../../pages/app/settings/account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2.8h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.6a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.6a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.700v-.2a2 2 0 0 0-2-2Z" /><circle cx="12" cy="12" r="3" /></svg><span>Account Settings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
+                            <a class="tf-menu__item" href="../../../pages/app/settings/notifications.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg><span>Notification Settings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
 
-                        <div class="topbar-popover" id="userPopover" role="region" aria-label="Signed-in user profile">
-                            <div class="popover-header">
-                                <span>Mariam R. (MR)</span>
-                                <span class="drawer-demo-tag">Local Demo</span>
-                            </div>
-                            <p style="font-size:12.5px; color:var(--tf-slate);">
-                                Personal task inbox synchronized across tabs, filters, and drawers in local demo state.
-                            </p>
-                            <button type="button" class="btn-secondary-subtle" id="resetDemoBtn" style="width:100%;">
-                                Reset Demo Tasks
-                            </button>
+                            <p class="tf-menu__label">Workspace</p>
+                            <a class="tf-menu__item tf-menu__item--workspace" href="../../../pages/app/dashboard/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5" /><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 13h18" /></svg><span class="tf-menu__stack"><strong data-shell="workspaceName">My Workspace</strong><small data-shell="workspaceType">Personal</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
+                            <button class="tf-menu__item" type="button" id="menu-switch-workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 16.5 9 5 9-5" /></svg><span>Switch Workspace</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></button>
+
+                            <div class="tf-menu__divider"></div>
+                            <button class="tf-menu__item tf-menu__item--danger" type="button" id="sign-out-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5H5.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2H10" /><path d="M20.5 12h-11" /><path d="m16.5 8 4 4-4 4" /></svg><span>Sign Out</span></button>
+
+                            <p class="tf-menu__footer">TaskFlow &middot; Plan &middot; Organize &middot; Achieve</p>
                         </div>
                     </div>
                 </header>
+                    <nav class="task-section-links task-section-links--connected" aria-label="Task views"><a href="index.html">All Tasks</a><a href="my-tasks.html" aria-current="page">My Tasks</a><a href="../kanban/board.html">Kanban Board</a><a href="templates.html">Templates</a><a href="archived.html">Archive</a><a href="create.html">Create Task</a></nav>
+            <main class="app-canvas" id="mainContent">
+
 
                 <!-- Page Title & "+ New Task" Action -->
                 <section class="page-header" aria-labelledby="pageTitle">
@@ -558,6 +713,8 @@
 
     <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 
-    <script src="../../../js/pages/tasks/my-tasks.js"></script>
+    <script type="module" src="../../../js/pages/app/ahmed-shell.js"></script>
+    <script type="module" src="../../../js/shell/task-links.js"></script>
+    <script type="module" src="../../../js/pages/tasks/my-tasks.js"></script>
 </body>
 </html>
