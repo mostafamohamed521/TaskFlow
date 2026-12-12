@@ -11,15 +11,21 @@
  *  - Safe DOM Construction (Zero innerHTML for untrusted user strings)
  */
 
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: the tasks, projects and people come from the server (see services/api/tasks-index-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/tasks-index-live.js") : null;
+const LIVE = liveApi ? await liveApi.loadTasksIndexData() : null;
+
 const STORAGE_KEY = "taskflow_all_tasks_store_v1";
 
-const WORKSPACES = [
+let WORKSPACES = [
     { id: "ws-1", name: "My Creative Studio", role: "Freelancer" },
     { id: "ws-2", name: "Globiq Product Team", role: "Lead Designer" },
     { id: "ws-3", name: "DeltaGuard Security", role: "Contractor" }
 ];
 
-const PROJECTS = [
+let PROJECTS = [
     { id: "proj-1", name: "Restaurant Website" },
     { id: "proj-2", name: "Globiq MVP" },
     { id: "proj-3", name: "DeltaGuard" },
@@ -27,7 +33,7 @@ const PROJECTS = [
     { id: "proj-5", name: "ResistMap Platform" }
 ];
 
-const MEMBERS = [
+let MEMBERS = [
     { id: "u-ar", initials: "AR", name: "Alaa Rami", bg: "#E6F4EC", color: "#123B31" },
     { id: "u-mt", initials: "MT", name: "Mostafa Tarek", bg: "#F5EFE6", color: "#1F2937" },
     { id: "u-dn", initials: "DN", name: "Dina Nabil", bg: "#E6F4EC", color: "#0D2C26" },
@@ -35,6 +41,12 @@ const MEMBERS = [
     { id: "u-jm", initials: "JM", name: "Jana Mahmoud", bg: "#E6F4EC", color: "#4CAF7B" },
     { id: "u-sr", initials: "SR", name: "Salma Reda", bg: "#F5EFE6", color: "#64748B" }
 ];
+
+if (LIVE) {
+    WORKSPACES = LIVE.workspaces;
+    PROJECTS = LIVE.projects;
+    MEMBERS = LIVE.members;
+}
 
 const PRIORITY_WEIGHT = {
     "Urgent": 4,
@@ -496,15 +508,43 @@ function loadStore() {
     }
 }
 
-const persisted = loadStore();
+const persisted = LIVE ? null : loadStore();
+
+/* The standalone editor uses its own draft schema. Import each created task once. */
+function includeCreatedTasks(tasks) {
+    try {
+        const created = JSON.parse(localStorage.getItem("taskflow.preview.tasks.v1") || "[]");
+        if (!Array.isArray(created)) return tasks;
+        const known = new Set(tasks.map(task => task.id));
+        const statusLabels = {todo:"To Do", in_progress:"In Progress", in_review:"In Review", done:"Done"};
+        const priorityLabels = {low:"Low", medium:"Medium", high:"High", urgent:"Urgent"};
+        const imported = [];
+        for (const task of created) {
+            if (!task?.id || !task.title || known.has(task.id)) continue;
+            known.add(task.id);
+            imported.push({
+                ...task,
+                projectId: task.projectId === "proj-restaurant" ? "proj-1" : task.projectId,
+                assigneeIds: task.assigneeIds || [],
+                status: statusLabels[task.status] || "To Do",
+                priority: priorityLabels[task.priority] || "Medium",
+                subtasks: (task.checklist || []).map(item => ({id:item.id,title:item.title,done:!!item.completed})),
+                comments: [], trackedMinutes: 0, updatedAt: task.createdAt, isArchived: false
+            });
+        }
+        return [...imported, ...tasks];
+    } catch {
+        return tasks;
+    }
+}
 
 const state = {
-    workspaceId: persisted?.workspaceId || "ws-1",
-    tasks: persisted?.tasks || structuredClone(SEED_TASKS),
+    workspaceId: LIVE ? (LIVE.workspaces[0]?.id ?? "") : (persisted?.workspaceId || "ws-1"),
+    tasks: LIVE ? LIVE.tasks : includeCreatedTasks(persisted?.tasks || structuredClone(SEED_TASKS)),
     savedViews: persisted?.savedViews || structuredClone(DEFAULT_SAVED_VIEWS),
     activeViewId: "my-tasks",
     viewMode: "list",
-    selectedIds: new Set(["task-101", "task-102"]),
+    selectedIds: new Set(LIVE ? [] : ["task-101", "task-102"]),
     filters: {
         search: "",
         project: "all",
@@ -520,16 +560,42 @@ const state = {
     timerRunningTaskId: null,
     timerInterval: null,
     draftSubtasks: [],
-    draftAssignees: new Set(["u-ar"]),
+    draftAssignees: new Set([LIVE?.userId ?? "u-ar"]),
     pendingConfirm: null
 };
 
+/* API mode: every change goes through persistStore(); the sync sends the differences to the server. */
+const sync = LIVE ? liveApi.createIndexSync({
+    onIdChange: (localId, serverId) => {
+        if (state.selectedIds.delete(localId)) {
+            state.selectedIds.add(serverId);
+        }
+        if (state.activeDrawerTaskId === localId) {
+            state.activeDrawerTaskId = serverId;
+        }
+        renderAll();
+    },
+    onError: async (error) => {
+        showToast(error?.message || "Could not save the change. Reloading from the server.");
+        const fresh = await liveApi.loadTasksIndexData().catch(() => null);
+        if (fresh) {
+            state.tasks = fresh.tasks;
+            sync.reset(state.tasks);
+            renderAll();
+        }
+    }
+}) : null;
+sync?.reset(state.tasks);
+
 function persistStore() {
+    if (sync) {
+        sync.push(state.tasks);
+    }
     try {
         const payload = {
             version: 1,
             workspaceId: state.workspaceId,
-            tasks: state.tasks,
+            tasks: LIVE ? [] : state.tasks,
             savedViews: state.savedViews
         };
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
@@ -542,13 +608,6 @@ function persistStore() {
    DOM REFERENCES
    ====================================================================== */
 const dom = {
-    sidebar: document.querySelector("[data-sidebar]"),
-    sidebarBackdrop: document.querySelector("[data-sidebar-backdrop]"),
-    mobileMenuBtn: document.querySelector("[data-mobile-menu-btn]"),
-    workspaceBtn: document.querySelector("[data-workspace-btn]"),
-    workspaceName: document.querySelector("[data-workspace-name]"),
-    workspaceRole: document.querySelector("[data-workspace-role]"),
-    globalSearch: document.querySelector("[data-global-search]"),
     filterSearch: document.querySelector("[data-filter-search]"),
     projectFilter: document.querySelector("[data-filter-project]"),
     statusFilter: document.querySelector("[data-filter-status]"),
@@ -1271,10 +1330,13 @@ function updateTaskStatus(taskId, newStatus) {
     showToast(`Updated "${target.title}" to ${newStatus}`);
 }
 
-function duplicateTask(taskId) {
+async function duplicateTask(taskId) {
     const source = state.tasks.find((t) => t.id === taskId);
     if (!source) {
         return;
+    }
+    if (LIVE) {
+        await liveApi.loadTaskDetail(source, sync);
     }
     const copy = structuredClone(source);
     copy.id = `task-${Date.now()}`;
@@ -1318,7 +1380,7 @@ function requestDeleteTask(taskId) {
     }
     openConfirmDialog(
         "Delete Task Permanently",
-        `Delete "${target.title}" from local demo storage? This action cannot be undone.`,
+        LIVE ? `Delete "${target.title}" permanently? This action cannot be undone.` : `Delete "${target.title}" from local demo storage? This action cannot be undone.`,
         () => {
             state.tasks = state.tasks.filter((t) => t.id !== taskId);
             state.selectedIds.delete(taskId);
@@ -1423,7 +1485,7 @@ function renderDraftSubtasks() {
     });
 }
 
-function openTaskModal(taskId = null) {
+async function openTaskModal(taskId = null) {
     dom.formTitle.removeAttribute("aria-invalid");
     dom.titleError.hidden = true;
 
@@ -1432,6 +1494,14 @@ function openTaskModal(taskId = null) {
         if (!existing) {
             return;
         }
+        if (LIVE) {
+            try {
+                await liveApi.loadTaskDetail(existing, sync);
+            } catch (error) {
+                showToast(error.message);
+                return;
+            }
+        }
         dom.taskDialogTitle.textContent = "Edit Task";
         dom.formId.value = existing.id;
         dom.formTitle.value = existing.title;
@@ -1439,7 +1509,7 @@ function openTaskModal(taskId = null) {
         dom.formProject.value = existing.projectId;
         dom.formStatus.value = existing.status;
         dom.formPriority.value = existing.priority;
-        dom.formDue.value = existing.dueDate || "2026-11-25";
+        dom.formDue.value = existing.dueDate || (LIVE ? "" : "2026-11-25");
         state.draftAssignees = new Set(existing.assigneeIds);
         state.draftSubtasks = structuredClone(existing.subtasks);
     } else {
@@ -1447,12 +1517,12 @@ function openTaskModal(taskId = null) {
         dom.formId.value = "";
         dom.formTitle.value = "";
         dom.formDesc.value = "";
-        dom.formProject.value = "proj-1";
+        dom.formProject.value = LIVE ? (PROJECTS[0]?.id ?? "") : "proj-1";
         dom.formStatus.value = "To Do";
         dom.formPriority.value = "Medium";
-        dom.formDue.value = "2026-11-25";
-        state.draftAssignees = new Set(["u-ar"]);
-        state.draftSubtasks = [
+        dom.formDue.value = LIVE ? "" : "2026-11-25";
+        state.draftAssignees = new Set([LIVE?.userId ?? "u-ar"]);
+        state.draftSubtasks = LIVE ? [] : [
             { id: "st-new-1", title: "Define initial requirements", done: false }
         ];
     }
@@ -1466,8 +1536,16 @@ function openTaskModal(taskId = null) {
 /* ======================================================================
    TASK DETAILS SLIDE-OVER DRAWER
    ====================================================================== */
-function openTaskDrawer(taskId) {
+async function openTaskDrawer(taskId) {
     state.activeDrawerTaskId = taskId;
+    const opened = state.tasks.find((t) => t.id === taskId);
+    if (LIVE && opened) {
+        try {
+            await liveApi.loadTaskDetail(opened, sync);
+        } catch (error) {
+            showToast(error.message);
+        }
+    }
     renderTaskDrawerContent(taskId);
     dom.drawerBackdrop.classList.add("is-open");
     dom.taskDrawer.classList.add("is-open");
@@ -1579,7 +1657,9 @@ function renderTaskDrawerContent(taskId) {
         }
         renderTaskDrawerContent(task.id);
     });
-    timerRow.appendChild(timerBtn);
+    if (!LIVE) {
+        timerRow.appendChild(timerBtn);
+    }
     timerBox.appendChild(timerRow);
     dom.drawerContent.appendChild(timerBox);
 
@@ -1686,6 +1766,18 @@ function renderTaskDrawerContent(taskId) {
             return;
         }
         task.comments = task.comments || [];
+        if (LIVE) {
+            commentBtn.disabled = true;
+            liveApi.addComment(task.id, text).then((created) => {
+                task.comments.push(liveApi.toComment(created));
+                renderTaskDrawerContent(task.id);
+                showToast("Added comment");
+            }).catch((error) => {
+                commentBtn.disabled = false;
+                showToast(error.message);
+            });
+            return;
+        }
         task.comments.push({
             author: "Mostafa (MR)",
             time: "Just now",
@@ -1745,87 +1837,13 @@ function openConfirmDialog(title, message, onAccept) {
    EVENT LISTENERS BINDING
    ====================================================================== */
 function bindEvents() {
-    // Mobile Sidebar Drawer
-    dom.mobileMenuBtn.addEventListener("click", () => {
-        dom.sidebar.classList.add("is-mobile-open");
-        dom.sidebarBackdrop.classList.add("is-visible");
-    });
-    dom.sidebarBackdrop.addEventListener("click", () => {
-        dom.sidebar.classList.remove("is-mobile-open");
-        dom.sidebarBackdrop.classList.remove("is-visible");
-    });
-
-    // Sidebar Navigation Feedback
-    document.querySelectorAll("[data-nav-item]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const section = btn.dataset.navItem;
-            dom.sidebar.classList.remove("is-mobile-open");
-            dom.sidebarBackdrop.classList.remove("is-visible");
-            if (section === "Tasks") {
-                state.viewMode = "list";
-                syncViewSwitcherButtons();
-                renderAll();
-            } else {
-                showToast(`Demo route: ${section} module (All Tasks active)`);
-            }
-        });
-    });
-
-    // Workspace Switcher
-    dom.workspaceBtn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        openFloatingMenu(
-            dom.workspaceBtn,
-            WORKSPACES.map((ws) => ({
-                label: `${ws.name} (${ws.role})`,
-                action: () => {
-                    state.workspaceId = ws.id;
-                    dom.workspaceName.textContent = ws.name;
-                    dom.workspaceRole.textContent = ws.role;
-                    persistStore();
-                    showToast(`Switched workspace to ${ws.name}`);
-                }
-            }))
-        );
-    });
-
-    // Topbar Notifications & Profile Menus
-    document.querySelector("[data-notif-btn]").addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        openFloatingMenu(ev.currentTarget, [
-            { label: "Alaa commented on Finalize homepage design", action: () => openTaskDrawer("task-101") },
-            { label: "Design brand asset variants moved to In Review", action: () => openTaskDrawer("task-106") }
-        ]);
-    });
-
-    document.querySelector("[data-user-menu-btn]").addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        openFloatingMenu(ev.currentTarget, [
-            { label: "Signed in as Mostafa (MR)", action: () => showToast("Workspace Owner: Mostafa") },
-            {
-                label: "Reset Demo Seed Data",
-                danger: true,
-                action: () => {
-                    window.localStorage.removeItem(STORAGE_KEY);
-                    state.tasks = structuredClone(SEED_TASKS);
-                    state.selectedIds = new Set(["task-101", "task-102"]);
-                    state.page = 1;
-                    renderAll();
-                    showToast("Restored 24 default tasks");
-                }
-            }
-        ]);
-    });
-
     // Synchronized Search Inputs
     const handleSearch = (val) => {
         state.filters.search = val;
-        dom.globalSearch.value = val;
         dom.filterSearch.value = val;
         state.page = 1;
         renderAll();
     };
-    dom.globalSearch.addEventListener("input", (e) => handleSearch(e.target.value));
     dom.filterSearch.addEventListener("input", (e) => handleSearch(e.target.value));
 
     // Filter Dropdowns
@@ -2020,7 +2038,7 @@ function bindEvents() {
     });
 
     // Create / Edit Task Modal
-    document.querySelector("[data-open-create]").addEventListener("click", () => openTaskModal(null));
+    document.querySelector("[data-open-create]").addEventListener("click", () => location.assign("create.html"));
     document.querySelectorAll("[data-close-task-dialog]").forEach((btn) => {
         btn.addEventListener("click", () => dom.taskDialog.close());
     });
@@ -2075,7 +2093,7 @@ function bindEvents() {
                 status: dom.formStatus.value,
                 priority: dom.formPriority.value,
                 assigneeIds: [...state.draftAssignees],
-                dueDate: dom.formDue.value || "2026-11-25",
+                dueDate: dom.formDue.value || (LIVE ? "" : "2026-11-25"),
                 subtasks: structuredClone(state.draftSubtasks),
                 trackedMinutes: 0,
                 comments: [],
@@ -2132,7 +2150,6 @@ function bindEvents() {
 }
 
 function syncFilterInputs() {
-    dom.globalSearch.value = state.filters.search;
     dom.filterSearch.value = state.filters.search;
     dom.projectFilter.value = state.filters.project;
     dom.statusFilter.value = state.filters.status;
@@ -2147,9 +2164,6 @@ function syncFilterInputs() {
    INITIALIZE APPLICATION
    ====================================================================== */
 function init() {
-    const activeWs = WORKSPACES.find((w) => w.id === state.workspaceId) || WORKSPACES[0];
-    dom.workspaceName.textContent = activeWs.name;
-    dom.workspaceRole.textContent = activeWs.role;
 
     populateSelectControls();
     bindEvents();

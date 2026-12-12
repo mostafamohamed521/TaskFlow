@@ -4,8 +4,11 @@
  * Data lives in the shared task store; shell behavior lives in components/app.
  */
 
+import { isApiMode } from "../../api/client.js";
 import {
     state,
+    useLiveArchive,
+    loadLiveStore,
     loadStoreFromStorage,
     resetStoreData,
     resetFilterState,
@@ -17,10 +20,18 @@ import {
 import { canRestoreTasks, canDeleteTasks, findTasksByIds } from "../../modules/task-validation.js";
 import { createSvgIcon } from "../../../components/app/svg-icon.js";
 import { showToast } from "../../../components/app/toast.js";
-import { initAppShell } from "../../../components/app/app-shell.js";
 import { createStatusPill } from "../../../components/tasks/task-status-badge.js";
 
 const ITEMS_PER_PAGE = 4;
+
+/* API mode: archived tasks come from the backend (services/api/tasks-archived-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/tasks-archived-live.js") : null;
+let LIVE = null;
+
+if (liveApi) {
+    useLiveArchive(liveApi.loadArchived);
+    LIVE = await loadLiveStore().catch((error) => ({ error }));
+}
 
 /**
  * DOM Element References (page-specific only)
@@ -100,12 +111,14 @@ function renderTableAndPagination() {
 
         if (state.tasks.length === 0) {
             els.emptyStateTitle.textContent = "Your archive is empty";
-            els.emptyStateDesc.textContent = "All tasks have been restored to active projects or removed from this local demo.";
+            els.emptyStateDesc.textContent = LIVE ? "Tasks you archive appear here until they are restored or deleted." : "All tasks have been restored to active projects or removed from this local demo.";
             els.emptyStateActionBtn.textContent = "Reload Demo Archive";
+            els.emptyStateActionBtn.hidden = Boolean(LIVE);
         } else {
             els.emptyStateTitle.textContent = "No archived tasks match your filters";
             els.emptyStateDesc.textContent = "Try adjusting your search keywords or resetting the project, user, and date filters.";
             els.emptyStateActionBtn.textContent = "Reset Filters";
+            els.emptyStateActionBtn.hidden = false;
         }
 
         els.selectAllCheckbox.checked = false;
@@ -357,7 +370,7 @@ function renderPreviewPanel() {
     els.previewEmptyPlaceholder.hidden = true;
 
     els.previewTaskTitle.textContent = task.title;
-    els.previewTaskId.textContent = task.id;
+    els.previewTaskId.textContent = task.key ?? task.id;
     els.previewProject.textContent = task.project;
 
     while (els.previewStatusSlot.firstChild) {
@@ -412,7 +425,7 @@ function openRestoreDialog(taskIds) {
 
     if (validTasks.length === 1) {
         const task = validTasks[0];
-        els.restoreDialogMessage.textContent = `Restore "${task.title}" (${task.id}) back to its original project and status?`;
+        els.restoreDialogMessage.textContent = `Restore "${task.title}" (${task.key ?? task.id}) back to its original project and status?`;
 
         const line1 = document.createElement("div");
         line1.textContent = `Target Project: ${task.project}`;
@@ -425,15 +438,42 @@ function openRestoreDialog(taskIds) {
     } else {
         els.restoreDialogMessage.textContent = `Restore ${validTasks.length} selected tasks back to their respective projects and Kanban columns?`;
         const summary = document.createElement("div");
-        summary.textContent = `Tasks: ${validTasks.map((t) => t.id).join(", ")}`;
+        summary.textContent = `Tasks: ${validTasks.map((t) => t.key ?? t.id).join(", ")}`;
         els.restoreDialogMeta.appendChild(summary);
     }
 
     els.restoreConfirmDialog.showModal();
 }
 
+async function executeLive(action, ids, doneMessage) {
+    state.isSubmitting = true;
+    els.restoreConfirmDialog.close();
+    els.deleteConfirmDialog.close();
+    state.pendingActionIds = [];
+
+    try {
+        await action(ids);
+        showToast(doneMessage(ids.length));
+    } catch (error) {
+        showToast(error?.message || "The change could not be saved.", true);
+    }
+
+    try {
+        await loadLiveStore();
+    } catch (error) {
+        showToast(error?.message || "The archive could not be reloaded.", true);
+    }
+
+    state.isSubmitting = false;
+    renderAll();
+}
+
 function executeRestoreConfirmed() {
     if (state.isSubmitting || state.pendingActionIds.length === 0) {
+        return;
+    }
+    if (LIVE) {
+        executeLive(liveApi.live.restore, [...state.pendingActionIds], (count) => `Restored ${count} ${count === 1 ? "task" : "tasks"} to their projects.`);
         return;
     }
     state.isSubmitting = true;
@@ -473,14 +513,14 @@ function openDeleteDialog(taskIds) {
 
     if (validTasks.length === 1) {
         const task = validTasks[0];
-        els.deleteDialogMessage.textContent = `Permanently remove "${task.title}" (${task.id}) from the local demo archive?`;
+        els.deleteDialogMessage.textContent = LIVE ? `Permanently delete "${task.title}" (${task.key ?? task.id})? This cannot be undone.` : `Permanently remove "${task.title}" (${task.key ?? task.id}) from the local demo archive?`;
         const note = document.createElement("div");
         note.textContent = "Note: Frontend demo only — no remote backend database is connected.";
         els.deleteDialogMeta.appendChild(note);
     } else {
         els.deleteDialogMessage.textContent = `Permanently remove ${validTasks.length} archived tasks from this local demo?`;
         const note = document.createElement("div");
-        note.textContent = `Selected IDs: ${validTasks.map((t) => t.id).join(", ")}`;
+        note.textContent = `Selected IDs: ${validTasks.map((t) => t.key ?? t.id).join(", ")}`;
         els.deleteDialogMeta.appendChild(note);
     }
 
@@ -489,6 +529,10 @@ function openDeleteDialog(taskIds) {
 
 function executeDeleteConfirmed() {
     if (state.isSubmitting || state.pendingActionIds.length === 0) {
+        return;
+    }
+    if (LIVE) {
+        executeLive(liveApi.live.remove, [...state.pendingActionIds], (count) => `Deleted ${count} ${count === 1 ? "task" : "tasks"} permanently.`);
         return;
     }
     state.isSubmitting = true;
@@ -510,7 +554,7 @@ function openFullDetailsModal(taskId) {
     }
 
     els.detailsDialogTitle.textContent = task.title;
-    els.detailsDialogSubtitle.textContent = `${task.id} • ${task.project} • Archived Read-Only Snapshot`;
+    els.detailsDialogSubtitle.textContent = `${task.key ?? task.id} • ${task.project} • Archived Read-Only Snapshot`;
 
     while (els.fullDetailsBody.firstChild) {
         els.fullDetailsBody.removeChild(els.fullDetailsBody.firstChild);
@@ -605,7 +649,7 @@ function resetAllFilters(shouldRender = true) {
     resetFilterState();
 
     els.archiveSearchInput.value = "";
-    els.globalSearchInput.value = "";
+    if (els.globalSearchInput) { els.globalSearchInput.value = ""; }
     els.projectFilterSelect.value = "all";
     els.archivedByFilterSelect.value = "all";
     els.dateFilterSelect.value = "all";
@@ -636,12 +680,12 @@ function bindEvents() {
     // Search inputs (synchronized between top bar & filter toolbar)
     els.archiveSearchInput.addEventListener("input", (event) => {
         state.searchQuery = event.target.value;
-        els.globalSearchInput.value = state.searchQuery;
+        if (els.globalSearchInput) { els.globalSearchInput.value = state.searchQuery; }
         state.currentPage = 1;
         renderTableAndPagination();
     });
 
-    els.globalSearchInput.addEventListener("input", (event) => {
+    els.globalSearchInput?.addEventListener("input", (event) => {
         state.searchQuery = event.target.value;
         els.archiveSearchInput.value = state.searchQuery;
         state.currentPage = 1;
@@ -794,13 +838,36 @@ function bindEvents() {
 }
 
 // Bootstrap Archived Tasks Page
+function prepareLiveChrome() {
+    const option = (value, label) => Object.assign(document.createElement("option"), { value, textContent: label });
+    const projects = [...new Set(state.tasks.map((task) => task.project))];
+
+    els.projectFilterSelect.replaceChildren(option("all", "All Projects"), ...projects.map((name) => option(name, name)));
+    /* The API does not record who archived a task or bucket archive dates. */
+    els.archivedByFilterSelect.closest("label, div")?.setAttribute("hidden", "");
+    els.archivedByFilterSelect.hidden = true;
+    els.dateFilterSelect.replaceChildren(option("all", "All Statuses"), ...["Done", "In Review", "To Do", "In Progress", "Cancelled"].map((status) => option(`status-${status}`, `Status: ${status}`)));
+    els.dateRangeToggleBtn.hidden = true;
+    document.getElementById("resetDemoDataBtn")?.setAttribute("hidden", "");
+}
+
 function init() {
-    loadStoreFromStorage();
+    if (LIVE?.error) {
+        const box = document.createElement("div");
+
+        box.setAttribute("role", "alert");
+        box.style.cssText = "margin:24px;padding:16px 20px;border:1px solid #e5d5d5;border-radius:12px;background:#fff7f7;color:#7a2e2e";
+        box.textContent = LIVE.error.message || "The archive could not be loaded.";
+        (document.querySelector("main") || document.body).replaceChildren(box);
+        return;
+    }
+    if (LIVE) {
+        prepareLiveChrome();
+    } else {
+        loadStoreFromStorage();
+    }
     bindEvents();
-    initAppShell({
-        onRoleChange: handleRoleChange,
-        onResetDemo: resetDemoStore
-    });
+    // Sidebar, topbar, menus and search are provided by the shared shell (js/pages/app/ahmed-shell.js).
     renderAll();
 }
 

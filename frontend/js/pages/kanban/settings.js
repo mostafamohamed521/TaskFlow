@@ -2,6 +2,28 @@
  * TaskFlow — page script (07-board-settings).
  */
 
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: the board's columns, WIP limits and default column come from the backend (services/api/kanban-settings-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/kanban-settings-live.js") : null;
+let LIVE = null;
+
+if (liveApi) {
+    const outcome = await liveApi.loadSettingsState().then((state) => ({ state }), (error) => ({ error }));
+
+    if (!outcome.state) {
+        const box = document.createElement("div");
+
+        box.setAttribute("role", "alert");
+        box.style.cssText = "margin:24px;padding:16px 20px;border:1px solid #e5d5d5;border-radius:12px;background:#fff7f7;color:#7a2e2e";
+        box.textContent = outcome.error?.message || "No project found. Create a project first.";
+        (document.querySelector("main") || document.body).replaceChildren(box);
+        throw new Error("kanban settings: nothing to show");
+    }
+
+    LIVE = outcome.state;
+}
+
 const STORAGE_KEY = "taskflow_demo_store_v1";
 const SCHEMA_VERSION = 1;
 
@@ -58,6 +80,9 @@ function clone(value) {
 }
 
 function loadStoreState() {
+    if (LIVE) {
+        return clone(LIVE);
+    }
     try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) {
@@ -78,6 +103,9 @@ function loadStoreState() {
 }
 
 function persistStoreState(state) {
+    if (LIVE) {
+        return true;
+    }
     try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         return true;
@@ -281,11 +309,11 @@ function renderShellAndPermissions() {
     const { currentUser, project } = appState.persisted;
     const permissions = getPermissions(appState.persisted);
 
-    elements.workspaceName.textContent = currentUser.workspaceName;
-    elements.workspacePlan.textContent = currentUser.workspacePlan;
-    elements.userInitials.textContent = currentUser.initials;
-    elements.projectName.textContent = project.name;
-    elements.projectBreadcrumb.textContent = project.name;
+    if (elements.workspaceName) elements.workspaceName.textContent = currentUser.workspaceName;
+    if (elements.workspacePlan) elements.workspacePlan.textContent = currentUser.workspacePlan;
+    if (elements.userInitials) elements.userInitials.textContent = currentUser.initials;
+    if (elements.projectName) elements.projectName.textContent = project.name;
+    if (elements.projectBreadcrumb) elements.projectBreadcrumb.textContent = project.name;
 
     elements.roleLabel.textContent = permissions.canManageBoard ? "Owner" : "Viewer (Read-Only)";
     elements.toggleRoleBtn.textContent = permissions.canManageBoard ? "Switch to Viewer" : "Switch to Owner";
@@ -670,7 +698,7 @@ function renderFooterBar() {
         elements.unsavedSubtitle.textContent = "You have unsaved changes to your board settings.";
     } else {
         elements.unsavedStatus.classList.add("is-clean");
-        elements.unsavedTitle.textContent = "All changes saved (local demo)";
+        elements.unsavedTitle.textContent = LIVE ? "All changes saved" : "All changes saved (local demo)";
         elements.unsavedSubtitle.textContent = "Your board configuration matches the current workspace state.";
     }
 
@@ -870,6 +898,34 @@ function handleSaveSettings() {
         tasks: reconciledTasks
     };
 
+    if (LIVE) {
+        liveApi.saveBoard(LIVE.project.id, appState.persisted.board, nextState.board, appState.persisted.tasks, nextState.tasks).then((fresh) => {
+            LIVE = fresh;
+            appState.persisted = clone(fresh);
+            appState.boardDraft = clone(fresh.board);
+            appState.tasksDraft = clone(fresh.tasks);
+            appState.isSaving = false;
+            showBanner("success", "Board settings saved.");
+            refreshAllViews();
+        }, async (error) => {
+            appState.isSaving = false;
+            showBanner("error", error?.message || "Board settings could not be saved.");
+
+            const fresh = await liveApi.loadSettingsState().catch(() => null);
+
+            if (fresh) {
+                LIVE = fresh;
+                appState.persisted = clone(fresh);
+                appState.boardDraft = clone(fresh.board);
+                appState.tasksDraft = clone(fresh.tasks);
+            }
+
+            refreshAllViews();
+        });
+
+        return;
+    }
+
     const saved = persistStoreState(nextState);
     appState.isSaving = false;
 
@@ -896,7 +952,7 @@ function handleCancelEdits() {
 }
 
 function bindEvents() {
-    elements.mobileMenuBtn.addEventListener("click", () => {
+    elements.mobileMenuBtn?.addEventListener("click", () => {
         const isOpen = elements.sidebar.classList.toggle("is-open");
         elements.sidebarBackdrop.classList.toggle("is-open", isOpen);
         elements.mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
@@ -945,7 +1001,7 @@ function bindEvents() {
         refreshAllViews();
     });
 
-    elements.previewFilter.addEventListener("input", () => {
+    elements.previewFilter?.addEventListener("input", () => {
         appState.previewSearchTerm = elements.previewFilter.value;
         renderLiveBoardPreview();
     });
@@ -954,11 +1010,38 @@ function bindEvents() {
     elements.saveBtn.addEventListener("click", handleSaveSettings);
 }
 
+function prepareLiveChrome() {
+    /* The demo role switch and "enforce WIP" (not stored by the backend) do not exist in API mode. */
+    elements.toggleRoleBtn.closest(".role-pill")?.setAttribute("hidden", "");
+    elements.enforceWipToggle.closest(".rule-row")?.setAttribute("hidden", "");
+
+    const routes = {
+        "Overview": "../dashboard/index.html",
+        "Projects": "../projects/index.html",
+        "Tasks List": `../tasks/index.html`,
+        "Kanban Board": `board.html?project=${LIVE.project.id}`
+    };
+
+    document.querySelectorAll("[data-demo-nav]").forEach((el) => {
+        const label = el.getAttribute("data-demo-nav");
+        const target = routes[label] ?? (el.hasAttribute("data-project-breadcrumb") ? `../projects/overview.html?project=${LIVE.project.id}` : null);
+
+        if (target) {
+            el.removeAttribute("data-demo-nav");
+            el.setAttribute("href", target);
+        }
+    });
+}
+
 function initializeBoardSettingsPage() {
     const loaded = loadStoreState();
     appState.persisted = clone(loaded);
     appState.boardDraft = clone(loaded.board);
     appState.tasksDraft = clone(loaded.tasks);
+
+    if (LIVE) {
+        prepareLiveChrome();
+    }
 
     bindEvents();
     refreshAllViews();

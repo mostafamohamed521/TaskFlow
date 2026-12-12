@@ -5,6 +5,22 @@
 /* ==========================================================================
    5. STORE, VALIDATION & PAGE LOGIC (Vanilla ES6 Module)
    ========================================================================== */
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: the task, its checklist and its history come from the backend (services/api/tasks-edit-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/tasks-edit-live.js") : null;
+const LIVE = liveApi ? ((await liveApi.loadEditState().catch((error) => ({ error }))) ?? { error: null }) : null;
+
+if (LIVE && !LIVE.tasksById) {
+    const box = document.createElement("div");
+
+    box.setAttribute("role", "alert");
+    box.style.cssText = "margin:24px;padding:16px 20px;border:1px solid #e5d5d5;border-radius:12px;background:#fff7f7;color:#7a2e2e";
+    box.textContent = LIVE.error?.message || "No task selected. Open a task from All Tasks or My Tasks.";
+    (document.querySelector("main") || document.body).replaceChildren(box);
+    throw new Error("edit: nothing to show");
+}
+
 const STORAGE_KEY = "taskflow_demo_store_v1";
 const SCHEMA_VERSION = 1;
 
@@ -87,6 +103,9 @@ function cloneData(value) {
 }
 
 function loadStore() {
+    if (LIVE) {
+        return LIVE;
+    }
     try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) {
@@ -109,6 +128,9 @@ function loadStore() {
 let state = loadStore();
 
 function persistStore() {
+    if (LIVE) {
+        return;
+    }
     try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (_err) {
@@ -270,6 +292,10 @@ function renderWorkspaceSwitcher() {
         btn.setAttribute("aria-checked", String(ws.id === state.activeWorkspaceId));
         btn.textContent = `${ws.name} (${ws.badge})`;
         btn.addEventListener("click", () => {
+            if (LIVE) {
+                workspaceMenu.hidden = true;
+                return;
+            }
             state.activeWorkspaceId = ws.id;
             persistStore();
             renderWorkspaceSwitcher();
@@ -289,12 +315,12 @@ function renderFormFields() {
         if (project) el.textContent = project.name;
     });
     document.querySelectorAll("[data-breadcrumb-task-id]").forEach((el) => {
-        el.textContent = draftTask.id;
+        el.textContent = draftTask.key ?? draftTask.id;
     });
 
     const headerId = document.querySelector("[data-header-task-id]");
     const headerTitle = document.querySelector("[data-header-task-title]");
-    if (headerId) headerId.textContent = draftTask.id;
+    if (headerId) headerId.textContent = draftTask.key ?? draftTask.id;
     if (headerTitle) headerTitle.textContent = draftTask.title || "Untitled task";
 
     const titleInput = form.querySelector("[data-field='title']");
@@ -484,7 +510,7 @@ function renderSummarySidebar() {
         {
             key: "Task ID",
             icon: `<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/>`,
-            fill: (dd) => { dd.textContent = draftTask.id; }
+            fill: (dd) => { dd.textContent = draftTask.key ?? draftTask.id; }
         },
         {
             key: "Project",
@@ -794,6 +820,37 @@ function bindEvents() {
             return;
         }
 
+        if (LIVE) {
+            const saveBtn = form.querySelector("[type='submit']");
+            if (saveBtn) saveBtn.disabled = true;
+            liveApi.saveTask(draftTask, initialTaskSnapshot).then((fresh) => {
+                state.tasksById[fresh.task.id] = fresh.task;
+                state.activityByTaskId[fresh.task.id] = fresh.activity;
+                initialTaskSnapshot = cloneData(fresh.task);
+                draftTask = cloneData(fresh.task);
+                clearValidationErrors();
+                renderFormFields();
+                renderChecklist();
+                renderSummarySidebar();
+                renderRecentActivity();
+                renderDirtyState();
+                showToast("Task saved.");
+            }, async (error) => {
+                showToast(error?.message || "The task could not be saved.", true);
+                try {
+                    const fresh = await liveApi.reloadTask(draftTask.id);
+                    state.tasksById[fresh.task.id] = fresh.task;
+                    initialTaskSnapshot = cloneData(fresh.task);
+                } catch {
+                    // Keep the draft on screen
+                }
+            }).finally(() => {
+                if (saveBtn) saveBtn.disabled = false;
+                renderDirtyState();
+            });
+            return;
+        }
+
         state.tasksById[draftTask.id] = cloneData({
             ...draftTask,
             updatedAt: new Date().toISOString()
@@ -823,6 +880,19 @@ function bindEvents() {
             nextArchived ? "Archive this task?" : "Restore this task?",
             nextArchived ? "Mark this task as archived in local demo state?" : "Restore this task to active state?",
             () => {
+                if (LIVE) {
+                    liveApi.setArchived(draftTask.id, nextArchived).then((fresh) => {
+                        state.tasksById[fresh.task.id] = fresh.task;
+                        state.activityByTaskId[fresh.task.id] = fresh.activity;
+                        initialTaskSnapshot = cloneData(fresh.task);
+                        draftTask.isArchived = fresh.task.isArchived;
+                        draftTask.archivedAt = fresh.task.archivedAt;
+                        renderRecentActivity();
+                        renderDirtyState();
+                        showToast(nextArchived ? "Task archived." : "Task restored.");
+                    }, (error) => showToast(error?.message || "The change could not be saved.", true));
+                    return;
+                }
                 draftTask.isArchived = nextArchived;
                 draftTask.archivedAt = nextArchived ? new Date().toISOString() : null;
                 state.tasksById[draftTask.id] = cloneData(draftTask);
@@ -858,6 +928,7 @@ function bindEvents() {
 
     document.querySelectorAll("[data-demo-nav], [data-breadcrumb-nav], [data-view-all-activity]").forEach((el) => {
         el.addEventListener("click", (e) => {
+            if (LIVE && el.dataset.liveHref) return;
             e.preventDefault();
             const label = el.getAttribute("data-demo-nav") || el.getAttribute("data-breadcrumb-nav") || "Activity";
             showToast(`${label} view (demo/local)`);
@@ -873,10 +944,43 @@ function bindEvents() {
     });
 }
 
+function prepareLiveChrome() {
+    const projectSelect = form.querySelector("[data-field='projectId']");
+
+    projectSelect.replaceChildren(...state.projects.map((project) => Object.assign(document.createElement("option"), { value: project.id, textContent: project.name })));
+    /* A task cannot be moved to another project through the API. */
+    projectSelect.disabled = true;
+
+    const statusSelect = form.querySelector("[data-field='status']");
+    const prioritySelect = form.querySelector("[data-field='priority']");
+
+    if (![...statusSelect.options].some((option) => option.value === "Cancelled")) {
+        statusSelect.append(Object.assign(document.createElement("option"), { value: "Cancelled", textContent: "Cancelled" }));
+    }
+    if (![...prioritySelect.options].some((option) => option.value === "Urgent")) {
+        prioritySelect.prepend(Object.assign(document.createElement("option"), { value: "Urgent", textContent: "Urgent" }));
+    }
+    /* Labels have no backend endpoint. */
+    form.querySelector("[data-labels-list]")?.closest(".tf-field, .tf-form-group, div")?.setAttribute("hidden", "");
+
+    const routes = { Overview: "../dashboard/index.html", Projects: "../projects/index.html", Tasks: "index.html" };
+
+    document.querySelectorAll("[data-demo-nav], [data-breadcrumb-nav]").forEach((el) => {
+        const key = el.getAttribute("data-demo-nav") || el.getAttribute("data-breadcrumb-nav");
+        const target = routes[key] ?? (key === state.projects[0].name ? `../projects/overview.html?project=${encodeURIComponent(state.projects[0].id)}` : null);
+
+        if (target) {
+            el.setAttribute("href", target);
+            el.dataset.liveHref = target;
+        }
+    });
+}
+
 function init() {
     if (!root || !form) return;
+    if (LIVE) prepareLiveChrome();
     const params = new URLSearchParams(window.location.search);
-    const taskId = params.get("taskId") || "TASK-128";
+    const taskId = LIVE ? LIVE.activeTaskId : (params.get("taskId") || "TASK-128");
     const task = state.tasksById[taskId] || state.tasksById["TASK-128"];
     initialTaskSnapshot = cloneData(task);
     draftTask = cloneData(task);

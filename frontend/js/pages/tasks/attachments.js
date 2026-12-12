@@ -5,6 +5,22 @@
 /* ==========================================================================
    MOCK DATA & LOCAL DEMO STATE (ES6 VANILLA JS)
    ========================================================================== */
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: the task's files come from the backend (services/api/tasks-attachments-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/tasks-attachments-live.js") : null;
+const LIVE = liveApi ? ((await liveApi.loadAttachmentsState().catch((error) => ({ error }))) ?? { error: null }) : null;
+
+if (LIVE && !LIVE.task) {
+    const box = document.createElement("div");
+
+    box.setAttribute("role", "alert");
+    box.style.cssText = "margin:24px;padding:16px 20px;border:1px solid #e5d5d5;border-radius:12px;background:#fff7f7;color:#7a2e2e";
+    box.textContent = LIVE.error?.message || "No task selected. Open a task from All Tasks or My Tasks.";
+    (document.querySelector("main") || document.body).replaceChildren(box);
+    throw new Error("attachments: nothing to show");
+}
+
 const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024; // 20 MB
 const ALLOWED_EXTENSIONS = ["png", "jpg", "jpeg", "pdf", "zip"];
 
@@ -114,6 +130,11 @@ const state = {
     searchQuery: "",
     pendingDeleteId: null
 };
+
+if (LIVE) {
+    state.attachments = LIVE.attachments;
+    state.selectedAttachmentId = LIVE.attachments[0]?.id ?? null;
+}
 
 /* ==========================================================================
    DOM REFERENCES
@@ -432,6 +453,13 @@ function openLightbox(item) {
 }
 
 function downloadDemoFile(item) {
+    if (LIVE) {
+        liveApi.live.download(item).then(
+            () => showBanner("success", `Downloaded "${item.fileName}".`),
+            (error) => showBanner("error", error?.message || "The download failed.")
+        );
+        return;
+    }
     const link = document.createElement("a");
     if (item.previewUrl) {
         link.href = item.previewUrl;
@@ -449,8 +477,46 @@ function downloadDemoFile(item) {
     showBanner("success", `Downloaded local demo file "${item.fileName}".`);
 }
 
+async function handleLiveFiles(fileList) {
+    let added = 0;
+
+    for (const file of Array.from(fileList)) {
+        const ext = getFileExtension(file.name);
+
+        if (!ALLOWED_EXTENSIONS.includes(ext)) {
+            showBanner("error", `Unsupported file type "${file.name}". Allowed: PNG, JPG, PDF, ZIP.`);
+            continue;
+        }
+
+        if (file.size > MAX_FILE_SIZE_BYTES) {
+            showBanner("error", `"${file.name}" exceeds the 20 MB limit.`);
+            continue;
+        }
+
+        try {
+            await liveApi.live.upload(LIVE.task.id, file);
+            added += 1;
+        } catch (error) {
+            showBanner("error", error?.message || `"${file.name}" could not be uploaded.`);
+        }
+    }
+
+    if (added > 0) {
+        state.attachments = await liveApi.reload(LIVE.task.id);
+        state.selectedAttachmentId = state.attachments[state.attachments.length - 1]?.id ?? null;
+        showBanner("success", `Uploaded ${added} file(s).`);
+        renderAttachmentsTable();
+        renderPreviewPanel();
+    }
+}
+
 function handleIncomingFiles(fileList) {
     if (!fileList || fileList.length === 0) {
+        return;
+    }
+
+    if (LIVE) {
+        handleLiveFiles(fileList);
         return;
     }
 
@@ -508,12 +574,30 @@ function handleIncomingFiles(fileList) {
 
 function openDeleteDialog(item) {
     state.pendingDeleteId = item.id;
-    deleteDialogDesc.textContent = `Remove "${item.fileName}" from this browser session?`;
+    deleteDialogDesc.textContent = LIVE ? `Delete "${item.fileName}" from this task?` : `Remove "${item.fileName}" from this browser session?`;
     deleteDialog.showModal();
 }
 
 function confirmRemoveAttachment() {
     if (!state.pendingDeleteId) {
+        return;
+    }
+
+    if (LIVE) {
+        const id = state.pendingDeleteId;
+        const removed = state.attachments.find((item) => item.id === id);
+
+        state.pendingDeleteId = null;
+        deleteDialog.close();
+        liveApi.live.remove(id).then(async () => {
+            state.attachments = await liveApi.reload(LIVE.task.id);
+            if (state.selectedAttachmentId === id) {
+                state.selectedAttachmentId = state.attachments[0]?.id ?? null;
+            }
+            showBanner("success", `Deleted "${removed?.fileName ?? "file"}".`);
+            renderAttachmentsTable();
+            renderPreviewPanel();
+        }, (error) => showBanner("error", error?.message || "The file could not be deleted."));
         return;
     }
 
@@ -569,7 +653,7 @@ sortSelect.addEventListener("change", (event) => {
     renderAttachmentsTable();
 });
 
-globalSearchInput.addEventListener("input", (event) => {
+globalSearchInput?.addEventListener("input", (event) => {
     state.searchQuery = event.target.value;
     renderAttachmentsTable();
 });
@@ -606,7 +690,7 @@ cancelDeleteBtn.addEventListener("click", () => {
 
 confirmDeleteBtn.addEventListener("click", confirmRemoveAttachment);
 
-mobileMenuBtn.addEventListener("click", () => {
+mobileMenuBtn?.addEventListener("click", () => {
     const isOpen = appSidebar.classList.toggle("open");
     mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
 });
@@ -619,6 +703,13 @@ window.addEventListener("beforeunload", () => {
         }
     });
 });
+
+if (LIVE) {
+    liveApi.paintTask(LIVE.task);
+    document.querySelector(".dropzone-note-row")?.setAttribute("hidden", "");
+    const hint = document.querySelector(".dropzone-subtext");
+    if (hint) hint.textContent = "Files are uploaded to this task. PNG, JPG, PDF or ZIP, up to 20 MB.";
+}
 
 // Initial Render
 renderAttachmentsTable();

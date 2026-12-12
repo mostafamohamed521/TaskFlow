@@ -2,6 +2,22 @@
  * TaskFlow — page script (11-task-activity).
  */
 
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: the task and its history come from GET /tasks/{id}/activity (services/api/tasks-activity-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/tasks-activity-live.js") : null;
+const LIVE = liveApi ? ((await liveApi.loadActivityState().catch((error) => ({ error }))) ?? { error: null }) : null;
+
+if (LIVE && !LIVE.tasks) {
+    const box = document.createElement("div");
+
+    box.setAttribute("role", "alert");
+    box.style.cssText = "margin:24px;padding:16px 20px;border:1px solid #e5d5d5;border-radius:12px;background:#fff7f7;color:#7a2e2e";
+    box.textContent = LIVE.error?.message || "No task selected. Open a task from All Tasks or My Tasks.";
+    (document.querySelector("main") || document.body).replaceChildren(box);
+    throw new Error("activity: nothing to show");
+}
+
 const STORAGE_KEY = "taskflow_demo_activity_v1";
 
 const ACTORS = {
@@ -154,6 +170,13 @@ const DEFAULT_STATE = {
 };
 
 function loadState() {
+    if (LIVE) {
+        for (const key of Object.keys(ACTORS)) {
+            delete ACTORS[key];
+        }
+        Object.assign(ACTORS, LIVE.actors);
+        return { activeTaskId: LIVE.activeTaskId, tasks: LIVE.tasks, events: LIVE.events };
+    }
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
@@ -170,6 +193,9 @@ function loadState() {
 }
 
 function saveState(nextState) {
+    if (LIVE) {
+        return;
+    }
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
     } catch (_err) {
@@ -251,6 +277,9 @@ function renderTaskHeaderAndSummary() {
     document.getElementById("stripDueText").textContent = `Due ${task.dueDate}`;
 
     document.getElementById("summaryProject").textContent = task.projectName;
+    if (LIVE) {
+        document.getElementById("crumbProject").textContent = task.projectName;
+    }
     document.getElementById("summaryStatusText").textContent = task.status;
     document.getElementById("summaryPriorityPill").textContent = task.priority;
     document.getElementById("summaryStartDate").textContent = task.startDate;
@@ -289,7 +318,7 @@ function renderTimeline() {
 
         const desc = document.createElement("p");
         desc.className = "tf-empty-desc";
-        desc.textContent = "Try clearing your active filters or recording a local demo event for this task.";
+        desc.textContent = LIVE ? "Try clearing your active filters. New activity appears here as the task changes." : "Try clearing your active filters or recording a local demo event for this task.";
 
         const btn = document.createElement("button");
         btn.type = "button";
@@ -481,7 +510,7 @@ function resetAllFilters() {
     document.getElementById("eventTypeFilter").value = "all";
     document.getElementById("actorFilter").value = "all";
     document.getElementById("dateRangeFilter").value = "last-30-days";
-    document.getElementById("globalSearchInput").value = "";
+    const legacySearch = document.getElementById("globalSearchInput"); if (legacySearch) { legacySearch.value = ""; }
 
     renderTimeline();
     showToast("Filters reset");
@@ -503,7 +532,7 @@ function bindEvents() {
         renderTimeline();
     });
 
-    document.getElementById("globalSearchInput").addEventListener("input", (e) => {
+    document.getElementById("globalSearchInput")?.addEventListener("input", (e) => {
         filters.search = e.target.value;
         renderTimeline();
     });
@@ -511,6 +540,10 @@ function bindEvents() {
     document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
 
     document.getElementById("taskSwitcherSelect").addEventListener("change", (e) => {
+        if (LIVE) {
+            location.assign(`activity.html?task=${encodeURIComponent(e.target.value)}`);
+            return;
+        }
         appState.activeTaskId = e.target.value;
         saveState(appState);
         renderTaskHeaderAndSummary();
@@ -520,10 +553,12 @@ function bindEvents() {
 
     document.getElementById("openTaskDetailsBtn").addEventListener("click", () => {
         const task = appState.tasks[appState.activeTaskId];
-        showToast(`Opening Task Details for ${task.key} (Demo route)`);
+        if (LIVE) location.assign(`details.html?task=${encodeURIComponent(task.id)}`);
+        else if (task.key === "TASK-128") location.assign("details.html");
+        else showToast("A full details page is available for TASK-128.");
     });
 
-    document.getElementById("crumbTaskKey").addEventListener("click", () => {
+    document.getElementById("crumbTaskKey")?.addEventListener("click", () => {
         const task = appState.tasks[appState.activeTaskId];
         showToast(`Related entry: ${task.key} — ${task.title}`);
     });
@@ -542,7 +577,9 @@ function bindEvents() {
     document.getElementById("modalGoToTaskBtn").addEventListener("click", () => {
         const task = appState.tasks[appState.activeTaskId];
         closeModal("eventDetailModal");
-        showToast(`Navigated to ${task.key} details (Demo)`);
+        if (LIVE) location.assign(`details.html?task=${encodeURIComponent(task.id)}`);
+        else if (task.key === "TASK-128") location.assign("details.html");
+        else showToast("A full details page is available for TASK-128.");
     });
 
     document.getElementById("closeRecordModalBtn").addEventListener("click", () => closeModal("recordEventModal"));
@@ -621,6 +658,14 @@ function bindEvents() {
         el.addEventListener("click", (e) => {
             e.preventDefault();
             const route = el.getAttribute("data-route");
+            if (LIVE) {
+                const task = appState.tasks[appState.activeTaskId];
+                const target = { overview: "../dashboard/index.html", projects: "../projects/index.html", tasks: "index.html", "project-detail": `../projects/overview.html?project=${encodeURIComponent(task.projectId)}` }[route];
+                if (target) {
+                    location.assign(target);
+                    return;
+                }
+            }
             if (route === "tasks") {
                 showToast("Viewing Task Activity inside Tasks module");
             } else {
@@ -630,21 +675,21 @@ function bindEvents() {
         });
     });
 
-    document.getElementById("mobileMenuBtn").addEventListener("click", (e) => {
+    document.getElementById("mobileMenuBtn")?.addEventListener("click", (e) => {
         const sidebar = document.getElementById("tfSidebar");
         const isOpen = sidebar.classList.toggle("is-open");
         e.currentTarget.setAttribute("aria-expanded", String(isOpen));
     });
 
-    document.getElementById("workspaceSwitcher").addEventListener("click", () => {
+    document.getElementById("workspaceSwitcher")?.addEventListener("click", () => {
         showToast("Workspace: My Creative Studio (Freelancer)");
     });
 
-    document.getElementById("notificationsBtn").addEventListener("click", () => {
+    document.getElementById("notificationsBtn")?.addEventListener("click", () => {
         showToast("All local demo notifications are up to date");
     });
 
-    document.getElementById("userMenuBtn").addEventListener("click", () => {
+    document.getElementById("userMenuBtn")?.addEventListener("click", () => {
         showToast("Signed in as Mostafa R. (Demo session)");
     });
 
@@ -656,6 +701,23 @@ function bindEvents() {
     });
 }
 
+function prepareLiveControls() {
+    const option = (value, label) => Object.assign(document.createElement("option"), { value, textContent: label });
+    const switcher = document.getElementById("taskSwitcherSelect");
+
+    switcher.replaceChildren(...Object.values(appState.tasks).map((task) => option(task.id, `${task.key} \u2014 ${task.title}`)));
+    document.getElementById("actorFilter").replaceChildren(option("all", "All Members"), ...Object.entries(ACTORS).map(([id, actor]) => option(id, actor.name)));
+
+    const days = [...new Map(appState.events.map((ev) => [ev.dateKey, ev.dateLabel])).entries()];
+
+    document.getElementById("dateRangeFilter").replaceChildren(option("last-30-days", "All time"), ...days.map(([key, label]) => option(key, label)));
+    /* History is written by the server; nothing here can add events by hand. */
+    document.getElementById("logDemoEventBtn").hidden = true;
+}
+
+if (LIVE) {
+    prepareLiveControls();
+}
 document.getElementById("taskSwitcherSelect").value = appState.activeTaskId;
 bindEvents();
 renderTaskHeaderAndSummary();

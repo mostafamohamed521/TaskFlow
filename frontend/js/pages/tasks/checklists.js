@@ -2,6 +2,12 @@
  * TaskFlow — page script (08-task-checklists).
  */
 
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: the task and its checklist come from the backend (services/api/tasks-checklists-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/tasks-checklists-live.js") : null;
+const LIVE = liveApi ? ((await liveApi.loadChecklistState().catch((error) => ({ error }))) ?? { error: null }) : null;
+
 const STORAGE_KEY = "taskflow.alaa.tasks.v1";
 const SCHEMA_VERSION = 1;
 const MAX_CHECKLIST_TITLE_LENGTH = 140;
@@ -47,6 +53,9 @@ function createSeedState() {
 }
 
 function loadState() {
+    if (LIVE) {
+        return LIVE;
+    }
     try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) return createSeedState();
@@ -60,9 +69,25 @@ function loadState() {
     }
 }
 
+if (LIVE && !LIVE.tasks) {
+    const box = document.createElement("div");
+
+    box.setAttribute("role", "alert");
+    box.style.cssText = "margin:24px;padding:16px 20px;border:1px solid #e5d5d5;border-radius:12px;background:#fff7f7;color:#7a2e2e";
+    box.textContent = LIVE.error?.message || "No task selected. Open a task from All Tasks or My Tasks.";
+    (document.querySelector("main") || document.body).replaceChildren(box);
+    throw new Error("checklists: nothing to show");
+}
+
 let state = loadState();
 
+let sync = null;
+
 function persistState() {
+    if (sync) {
+        sync.push(state);
+        return;
+    }
     try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, schemaVersion: SCHEMA_VERSION }));
     } catch (_err) {
@@ -83,7 +108,7 @@ function validateTitle(rawTitle) {
 
 function getTask() {
     const params = new URLSearchParams(window.location.search);
-    const id = params.get("taskId") || state.activeTaskId;
+    const id = LIVE ? state.activeTaskId : (params.get("taskId") || state.activeTaskId);
     return state.tasks[id] || state.tasks[state.activeTaskId];
 }
 
@@ -100,6 +125,9 @@ function reindex(taskId) {
 }
 
 function logActivity(taskId, summary) {
+    if (LIVE) {
+        return;
+    }
     const now = new Date();
     const dateStr = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     const timeStr = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
@@ -418,7 +446,7 @@ function render() {
     });
 }
 
-refs.mobileMenuBtn.addEventListener("click", () => {
+refs.mobileMenuBtn?.addEventListener("click", () => {
     const open = refs.sidebar.classList.toggle("is-open");
     refs.backdrop.classList.toggle("is-open", open);
     refs.mobileMenuBtn.setAttribute("aria-expanded", String(open));
@@ -430,7 +458,7 @@ refs.backdrop.addEventListener("click", () => {
     refs.mobileMenuBtn.setAttribute("aria-expanded", "false");
 });
 
-refs.searchInput.addEventListener("input", (e) => {
+refs.searchInput?.addEventListener("input", (e) => {
     ui.searchQuery = e.target.value || "";
     render();
 });
@@ -531,5 +559,30 @@ refs.editForm.addEventListener("submit", (e) => {
     refs.editDialog.close();
     render();
 });
+
+if (LIVE) {
+    const note = refs.deleteItemTitle?.parentElement;
+
+    if (note) {
+        note.replaceChildren("Are you sure you want to remove ", refs.deleteItemTitle, "? This deletes it from the task.");
+    }
+}
+
+if (LIVE) {
+    sync = liveApi.createChecklistSync({
+        onSynced: () => render(),
+        onError: async (error) => {
+            const fresh = await liveApi.loadChecklistState().catch(() => null);
+
+            if (fresh) {
+                state = fresh;
+                sync.reset(state);
+            }
+            refs.quickAddError.textContent = error?.message || "The change could not be saved.";
+            render();
+        }
+    });
+    sync.reset(state);
+}
 
 render();
