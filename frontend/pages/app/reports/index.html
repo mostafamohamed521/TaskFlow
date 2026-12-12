@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" class="tf-app-root tf-app-v2">
+<html lang="en" data-theme="light" class="tf-app-root tf-app-v2 tf-reference-app tf-operations-page">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -25,18 +25,24 @@
         <link rel="stylesheet" href="../../../css/components/modal.css" />
         <link rel="stylesheet" href="../../../css/pages/time-tracking/time-tracking-dashboard.css" />
         <link rel="stylesheet" href="../../../css/layouts/app-shell.css" />
-        <link rel="stylesheet" href="../../../css/layouts/app-sidebar.css" />
-        <link rel="stylesheet" href="../../../css/pages/reports/reports-overview.css" />
-        <link rel="stylesheet" href="../../../css/pages/ahd-sidebar.css" />
-    </head>
+        <link rel="stylesheet" href="../../../css/layouts/settings-layout.css" />
+        <link rel="stylesheet" href="../../../css/components/settings-navigation.css" />
+        <link rel="stylesheet" href="../../../css/components/profile-summary.css" />
+        <link rel="stylesheet" href="../../../css/pages/app/overview.css" />
+        <link rel="stylesheet" href="../../../css/pages/app/modules.css" />
+        <link rel="stylesheet" href="../../../css/responsive/settings-responsive.css" />
+        <link rel="stylesheet" href="../../../css/layouts/app-shell-v2.css" />
+        <link rel="stylesheet" href="../../../css/components/brand-lockup.css">
+<link rel="stylesheet" href="../../../css/pages/reports/reports-overview.css"><link rel="stylesheet" href="../../../css/layouts/reference-app.css"><link rel="stylesheet" href="../../../css/pages/app/operations.css">
+        <link rel="stylesheet" href="../../../css/components/form-polish.css" /></head>
 
     <body data-module="reports">
         <a class="tf-visually-hidden" href="#reports-content">Skip to content</a>
 
         <div class="tf-app">
             <aside class="tf-sidebar" id="app-sidebar" aria-label="Main navigation">
-                <a class="tf-sidebar__brand tf-logo-link tf-logo-link--on-dark-surface" href="../../../index.html" aria-label="TaskFlow home">
-                    <img class="tf-logo tf-logo--on-light tf-logo--sidebar" src="../../../assets/images/brand/taskflow-logo-tagline.png" width="217" height="60" alt="TaskFlow — Plan, Organize, Achieve"><img class="tf-logo tf-logo--on-dark tf-logo--sidebar" src="../../../assets/images/brand/taskflow-logo-tagline.png" width="217" height="60" alt="" aria-hidden="true">
+                <a class="tf-sidebar__brand tf-logo-link tf-logo-link--on-dark-surface" href="../dashboard/index.html" aria-label="TaskFlow Overview">
+                    <img class="tf-brand-lockup tf-logo tf-logo--sidebar" src="../../../public/assets/branding/taskflow-gradient-lockup.png" width="2172" height="724" alt="TaskFlow — Plan, Organize, Achieve">
                 </a>
 
                 <button class="tf-sidebar__close" type="button" id="sidebar-close" aria-label="Close navigation">
@@ -44,108 +50,61 @@
                 </button>
 
                 <nav>
-                    <ul class="tf-sidebar__nav ahd-sidebar-nav">
+                    <ul class="tf-sidebar__nav dashboard-nav">
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/dashboard/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M3.5 11 12 4l8.5 7" />
-                                    <path d="M5.5 9.5V20h13V9.5" />
-                                    <path d="M10 20v-5.5h4V20" />
-                                </svg>
-                                Dashboard
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7" /><path d="M5.5 9.5V20h13V9.5" /><path d="M10 20v-5.5h4V20" /></svg>
+                                <span>Overview</span>
                             </a>
                         </li>
-
-                        <li>
-                            <a class="tf-sidebar__link" href="../../../pages/app/workspaces/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" />
-                                    <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" />
-                                    <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" />
-                                    <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" />
-                                </svg>
-                                Workspace
-                            </a>
-                        </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/projects/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m12 3 9 5-9 5-9-5Z" />
-                                    <path d="m3 12.5 9 5 9-5" />
-                                    <path d="m3 16.5 9 5 9-5" />
-                                </svg>
-                                Projects
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 16.5 9 5 9-5" /></svg>
+                                <span>Projects</span>
                             </a>
                         </li>
-
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/workspaces/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+                                <span>Workspace</span>
+                            </a>
+                        </li>
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/tasks/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
-                                    <path d="m8 12.3 3 3 5.5-6" />
-                                </svg>
-                                Tasks
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="m8 12.3 3 3 5.5-6" /></svg>
+                                <span>Tasks</span>
                             </a>
                         </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/calendar/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                                    <path d="M3.5 10h17" />
-                                    <path d="M8 3v4M16 3v4" />
-                                </svg>
-                                Calendar
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17" /><path d="M8 3v4M16 3v4" /></svg>
+                                <span>Calendar</span>
                             </a>
                         </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/time-tracking/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="13.5" r="7.5" />
-                                    <path d="M12 9.5v4l2.5 1.5" />
-                                    <path d="M9.5 2.5h5" />
-                                </svg>
-                                Time Tracking
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" /><path d="M12 9.5v4l2.5 1.5" /><path d="M9.5 2.5h5" /></svg>
+                                <span>Time Tracking</span>
                             </a>
                         </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/team/index.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3.5" />
-                                    <path d="M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3" />
-                                    <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
-                                    <path d="M18 14.9c2 .6 3.2 2.2 3.5 5.1" />
-                                </svg>
-                                Team
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" /><path d="M18 14.9c2 .6 3.2 2.2 3.5 5.1" /></svg>
+                                <span>Team</span>
                             </a>
                         </li>
-
                         <li>
-                            <span class="tf-sidebar__link tf-sidebar__link--soon" id="nav-clients" aria-disabled="true" title="Clients is coming soon" data-route="../clients/index.html" data-route-status="pending">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3" y="7" width="18" height="13" rx="2.5" />
-                                    <path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" />
-                                    <path d="M3 12.5h18" />
-                                    <path d="M10.5 12.5v2h3v-2" />
-                                </svg>
-                                Clients
-                            </span>
+                            <a class="tf-sidebar__link" href="../../../pages/app/clients/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" /><path d="M3 12.5h18" /><path d="M10.5 12.5v2h3v-2" /></svg>
+                                <span>Clients</span>
+                            </a>
                         </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/reports/index.html" aria-current="page">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
-                                    <path d="M14 3v5h5" />
-                                    <path d="M9 17v-2M12 17v-4M15 17v-6" />
-                                </svg>
-                                Reports
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5" /><path d="M9 17v-2M12 17v-4M15 17v-6" /></svg>
+                                <span>Reports</span>
                             </a>
                         </li>
-
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/gantt/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -166,11 +125,8 @@
 
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/settings/profile.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="3" />
-                                    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
-                                </svg>
-                                Settings
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
+                                <span>Settings</span>
                             </a>
                         </li>
                     </ul>
@@ -380,173 +336,19 @@
                     </div>
                 </header>
 
-                <main class="tf-report-page" id="reports-content" data-tf="page" data-state="loading" aria-busy="true">
-                    <header class="tf-report-header">
-                        <div>
-                            <h1 class="tf-report-title">Reports Overview</h1>
-                            <p class="tf-report-subtitle">Get insights into your work performance and project progress.</p>
-                        </div>
-                        <form class="tf-report-filters" aria-label="Report filters">
-                            <label class="tf-report-select">
-                                <span class="tf-visually-hidden">Date range</span>
-                                <svg class="tf-icon tf-icon--small" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18" /></svg>
-                                <select id="range-select" data-tf="range-select"></select>
-                            </label>
-                            <label class="tf-report-select">
-                                <span class="tf-visually-hidden">Project</span>
-                                <svg class="tf-icon tf-icon--small" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v10H3z" /></svg>
-                                <select id="project-select" data-tf="project-select"></select>
-                            </label>
-                        </form>
-                    </header>
+                <main class="tf-report-page" data-tf="page" id="settings-content">
+    <header class="tf-report-header"><div><h1 class="tf-report-title">Reports Overview</h1><p class="tf-report-subtitle">Get insights into your work performance and project progress.</p></div><div class="tf-report-filters"><select class="tf-report-select" data-tf="range-select" aria-label="Date range"></select><select class="tf-report-select" data-tf="project-select" aria-label="Project"></select></div></header>
+    <p class="tf-report-status tf-visually-hidden" data-tf="status" role="status"></p>
+    <div class="tf-report-kpis"><section class="tf-report-kpi"><div class="tf-report-ring" role="img" aria-label="Overall completion"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="tf-report-ring__track" cx="42" cy="42" r="34" fill="none" stroke-width="8"/><circle class="tf-report-ring__value" data-tf="ring" cx="42" cy="42" r="34" fill="none" stroke-width="8"/></svg><strong class="tf-report-ring__label" data-tf="ring-label">—</strong></div><div class="tf-report-kpi__body"><h2 class="tf-report-kpi__title">Overall Completion</h2><small data-tf="completion-note"></small><button class="tf-report-info" type="button" data-tf-info aria-expanded="false" aria-controls="def-completion" aria-label="About Overall Completion">ⓘ</button><small id="def-completion" data-tf="def-completion" hidden></small></div></section><section class="tf-report-kpi"><span class="tf-ops-metric-icon" aria-hidden="true">◷</span><div class="tf-report-kpi__body"><strong class="tf-report-kpi__value" data-tf="hours-value">—</strong><h2 class="tf-report-kpi__title">Total Logged Hours</h2><small data-tf="hours-note"></small><button class="tf-report-info" type="button" data-tf-info aria-expanded="false" aria-controls="def-hours" aria-label="About Total Logged Hours">ⓘ</button><small id="def-hours" data-tf="def-hours" hidden></small></div></section><section class="tf-report-kpi"><span class="tf-ops-metric-icon" aria-hidden="true">▱</span><div class="tf-report-kpi__body"><strong class="tf-report-kpi__value" data-tf="projects-value">—</strong><h2 class="tf-report-kpi__title">Active Projects</h2><button class="tf-report-info" type="button" data-tf-info aria-expanded="false" aria-controls="def-projects" aria-label="About Active Projects">ⓘ</button><small id="def-projects" data-tf="def-projects" hidden></small></div></section><section class="tf-report-kpi"><span class="tf-ops-metric-icon" aria-hidden="true">!</span><div class="tf-report-kpi__body"><strong class="tf-report-kpi__value" data-tf="overdue-value">—</strong><h2 class="tf-report-kpi__title">Overdue Tasks</h2><button class="tf-report-info" type="button" data-tf-info aria-expanded="false" aria-controls="def-overdue" aria-label="About Overdue Tasks">ⓘ</button><small id="def-overdue" data-tf="def-overdue" hidden></small></div></section></div>
 
-                    <p class="tf-report-status tf-visually-hidden" data-tf="status" role="status" aria-live="polite"></p>
-
-                    <section class="tf-report-kpis" aria-label="Report summary">
-                        <article class="tf-report-kpi tf-report-kpi--mint">
-                            <div class="tf-report-ring" aria-hidden="true">
-                                <svg viewBox="0 0 80 80">
-                                    <circle class="tf-report-ring__track" cx="40" cy="40" r="34" />
-                                    <circle class="tf-report-ring__value" cx="40" cy="40" r="34" data-tf="ring" />
-                                </svg>
-                                <span class="tf-report-ring__label" data-tf="ring-label">--</span>
-                            </div>
-                            <div class="tf-report-kpi__body">
-                                <h2 class="tf-report-kpi__title">Overall Completion</h2>
-                                <p class="tf-report-kpi__label" data-tf="completion-note">Tasks completed</p>
-                            </div>
-                            <button class="tf-report-info" type="button" aria-label="About overall completion" aria-expanded="false" aria-controls="def-completion" data-tf-info>
-                                <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
-                            </button>
-                            <p class="tf-report-kpi__definition" id="def-completion" data-tf="def-completion" hidden></p>
-                        </article>
-
-                        <article class="tf-report-kpi">
-                            <span class="tf-report-kpi__badge tf-report-kpi__badge--light" aria-hidden="true">
-                                <svg class="tf-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-                            </span>
-                            <div class="tf-report-kpi__body">
-                                <h2 class="tf-report-kpi__value" data-tf="hours-value">0 h</h2>
-                                <p class="tf-report-kpi__label">Total Logged Hours</p>
-                                <p class="tf-report-kpi__note" data-tf="hours-note"></p>
-                            </div>
-                            <button class="tf-report-info" type="button" aria-label="About logged hours" aria-expanded="false" aria-controls="def-hours" data-tf-info>
-                                <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
-                            </button>
-                            <p class="tf-report-kpi__definition" id="def-hours" data-tf="def-hours" hidden></p>
-                        </article>
-
-                        <article class="tf-report-kpi tf-report-kpi--mint">
-                            <span class="tf-report-kpi__badge tf-report-kpi__badge--light" aria-hidden="true">
-                                <svg class="tf-icon" viewBox="0 0 24 24"><path d="M3 7h18v14H3zM7 7V4h10v3M3 12h18" /></svg>
-                            </span>
-                            <div class="tf-report-kpi__body">
-                                <h2 class="tf-report-kpi__value" data-tf="projects-value">0</h2>
-                                <p class="tf-report-kpi__label">Active Projects</p>
-                            </div>
-                            <button class="tf-report-info" type="button" aria-label="About active projects" aria-expanded="false" aria-controls="def-projects" data-tf-info>
-                                <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
-                            </button>
-                            <p class="tf-report-kpi__definition" id="def-projects" data-tf="def-projects" hidden></p>
-                        </article>
-
-                        <article class="tf-report-kpi tf-report-kpi--peach">
-                            <span class="tf-report-kpi__badge tf-report-kpi__badge--alert" aria-hidden="true">
-                                <svg class="tf-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18M12 13v4M12 11h.01" /></svg>
-                            </span>
-                            <div class="tf-report-kpi__body">
-                                <h2 class="tf-report-kpi__value" data-tf="overdue-value">0</h2>
-                                <p class="tf-report-kpi__label">Overdue Tasks</p>
-                            </div>
-                            <button class="tf-report-info" type="button" aria-label="About overdue tasks" aria-expanded="false" aria-controls="def-overdue" data-tf-info>
-                                <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
-                            </button>
-                            <p class="tf-report-kpi__definition" id="def-overdue" data-tf="def-overdue" hidden></p>
-                        </article>
-                    </section>
-
-                    <section class="tf-report-panels" aria-label="Project performance">
-                        <article class="tf-report-card">
-                            <header class="tf-report-card__header">
-                                <h2 class="tf-report-card__title" id="tf-chart-title">
-                                    <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5M3 19h18M7 15l4-5 3 3 6-8" /></svg>
-                                    Project Performance
-                                </h2>
-                                <ul class="tf-report-legend" aria-label="Chart series">
-                                    <li><span class="tf-report-legend__dot tf-report-legend__dot--tasks"></span>Tasks completed</li>
-                                    <li><span class="tf-report-legend__dot tf-report-legend__dot--hours"></span>Logged hours</li>
-                                </ul>
-                            </header>
-                            <div class="tf-report-chart" data-tf="chart-canvas"></div>
-                            <p class="tf-visually-hidden" id="tf-chart-summary" data-tf="chart-summary" aria-live="polite"></p>
-                            <div class="tf-report-message" data-tf="chart-message" hidden>
-                                <h3 data-tf="chart-message-title"></h3>
-                                <p data-tf="chart-message-text"></p>
-                            </div>
-                            <details class="tf-report-data" data-tf="chart-details">
-                                <summary>View chart data as a table</summary>
-                                <div class="tf-report-data__scroll">
-                                    <table>
-                                        <caption>Daily completed tasks and logged hours</caption>
-                                        <thead><tr><th scope="col">Date</th><th scope="col">Tasks completed</th><th scope="col">Logged hours</th></tr></thead>
-                                        <tbody data-tf="chart-table-body"></tbody>
-                                    </table>
-                                </div>
-                            </details>
-                        </article>
-
-                    </section>
-
-                    <section class="tf-report-categories" aria-label="Detailed reports">
-                        <div class="tf-report-categories__grid" data-tf="categories-grid">
-                            <a class="tf-report-category" href="project-progress.html" data-tf-category data-tf-route data-tf-route-label="Project Progress Report">
-                                <span class="tf-report-category__icon" aria-hidden="true"><svg class="tf-icon" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2" /></svg></span>
-                                <h3>Project Progress</h3><p>Track project completion and key milestones.</p>
-                                <span class="tf-report-category__cta">View Report <span aria-hidden="true">→</span></span>
-                            </a>
-                            <a class="tf-report-category" href="time-tracking.html" data-tf-category data-tf-route data-tf-route-label="Time Tracking Report">
-                                <span class="tf-report-category__icon" aria-hidden="true"><svg class="tf-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
-                                <h3>Time Tracking</h3><p>Analyze time spent across projects and tasks.</p>
-                                <span class="tf-report-category__cta">View Report <span aria-hidden="true">→</span></span>
-                            </a>
-                            <a class="tf-report-category" href="team-workload.html" data-tf-category data-tf-route data-tf-route-label="Team Workload Report">
-                                <span class="tf-report-category__icon" aria-hidden="true"><svg class="tf-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M2 21v-2a7 7 0 0 1 14 0v2m1-5a5 5 0 0 1 5 5" /></svg></span>
-                                <h3>Workload</h3><p>Check team workload and balance resources.</p>
-                                <span class="tf-report-category__cta">View Report <span aria-hidden="true">→</span></span>
-                            </a>
-                            <a class="tf-report-category" href="productivity.html" data-tf-category data-tf-route data-tf-route-label="Productivity Report">
-                                <span class="tf-report-category__icon" aria-hidden="true"><svg class="tf-icon" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4M5 3h14v10a7 7 0 0 1-14 0zM5 8H2v2a4 4 0 0 0 4 4m13-6h3v2a4 4 0 0 1-4 4" /></svg></span>
-                                <h3>Productivity</h3><p>Measure productivity and efficiency.</p>
-                                <span class="tf-report-category__cta">View Report <span aria-hidden="true">→</span></span>
-                            </a>
-                            <aside class="tf-report-empty" data-tf="empty-panel" hidden>
-                                <svg class="tf-report-empty__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
-                                <h3>No report data</h3>
-                                <p data-tf="empty-text"></p>
-                                <button class="tf-report-button tf-report-button--primary" type="button" data-tf="empty-action"></button>
-                            </aside>
-                        </div>
-                    </section>
-
-                    <section class="tf-report-card tf-report-insights" aria-labelledby="report-insights-title">
-                        <span class="tf-report-insights__icon" aria-hidden="true">
-                            <svg class="tf-icon" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.75V18h8v-3.25A7 7 0 0 0 12 2ZM9 21h6" /></svg>
-                        </span>
-                        <div class="tf-report-insights__body">
-                            <h2 class="tf-report-card__title" id="report-insights-title">Key Insights</h2>
-                            <ul class="tf-report-insights__list" data-tf="insights"></ul>
-                            <p class="tf-report-message" data-tf="insights-empty" hidden>No insights are available for this selection.</p>
-                        </div>
-                        <button class="tf-report-button tf-report-button--primary" type="button" data-tf="export" id="report-export">
-                            <svg class="tf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" /></svg>
-                            Export Report
-                        </button>
-                    </section>
-                </main>
+    <section class="tf-report-card"><header class="tf-report-card__header"><h2 class="tf-report-card__title" id="tf-chart-title">Project Performance</h2><span class="tf-report-legend">● Completed tasks　● Logged hours</span></header><p class="tf-visually-hidden" data-tf="chart-summary" id="tf-chart-summary"></p><div data-tf="chart-canvas"></div><div data-tf="chart-message" hidden><strong data-tf="chart-message-title"></strong><p data-tf="chart-message-text"></p></div><details data-tf="chart-details"><summary>View chart data</summary><table><thead><tr><th>Period</th><th>Completed tasks</th><th>Logged hours</th></tr></thead><tbody data-tf="chart-table-body"></tbody></table></details></section>
+    <div class="tf-report-categories__grid" data-tf="categories-grid"><article class="tf-report-category"><span class="tf-report-category__icon" aria-hidden="true">↗</span><div><h2>Project Progress</h2><p>Track project completion and key milestones.</p><a class="tf-report-category__cta" data-tf-category="project-progress" href="project-progress.html">View Report →</a></div></article><article class="tf-report-category"><span class="tf-report-category__icon" aria-hidden="true">◷</span><div><h2>Time Tracking</h2><p>Analyze time spent across projects and tasks.</p><a class="tf-report-category__cta" data-tf-category="time-tracking" href="time-tracking.html">View Report →</a></div></article><article class="tf-report-category"><span class="tf-report-category__icon" aria-hidden="true">♙</span><div><h2>Workload</h2><p>Check team workload and balance resources.</p><a class="tf-report-category__cta" data-tf-category="team-workload" href="team-workload.html">View Report →</a></div></article><article class="tf-report-category"><span class="tf-report-category__icon" aria-hidden="true">◎</span><div><h2>Productivity</h2><p>Review completed tasks and logged hours.</p><a class="tf-report-category__cta" data-tf-category="productivity" href="productivity.html">View Report →</a></div></article></div>
+    <section class="tf-ops-insights"><div><h2>Key Insights</h2><ul data-tf="insights" class="tf-report-insights__list"></ul><p data-tf="insights-empty" hidden>No insights for this selection.</p></div><button class="tf-report-button tf-report-button--primary" type="button" data-tf="export">↓ Export Report</button></section>
+    <section data-tf="empty-panel" hidden><p data-tf="empty-text"></p><button type="button" data-tf="empty-action"></button></section>
+</main>
             </div>
         </div>
 
-        <script type="module" src="../../../js/pages/reports/reports-overview.js"></script>
-        <script type="module" src="../../../js/modules/ahd-sidebar.js"></script>
+        <script type="module" src="../../../js/pages/app/ahmed-shell.js"></script><script type="module" src="../../../js/pages/reports/reports-overview.js"></script>
     </body>
 </html>
