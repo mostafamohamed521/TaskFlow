@@ -2,7 +2,7 @@
    REGISTER PAGE
 ======================================== */
 
-import { register } from "../../services/mock/mock-auth-service.js";
+import { register } from "../../services/auth-service.js";
 import { ROUTES, navigateTo } from "../../core/paths.js";
 
 import {
@@ -70,10 +70,13 @@ function validateRegister(values) {
 async function submitRegistration() {
     const values = getRegisterValues();
 
-    /* Only name and email go to the mock service. Passwords are never stored. */
+    /* The password goes to the API over HTTPS and is never stored in the browser
+       (the demo service ignores it). */
     await register({
         fullName: values.fullName,
-        email: values.email
+        email: values.email,
+        password: values.password,
+        confirmPassword: values.confirmPassword
     });
 
     navigateTo(ROUTES.verifyEmail);

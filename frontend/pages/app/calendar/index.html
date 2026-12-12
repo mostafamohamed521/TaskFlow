@@ -24,22 +24,24 @@
         <link rel="stylesheet" href="../../../css/components/segmented-control.css" />
         <link rel="stylesheet" href="../../../css/components/modal.css" />
         <link rel="stylesheet" href="../../../css/layouts/app-shell.css" />
+        <link rel="stylesheet" href="../../../css/pages/time-tracking/time-tracking-dashboard.css" />
         <link rel="stylesheet" href="../../../css/layouts/settings-layout.css" />
         <link rel="stylesheet" href="../../../css/components/settings-navigation.css" />
         <link rel="stylesheet" href="../../../css/components/profile-summary.css" />
         <link rel="stylesheet" href="../../../css/pages/app/overview.css" />
         <link rel="stylesheet" href="../../../css/pages/app/modules.css" />
         <link rel="stylesheet" href="../../../css/responsive/settings-responsive.css" />
-        <link rel="stylesheet" href="../../../css/layouts/app-shell-v2.css" />
+        <link rel="stylesheet" href="../../../css/pages/calendar/calendar.css" />
+        <link rel="stylesheet" href="../../../css/pages/ahd-sidebar.css" />
     </head>
 
-    <body data-module="calendar">
-        <a class="tf-visually-hidden" href="#settings-content">Skip to content</a>
+    <body class="tf-calendar-body" data-module="calendar">
+        <a class="tf-visually-hidden" href="#calendar-content">Skip to content</a>
 
         <div class="tf-app">
             <aside class="tf-sidebar" id="app-sidebar" aria-label="Main navigation">
                 <a class="tf-sidebar__brand tf-logo-link tf-logo-link--on-dark-surface" href="../../../index.html" aria-label="TaskFlow home">
-                    <img class="tf-logo tf-logo--on-light tf-logo--sidebar" src="../../../public/assets/branding/logo.png" width="217" height="60" alt="TaskFlow — Plan, Organize, Achieve"><img class="tf-logo tf-logo--on-dark tf-logo--sidebar" src="../../../public/assets/branding/logo-light.png" width="217" height="60" alt="" aria-hidden="true">
+                    <img class="tf-logo tf-logo--on-light tf-logo--sidebar" src="../../../assets/images/brand/taskflow-logo-tagline.png" width="217" height="60" alt="TaskFlow — Plan, Organize, Achieve">
                 </a>
 
                 <button class="tf-sidebar__close" type="button" id="sidebar-close" aria-label="Close navigation">
@@ -47,7 +49,7 @@
                 </button>
 
                 <nav>
-                    <ul class="tf-sidebar__nav">
+                    <ul class="tf-sidebar__nav ahd-sidebar-nav">
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/dashboard/index.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -55,7 +57,7 @@
                                     <path d="M5.5 9.5V20h13V9.5" />
                                     <path d="M10 20v-5.5h4V20" />
                                 </svg>
-                                Overview
+                                Dashboard
                             </a>
                         </li>
 
@@ -146,6 +148,24 @@
                                     <path d="M9 17v-2M12 17v-4M15 17v-6" />
                                 </svg>
                                 Reports
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/gantt/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 6h4M10 6h10M4 12h8M14 12h6M4 18h3M9 18h11" />
+                                </svg>
+                                Gantt
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/scheduling/milestones.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 21V4M6 5h12l-3.5 4L18 13H6" />
+                                </svg>
+                                Milestones
                             </a>
                         </li>
 
@@ -333,7 +353,7 @@
                             aria-controls="profile-menu"
                             aria-label="Open profile menu"
                         >
-                            <span class="tf-avatar" data-shell="avatar">U</span>
+                            <span class="tf-avatar">MR</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="m6 9 6 6 6-6" />
                             </svg>
@@ -341,11 +361,10 @@
 
                         <div class="tf-menu tf-menu--account" id="profile-menu" hidden>
                             <div class="tf-account-card">
-                                <span class="tf-account-card__avatar" data-shell="avatar">U</span>
+                                <span class="tf-account-card__avatar">MR</span>
                                 <div class="tf-account-card__text">
-                                    <p class="tf-account-card__name" data-shell="name">User</p>
-                                    <p class="tf-account-card__email" data-shell="email"></p>
-                                    <span class="tf-account-card__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.3 2.8 2.8L16 9.5" /></svg>Verified account</span>
+                                    <p class="tf-account-card__name">Mostafa R.</p>
+                                    <p class="tf-account-card__email">Demo Preview Mode</p>
                                 </div>
                             </div>
 
@@ -366,29 +385,142 @@
                     </div>
                 </header>
 
-                <main class="tf-dashboard tf-module" id="settings-content">
-                    <header class="tf-dashboard__header">
+                <main class="tf-calendar-page" id="calendar-content">
+                    <a class="tf-calendar-back" href="../../../pages/app/dashboard/index.html">
+                        <span aria-hidden="true">←</span> Back to Dashboard
+                    </a>
+                    <header class="tf-calendar-heading">
                         <div>
-                            <h1 class="tf-settings__title">Calendar</h1>
-                            <p class="tf-settings__subtitle">See what is due and when.</p>
+                            <h1>Calendar</h1>
+                            <p>View your tasks, deadlines, and events in one place.</p>
                         </div>
                     </header>
-                    <section class="tf-dash-card">
-                        <div class="tf-module-bar">
-                            <h2 class="tf-dash-card__title" id="calendar-title" aria-live="polite"></h2>
-                            <div class="tf-module-bar__group">
-                                <button class="tf-button tf-button--secondary" type="button" id="calendar-prev" aria-label="Previous month"><span class="tf-button__label">Prev</span></button>
-                                <button class="tf-button tf-button--secondary" type="button" id="calendar-today"><span class="tf-button__label">Today</span></button>
-                                <button class="tf-button tf-button--secondary" type="button" id="calendar-next" aria-label="Next month"><span class="tf-button__label">Next</span></button>
-                            </div>
-                        </div>
 
-                        <div class="tf-calendar" id="module-list" role="grid" aria-labelledby="calendar-title"></div>
+                    <section class="tf-calendar-toolbar" aria-label="Calendar controls">
+                        <button class="tf-calendar-button" id="calendar-today" type="button">Today</button>
+                        <div class="tf-calendar-period">
+                            <button id="calendar-prev" type="button" aria-label="Previous period">‹</button>
+                            <strong id="calendar-title" aria-live="polite"></strong>
+                            <button id="calendar-next" type="button" aria-label="Next period">›</button>
+                        </div>
+                        <div class="tf-calendar-view-switch" id="calendar-view-switch" role="group" aria-label="Calendar view">
+                            <button type="button" data-view="month">Month</button>
+                            <button type="button" data-view="week">Week</button>
+                            <button type="button" data-view="day">Day</button>
+                        </div>
+                        <label class="tf-calendar-filter">
+                            <span class="tf-visually-hidden">Filter by project</span>
+                            <select id="calendar-project-filter" aria-label="Filter by project"></select>
+                        </label>
+                        <label class="tf-calendar-filter">
+                            <span class="tf-visually-hidden">Filter by item type</span>
+                            <select id="calendar-type-filter" aria-label="Filter by item type">
+                                <option value="all">All Event Types</option>
+                                <option value="task">Task Deadlines</option>
+                                <option value="event">Events</option>
+                            </select>
+                        </label>
+                        <button class="tf-calendar-create" id="calendar-create" type="button">
+                            <span aria-hidden="true">＋</span> Create Event
+                        </button>
                     </section>
+
+                    <div class="tf-calendar-layout">
+                        <aside class="tf-calendar-side">
+                            <section class="tf-calendar-card tf-mini-calendar">
+                                <header>
+                                    <h2 id="calendar-mini-title"></h2>
+                                    <div>
+                                        <button id="calendar-mini-prev" type="button" aria-label="Previous month">‹</button>
+                                        <button id="calendar-mini-next" type="button" aria-label="Next month">›</button>
+                                    </div>
+                                </header>
+                                <div id="calendar-mini-grid"></div>
+                            </section>
+                            <section class="tf-calendar-card tf-upcoming">
+                                <header>
+                                    <h2>Upcoming Items</h2>
+                                    <button id="calendar-upcoming-toggle" type="button">View All</button>
+                                </header>
+                                <ul id="calendar-upcoming-list"></ul>
+                                <p id="calendar-upcoming-empty" hidden>No open items to show.</p>
+                            </section>
+                        </aside>
+
+                        <section class="tf-calendar-card tf-calendar-main" aria-label="Calendar schedule">
+                            <div id="calendar-view" aria-live="polite"></div>
+                            <p id="calendar-empty" class="tf-calendar-empty" hidden>No items match this date range and filter.</p>
+                        </section>
+                    </div>
+
+                    <dialog class="tf-calendar-dialog" id="calendar-event-dialog" aria-labelledby="calendar-event-title">
+                        <form id="calendar-event-form">
+                            <header>
+                                <div>
+                                    <h2 id="calendar-event-title">Create Event</h2>
+                                    <p>Add a meeting, reminder, or other event to your calendar.</p>
+                                </div>
+                                <button type="button" data-dialog-close aria-label="Close dialog">×</button>
+                            </header>
+                            <label>Event Title <span aria-hidden="true">*</span>
+                                <input name="title" id="calendar-event-name" required maxlength="100" placeholder="e.g. Team Sync Meeting">
+                            </label>
+                            <label>Description (Optional)
+                                <textarea name="description" rows="2" placeholder="Add a few details"></textarea>
+                            </label>
+                            <div class="tf-calendar-form-row">
+                                <label>Start Date <span aria-hidden="true">*</span>
+                                    <input name="date" id="calendar-event-date" type="date" required>
+                                </label>
+                                <label>Start Time
+                                    <input name="startTime" type="time" value="10:00">
+                                </label>
+                            </div>
+                            <div class="tf-calendar-form-row">
+                                <label>End Date <span aria-hidden="true">*</span>
+                                    <input name="endDate" id="calendar-event-end-date" type="date" required>
+                                </label>
+                                <label>End Time
+                                    <input name="endTime" type="time" value="11:00">
+                                </label>
+                            </div>
+                            <label class="tf-calendar-all-day">
+                                <input name="allDay" type="checkbox">
+                                All Day
+                            </label>
+                            <div class="tf-calendar-form-row">
+                                <label>Project
+                                    <select name="projectId" id="calendar-event-project"></select>
+                                </label>
+                                <label>Event Type
+                                    <select name="eventType">
+                                        <option value="Meeting">Meeting</option>
+                                        <option value="Reminder">Reminder</option>
+                                        <option value="Review">Review</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <p class="tf-calendar-form-error" id="calendar-event-error" role="alert"></p>
+                            <footer>
+                                <button class="tf-calendar-button" type="button" data-dialog-close>Cancel</button>
+                                <button class="tf-calendar-create" type="submit">Create Event</button>
+                            </footer>
+                        </form>
+                    </dialog>
+
+                    <dialog class="tf-calendar-dialog tf-calendar-details" id="calendar-details-dialog">
+                        <header>
+                            <h2 id="calendar-details-title"></h2>
+                            <button type="button" data-dialog-close aria-label="Close details">×</button>
+                        </header>
+                        <dl id="calendar-details-content"></dl>
+                    </dialog>
+                    <p class="tf-calendar-toast" id="calendar-toast" role="status" aria-live="polite"></p>
                 </main>
             </div>
         </div>
 
-        <script type="module" src="../../../js/pages/app/modules.js"></script>
+        <script type="module" src="../../../js/pages/app/calendar-page.js"></script>
+        <script type="module" src="../../../js/modules/ahd-sidebar.js"></script>
     </body>
 </html>

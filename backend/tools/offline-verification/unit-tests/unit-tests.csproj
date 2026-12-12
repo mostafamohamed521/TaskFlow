@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><LangVersion>14</LangVersion>
+    <AssemblyName>TaskFlow.UnitTests</AssemblyName><RootNamespace>TaskFlow.UnitTests</RootNamespace><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../api/api.csproj" />
+    <Compile Include="../../../tests/TaskFlow.UnitTests/**/*.cs" Exclude="../../../tests/TaskFlow.UnitTests/EmailAndSmtpTests.cs;../../../tests/TaskFlow.UnitTests/obj/**;../../../tests/TaskFlow.UnitTests/bin/**" />
+    <Compile Include="../test-stubs/TestStubs.cs" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

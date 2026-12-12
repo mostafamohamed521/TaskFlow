@@ -1,0 +1,47 @@
+/* Dashboard navigation shared by the main shell and module sidebars. */
+nav > .dashboard-nav {
+    display: grid;
+    gap: .28rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav > .dashboard-nav > li {
+    margin: 0;
+    padding: 0;
+}
+
+nav > .dashboard-nav > li > .tf-sidebar__link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: clamp(.65rem, 1.3vw, 1.3rem);
+    min-height: 2.8rem;
+    padding: .45rem .9rem;
+    border: 0;
+    border-radius: 1rem;
+    color: #fff;
+    font-size: clamp(.9rem, 1.25vw, 1.2rem);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+nav > .dashboard-nav > li > .tf-sidebar__link svg {
+    width: 1.65em;
+    height: 1.65em;
+    flex: 0 0 auto;
+    stroke-width: 2;
+}
+
+nav > .dashboard-nav > li > .tf-sidebar__link:hover {
+    background-color: #ffffff18;
+}
+
+nav > .dashboard-nav > li > .tf-sidebar__link[aria-current="page"] {
+    background: linear-gradient(180deg, #299849, #078129);
+    color: #fff;
+    font-weight: 600;
+}

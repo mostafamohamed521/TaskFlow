@@ -11,28 +11,36 @@
  * shared services by ID instead.
  */
 
-import { zonedDateTimeToIso } from '../modules/dates/date-utils.js';
+import { zonedDateTimeToIso } from '../modules/dates/ahd-date-utils.js';
 
+import { getTimeContext } from '../modules/time-tracking/time-context.js';
+import { getMembers, getProjects, getTasks } from '../services/mock/mock-planning-seed.js';
+import * as sharedEntries from '../services/mock/mock-time-entries-service.js';
+
+const context = getTimeContext();
+const workspaceProjects = context ? getProjects(context.workspaceId) : [];
+const workspaceTasks = context ? getTasks(context.workspaceId) : [];
+const workspaceMembers = context ? getMembers(context.workspaceId) : [];
 const TIME_ENTRIES_KEY = 'taskflow.demo.timeEntries';
 const ACTIVE_TIMER_KEY = 'taskflow.demo.activeTimer';
 const PREFERENCES_KEY = 'taskflow.demo.preferences';
 
-export const DEMO_USER_ID = 'user-ahd-ammar';
+export const DEMO_USER_ID = context?.memberId ?? 'user-ahd-ammar';
 
 /* Change role to "member" to test creator-only edit/delete in the demo. */
 export const DEMO_CURRENT_USER = {
     id: DEMO_USER_ID,
-    name: 'Ahd Ammar',
-    role: 'admin'
+    name: context?.name ?? 'Ahd Ammar',
+    role: context ? (context.canViewTeam ? 'manager' : 'member') : 'admin'
 };
 
-export const DEMO_MEMBERS = [
+export const DEMO_MEMBERS = context ? [...workspaceMembers.filter(member=>context.canViewTeam||member.id===context.memberId), ...(workspaceMembers.some(member=>member.id===context.memberId)?[]:[DEMO_CURRENT_USER])] : [
     { id: DEMO_USER_ID, name: 'Ahd Ammar' },
     { id: 'user-alaa', name: 'Alaa' },
     { id: 'user-ahmed', name: 'Ahmed' }
 ];
 
-export const TASK_OPTIONS = [
+export const TASK_OPTIONS = context ? workspaceTasks.map(task=>({taskId:task.id,projectId:task.projectId,projectName:workspaceProjects.find(project=>project.id===task.projectId)?.name??"",taskTitle:task.title})) : [
     {
         taskId: 'task-ui-development',
         projectId: 'project-website-redesign',
@@ -128,13 +136,13 @@ function isValidTimer(timer) {
  * Every row below is one task; minutesByDay lists Monday to Sunday.
  */
 const SEED_WEEK_DAYS = [
-    '2026-11-23',
-    '2026-11-24',
-    '2026-11-25',
-    '2026-11-26',
-    '2026-11-27',
-    '2026-11-28',
-    '2026-11-29'
+    '2026-11-09',
+    '2026-11-10',
+    '2026-11-11',
+    '2026-11-12',
+    '2026-11-13',
+    '2026-11-14',
+    '2026-11-15'
 ];
 
 const SEED_ROWS = [
@@ -234,9 +242,9 @@ export function describeTimeEntry(entry) {
     const member = getMemberById(entry.userId);
 
     return {
-        taskTitle: task ? task.taskTitle : 'Unknown task',
-        projectName: task ? task.projectName : 'Unknown project',
-        memberName: member ? member.name : 'Unknown member'
+        taskTitle: task ? task.taskTitle : (entry.taskId ? (entry.taskTitle || 'Unknown task') : (entry.projectName ? 'No task' : 'Unknown task')),
+        projectName: task ? task.projectName : (entry.projectName || 'Unknown project'),
+        memberName: member ? member.name : (entry.memberName || 'Unknown member')
     };
 }
 
@@ -266,6 +274,11 @@ export function canFilterByMember(user = DEMO_CURRENT_USER) {
 /* ---------- Time entries ---------- */
 
 export function loadTimeEntries() {
+    if (context) {
+        if (!context.workspaceId) return [];
+        return sharedEntries.listTimeEntries({workspaceId:context.workspaceId,memberId:context.canViewTeam?undefined:context.memberId})
+            .map(entry=>({...entry,userId:entry.memberId,source:entry.source??'manual'}));
+    }
     const storedEntries = readJson(TIME_ENTRIES_KEY, null);
 
     return Array.isArray(storedEntries) ? storedEntries : createSeedEntries();
@@ -278,6 +291,7 @@ export function getTimeEntryById(entryId) {
 
 
 export function saveTimeEntry(entry) {
+    if (context) return sharedEntries.addTimeEntry({...entry,workspaceId:context.workspaceId,memberId:context.memberId});
     const entries = loadTimeEntries();
 
     entries.push(entry);
@@ -286,6 +300,12 @@ export function saveTimeEntry(entry) {
 
 
 export function updateTimeEntry(entryId, changes) {
+    if (context) {
+        const entry=getTimeEntryById(entryId);
+        if (!entry || !canModifyEntry(entry)) return null;
+        const result=sharedEntries.updateTimeEntry(context.workspaceId,entryId,changes);
+        return result.ok?{...result.entry,userId:result.entry.memberId}:null;
+    }
     const entries = loadTimeEntries();
     const index = entries.findIndex((entry) => entry.id === entryId);
 
@@ -301,6 +321,10 @@ export function updateTimeEntry(entryId, changes) {
 
 
 export function deleteTimeEntry(entryId) {
+    if (context) {
+        const entry=getTimeEntryById(entryId);
+        return Boolean(entry&&canModifyEntry(entry)&&sharedEntries.deleteTimeEntry(context.workspaceId,entryId).ok);
+    }
     const entries = loadTimeEntries();
     const remainingEntries = entries.filter((entry) => entry.id !== entryId);
 
@@ -329,7 +353,7 @@ export function resetDemoTimeEntries() {
 export function getWeekStartDay() {
     const preferences = readJson(PREFERENCES_KEY, null);
     const weekStartByName = { sunday: 0, monday: 1, saturday: 6 };
-    const name = preferences && preferences.weekStart;
+    const name = context?.preferences?.weekStart ?? preferences?.weekStart;
 
     return name in weekStartByName ? weekStartByName[name] : 1;
 }

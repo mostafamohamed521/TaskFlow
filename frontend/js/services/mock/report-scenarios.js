@@ -19,8 +19,8 @@ function buildExtraTasks(count) {
         extraTasks.push({
             id: `task-extra-${index + 1}`,
             title: `Backlog item ${index + 1}`,
-            projectId: index % 2 === 0 ? 'project-web' : 'project-app',
-            assigneeIds: ['member-alaa'],
+            projectId: index % 2 === 0 ? 'p-frontend' : 'p-marketing',
+            assigneeIds: ['member-ahd'],
             estimatedMinutes: 300,
             dueDate: '2026-11-16',
             status: 'not_started'

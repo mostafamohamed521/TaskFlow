@@ -5,33 +5,18 @@
 ======================================== */
 
 import {
-    WORKSPACE_TYPES,
     getOnboardingState,
     resetOnboardingState
 } from "./onboarding-state.js";
 
-import { completeOnboarding } from "../../services/mock/mock-workspace-service.js";
+import { completeOnboarding } from "../../services/workspace-service.js";
 import { ROUTES, navigateTo } from "../../core/paths.js";
 import { setButtonLoading } from "../../modules/form-state.js";
 import { showToast } from "../../modules/toast-manager.js";
 
 
 const finishButton = document.querySelector("#finish-onboarding");
-
-
-function renderSummary(state) {
-    const workspace = state.workspace;
-    const values = {
-        name: workspace?.name || state.workspaceName || "My Workspace",
-        type: WORKSPACE_TYPES[workspace?.type || state.workspaceType] || "Personal",
-        role: "Owner",
-        invitations: String(state.invitations.length)
-    };
-
-    Object.entries(values).forEach(([key, value]) => {
-        document.querySelector(`#summary-${key}`).textContent = value;
-    });
-}
+const tourButton = document.querySelector("#start-tour");
 
 
 async function handleFinish() {
@@ -41,6 +26,7 @@ async function handleFinish() {
 
     try {
         await completeOnboarding({
+            id: state.workspace?.id,
             name: state.workspace?.name || state.workspaceName || "My Workspace",
             type: state.workspace?.type || state.workspaceType || "personal"
         });
@@ -68,8 +54,10 @@ function initializeCompletePage() {
         return;
     }
 
-    renderSummary(state);
     finishButton.addEventListener("click", handleFinish);
+
+    /* The product tour is not built yet, so it opens the workspace too. */
+    tourButton?.addEventListener("click", handleFinish);
 }
 
 

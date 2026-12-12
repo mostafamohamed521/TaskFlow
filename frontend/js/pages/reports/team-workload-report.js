@@ -65,6 +65,13 @@ function createElement(tag, options = {}, children = []) {
 /* ---------- Data ---------- */
 
 function getScenarioData() {
+    const tasks = taskRecords.map((task, index) => ({
+        ...task,
+        status: task.completedAt ? 'done' : index % 2 ? 'in_progress' : 'todo',
+        assigneeIds: [members[index % members.length].id],
+        estimatedMinutes: task.estimateMinutes
+    }));
+
     return applyScenario(state.scenarioId, {
         members,
         tasks: context ? getTasks(context.workspaceId) : [],
@@ -156,9 +163,7 @@ function renderFilters(scenarioData) {
 function renderSummary(summary) {
     byId('tf-report-total-members').textContent = String(summary.memberCount);
     byId('tf-report-total-tasks').textContent = String(summary.assignedTasks);
-    byId('tf-report-total-estimated').textContent = summary.hasEstimates
-        ? formatMinutesAsHours(summary.estimatedMinutes)
-        : 'Not available';
+    byId('tf-report-total-due-soon').textContent = String(summary.dueSoon);
     byId('tf-report-total-logged').textContent = formatHours(summary.loggedSeconds);
 }
 
@@ -176,9 +181,7 @@ function renderModeButtons(summary) {
     byId('tf-report-mode-count').setAttribute('aria-pressed', String(state.mode === 'count'));
     hoursButton.setAttribute('aria-pressed', String(state.mode === 'hours'));
 
-    byId('tf-report-distribution-heading').textContent = state.mode === 'hours'
-        ? 'Workload Distribution (estimated hours)'
-        : 'Workload Distribution (assigned tasks)';
+    byId('tf-report-distribution-heading').textContent = 'Workload Distribution';
 
     byId('tf-report-bar-definition').textContent = state.mode === 'hours'
         ? 'Segment length is estimated hours per status, scaled to the largest member total.'
@@ -188,19 +191,18 @@ function renderModeButtons(summary) {
 
 /* ---------- Table ---------- */
 
-function buildBar(row, mode, maxTotal) {
+function buildBar(row, workloadStatus) {
     const bar = createElement('div', { className: 'tf-report-bar', attrs: { 'aria-hidden': 'true' } });
-
-    buildBarSegments(row, mode, maxTotal).forEach((segment) => {
-        const unit = mode === 'hours' ? formatMinutesAsHours(segment.value) : `${segment.value} tasks`;
-        const element = createElement('span', {
-            className: `tf-report-bar__segment--${segment.key}`,
-            attrs: { title: `${CLASS_LABELS[segment.key]}: ${unit}` }
-        });
-
-        element.style.width = `${segment.widthPercent}%`;
-        bar.append(element);
+    const completed = state.mode === 'hours' ? row.buckets.completed.minutes : row.completed;
+    const total = state.mode === 'hours' ? row.estimatedMinutes : row.assigned;
+    const percent = total ? Math.round(completed / total * 100) : 0;
+    const fill = createElement('span', {
+        className: `tf-report-bar__fill tf-report-bar__fill--${workloadStatus}`,
+        attrs: { title: `${percent}% complete` }
     });
+
+    fill.style.width = `${percent}%`;
+    bar.append(fill);
 
     return bar;
 }
@@ -220,8 +222,7 @@ function buildMemberCell(row, canOpenDetails) {
     const identity = [
         createElement('span', { className: 'tf-report-avatar', text: row.member.initials, attrs: { 'aria-hidden': 'true' } }),
         createElement('span', {}, [
-            createElement('strong', { text: row.member.name }),
-            createElement('small', { text: row.member.title })
+            createElement('strong', { text: row.member.name })
         ])
     ];
 
@@ -243,35 +244,127 @@ function buildMemberCell(row, canOpenDetails) {
 }
 
 
-function buildRow(row, maxTotal, canOpenDetails) {
-    const tableRow = createElement('tr');
+function buildRow(row, canOpenDetails, workloadStatus) {
+    const tableRow = createElement('tr', { className: `tf-report-row tf-report-row--${workloadStatus}` });
+    const detailButton = createElement('button', {
+        className: 'tf-report-row-toggle',
+        attrs: {
+            type: 'button',
+            'data-member-id': row.member.id,
+            'aria-label': `View tasks for ${row.member.name}`,
+            'aria-expanded': String(state.selectedMemberId === row.member.id),
+            'aria-controls': 'tf-report-detail'
+        }
+    }, [createIcon('chevron')]);
+    const completionPercent = state.mode === 'hours'
+        ? (row.estimatedMinutes ? Math.round(row.buckets.completed.minutes / row.estimatedMinutes * 100) : 0)
+        : (row.assigned ? Math.round(row.completed / row.assigned * 100) : 0);
 
     tableRow.append(
         createElement('td', {}, [buildMemberCell(row, canOpenDetails)]),
+        createElement('td', { text: row.member.title }),
         createElement('td', { text: String(row.assigned) }),
         createElement('td', { text: String(row.completed) }),
-        createElement('td', { text: String(row.dueSoon) }),
+        createElement('td', {
+            className: row.dueSoon ? 'tf-report-cell--due-soon' : '',
+            text: String(row.dueSoon)
+        }),
         createElement('td', {}, [
             createElement('div', { className: 'tf-report-bar-cell' }, [
-                buildBar(row, state.mode, maxTotal),
-                createElement('span', { className: 'tf-report-bar-cell__label', text: formatHours(row.loggedSeconds) }),
-                createElement('span', { className: 'tf-report-sr-only', text: `logged. ${describeRow(row, state.mode)}` })
-            ])
-        ])
+                buildBar(row, workloadStatus),
+                createElement('span', { className: 'tf-report-bar-cell__label', text: `${completionPercent}%` }),
+                createElement('span', { className: 'tf-report-sr-only', text: describeRow(row, state.mode) })
+            ]),
+        ]),
+        createElement('td', { className: 'tf-report-row-toggle-cell' }, [detailButton])
     );
 
     return tableRow;
 }
 
 
-function renderTable(rows, scenarioData) {
-    const maxTotal = getMaxBarTotal(rows, state.mode);
+function renderTable(rows) {
+    const overloadedIds = new Set(findOverloadedMembers(rows).map((row) => row.member.id));
 
     byId('tf-report-rows').replaceChildren(
-        ...rows.map((row) => buildRow(row, maxTotal, true))
+        ...rows.map((row) => {
+            const workloadStatus = overloadedIds.has(row.member.id)
+                ? 'overloaded'
+                : row.dueSoon > 0 ? 'at-risk' : 'on-track';
+
+            return buildRow(row, true, workloadStatus);
+        })
     );
 
-    byId('tf-report-caption').textContent = `Assigned, completed and due soon tasks with logged hours for ${rows.length} member(s).`;
+    byId('tf-report-caption').textContent = `Assigned, completed and due soon tasks by team member role for ${rows.length} member(s).`;
+}
+
+
+function renderProjectWorkload(rows) {
+    const grouped = projects.map((project) => ({
+        project,
+        tasks: [],
+        buckets: Object.fromEntries(CLASS_ORDER.map((key) => [key, 0]))
+    }));
+    const byProjectId = new Map(grouped.map((item) => [item.project.id, item]));
+
+    rows.forEach((row) => row.tasks.forEach((task) => {
+        const group = byProjectId.get(task.projectId);
+
+        if (group) {
+            group.tasks.push(task);
+            group.buckets[classifyTask(task, DEMO_TODAY)] += 1;
+        }
+    }));
+
+    const visible = grouped.filter((group) => group.tasks.length);
+    const maxTasks = Math.max(0, ...visible.map((group) => group.tasks.length));
+    const list = visible.map((group) => {
+        const item = createElement('li', { className: 'tf-report-project-row' });
+        const track = createElement('div', { className: 'tf-report-project-bar', attrs: { 'aria-hidden': 'true' } });
+        const fill = createElement('div', { className: 'tf-report-project-bar__fill' });
+
+        CLASS_ORDER.forEach((key) => {
+            const count = group.buckets[key];
+
+            if (count) {
+                const segment = createElement('span', {
+                    className: `tf-report-project-bar__segment--${key}`,
+                    attrs: { title: `${CLASS_LABELS[key]}: ${count}` }
+                });
+
+                segment.style.width = `${count / group.tasks.length * 100}%`;
+                fill.append(segment);
+            }
+        });
+
+        fill.style.width = `${maxTasks ? group.tasks.length / maxTasks * 100 : 0}%`;
+        track.append(fill);
+        item.append(
+            createElement('strong', { text: group.project.name }),
+            track,
+            createElement('span', { className: 'tf-report-project-count', text: `${group.tasks.length} tasks` })
+        );
+
+        return item;
+    });
+
+    byId('tf-report-project-rows').replaceChildren(...list);
+
+    const overloaded = findOverloadedMembers(rows);
+    const balance = byId('tf-report-balance');
+
+    balance.classList.toggle('is-risk', overloaded.length > 0);
+    if (!rows.some((row) => row.assigned > 0)) {
+        byId('tf-report-balance-title').textContent = 'No workload data';
+        byId('tf-report-balance-text').textContent = 'There are no assigned tasks in the current selection.';
+    } else if (overloaded.length) {
+        byId('tf-report-balance-title').textContent = 'Workload needs attention';
+        byId('tf-report-balance-text').textContent = `${overloaded.map((row) => row.member.name).join(', ')} ${overloaded.length === 1 ? 'has' : 'have'} more than 1.5 times the team average of assigned tasks.`;
+    } else {
+        byId('tf-report-balance-title').textContent = 'Balanced Workload';
+        byId('tf-report-balance-text').textContent = 'Assigned tasks are distributed across the selected team.';
+    }
 }
 
 
@@ -355,7 +448,7 @@ function buildInsights(rows, summary) {
 
     return [
         buildFirstInsight(rows, summary),
-        { kind: 'focus', title: 'Next Focus', text: `${summary.dueSoon} ${verb} due within the next 2 days.` },
+        { kind: 'focus', title: 'Next Focus', text: `${summary.dueSoon} ${verb} due within the next 7 days.` },
         { kind: 'tip', title: 'Tip', text: 'Consider redistributing tasks if one member has far more assigned tasks than the rest.' }
     ];
 }
@@ -431,7 +524,8 @@ function render() {
     renderSummary(summary);
     renderModeButtons(summary);
     renderEmptyState(summary.assignedTasks === 0, scenarioData);
-    renderTable(rows, scenarioData);
+    renderTable(rows);
+    renderProjectWorkload(rows);
     renderDetail(rows);
     renderInsights(rows, summary);
     showNotice(getNotice(scenarioData, summary));
@@ -518,6 +612,34 @@ function handleEmptyAction() {
 }
 
 
+function handleExport() {
+    const scenarioData = getScenarioData();
+    const rows = buildMemberRows(scenarioData, getFilters(), DEMO_TODAY);
+    const values = [
+        ['Team Member', 'Role', 'Assigned Tasks', 'Completed', 'Due Soon', 'Estimated Minutes', 'Logged Hours'],
+        ...rows.map((row) => [
+            row.member.name,
+            row.member.title,
+            row.assigned,
+            row.completed,
+            row.dueSoon,
+            row.estimatedMinutes,
+            formatHours(row.loggedSeconds)
+        ])
+    ];
+    const csv = values.map((line) => line.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = createElement('a', { attrs: { href: url, download: 'team-workload-report.csv' } });
+
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Report exported as CSV.');
+}
+
+
 function handleDocumentKeydown(event) {
     if (event.key === 'Escape' && state.selectedMemberId) {
         closeDetail();
@@ -527,12 +649,14 @@ function handleDocumentKeydown(event) {
 
 function bindEvents() {
     byId('tf-report-filters').addEventListener('change', handleFilterChange);
+    byId('tf-report-range').addEventListener('change', handleFilterChange);
     byId('tf-report-scenario').addEventListener('change', handleFilterChange);
     byId('tf-report-filters').addEventListener('submit', (event) => event.preventDefault());
     byId('tf-report-filters').addEventListener('click', handleModeClick);
     byId('tf-report-rows').addEventListener('click', handleTableClick);
     byId('tf-report-detail-close').addEventListener('click', closeDetail);
     byId('tf-report-empty-action').addEventListener('click', handleEmptyAction);
+    byId('tf-report-export').addEventListener('click', handleExport);
     document.addEventListener('keydown', handleDocumentKeydown);
 
     document.querySelectorAll('[data-demo-message]').forEach((button) => {

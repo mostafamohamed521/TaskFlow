@@ -6,7 +6,7 @@
 ======================================== */
 
 import { getAccountSettings } from "../../modules/settings-state.js";
-import { saveSection } from "../../services/mock/mock-preferences-service.js";
+import { saveSection } from "../../services/preferences-service.js";
 import { handleAsyncSubmit, trackFormChanges } from "../../modules/form-state.js";
 import { showToast } from "../../modules/toast-manager.js";
 

@@ -9,6 +9,7 @@
     <!-- Inter is expected from the project's shared tokens/fonts. -->
     <link rel="stylesheet" href="../../../css/pages/time-tracking/manual-time-entry.css">
     <link rel="stylesheet" href="../../../css/layouts/app-sidebar.css">
+    <link rel="stylesheet" href="../../../css/pages/ahd-sidebar.css">
     <script type="module" src="../../../js/pages/time-tracking/manual-time-entry.js"></script>
 </head>
 
@@ -34,18 +35,18 @@
 
         <!-- Temporary sidebar: replace with the shared app shell. -->
         <aside class="tf-time-sidebar" id="app-sidebar" data-unified-sidebar data-active="time-tracking" aria-label="Primary">
-            <a class="tf-time-logo" href="../dashboard.html">
+            <a class="tf-time-logo" href="../dashboard/index.html">
                    <img src="../../../assets/images/brand/taskflow-logo.png" alt="TaskFlow" width="204" height="72">
             </a>
 
             <nav class="tf-time-nav">
-                <a href="../dashboard.html"><svg class="tf-time-icon"><use href="#i-home"/></svg>Dashboard</a>
-                <a href="../projects/projects.html"><svg class="tf-time-icon"><use href="#i-folder"/></svg>Projects</a>
-                <a href="../tasks/tasks.html"><svg class="tf-time-icon"><use href="#i-check"/></svg>Tasks</a>
+                <a href="../dashboard/index.html"><svg class="tf-time-icon"><use href="#i-home"/></svg>Dashboard</a>
+                <a href="../projects/index.html"><svg class="tf-time-icon"><use href="#i-folder"/></svg>Projects</a>
+                <a href="../tasks/index.html"><svg class="tf-time-icon"><use href="#i-check"/></svg>Tasks</a>
                 <a href="entries.html" aria-current="page"><svg class="tf-time-icon"><use href="#i-clock"/></svg>Time Tracking</a>
-                <a href="../reports/reports.html"><svg class="tf-time-icon"><use href="#i-chart"/></svg>Reports</a>
-                <a href="../team/team.html"><svg class="tf-time-icon"><use href="#i-team"/></svg>Team</a>
-                <a href="../settings/settings.html"><svg class="tf-time-icon"><use href="#i-gear"/></svg>Settings</a>
+                <a href="../reports/index.html"><svg class="tf-time-icon"><use href="#i-chart"/></svg>Reports</a>
+                <a href="../team/index.html"><svg class="tf-time-icon"><use href="#i-team"/></svg>Team</a>
+                <a href="../settings/profile.html"><svg class="tf-time-icon"><use href="#i-gear"/></svg>Settings</a>
             </nav>
 
             <div class="tf-time-workspace">
@@ -71,14 +72,13 @@
                     <button class="tf-time-icon-button" type="button" aria-label="Notifications">
                         <svg class="tf-time-icon"><use href="#i-bell"/></svg>
                     </button>
-                    <span class="tf-time-avatar" aria-hidden="true">AA</span>
-                    <span class="tf-time-user-name">Ahd Ammar</span>
+                    <span class="tf-time-avatar" aria-hidden="true">MR</span>
                 </div>
             </header>
 
             <main class="tf-time-main">
                 <nav class="tf-time-breadcrumb" aria-label="Breadcrumb">
-                    <a href="../dashboard.html" aria-label="Dashboard"><svg class="tf-time-icon"><use href="#i-home"/></svg></a>
+                    <a href="../dashboard/index.html" aria-label="Dashboard"><svg class="tf-time-icon"><use href="#i-home"/></svg></a>
                     <a href="entries.html">Time Tracking</a>
                     <span aria-current="page">Add Manual Entry</span>
                 </nav>
@@ -211,6 +211,7 @@
         </div>
     </dialog>
     <script type="module" src="../../../js/components/app-sidebar.js"></script>
+    <script type="module" src="../../../js/modules/ahd-sidebar.js"></script>
 </body>
 
 </html>
