@@ -105,3 +105,102 @@
         font-size: 1.2rem;
     }
 }
+
+
+/* The approved design keeps each sentence of the explanation on one line. */
+@media (min-width: 900px) {
+    .tf-status-page .tf-status-page__text {
+        margin-right: -6rem;
+        margin-left: -6rem;
+    }
+}
+
+
+/* ========================================
+   EMAIL VERIFIED + PASSWORD RESET SUCCESS
+   Larger copy and buttons, content sits above the
+   vertical centre, as in the approved designs.
+   --tf-lift moves the whole block up.
+======================================== */
+
+.tf-status-page--verified,
+.tf-status-page--done {
+    padding-bottom: calc(var(--tf-lift) * 2);
+}
+
+.tf-status-page--verified {
+    --tf-lift: 7.7rem;
+}
+
+.tf-status-page--done {
+    --tf-lift: 2.4rem;
+}
+
+.tf-status-page--verified .tf-status-icon--success img {
+    width: 19.7rem;
+}
+
+.tf-status-page--done .tf-status-icon--success img {
+    width: 23.4rem;
+}
+
+.tf-status-page--done .tf-auth__title {
+    font-size: 3.4rem;
+    line-height: 1.16;
+}
+
+.tf-status-page--verified .tf-status-page__text,
+.tf-status-page--done .tf-status-page__text {
+    margin: 2.7rem 0 3.7rem;
+
+    font-size: 1.62rem;
+    line-height: 1.6;
+}
+
+.tf-status-page--done .tf-status-page__text {
+    margin: 1.3rem 0 3.9rem;
+
+    font-size: 1.76rem;
+    line-height: 1.55;
+}
+
+.tf-status-page--done .tf-status-icon {
+    margin-bottom: 0.8rem;
+}
+
+.tf-status-page--done .tf-auth__divider {
+    margin: 3.3rem 0 2.4rem;
+}
+
+.tf-status-page--verified .tf-button--block,
+.tf-status-page--done .tf-button--block {
+    min-height: 4.7rem;
+
+    font-size: 1.75rem;
+}
+
+.tf-status-page--verified .tf-status-icon {
+    margin-bottom: 1.05rem;
+}
+
+.tf-status-page--verified .tf-button__icon,
+.tf-status-page--done .tf-button__icon {
+    width: 1.9rem;
+    height: 1.9rem;
+}
+
+.tf-status-page--done .tf-back-link {
+    font-size: 1.7rem;
+}
+
+.tf-status-page--done .tf-back-link svg {
+    width: 2.3rem;
+    height: 2.3rem;
+}
+
+@media (max-width: 860px) {
+    .tf-status-page--verified,
+    .tf-status-page--done {
+        padding-bottom: 0;
+    }
+}
