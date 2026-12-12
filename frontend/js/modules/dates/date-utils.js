@@ -1,77 +1,17 @@
-/* ========================================
-   DATE & TIMEZONE UTILITIES
-   Shared calendar-date ("YYYY-MM-DD") and timezone helpers.
-   Preserves all existing exports for Reports while adding
-   timezone-aware week/day helpers for Time Tracking.
-======================================== */
+import { isApiMode } from '../../api/client.js';
 
-export const WORKSPACE_TIMEZONE = "Africa/Cairo";
+function realTodayKey() {
+    const now = new Date();
 
-const WEEKDAY_INDEX = {
-    sunday: 0,
-    monday: 1,
-    tuesday: 2,
-    wednesday: 3,
-    thursday: 4,
-    friday: 5,
-    saturday: 6
-};
-
-const SHORT_WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-
-/** Resolves a valid IANA timezone from preferences or browser fallback. */
-export function resolveTimeZone(preferences = {}) {
-    const candidate = preferences?.timeZone;
-
-    if (candidate) {
-        try {
-            new Intl.DateTimeFormat("en-US", { timeZone: candidate });
-            return candidate;
-        } catch (error) {
-            // Fall through to workspace default.
-        }
-    }
-
-    try {
-        return Intl.DateTimeFormat().resolvedOptions().timeZone || WORKSPACE_TIMEZONE;
-    } catch (error) {
-        return WORKSPACE_TIMEZONE;
-    }
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
+// Workspace dates are "YYYY-MM-DD" keys in Africa/Cairo (UTC+02:00 in November).
+// Timestamps carry the explicit +02:00 offset, so the first 10 characters are the local day.
+export const WORKSPACE_TIMEZONE = 'Africa/Cairo';
 
-/**
- * Returns "YYYY-MM-DD" for an ISO timestamp.
- * When timeZone is omitted, preserves the timestamp's local date prefix.
- */
-export function toDateKey(isoTimestamp, timeZone = null) {
-    if (!isoTimestamp) {
-        return "";
-    }
-
-    if (!timeZone) {
-        return String(isoTimestamp).slice(0, 10);
-    }
-
-    const date = new Date(isoTimestamp);
-
-    if (Number.isNaN(date.getTime())) {
-        return String(isoTimestamp).slice(0, 10);
-    }
-
-    const parts = {};
-
-    new Intl.DateTimeFormat("en-US", {
-        timeZone,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-    }).formatToParts(date).forEach((part) => {
-        parts[part.type] = part.value;
-    });
-
-    return `${parts.year}-${parts.month}-${parts.day}`;
+export function toDateKey(isoTimestamp, timeZone) {
+    return timeZone ? getDateKey(isoTimestamp,timeZone) : isoTimestamp.slice(0, 10);
 }
 
 
@@ -191,44 +131,86 @@ export function formatHours(seconds) {
     return `${Number.isInteger(hours) ? hours : hours.toFixed(1)} h`;
 }
 
-
-/**
- * Converts a calendar date ("YYYY-MM-DD") and time ("HH:MM") in timeZone
- * to a UTC Date instance, preserving local wall-clock time accurately.
- */
-export function zonedTimeToDate(dateKey, timeText, timeZone = WORKSPACE_TIMEZONE) {
-    const [year, month, day] = dateKey.split("-").map(Number);
-    const [hour, minute] = String(timeText || "00:00").split(":").map(Number);
-    const utcGuess = Date.UTC(year, month - 1, day, hour, minute, 0);
-
+/* API mode: "today" is the real date, not the fixed demo day. */
+export const DEMO_TODAY = isApiMode() ? realTodayKey() : '2026-11-12';
+export const padTwo = n => String(n).padStart(2, '0');
+export const parseKey = key => new Date(`${key}T00:00:00Z`);
+export const format = formatWith;
+export const formatDisplayDate = key => key ? format(key, {month:'short',day:'numeric',year:'numeric'}) : '—';
+export const formatDate = formatDisplayDate;
+export const formatDateKeyShort = formatDisplayDate;
+export const formatDateKeyLong = key => format(key,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+export const formatMonthDay = formatShortDate;
+export const formatWeekdayShort = formatWeekday;
+export const weekdayLabel = formatWeekday;
+export const shiftDateKey = addDays;
+export const compareISODates = (a,b) => a.localeCompare(b);
+export const formatMinutesAsHours = minutes => formatHours(minutes * 60);
+export function resolveTimeZone(preferences = {}) {
     try {
-        const parts = {};
-
-        new Intl.DateTimeFormat("en-US", {
-            timeZone,
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hourCycle: "h23"
-        }).formatToParts(new Date(utcGuess)).forEach((part) => {
-            parts[part.type] = Number(part.value);
-        });
-
-        const zonedAsUtc = Date.UTC(
-            parts.year,
-            parts.month - 1,
-            parts.day,
-            parts.hour,
-            parts.minute,
-            parts.second
-        );
-        const offsetMs = zonedAsUtc - utcGuess;
-
-        return new Date(utcGuess - offsetMs);
-    } catch (error) {
-        return new Date(utcGuess);
+        return new Intl.DateTimeFormat('en-US',{timeZone:preferences.timeZone || preferences.timezone || WORKSPACE_TIMEZONE}).resolvedOptions().timeZone;
+    } catch {
+        return WORKSPACE_TIMEZONE;
     }
 }
+function partsAt(date,timeZone) {
+    const options = {timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'};
+    return Object.fromEntries(new Intl.DateTimeFormat('en-GB',options).formatToParts(date).map(({type,value})=>[type,value]));
+}
+export function getDateKey(value,timeZone=WORKSPACE_TIMEZONE) {
+    const {year,month,day}=partsAt(new Date(value),timeZone);
+    return `${year}-${month}-${day}`;
+}
+export const todayKey = zone => getDateKey(new Date(),zone);
+export const getToday = todayKey;
+export const getTodayKey = todayKey;
+export function zonedTimeToDate(key,time,zone=WORKSPACE_TIMEZONE) {
+    const target=Date.parse(`${key}T${time.slice(0,5)}:00Z`);
+    if (!Number.isFinite(target)) return new Date(NaN);
+    let value=target;
+    for(let i=0;i<3;i++){
+        const p=partsAt(new Date(value),zone);
+        const observed=Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:00Z`);
+        if(observed===target)return new Date(value);
+        value+=target-observed;
+    }
+    return new Date(NaN);
+}
+export function zonedDateTimeToIso(key,time,zone) {
+    const date=zonedTimeToDate(key,time,zone);
+    return Number.isNaN(date.getTime())?'':date.toISOString();
+}
+export function getTimeInputValue(value,zone=WORKSPACE_TIMEZONE) {
+    const {hour,minute}=partsAt(new Date(value),zone);
+    return `${hour}:${minute}`;
+}
+export const formatClockTime = (value,timeZone=WORKSPACE_TIMEZONE) => new Intl.DateTimeFormat('en-US',{timeZone,hour:'2-digit',minute:'2-digit'}).format(new Date(value));
+export const formatTime = value => /(?:Z|[+-]\d\d:\d\d)$/.test(value)?formatClockTime(value):formatClockTime(value+'Z','UTC');
+export const formatTimeRange = (start,end) => `${formatClockTime(start)} – ${formatClockTime(end)}`;
+export const formatDuration = seconds => `${Math.floor(seconds/3600)}h ${padTwo(Math.floor(seconds%3600/60))}m`;
+export const formatDurationShort = formatDuration;
+export function getWeekStartKey(key,start='monday') {
+    const weekday=typeof start==='number'?start:({sunday:0,monday:1,saturday:6}[String(start).toLowerCase()]??1);
+    return addDays(key,-((parseKey(key).getUTCDay()-weekday+7)%7));
+}
+export const startOfWeek = key => getWeekStartKey(key,'sunday');
+export const getRange = ({start,count}) => Array.from({length:count},(_,i)=>addDays(start,i));
+export const getWeekDayKeys = key => getRange({start:key,count:7});
+export const listDays = ({from,to}) => listDateKeys(from,to);
+export const formatWeekRange = key => formatRange(key,addDays(key,6));
+export function getWeekRange(key,offset=0,start='monday') {
+    const from=addDays(getWeekStartKey(key,start),offset*7);
+    return {from,to:addDays(from,6)};
+}
+export function addMonths(key,amount) {
+    const date=parseKey(`${key.slice(0,7)}-01`);
+    date.setUTCMonth(date.getUTCMonth()+amount);
+    return date.toISOString().slice(0,10);
+}
+export const getMonthGridDates = key => getRange({start:startOfWeek(`${key.slice(0,7)}-01`),count:42});
+
+/* Added during backend integration: milestone-validation.js imports this name, which was missing
+   (the Milestones page failed to load because of it). True only for a real calendar date "YYYY-MM-DD". */
+export const isValidISODate = value => typeof value === 'string'
+    && /^\d{4}-\d{2}-\d{2}$/.test(value)
+    && parseKey(value).toISOString().slice(0, 10) === value;

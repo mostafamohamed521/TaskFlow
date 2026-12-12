@@ -1,0 +1,104 @@
+.tf-workspace-page .tfx-zoom { zoom: 1; }
+
+.tf-workspace-page .tfx .head { margin-bottom: 1.45rem; }
+.tf-workspace-page .tfx .head h1 { color: var(--ink); }
+.tf-workspace-page .tfx .card { box-shadow: 0 .16rem .45rem #573b2518; }
+.tf-workspace-page .tfx .stat { height: 6.15rem; }
+.tf-workspace-page .tfx .stat b { font-size: 2.45rem; }
+.tf-workspace-page .tfx .stat span { font-size: 1.2rem; }
+
+.tf-workspace-page .tfx .search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    outline-offset: .3rem;
+    font: inherit;
+}
+
+.tf-workspace-page .tfx .vt button {
+    display: grid;
+    place-items: center;
+    width: 4.2rem;
+    min-height: 3.37rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.tf-workspace-page .tfx .vt button[aria-pressed="true"] { background: #106c24; color: white; }
+.tf-workspace-page .tfx .workspace-list { grid-template-columns: minmax(0,1fr); }
+.tf-workspace-page .tfx [hidden] { display: none !important; }
+.tf-workspace-page .tfx .opt { position: relative; }
+.tf-workspace-page .tfx .opt input { position: absolute; top: .8rem; right: .8rem; }
+.tf-workspace-page .tfx .opt > svg { color: #267327; }
+
+.workspace-field { position: relative; }
+.workspace-field:has(svg) .inp { padding-inline-start: 4.2rem; }
+.workspace-field > svg {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 1.2rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.tf-workspace-page .tfx .tbl.nw { min-width: 100%; }
+.tf-workspace-page .tfx .tbl .btn.sm { padding-inline: .7rem; }
+.tf-workspace-page .tfx .tbl .av.lg { width: 2.8rem; height: 2.8rem; }
+.tf-workspace-page .tfx .tbl .pill { padding-inline: .6rem; }
+.tf-workspace-page .tfx .info > span:first-child { display: flex; align-items: center; gap: .85rem; }
+
+.workspace-invite-dialog {
+    max-width: calc(100% - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: 1.578rem;
+}
+
+.workspace-invite-dialog::backdrop { background: #0b1f1aaf; }
+.workspace-invite-dialog label { display: grid; gap: .35rem; }
+
+@media (min-width: 1025px) {
+    .tf-workspace-page .tf-app__main {
+        background: radial-gradient(ellipse at 60% 35%, #fbf6f4, #faf1eb);
+    }
+
+    .tf-workspace-page .tf-topbar .tf-search { width: min(42rem, 50%); }
+    .tf-workspace-page .tfx .split { grid-template-columns: minmax(0, 2.45fr) minmax(0, 1fr); }
+    .tf-workspace-page .tfx .side2 { grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+    .tf-workspace-page .tfx .crumb { height: auto; flex-wrap: wrap; }
+    .tf-workspace-page .tfx .info { height: auto; min-height: 4rem; flex-wrap: wrap; padding-block: .75rem; }
+    .tf-workspace-page .tfx .acts { flex-wrap: wrap; }
+}
+
+.tf-workspace-page .tfx [data-icon-preview] img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.workspace-overview-intro { padding: .2rem 1.3rem 1rem; border-bottom: 1px solid var(--line); margin-bottom: .9rem; }
+.workspace-overview-intro h2 { font-size: 2.8rem; line-height: 1.1; color: var(--ink); }
+.workspace-overview-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.35rem; align-items: start; }
+.tf-workspace-page .workspace-overview-stats .stat { background: #eaf8dd; }
+.tf-workspace-page .workspace-overview-stats .stat:nth-child(even) { background: #fbecd8; }
+.workspace-overview-card { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: .65rem 1rem; }
+.workspace-overview-card .workspace-overview-summary { min-width: 0; }
+.workspace-overview-card .workspace-overview-progress { padding-left: 1rem; border-left: 1px solid var(--line); align-self: center; }
+.workspace-overview-progress .prog { display: block; margin-top: .5rem; }
+.workspace-overview-footer { grid-column: 1/-1; flex-wrap: wrap; }
+.workspace-overview-footer .btn { margin-left: auto; }
+.workspace-activity-row { padding: .85rem 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.workspace-activity-row p { margin: 0; color: var(--navy); }
+.workspace-activity-row time { margin-left: auto; white-space: nowrap; }
+.workspace-overview-layout aside > .btn { width: 100%; margin-top: 1.2rem; }
+@container tfx (max-width: 65rem) { .workspace-overview-layout { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .workspace-overview-card { grid-template-columns: 1fr; } }
