@@ -1,0 +1,69 @@
+/* =====================================================================
+   Unified app shell: neutralises the legacy page-level shells (grid on <body>,
+   per-page backdrops, ad-hoc dialogs) so every app page uses exactly the same
+   sidebar + top bar (css/layouts/app-shell*.css, reference-app.css).
+   Load this file LAST on pages that were migrated from a legacy shell.
+   ===================================================================== */
+
+/* Legacy pages put a grid layout on <body>; the shared shell owns the layout. */
+html.tf-app-root body.tf-report-body,
+html.tf-app-root body.tf-time-body {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    background: transparent;
+    grid-template-columns: none;
+}
+
+/* Legacy mobile backdrops sat inside the layout grid and stole a column. */
+.tf-app > :is(.tf-backdrop, .sidebar-backdrop, .sidebar-overlay, .mobile-backdrop, .sidebar-waves, .tf-sidebar-backdrop) {
+    display: none;
+}
+
+/* "Task created" dialog of tasks/create.html (its markup used .tf-modal as the dialog box). */
+.tf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    place-items: center;
+    padding: 1.25rem;
+    background-color: rgba(13, 44, 38, 0.45);
+    backdrop-filter: blur(2px);
+}
+
+.tf-modal-backdrop--open {
+    display: grid;
+}
+
+.tf-modal-backdrop > .tf-modal {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    display: block;
+    width: min(100%, 30rem);
+    padding: 1.75rem;
+    border: 1px solid var(--tf-app-card-border);
+    border-radius: 1.375rem;
+    background: var(--tf-app-card-solid, #fff);
+    box-shadow: 0 1.5rem 4rem rgba(13, 44, 38, 0.3);
+    backdrop-filter: none;
+}
+
+.tf-modal-backdrop .tf-modal__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.tf-modal-backdrop .tf-modal__subtitle {
+    margin: 0 0 1rem;
+    color: var(--tf-text-secondary);
+}
+
+.tf-modal-backdrop .tf-modal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}

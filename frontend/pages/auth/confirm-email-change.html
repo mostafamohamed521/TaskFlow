@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="tf-auth-root">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="robots" content="noindex" />
+
+        <title>Confirm New Email — TaskFlow</title>
+
+        <link rel="icon" href="../../public/assets/branding/logo-mark.png" type="image/png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+        <link rel="stylesheet" href="../../css/foundation/tokens.css" />
+        <link rel="stylesheet" href="../../css/foundation/base.css" />
+        <link rel="stylesheet" href="../../css/layouts/auth-layout.css" />
+        <link rel="stylesheet" href="../../css/components/buttons.css" />
+        <link rel="stylesheet" href="../../css/components/form-fields.css" />
+        <link rel="stylesheet" href="../../css/components/form-feedback.css" />
+        <link rel="stylesheet" href="../../css/pages/auth/auth-status.css" />
+        <link rel="stylesheet" href="../../css/responsive/auth-responsive.css" />
+        <link rel="stylesheet" href="../../css/components/brand-lockup.css">
+</head>
+
+    <body>
+        <div class="tf-auth tf-auth--slanted">
+            <aside class="tf-auth__brand">
+                <a class="tf-brand tf-logo-link tf-logo-link--on-dark-surface" href="../../index.html" aria-label="TaskFlow home">
+                    <img class="tf-brand-lockup tf-logo tf-logo--auth" src="../../public/assets/branding/taskflow-gradient-lockup.png" width="2172" height="724" alt="TaskFlow — Plan, Organize, Achieve">
+                </a>
+
+                <div class="tf-auth__brand-copy">
+                    <h2 class="tf-auth__brand-title">
+                        Email Change<br />
+                        <em>Confirmed!</em>
+                    </h2>
+
+                    <p class="tf-auth__brand-text">
+                        Use your new address the next time you sign in.
+                    </p>
+                </div>
+
+                <img
+                    class="tf-auth__illustration"
+                    src="../../public/assets/illustrations/auth/email-verified.png"
+                    width="1196"
+                    height="1040"
+                    alt=""
+                />
+            </aside>
+
+            <main class="tf-auth__panel" id="main-content">
+                <div class="tf-auth__content tf-auth__content--center tf-status-page tf-status-page--verified">
+                    <section id="verified-loading" class="tf-status-page__loading" aria-live="polite">
+                        <span class="tf-spinner tf-spinner--dark" aria-hidden="true"></span>
+                        <p>Confirming your new email&hellip;</p>
+                    </section>
+
+                    <section id="verified-success" hidden>
+                        <div class="tf-status-icon tf-status-icon--success" aria-hidden="true">
+                            <img src="../../public/assets/illustrations/shared/success-check.png" width="290" height="225" alt="" />
+                        </div>
+
+                        <h1 class="tf-auth__title">Your New Email is Confirmed!</h1>
+
+                        <p class="tf-status-page__text">
+                            Your sign-in email has been updated.<br />
+                            Please sign in again with the new address.
+                        </p>
+
+                        <a
+                            class="tf-button tf-button--primary tf-button--block"
+                            href="login.html"
+                        >
+
+                            <span class="tf-button__label">Sign In</span>
+                            <svg class="tf-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 12h15" />
+                                <path d="m13 6 6 6-6 6" />
+                            </svg>
+                        </a>
+                    </section>
+
+                    <section id="verified-error" hidden>
+                        <div class="tf-status-icon tf-status-icon--warning" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M10.3 3.9 2.4 17.7A2 2 0 0 0 4.1 20.7h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                                <path d="M12 9.5v4.5" />
+                                <path d="M12 17.2v.1" />
+                            </svg>
+                        </div>
+
+                        <h1 class="tf-auth__title" id="verified-error-title">This Link Has Expired</h1>
+
+                        <p class="tf-status-page__text" id="verified-error-text">
+                            This link is incomplete, expired or already used. Start the email change again from Security settings.
+                        </p>
+
+                        <a
+                            class="tf-button tf-button--primary tf-button--block"
+                            href="../app/settings/security.html#change-email"
+                        >
+                            <svg class="tf-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21.5 2.5 10.5 13.5" />
+                                <path d="m21.5 2.5-7 19-4-8-8-4 19-7Z" />
+                            </svg>
+
+                            <span class="tf-button__label">Back to Security Settings</span>
+                        </a>
+
+                        <hr class="tf-auth__divider" />
+
+                        <a class="tf-back-link" href="login.html">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 12H5" />
+                                <path d="m11 6-6 6 6 6" />
+                            </svg>
+                            <span>Back to <strong>Sign In</strong></span>
+                        </a>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <script type="module" src="../../js/pages/auth/confirm-email-change.js"></script>
+    </body>
+</html>

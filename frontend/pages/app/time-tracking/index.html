@@ -35,18 +35,23 @@
 <link rel="stylesheet" href="../../../css/pages/time-tracking/time-tracking-dashboard.css"><link rel="stylesheet" href="../../../css/layouts/reference-app.css"><link rel="stylesheet" href="../../../css/pages/app/operations.css">
         <link rel="stylesheet" href="../../../css/components/form-polish.css" /></head>
 
-    <body data-module="time-tracking">
-        <a class="tf-visually-hidden" href="#settings-content">Skip to content</a>
+    <body class="tf-dash-body" data-module="time-tracking">
+        <a class="tf-visually-hidden tf-skip-link" href="#main-content">Skip to main content</a>
 
         <div class="tf-app">
+            <div class="tf-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
             <aside class="tf-sidebar" id="app-sidebar" aria-label="Main navigation">
                 <a class="tf-sidebar__brand tf-logo-link tf-logo-link--on-dark-surface" href="../dashboard/index.html" aria-label="TaskFlow Overview">
                     <img class="tf-brand-lockup tf-logo tf-logo--sidebar" src="../../../public/assets/branding/taskflow-gradient-lockup.png" width="2172" height="724" alt="TaskFlow — Plan, Organize, Achieve">
                 </a>
 
-                <button class="tf-sidebar__close" type="button" id="sidebar-close" aria-label="Close navigation">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-                </button>
+                    <button class="tf-sidebar__close" type="button" id="sidebar-close" aria-label="Close navigation">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6 6 18" />
+                        </svg>
+                    </button>
+                </div>
 
                 <nav>
                     <ul class="tf-sidebar__nav dashboard-nav">
@@ -131,8 +136,8 @@
                         </span>
 
                         <span class="tf-workspace-switch__text">
-                            <span class="tf-workspace-switch__name" data-shell="workspaceName">My Workspace</span>
-                            <span class="tf-workspace-switch__type" data-shell="workspaceType">Personal</span>
+                            <span class="tf-workspace-switch__name" data-shell="workspaceName" id="sidebar-workspace-name">My Creative Studio</span>
+                            <span class="tf-workspace-switch__pill" data-shell="workspaceType" id="sidebar-workspace-type">Freelancer</span>
                         </span>
 
                         <svg class="tf-workspace-switch__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -149,46 +154,14 @@
                     >
                         <header class="tf-workspace-menu__header">
                             <h2 class="tf-workspace-menu__title" id="workspace-menu-title">Switch Workspace</h2>
-                            <p class="tf-workspace-menu__text">Choose where you want to work.</p>
+                            <p class="tf-workspace-menu__text">Demo workspaces with isolated mock data.</p>
                         </header>
 
-                        <div class="tf-workspace-menu__search">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="11" cy="11" r="7" />
-                                <path d="m20.5 20.5-4.5-4.5" />
-                            </svg>
-
-                            <label class="tf-visually-hidden" for="workspace-search">Search workspaces</label>
-                            <input
-                                id="workspace-search"
-                                type="search"
-                                placeholder="Search workspaces..."
-                                autocomplete="off"
-                                aria-controls="workspace-list"
-                            />
-                        </div>
-
-                        <p class="tf-workspace-menu__label">
-                            Your workspaces
-                            <span class="tf-workspace-menu__count" id="workspace-count">0</span>
-                        </p>
-
-                        <ul class="tf-workspace-list" id="workspace-list" role="listbox" aria-label="Your workspaces"></ul>
-
-                        <p class="tf-workspace-menu__empty" id="workspace-empty" hidden>No workspaces match your search.</p>
+                        <ul class="tf-workspace-list" id="workspace-list" role="listbox" aria-label="Available workspaces"></ul>
 
                         <div class="tf-workspace-menu__actions">
-                            <a class="tf-workspace-menu__create" href="../../../pages/onboarding/choose-workspace-type.html">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M12 5v14M5 12h14" />
-                                </svg>
-                                Create Workspace
-                            </a>
-
-                            <button class="tf-workspace-menu__manage" type="button" id="workspace-view-all">Manage workspaces</button>
+                            <a class="tf-workspace-menu__link" href="../../../pages/app/workspaces/index.html">Manage workspaces</a>
                         </div>
-
-                        <p class="tf-visually-hidden" id="workspace-status" role="status" aria-live="polite"></p>
                     </div>
                 </div>
             </aside>
@@ -208,10 +181,14 @@
                         </svg>
                     </button>
 
-                    <form class="tf-search" id="app-search" role="search" autocomplete="off">
-                        <label class="tf-visually-hidden" for="app-search-input">Search</label>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-search__icon"><circle cx="11" cy="11" r="7" /><path d="m20.5 20.5-4.5-4.5" /></svg>
+                    <div class="tf-topbar__spacer"></div>
 
+                    <form class="tf-search" id="app-search" role="search" autocomplete="off">
+                        <label class="tf-visually-hidden" for="app-search-input">Search projects, tasks</label>
+                        <svg class="tf-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m20.5 20.5-4.5-4.5" />
+                        </svg>
                         <input
                             id="app-search-input"
                             class="tf-search__input"
@@ -219,103 +196,448 @@
                             name="query"
                             placeholder="Search projects, tasks..."
                             autocomplete="off"
-                            aria-controls="search-results"
-                            aria-expanded="false"
                         />
-
-                        <button class="tf-search__clear" type="button" id="app-search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
-
-                        <div class="tf-menu tf-search-panel" id="search-results" hidden>
-                            <div class="tf-search-panel__field">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20.5 20.5-4.5-4.5" /></svg>
-                                <input class="tf-search-panel__input" id="search-panel-input" type="search" placeholder="Search projects, tasks..." autocomplete="off" aria-label="Search projects and tasks" />
-                                <kbd class="tf-search-panel__esc">Esc</kbd>
-                            </div>
-                            <div class="tf-search-panel__body" id="search-results-body"></div>
-                            <a class="tf-search-panel__all" id="search-view-all" href="../../../pages/app/tasks/index.html">View all results <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></a>
-                            <p class="tf-search-panel__hint">Press Enter to open &nbsp;&middot;&nbsp; &uarr; &darr; Navigate</p>
-                        </div>
+                        <button class="tf-search__clear" type="button" id="app-search-clear" aria-label="Clear search" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 6l12 12M18 6 6 18" />
+                            </svg>
+                        </button>
                     </form>
 
                     <div class="tf-topbar__actions">
-                        <button
-                            class="tf-icon-trigger"
-                            type="button"
-                            id="notifications-button"
-                            aria-haspopup="true"
-                            aria-expanded="false"
-                            aria-controls="notifications-menu"
-                            aria-label="Notifications"
-                        >
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" />
-                                <path d="M10 20.5a2 2 0 0 0 4 0" />
-                            </svg>
-                            <span class="tf-icon-trigger__dot" aria-hidden="true"></span>
-                        </button>
+                        <div class="tf-topbar__menu-wrap">
+                            <button
+                                class="tf-icon-trigger"
+                                type="button"
+                                id="notifications-button"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                aria-controls="notifications-menu"
+                                aria-label="Notifications"
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" />
+                                    <path d="M10 20.5a2 2 0 0 0 4 0" />
+                                </svg>
+                                <span class="tf-icon-trigger__dot" aria-hidden="true"></span>
+                            </button>
 
-                        <div class="tf-menu tf-menu--notifications" id="notifications-menu" hidden>
-                            <div class="tf-notice-head">
-                                <h2 class="tf-notice-head__title">Notifications</h2>
-                                <span class="tf-notice-head__count" id="notifications-count">0 unread</span>
-                                <button class="tf-notice-head__read" type="button" id="notifications-read-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>Mark all as read</button>
+                            <div class="tf-menu tf-menu--notifications" id="notifications-menu" hidden>
+                                <div class="tf-menu__header">
+                                    <h2 class="tf-menu__title">Notifications</h2>
+                                </div>
+                                <p class="tf-menu__empty">Notifications are a UI demo only. Live alerts require a backend connection.</p>
+                                <a class="tf-menu__footer-link" href="../../../pages/app/settings/notifications.html">Notification settings</a>
                             </div>
-
-                            <div class="tf-notice-tabs" role="tablist" aria-label="Notification filter" data-notice-tabs>
-                                <button class="tf-notice-tabs__tab" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
-                                <button class="tf-notice-tabs__tab" type="button" role="tab" aria-selected="false" data-filter="unread">Unread</button>
-                            </div>
-
-                            <div class="tf-notice-scroll" id="notifications-list"></div>
-
-                            <p class="tf-menu__empty" id="notifications-empty" hidden>You&rsquo;re all caught up. New activity will appear here.</p>
-
-                            <a class="tf-notice-all" href="../../../pages/app/settings/notifications.html">View all notifications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></a>
                         </div>
 
+                        <div class="tf-topbar__menu-wrap">
+                            <button
+                                class="tf-avatar-button"
+                                type="button"
+                                id="profile-menu-button"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                aria-controls="profile-menu"
+                                aria-label="Open profile menu"
+                            >
+                                <span class="tf-avatar" id="topbar-avatar">MR</span>
+                                <svg class="tf-avatar-button__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m6 9 6 6 6-6" />
+                                </svg>
+                            </button>
 
-                        <span class="tf-topbar__divider" aria-hidden="true"></span>
+                            <div class="tf-menu tf-menu--account" id="profile-menu" hidden>
+                                <div class="tf-account-card">
+                                    <span class="tf-account-card__avatar" data-shell="avatar">MR</span>
+                                    <div class="tf-account-card__text">
+                                        <p class="tf-account-card__name" data-shell="name" id="menu-user-name">Mostafa R.</p>
+                                        <p class="tf-account-card__email" data-shell="email" id="menu-user-email">Demo Preview Mode</p>
+                                    </div>
+                                </div>
+                                <a class="tf-menu__item" href="../../../pages/app/settings/profile.html">My Profile</a>
+                                <a class="tf-menu__item" href="../../../pages/app/time-tracking/entries.html">Time Entries</a>
+                                <a class="tf-menu__item" href="../../../pages/app/time-tracking/timesheets.html">Timesheets</a>
+                                <a class="tf-menu__item" href="../../../pages/app/time-tracking/active-timer.html">Active Timer View</a>
+                                <div class="tf-menu__divider"></div>
+                                <button class="tf-menu__item tf-menu__item--danger" type="button" id="sign-out-button">Sign Out</button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
 
-                        <button
-                            class="tf-avatar-button"
-                            type="button"
-                            id="profile-menu-button"
-                            aria-haspopup="true"
-                            aria-expanded="false"
-                            aria-controls="profile-menu"
-                            aria-label="Open profile menu"
-                        >
-                            <span class="tf-avatar" data-shell="avatar">U</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m6 9 6 6 6-6" />
-                            </svg>
-                        </button>
+                <main class="tf-dash" id="main-content">
+                    <header class="tf-dash__header">
+                        <div class="tf-dash__heading">
+                            <h1 class="tf-dash__title">Time Tracking</h1>
+                            <p class="tf-dash__subtitle">Track your work and review recorded hours.</p>
+                        </div>
 
-                        <div class="tf-menu tf-menu--account" id="profile-menu" hidden>
-                            <div class="tf-account-card">
-                                <span class="tf-account-card__avatar" data-shell="avatar">U</span>
-                                <div class="tf-account-card__text">
-                                    <p class="tf-account-card__name" data-shell="name">User</p>
-                                    <p class="tf-account-card__email" data-shell="email"></p>
-                                    <span class="tf-account-card__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.3 2.8 2.8L16 9.5" /></svg>Verified account</span>
+                        <div class="tf-dash__actions" id="dash-actions">
+                            <div class="tf-dash-period-wrap">
+                                <div class="tf-dash-period" role="group" aria-label="Time period navigation">
+                                    <button
+                                        class="tf-dash-period__step"
+                                        type="button"
+                                        id="period-prev"
+                                        aria-label="Previous week"
+                                    >
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="m15 18-6-6 6-6" />
+                                        </svg>
+                                    </button>
+
+                                    <button
+                                        class="tf-dash-period__trigger"
+                                        type="button"
+                                        id="period-toggle"
+                                        aria-haspopup="true"
+                                        aria-expanded="false"
+                                        aria-controls="period-menu"
+                                    >
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+                                            <path d="M3.5 10h17M8 3v4M16 3v4" />
+                                        </svg>
+                                        <span id="period-label">This Week</span>
+                                    </button>
+
+                                    <button
+                                        class="tf-dash-period__step"
+                                        type="button"
+                                        id="period-next"
+                                        aria-label="Next week"
+                                    >
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="tf-menu tf-period-menu" id="period-menu" hidden>
+                                    <div class="tf-period-menu__presets" role="group" aria-label="Date range presets">
+                                        <button class="tf-period-menu__option" type="button" data-range-preset="this-week" aria-pressed="true">This Week</button>
+                                        <button class="tf-period-menu__option" type="button" data-range-preset="last-week" aria-pressed="false">Last Week</button>
+                                        <button class="tf-period-menu__option" type="button" data-range-preset="custom" aria-pressed="false">Custom Range</button>
+                                    </div>
+
+                                    <form class="tf-period-menu__custom" id="custom-range-form" novalidate hidden>
+                                        <div class="tf-dash-field">
+                                            <label for="custom-from">From</label>
+                                            <input type="date" id="custom-from" name="from" />
+                                        </div>
+                                        <div class="tf-dash-field">
+                                            <label for="custom-to">To</label>
+                                            <input type="date" id="custom-to" name="to" />
+                                        </div>
+                                        <p class="tf-dash-field-error" id="custom-range-error" role="alert" hidden></p>
+                                        <div class="tf-period-menu__custom-actions">
+                                            <button class="tf-dash-btn tf-dash-btn--outline tf-dash-btn--sm" type="button" id="custom-range-cancel">Cancel</button>
+                                            <button class="tf-dash-btn tf-dash-btn--forest tf-dash-btn--sm" type="submit">Apply</button>
+                                        </div>
+                                    </form>
                                 </div>
                             </div>
 
-                            <p class="tf-menu__label">Account</p>
-                            <a class="tf-menu__item" href="../../../pages/app/settings/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5" /></svg><span>My Profile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
-                            <a class="tf-menu__item" href="../../../pages/app/settings/account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2.8h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.6a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.6a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.700v-.2a2 2 0 0 0-2-2Z" /><circle cx="12" cy="12" r="3" /></svg><span>Account Settings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
-                            <a class="tf-menu__item" href="../../../pages/app/settings/notifications.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg><span>Notification Settings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
-
-                            <p class="tf-menu__label">Workspace</p>
-                            <a class="tf-menu__item tf-menu__item--workspace" href="../../../pages/app/dashboard/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5" /><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 13h18" /></svg><span class="tf-menu__stack"><strong data-shell="workspaceName">My Workspace</strong><small data-shell="workspaceType">Personal</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></a>
-                            <button class="tf-menu__item" type="button" id="menu-switch-workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 16.5 9 5 9-5" /></svg><span>Switch Workspace</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tf-menu__chevron"><path d="m9 6 6 6-6 6" /></svg></button>
-
-                            <div class="tf-menu__divider"></div>
-                            <button class="tf-menu__item tf-menu__item--danger" type="button" id="sign-out-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5H5.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2H10" /><path d="M20.5 12h-11" /><path d="m16.5 8 4 4-4 4" /></svg><span>Sign Out</span></button>
-
-                            <p class="tf-menu__footer">TaskFlow &middot; Plan &middot; Organize &middot; Achieve</p>
+                            <button class="tf-dash-btn tf-dash-btn--forest" type="button" id="add-time-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                                <span>Add Time</span>
+                            </button>
                         </div>
+                    </header>
+
+                    <section class="tf-dash-banner-state" id="dash-error" role="alert" hidden>
+                        <div>
+                            <h2 class="tf-dash-banner-state__title">Could not load time tracking data</h2>
+                            <p class="tf-dash-banner-state__text" id="dash-error-message">Local storage data could not be read. Try reloading the dashboard.</p>
+                        </div>
+                        <button class="tf-dash-btn tf-dash-btn--outline tf-dash-btn--sm" type="button" id="dash-retry-btn">Retry</button>
+                    </section>
+
+                    <section class="tf-dash-state" id="dash-no-workspace" hidden>
+                        <h2 class="tf-dash-state__title">No workspace selected</h2>
+                        <p class="tf-dash-state__text">Create or select a workspace before tracking time.</p>
+                        <a class="tf-dash-btn tf-dash-btn--forest" href="../../../pages/app/workspaces/index.html">Open Workspaces</a>
+                    </section>
+
+                    <section class="tf-dash-loading" id="dash-loading" aria-busy="true" aria-label="Loading time tracking dashboard" hidden>
+                        <div class="tf-skeleton tf-skeleton--timer"></div>
+                        <div class="tf-dash-stats">
+                            <div class="tf-skeleton tf-skeleton--stat"></div>
+                            <div class="tf-skeleton tf-skeleton--stat"></div>
+                            <div class="tf-skeleton tf-skeleton--stat"></div>
+                            <div class="tf-skeleton tf-skeleton--stat"></div>
+                        </div>
+                        <div class="tf-dash-lower">
+                            <div class="tf-skeleton tf-skeleton--panel"></div>
+                            <div class="tf-skeleton tf-skeleton--panel"></div>
+                        </div>
+                    </section>
+
+                    <div class="tf-dash__content" id="dash-content">
+                        <section class="tf-dash-timer" id="dash-timer" aria-label="Active timer"></section>
+
+                        <section class="tf-dash-stats" id="dash-stats" aria-label="Time summary"></section>
+
+                        <section class="tf-dash-zero" id="dash-zero-state" hidden>
+                            <div class="tf-dash-zero__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="13" r="8" />
+                                    <path d="M12 9v4l2.5 1.5M9.5 2.5h5" />
+                                </svg>
+                            </div>
+                            <div class="tf-dash-zero__copy">
+                                <h2>No time recorded yet</h2>
+                                <p>Start the timer above or log your first manual entry to see daily totals, project hours, and weekly breakdowns.</p>
+                            </div>
+                            <div class="tf-dash-zero__actions">
+                                <button class="tf-dash-btn tf-dash-btn--forest" type="button" id="zero-start-tracking">Start Tracking</button>
+                                <button class="tf-dash-btn tf-dash-btn--outline" type="button" id="zero-add-time">Add Time</button>
+                                <button class="tf-dash-btn tf-dash-btn--ghost" type="button" id="zero-load-demo">Load Demo Entries</button>
+                            </div>
+                        </section>
+
+                        <div class="tf-dash-lower" id="dash-lower">
+                            <section class="tf-dash-card tf-dash-card--entries" aria-labelledby="recent-entries-heading">
+                                <header class="tf-dash-card__head">
+                                    <div class="tf-dash-card__title-group">
+                                        <span class="tf-dash-card__head-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                                                <path d="M3 3v5h5" />
+                                                <path d="M12 7v5l3 2" />
+                                            </svg>
+                                        </span>
+                                        <h2 id="recent-entries-heading">Recent Entries</h2>
+                                    </div>
+
+                                    <div class="tf-dash-card__head-actions">
+                                        <div class="tf-dash-filter-wrap">
+                                            <button
+                                                class="tf-dash-filter-btn"
+                                                type="button"
+                                                id="entries-filter-btn"
+                                                aria-haspopup="true"
+                                                aria-expanded="false"
+                                                aria-controls="entries-filter-menu"
+                                            >
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M4 5h16l-6 7v6l-4 2v-8Z" />
+                                                </svg>
+                                                <span id="entries-filter-label">Filter</span>
+                                                <svg class="tf-dash-filter-btn__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="m6 9 6 6 6-6" />
+                                                </svg>
+                                            </button>
+
+                                            <div class="tf-menu tf-filter-menu" id="entries-filter-menu" hidden>
+                                                <div class="tf-dash-field">
+                                                    <label for="filter-project-select">Project</label>
+                                                    <select id="filter-project-select"></select>
+                                                </div>
+                                                <div class="tf-dash-field">
+                                                    <label for="filter-billable-select">Billable</label>
+                                                    <select id="filter-billable-select">
+                                                        <option value="all">All entries</option>
+                                                        <option value="yes">Billable only</option>
+                                                        <option value="no">Non-billable only</option>
+                                                    </select>
+                                                </div>
+                                                <div class="tf-filter-menu__actions">
+                                                    <button class="tf-dash-btn tf-dash-btn--outline tf-dash-btn--sm" type="button" id="filter-reset-btn">Reset</button>
+                                                    <button class="tf-dash-btn tf-dash-btn--forest tf-dash-btn--sm" type="button" id="filter-close-btn">Done</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <a class="tf-dash-link" href="entries.html">
+                                            <span>View all entries</span>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M5 12h14M13 6l6 6-6 6" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </header>
+
+                                <div class="tf-dash-table-scroll" id="dash-recent-wrap" tabindex="0" role="region" aria-label="Recent time entries">
+                                    <table class="tf-dash-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Project</th>
+                                                <th scope="col">Task</th>
+                                                <th scope="col">Duration</th>
+                                                <th scope="col">Date</th>
+                                                <th scope="col">Billable</th>
+                                                <th scope="col" class="tf-dash-table__col-actions"><span class="tf-visually-hidden">Actions</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="dash-recent-body"></tbody>
+                                    </table>
+                                </div>
+
+                                <div class="tf-dash-empty-inline" id="dash-recent-empty" hidden>
+                                    <p id="dash-recent-empty-text">No entries match this date range or filter.</p>
+                                    <button class="tf-dash-btn tf-dash-btn--outline tf-dash-btn--sm" type="button" id="recent-clear-filters">Reset view</button>
+                                </div>
+                            </section>
+
+                            <div class="tf-dash-side-stack">
+                                <section class="tf-dash-card" aria-labelledby="hours-by-project-heading">
+                                    <header class="tf-dash-card__head">
+                                        <div class="tf-dash-card__title-group">
+                                            <span class="tf-dash-card__head-icon" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M5 19v-5M10 19V9M15 19v-8M20 19V5" />
+                                                </svg>
+                                            </span>
+                                            <h2 id="hours-by-project-heading">Hours by Project</h2>
+                                        </div>
+                                    </header>
+
+                                    <div class="tf-dash-bars" id="dash-project-bars"></div>
+                                </section>
+
+                                <section class="tf-dash-card" aria-labelledby="dash-breakdown-title">
+                                    <header class="tf-dash-card__head">
+                                        <div class="tf-dash-card__title-group">
+                                            <span class="tf-dash-card__head-icon" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+                                                    <path d="M3.5 10h17M8 3v4M16 3v4" />
+                                                    <path d="M8 14h2M12 14h2M16 14h0.01M8 17h2M12 17h2" />
+                                                </svg>
+                                            </span>
+                                            <h2 id="dash-breakdown-title">Week Breakdown</h2>
+                                        </div>
+                                    </header>
+
+                                    <div class="tf-dash-week-chart" id="dash-week-bars" role="img" aria-labelledby="dash-week-summary"></div>
+                                    <p class="tf-visually-hidden" id="dash-week-summary"></p>
+                                </section>
+                            </div>
+                        </div>
+
                     </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Row Action Menu -->
+        <div class="tf-menu tf-row-menu" id="entry-row-menu" role="menu" aria-label="Entry actions" hidden>
+            <button class="tf-menu__item" type="button" role="menuitem" data-row-action="view">View details</button>
+            <button class="tf-menu__item tf-menu__item--danger" type="button" role="menuitem" data-row-action="delete">Delete entry</button>
+        </div>
+
+        <!-- Add Time (Manual Entry) Modal -->
+        <dialog class="tf-dash-dialog" id="manual-entry-dialog" aria-labelledby="manual-entry-title">
+            <form class="tf-dash-dialog__form" id="manual-entry-form" novalidate>
+                <header class="tf-dash-dialog__head">
+                    <div>
+                        <h2 class="tf-dash-dialog__title" id="manual-entry-title">Add Time Entry</h2>
+                        <p class="tf-dash-dialog__sub">Log work manually into the shared workspace repository.</p>
+                    </div>
+                    <button class="tf-dash-dialog__close" type="button" id="manual-close-btn" aria-label="Close modal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6 6 18" />
+                        </svg>
+                    </button>
+                </header>
+
+                <div class="tf-dash-dialog__grid">
+                    <div class="tf-dash-field">
+                        <label for="manual-project">Project <span class="tf-required" aria-hidden="true">*</span></label>
+                        <select id="manual-project" name="projectId" aria-describedby="manual-project-error" required></select>
+                        <p class="tf-dash-field-error" id="manual-project-error" hidden></p>
+                    </div>
+
+                    <div class="tf-dash-field">
+                        <label for="manual-task">Task <span class="tf-required" aria-hidden="true">*</span></label>
+                        <select id="manual-task" name="taskId" aria-describedby="manual-task-error" required></select>
+                        <p class="tf-dash-field-error" id="manual-task-error" hidden></p>
+                    </div>
+                </div>
+
+                <div class="tf-dash-dialog__grid tf-dash-dialog__grid--3">
+                    <div class="tf-dash-field">
+                        <label for="manual-date">Work Date <span class="tf-required" aria-hidden="true">*</span></label>
+                        <input type="date" id="manual-date" name="workDate" aria-describedby="manual-date-error" required />
+                        <p class="tf-dash-field-error" id="manual-date-error" hidden></p>
+                    </div>
+
+                    <div class="tf-dash-field">
+                        <label for="manual-start">Start Time</label>
+                        <input type="time" id="manual-start" name="startTime" aria-describedby="manual-time-error" />
+                    </div>
+
+                    <div class="tf-dash-field">
+                        <label for="manual-end">End Time</label>
+                        <input type="time" id="manual-end" name="endTime" aria-describedby="manual-time-error" />
+                    </div>
+                </div>
+
+                <p class="tf-dash-field-error" id="manual-time-error" role="alert" hidden></p>
+
+                <div class="tf-dash-dialog__grid">
+                    <div class="tf-dash-field">
+                        <label for="manual-duration">Or enter duration</label>
+                        <input
+                            type="text"
+                            id="manual-duration"
+                            name="duration"
+                            placeholder="e.g. 2h 30m, 1:30, 1.5"
+                            autocomplete="off"
+                            aria-describedby="manual-duration-error"
+                        />
+                        <p class="tf-dash-field-error" id="manual-duration-error" hidden></p>
+                    </div>
+
+                    <div class="tf-dash-field">
+                        <span class="tf-dash-field__label">Duration Preview</span>
+                        <div class="tf-dash-preview" id="manual-duration-preview" aria-live="polite">--</div>
+                    </div>
+                </div>
+
+                <div class="tf-dash-field">
+                    <label for="manual-note">Note (optional)</label>
+                    <input
+                        type="text"
+                        id="manual-note"
+                        name="note"
+                        maxlength="500"
+                        placeholder="What did you work on?"
+                        autocomplete="off"
+                        aria-describedby="manual-note-error"
+                    />
+                    <p class="tf-dash-field-error" id="manual-note-error" hidden></p>
+                </div>
+
+                <label class="tf-dash-check">
+                    <input type="checkbox" id="manual-billable" checked />
+                    <span>Mark this entry as billable</span>
+                </label>
+
+                <footer class="tf-dash-dialog__actions">
+                    <button class="tf-dash-btn tf-dash-btn--outline" type="button" id="manual-cancel-btn">Cancel</button>
+                    <button class="tf-dash-btn tf-dash-btn--forest" type="submit" id="manual-save-btn">Save Entry</button>
+                </footer>
+            </form>
+        </dialog>
+
+        <!-- Stop / Pending Entry Review Modal -->
+        <dialog class="tf-dash-dialog" id="stop-review-dialog" aria-labelledby="review-title">
+            <form class="tf-dash-dialog__form" id="stop-review-form" novalidate>
+                <header class="tf-dash-dialog__head">
+                    <div>
+                        <h2 class="tf-dash-dialog__title" id="review-title">Save Tracked Time</h2>
+                        <p class="tf-dash-dialog__sub">Timer paused for review. Confirm details before saving.</p>
+                    </div>
+                    <button class="tf-dash-dialog__close" type="button" id="review-close-btn" aria-label="Keep tracking">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6 6 18" />
+                        </svg>
+                    </button>
                 </header>
 
                 <main class="tf-dash" id="settings-content">
@@ -339,7 +661,23 @@
     </div>
 </main>
             </div>
-        </div>
+        </dialog>
+
+        <!-- Delete Confirmation Modal -->
+        <dialog class="tf-dash-dialog" id="delete-entry-dialog" aria-labelledby="delete-entry-title">
+            <div class="tf-dash-dialog__form">
+                <header class="tf-dash-dialog__head">
+                    <h2 class="tf-dash-dialog__title" id="delete-entry-title">Delete Time Entry?</h2>
+                </header>
+                <p class="tf-dash-dialog__text" id="delete-entry-message"></p>
+                <footer class="tf-dash-dialog__actions">
+                    <button class="tf-dash-btn tf-dash-btn--outline" type="button" id="delete-entry-cancel">Keep Entry</button>
+                    <button class="tf-dash-btn tf-dash-btn--terracotta" type="button" id="delete-entry-confirm">Delete Entry</button>
+                </footer>
+            </div>
+        </dialog>
+
+        <div class="tf-toast-region" id="dash-toasts" role="status" aria-live="polite"></div>
 
         <script type="module" src="../../../js/pages/time-tracking/time-tracking-dashboard.js"></script>
     </body>

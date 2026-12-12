@@ -8,7 +8,7 @@ import {
     acceptInvitation,
     declineInvitation,
     getInvitation
-} from "../../services/mock/mock-invitation-service.js";
+} from "../../services/invitation-service.js";
 
 import { ROUTES, getQueryParam } from "../../core/paths.js";
 

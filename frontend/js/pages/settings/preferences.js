@@ -6,7 +6,7 @@
 ======================================== */
 
 import { initAppShell, renderAccount } from "../../core/app-shell.js";
-import { formatDateTime } from "../../modules/settings-state.js";
+import { formatDateTime, getAccountSettings, getDefaultPreferences } from "../../modules/settings-state.js";
 import { getThemePreference, previewTheme, saveTheme } from "../../modules/theme.js";
 import { ensureTimeZoneOption, getBrowserTimeZone } from "../../modules/time-zones.js";
 import { initSettingsForm } from "./settings-form.js";
@@ -14,6 +14,11 @@ import { initSettingsForm } from "./settings-form.js";
 
 const preferencesForm = document.querySelector("#preferences-form");
 const exampleOutput = document.querySelector("#pref-date-example");
+
+const THEME_LABELS = { light: "Light", dark: "Dark", system: "System" };
+const PREVIEW_DATE = new Date(2026, 10, 12, 14, 30);
+
+let accountEmail = "";
 
 
 function fillPreferences(values) {
@@ -27,9 +32,11 @@ function fillPreferences(values) {
     fields.timeZone.value = timeZone || fields.timeZone.options[0].value;
     fields.dateFormat.value = values.dateFormat;
     fields.timeFormat.value = values.timeFormat;
-    fields.weekStart.value = values.weekStart;
+    fields.density.value = values.density;
     fields.defaultView.value = values.defaultView;
-    fields.emailDigest.checked = values.emailDigest;
+    fields.showCompleted.checked = values.showCompleted;
+    fields.reduceMotion.checked = values.reduceMotion;
+    fields.keepSidebar.checked = values.keepSidebar;
 
     previewTheme(fields.theme.value);
     renderExample();
@@ -39,21 +46,32 @@ function fillPreferences(values) {
 function readPreferences() {
     const fields = preferencesForm.elements;
 
+    /* Values that have no control on this screen keep their saved value. */
+    const saved = getAccountSettings(accountEmail).preferences;
+
     return {
+        ...saved,
         theme: fields.theme.value,
         language: fields.language.value,
         timeZone: fields.timeZone.value,
         dateFormat: fields.dateFormat.value,
         timeFormat: fields.timeFormat.value,
-        weekStart: fields.weekStart.value,
+        density: fields.density.value,
         defaultView: fields.defaultView.value,
-        emailDigest: fields.emailDigest.checked
+        showCompleted: fields.showCompleted.checked,
+        reduceMotion: fields.reduceMotion.checked,
+        keepSidebar: fields.keepSidebar.checked
     };
 }
 
 
 function renderExample() {
-    exampleOutput.textContent = `e.g., ${formatDateTime(new Date(), readPreferences())}`;
+    const values = readPreferences();
+
+    exampleOutput.textContent = formatDateTime(PREVIEW_DATE, values);
+    document.querySelector("#preview-theme").textContent = THEME_LABELS[values.theme] || "System";
+    document.querySelector("#preview-date").textContent = values.dateFormat;
+    document.querySelector("#preview-time").textContent = values.timeFormat === "24" ? "24-hour" : "12-hour";
 }
 
 
@@ -73,6 +91,8 @@ function initializePreferencesPage() {
         return;
     }
 
+    accountEmail = context.email;
+
     initSettingsForm({
         form: preferencesForm,
         section: "preferences",
@@ -89,6 +109,14 @@ function initializePreferencesPage() {
     });
 
     preferencesForm.addEventListener("change", handleFormChange);
+
+    document.querySelector("#reset-preferences").addEventListener("click", () => {
+        const defaults = getDefaultPreferences();
+
+        fillPreferences({ ...defaults, timeZone: preferencesForm.elements.timeZone.value });
+        /* Let the form notice the change so Save becomes available. */
+        preferencesForm.dispatchEvent(new Event("change", { bubbles: true }));
+    });
 }
 
 

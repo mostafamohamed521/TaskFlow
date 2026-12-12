@@ -6,6 +6,22 @@
    TASKFLOW KANBAN MODULE (ES6 Vanilla JS — Normalized Store + UI Controller)
    ========================================================================== */
 
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: projects, members and tasks come from the backend (services/api/kanban-board-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/kanban-board-live.js") : null;
+const LIVE = liveApi ? ((await liveApi.loadBoard().catch((error) => ({ error }))) ?? { error: null }) : null;
+
+if (LIVE && !LIVE.store) {
+    const box = document.createElement("div");
+
+    box.setAttribute("role", "alert");
+    box.style.cssText = "margin:24px;padding:16px 20px;border:1px solid #e5d5d5;border-radius:12px;background:#fff7f7;color:#7a2e2e";
+    box.textContent = LIVE.error?.message || "No project found. Create a project first.";
+    (document.querySelector("main") || document.body).replaceChildren(box);
+    throw new Error("kanban: nothing to show");
+}
+
 const STORAGE_KEY = "taskflow_kanban_store_v1";
 
 const TEAM_MEMBERS = {
@@ -26,6 +42,13 @@ const PROJECTS = {
     "proj-banking": { id: "proj-banking", name: "Mobile Banking App" },
     "proj-empty": { id: "proj-empty", name: "Client Portal Onboarding" }
 };
+
+if (LIVE) {
+    for (const key of Object.keys(TEAM_MEMBERS)) delete TEAM_MEMBERS[key];
+    for (const key of Object.keys(PROJECTS)) delete PROJECTS[key];
+    LIVE.members.forEach((member) => { TEAM_MEMBERS[member.id] = member; });
+    LIVE.projects.forEach((project) => { PROJECTS[project.id] = project; });
+}
 
 /**
  * Seed data faithfully matching the approved screenshot for Restaurant Website
@@ -313,6 +336,9 @@ let draggedTaskId = null;
 let activeTimerInterval = null;
 
 function loadStore() {
+    if (LIVE) {
+        return LIVE.store;
+    }
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
@@ -331,7 +357,13 @@ function loadStore() {
     }
 }
 
+let sync = null;
+
 function saveStore() {
+    if (sync) {
+        sync.push(store.tasks);
+        return;
+    }
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
     } catch (error) {
@@ -573,7 +605,7 @@ function buildTaskCardElement(task) {
     card.draggable = true;
     card.dataset.taskId = task.id;
     card.setAttribute("role", "article");
-    card.setAttribute("aria-label", `${task.id}: ${task.title}`);
+    card.setAttribute("aria-label", `${task.key ?? task.id}: ${task.title}`);
 
     const doneCount = task.checklist.filter((item) => item.done).length;
     const totalCount = task.checklist.length;
@@ -584,7 +616,7 @@ function buildTaskCardElement(task) {
     const assigneesHtml = task.assigneeIds
         .map((memberId) => {
             const member = TEAM_MEMBERS[memberId] || { id: memberId, name: memberId, avatarClass: "avatar-as" };
-            return `<span class="avatar-chip ${member.avatarClass}" title="${member.name}">${member.id}</span>`;
+            return `<span class="avatar-chip ${member.avatarClass}" title="${member.name}">${member.initials ?? member.id}</span>`;
         })
         .join("");
 
@@ -601,12 +633,12 @@ function buildTaskCardElement(task) {
                 ${createGripSvg()}
                 <button type="button" class="task-card-title-btn" data-open-detail="${task.id}"></button>
             </div>
-            <button type="button" class="task-kebab-btn" aria-label="More actions for ${task.id}" aria-haspopup="menu" aria-expanded="false" data-kebab-task="${task.id}">
+            <button type="button" class="task-kebab-btn" aria-label="More actions for ${task.key ?? task.id}" aria-haspopup="menu" aria-expanded="false" data-kebab-task="${task.id}">
                 ${createDotsSvg()}
             </button>
         </div>
 
-        <div class="task-key">${task.id}</div>
+        <div class="task-key">${task.key ?? task.id}</div>
 
         <div class="task-meta-row">
             <span class="priority-badge ${priorityClass}">
@@ -676,7 +708,7 @@ function renderListTable(filteredTasks) {
         const tr = document.createElement("tr");
 
         tr.innerHTML = `
-            <td style="font-weight: 600; color: var(--tf-slate);">${task.id}</td>
+            <td style="font-weight: 600; color: var(--tf-slate);">${task.key ?? task.id}</td>
             <td>
                 <button type="button" class="task-card-title-btn" data-open-detail="${task.id}"></button>
             </td>
@@ -694,7 +726,7 @@ function renderListTable(filteredTasks) {
             </td>
             <td>
                 <div class="assignee-group">
-                    ${task.assigneeIds.map((id) => `<span class="avatar-chip ${TEAM_MEMBERS[id]?.avatarClass || "avatar-as"}">${id}</span>`).join("")}
+                    ${task.assigneeIds.map((id) => `<span class="avatar-chip ${TEAM_MEMBERS[id]?.avatarClass || "avatar-as"}">${TEAM_MEMBERS[id]?.initials ?? id}</span>`).join("")}
                 </div>
             </td>
             <td>${formatDisplayDate(task.dueDate)}</td>
@@ -782,7 +814,7 @@ function moveTaskToColumn(taskId, targetColumnId) {
     task.order = targetCount;
     saveStore();
     renderApp();
-    showToast(`Moved ${task.id} to ${targetColObj.title}`);
+    showToast(`Moved ${task.key ?? task.id} to ${targetColObj.title}`);
     return true;
 }
 
@@ -887,7 +919,7 @@ document.getElementById("ctx-archive-btn").addEventListener("click", () => {
     }
     pendingArchiveTaskId = taskId;
     document.getElementById("archive-confirm-text").textContent =
-        `Archive "${task.id}: ${task.title}"? It will be removed from the active Kanban board.`;
+        `Archive "${task.key ?? task.id}: ${task.title}"? It will be removed from the active Kanban board.`;
     document.getElementById("archive-confirm-dialog").showModal();
 });
 
@@ -901,11 +933,11 @@ document.getElementById("confirm-archive-btn").addEventListener("click", () => {
         task.isArchived = true;
         saveStore();
         renderApp();
-        showToast(`Archived ${task.id}`, false, () => {
+        showToast(`Archived ${task.key ?? task.id}`, false, () => {
             task.isArchived = false;
             saveStore();
             renderApp();
-            showToast(`Restored ${task.id}`);
+            showToast(`Restored ${task.key ?? task.id}`);
         });
     }
     pendingArchiveTaskId = null;
@@ -936,24 +968,27 @@ function openCreateTaskModal(defaultColumnId = "todo") {
     document.getElementById("editor-description").value = "";
     document.getElementById("editor-column").value = defaultColumnId;
     document.getElementById("editor-priority").value = "Medium";
-    document.getElementById("editor-due-date").value = "2026-11-25";
+    document.getElementById("editor-due-date").value = LIVE ? new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10) : "2026-11-25";
     document.getElementById("editor-label").value = "";
 
     editorForm.querySelectorAll('input[name="editor-assignees"]').forEach((cb) => {
-        cb.checked = cb.value === "AS";
+        cb.checked = LIVE ? cb.value === LIVE.userId : cb.value === "AS";
     });
 
     editorDialog.showModal();
     document.getElementById("editor-title").focus();
 }
 
-function openEditTaskModal(taskId) {
+async function openEditTaskModal(taskId) {
     const task = store.tasks.find((t) => t.id === taskId);
     if (!task) {
         return;
     }
+    if (LIVE) {
+        await liveApi.loadDetail(task, sync).catch((error) => showToast(error?.message || "Could not load the task.", true));
+    }
     clearEditorValidation();
-    document.getElementById("editor-dialog-title").textContent = `Edit ${task.id}`;
+    document.getElementById("editor-dialog-title").textContent = `Edit ${task.key ?? task.id}`;
     document.getElementById("editor-submit-btn").textContent = "Save Changes";
     document.getElementById("editor-task-id").value = task.id;
     document.getElementById("editor-title").value = task.title;
@@ -1010,7 +1045,7 @@ editorForm.addEventListener("submit", (event) => {
         editorForm.querySelectorAll('input[name="editor-assignees"]:checked')
     ).map((cb) => cb.value);
 
-    const assignees = selectedAssignees.length > 0 ? selectedAssignees : ["AS"];
+    const assignees = selectedAssignees.length > 0 ? selectedAssignees : [LIVE ? LIVE.userId : "AS"];
     const labels = labelVal ? [labelVal] : [];
 
     if (existingId) {
@@ -1031,7 +1066,7 @@ editorForm.addEventListener("submit", (event) => {
             saveStore();
             renderApp();
             editorDialog.close();
-            showToast(`Updated ${task.id}`);
+            showToast(`Updated ${task.key ?? task.id}`);
         }
     } else {
         // Check WIP limit before creating into target column
@@ -1049,12 +1084,14 @@ editorForm.addEventListener("submit", (event) => {
         }, 144);
 
         const newTask = {
-            id: `TASK-${maxNum + 1}`,
+            id: LIVE ? `local-${Date.now()}` : `TASK-${maxNum + 1}`,
+            key: LIVE ? "NEW" : undefined,
+            detailLoaded: LIVE ? true : undefined,
             projectId: store.activeProjectId,
             columnId: targetCol,
             order: currentCount,
             title: titleVal,
-            description: descVal || "Added via Kanban board quick-create.",
+            description: LIVE ? descVal : (descVal || "Added via Kanban board quick-create."),
             priority: priorityVal,
             assigneeIds: assignees,
             dueDate: dateVal,
@@ -1062,7 +1099,7 @@ editorForm.addEventListener("submit", (event) => {
             trackedSeconds: 0,
             isTimerRunning: false,
             isArchived: false,
-            checklist: [
+            checklist: LIVE ? [] : [
                 { id: "c1", text: "Define initial requirements", done: false },
                 { id: "c2", text: "Complete QA verification", done: false }
             ]
@@ -1072,7 +1109,7 @@ editorForm.addEventListener("submit", (event) => {
         saveStore();
         renderApp();
         editorDialog.close();
-        showToast(`Created ${newTask.id}`);
+        showToast(`Created ${newTask.key ?? newTask.id}`);
     }
 });
 
@@ -1083,13 +1120,16 @@ editorForm.addEventListener("submit", (event) => {
 const detailDialog = document.getElementById("task-detail-dialog");
 let currentDetailTaskId = null;
 
-function openTaskDetailDrawer(taskId) {
+async function openTaskDetailDrawer(taskId) {
     const task = store.tasks.find((t) => t.id === taskId);
     if (!task) {
         return;
     }
+    if (LIVE) {
+        await liveApi.loadDetail(task, sync).catch((error) => showToast(error?.message || "Could not load the task.", true));
+    }
     currentDetailTaskId = taskId;
-    document.getElementById("detail-task-key").textContent = `${task.id} • ${PROJECTS[task.projectId]?.name || ""}`;
+    document.getElementById("detail-task-key").textContent = `${task.key ?? task.id} • ${PROJECTS[task.projectId]?.name || ""}`;
     document.getElementById("detail-dialog-title").textContent = task.title;
 
     renderDetailBody(task);
@@ -1124,7 +1164,7 @@ function renderDetailBody(task) {
         </div>
 
         <!-- Ahd's Time Tracking Integration Component Slot -->
-        <div class="time-slot-card">
+        <div class="time-slot-card"${LIVE ? " hidden" : ""}>
             <div class="time-slot-meta">
                 <span class="time-slot-label">Time Tracking Slot (Demo Timer)</span>
                 <span class="time-slot-value" id="detail-timer-display">${formatDuration(task.trackedSeconds || 0)}</span>
@@ -1181,11 +1221,14 @@ function renderDetailBody(task) {
         task.priority = e.target.value;
         saveStore();
         renderApp();
-        showToast(`Updated ${task.id} priority to ${task.priority}`);
+        showToast(`Updated ${task.key ?? task.id} priority to ${task.priority}`);
     });
 
     // Timer Start/Pause Toggle
     bodyEl.querySelector("#detail-timer-toggle").addEventListener("click", () => {
+        if (LIVE) {
+            return;
+        }
         task.isTimerRunning = !task.isTimerRunning;
         saveStore();
         syncTimerLoop();
@@ -1244,11 +1287,24 @@ document.getElementById("board-settings-form").addEventListener("submit", (event
         in_review: Math.max(0, Number(document.getElementById("wip-in_review").value) || 0),
         done: Math.max(0, Number(document.getElementById("wip-done").value) || 0)
     };
-    saveStore();
+    if (LIVE) {
+        liveApi.saveWipLimits(store.activeProjectId, store.wipLimits).then(
+            () => showToast("Saved WIP limits"),
+            (error) => showToast(error?.message || "WIP limits could not be saved.", true)
+        );
+    } else {
+        saveStore();
+    }
     renderApp();
     settingsDialog.close();
-    showToast("Saved WIP limits locally");
+    if (!LIVE) {
+        showToast("Saved WIP limits locally");
+    }
 });
+
+if (LIVE) {
+    document.getElementById("reset-demo-store-btn")?.toggleAttribute("hidden", true);
+}
 
 document.getElementById("reset-demo-store-btn").addEventListener("click", () => {
     store = createDefaultSeedState();
@@ -1297,6 +1353,9 @@ function initializeEvents() {
     // Project Switcher
     document.getElementById("project-selector").addEventListener("change", (e) => {
         store.activeProjectId = e.target.value;
+        if (LIVE) {
+            liveApi.loadWipLimits(store.activeProjectId).then((limits) => { store.wipLimits = limits; renderApp(); });
+        }
         saveStore();
         renderApp();
     });
@@ -1323,7 +1382,7 @@ function initializeEvents() {
     };
 
     document.getElementById("filter-search-input").addEventListener("input", (e) => syncSearch(e.target.value));
-    document.getElementById("global-search-input").addEventListener("input", (e) => syncSearch(e.target.value));
+    document.getElementById("global-search-input")?.addEventListener("input", (e) => syncSearch(e.target.value));
 
     document.getElementById("filter-assignee").addEventListener("change", (e) => {
         filterState.assignee = e.target.value;
@@ -1346,7 +1405,7 @@ function initializeEvents() {
         filterState.priority = "all";
         filterState.label = "all";
         document.getElementById("filter-search-input").value = "";
-        document.getElementById("global-search-input").value = "";
+        const legacySearch = document.getElementById("global-search-input"); if (legacySearch) { legacySearch.value = ""; }
         document.getElementById("filter-assignee").value = "all";
         document.getElementById("filter-priority").value = "all";
         document.getElementById("filter-label").value = "all";
@@ -1392,12 +1451,12 @@ function initializeEvents() {
 
         // Close topbar popovers if clicked outside
         if (!event.target.closest(".topbar-right")) {
-            document.getElementById("notif-popover").hidden = true;
-            document.getElementById("profile-popover").hidden = true;
+            document.getElementById("notif-popover")?.toggleAttribute("hidden", true);
+            document.getElementById("profile-popover")?.toggleAttribute("hidden", true);
         }
 
         if (!event.target.closest(".workspace-switcher-wrap")) {
-            document.getElementById("workspace-popover").hidden = true;
+            document.getElementById("workspace-popover")?.toggleAttribute("hidden", true);
         }
     });
 
@@ -1427,39 +1486,39 @@ function initializeEvents() {
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
             closeContextMenu();
-            document.getElementById("notif-popover").hidden = true;
-            document.getElementById("profile-popover").hidden = true;
-            document.getElementById("workspace-popover").hidden = true;
+            document.getElementById("notif-popover")?.toggleAttribute("hidden", true);
+            document.getElementById("profile-popover")?.toggleAttribute("hidden", true);
+            document.getElementById("workspace-popover")?.toggleAttribute("hidden", true);
             closeMobileSidebar();
         }
     });
 
     // Topbar Notifications & Profile Popovers
-    document.getElementById("notif-toggle-btn").addEventListener("click", (e) => {
+    document.getElementById("notif-toggle-btn")?.addEventListener("click", (e) => {
         e.stopPropagation();
         const pop = document.getElementById("notif-popover");
-        document.getElementById("profile-popover").hidden = true;
+        document.getElementById("profile-popover")?.toggleAttribute("hidden", true);
         pop.hidden = !pop.hidden;
     });
 
-    document.getElementById("profile-toggle-btn").addEventListener("click", (e) => {
+    document.getElementById("profile-toggle-btn")?.addEventListener("click", (e) => {
         e.stopPropagation();
         const pop = document.getElementById("profile-popover");
-        document.getElementById("notif-popover").hidden = true;
+        document.getElementById("notif-popover")?.toggleAttribute("hidden", true);
         pop.hidden = !pop.hidden;
     });
 
     // Sidebar Workspace Switcher
     const wsBtn = document.getElementById("workspace-switcher-btn");
     const wsPop = document.getElementById("workspace-popover");
-    wsBtn.addEventListener("click", (e) => {
+    wsBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
         const nextHidden = !wsPop.hidden;
         wsPop.hidden = nextHidden;
         wsBtn.setAttribute("aria-expanded", String(!nextHidden));
     });
 
-    wsPop.addEventListener("click", (e) => {
+    wsPop?.addEventListener("click", (e) => {
         const option = e.target.closest("[data-ws-name]");
         if (!option) {
             return;
@@ -1492,18 +1551,65 @@ function initializeEvents() {
     const mobileBtn = document.getElementById("mobile-menu-btn");
 
     function closeMobileSidebar() {
-        sidebar.classList.remove("is-open");
-        backdrop.hidden = true;
-        mobileBtn.setAttribute("aria-expanded", "false");
+        sidebar?.classList.remove("is-open");
+        if (backdrop) { backdrop.hidden = true; }
+        mobileBtn?.setAttribute("aria-expanded", "false");
     }
 
-    mobileBtn.addEventListener("click", () => {
-        const isOpen = sidebar.classList.toggle("is-open");
-        backdrop.hidden = !isOpen;
-        mobileBtn.setAttribute("aria-expanded", String(isOpen));
+    mobileBtn?.addEventListener("click", () => {
+        const isOpen = sidebar?.classList.toggle("is-open");
+        if (backdrop) { backdrop.hidden = !isOpen; }
+        mobileBtn?.setAttribute("aria-expanded", String(isOpen));
     });
 
-    backdrop.addEventListener("click", closeMobileSidebar);
+    backdrop?.addEventListener("click", closeMobileSidebar);
+}
+
+function prepareLiveChrome() {
+    const option = (value, label) => Object.assign(document.createElement("option"), { value, textContent: label });
+
+    document.getElementById("project-selector").replaceChildren(...LIVE.projects.map((project) => option(project.id, project.name)));
+    document.getElementById("filter-assignee").replaceChildren(option("all", "Assignee: All"), ...LIVE.members.map((member) => option(member.id, `Assignee: ${member.initials} (${member.name})`)));
+    document.getElementById("filter-priority").append(option("Urgent", "Priority: Urgent"));
+    document.getElementById("editor-priority").append(option("Urgent", "Urgent"));
+
+    /* Labels have no backend endpoint. */
+    document.getElementById("filter-label").closest(".filter-pill-select")?.setAttribute("hidden", "");
+    document.getElementById("editor-label").closest(".form-field")?.setAttribute("hidden", "");
+
+    const row = document.querySelector('input[name="editor-assignees"]').closest(".checkbox-pills-row");
+
+    row.replaceChildren(...LIVE.members.map((member) => {
+        const label = document.createElement("label");
+        const box = Object.assign(document.createElement("input"), { type: "checkbox", name: "editor-assignees", value: member.id });
+        const text = document.createElement("span");
+
+        label.className = "checkbox-pill";
+        text.textContent = `${member.initials} \u2014 ${member.name}`;
+        label.append(box, text);
+
+        return label;
+    }));
+}
+
+if (LIVE) {
+    prepareLiveChrome();
+    sync = liveApi.createBoardSync({
+        onIdChange: () => renderApp(),
+        onSynced: () => renderApp(),
+        onError: async (error) => {
+            showToast(error?.message || "The change could not be saved. Reloading the board.", true);
+
+            const fresh = await liveApi.loadBoard().catch(() => null);
+
+            if (fresh?.store) {
+                store.tasks = fresh.store.tasks;
+                sync.reset(store.tasks);
+                renderApp();
+            }
+        }
+    });
+    sync.reset(store.tasks);
 }
 
 // Boot Application

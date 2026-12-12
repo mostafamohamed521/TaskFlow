@@ -9,9 +9,15 @@
  * and accessible native <dialog> workflows.
  */
 
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: the task, checklist, comments, attachments and activity come from the backend (services/api/tasks-details-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/tasks-details-live.js") : null;
+const LIVE = liveApi ? await liveApi.loadDetails().catch((error) => ({ error, task: null, members: [] })) : null;
+
 const STORAGE_KEY = "taskflow_task_details_v1";
 
-const PROJECT_MEMBERS = [
+let PROJECT_MEMBERS = [
     { id: "usr-as", name: "Alaa Salem", initials: "AS", avatarClass: "avatar-as" },
     { id: "usr-mk", name: "Maya Khan", initials: "MK", avatarClass: "avatar-mk" },
     { id: "usr-rk", name: "Rami Khoury", initials: "RK", avatarClass: "avatar-rk" },
@@ -139,6 +145,10 @@ const INITIAL_TASK_STATE = {
     ]
 };
 
+if (LIVE) {
+    PROJECT_MEMBERS = LIVE.members;
+}
+
 const uiState = {
     task: null,
     activeTab: "comments",
@@ -232,6 +242,10 @@ const els = {
    PERSISTENCE & ACTIVITY LOGGING
    ====================================================================== */
 function loadTaskState() {
+    if (LIVE) {
+        uiState.task = LIVE.task;
+        return;
+    }
     try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) {
@@ -251,6 +265,9 @@ function loadTaskState() {
 }
 
 function persistTaskState() {
+    if (LIVE) {
+        return;
+    }
     try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
             version: 1,
@@ -263,6 +280,9 @@ function persistTaskState() {
 }
 
 function appendActivity(title, actor = "Mostafa R.") {
+    if (LIVE) {
+        return;
+    }
     const nowLabel = "Just now (Local Demo)";
     uiState.task.activity.unshift({
         id: `act-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -271,7 +291,36 @@ function appendActivity(title, actor = "Mostafa R.") {
     });
 }
 
+/** Runs a live write, then reloads the slice the server owns. Shows the server's message on failure. */
+async function liveWrite(action, slices, successMessage) {
+    try {
+        await action();
+        for (const slice of [].concat(slices)) {
+            await liveApi.reloadSlice(uiState.task, slice);
+        }
+        renderAll();
+        if (successMessage) {
+            showToast(successMessage);
+        }
+        return true;
+    } catch (error) {
+        showToast(error?.message || "The change could not be saved.");
+        try {
+            await liveApi.reloadSlice(uiState.task, "task");
+            await liveApi.reloadSlice(uiState.task, "comments");
+            await liveApi.reloadSlice(uiState.task, "attachments");
+            renderAll();
+        } catch {
+            // Keep what is on screen
+        }
+        return false;
+    }
+}
+
 function canEdit() {
+    if (LIVE && uiState.task.canEdit === false) {
+        return false;
+    }
     return uiState.role === "editor" && !uiState.task.isArchived;
 }
 
@@ -455,6 +504,10 @@ function renderChecklist() {
         cb.checked = item.completed;
         cb.disabled = !canEdit();
         cb.addEventListener("change", () => {
+            if (LIVE) {
+                liveWrite(() => liveApi.live.setChecklist(uiState.task, item.id, cb.checked), ["checklist"], `${cb.checked ? "Completed" : "Reopened"} "${item.text}".`);
+                return;
+            }
             item.completed = cb.checked;
             appendActivity(
                 `Checklist item ${item.completed ? "completed" : "reopened"}: ${item.text}`
@@ -534,7 +587,10 @@ function renderComments() {
 
         col.appendChild(metaLine);
         col.appendChild(bodyP);
-        col.appendChild(replyBtn);
+        if (!LIVE) {
+            /* The backend stores flat comments, so there are no threaded replies in API mode. */
+            col.appendChild(replyBtn);
+        }
 
         if (Array.isArray(cmt.replies) && cmt.replies.length > 0) {
             const nestedWrap = document.createElement("div");
@@ -638,6 +694,10 @@ function buildAttachmentRowElement(att) {
     dlBtn.className = "link-action-btn";
     dlBtn.textContent = "\u2193 Download";
     dlBtn.addEventListener("click", () => {
+        if (LIVE) {
+            liveApi.live.download(att.id).catch((error) => showToast(error?.message || "Download failed."));
+            return;
+        }
         showToast(`Demo download triggered for ${att.name} (local metadata only).`);
     });
 
@@ -678,6 +738,10 @@ function renderRelatedTasks() {
         a.className = "related-task-row";
         a.addEventListener("click", (ev) => {
             ev.preventDefault();
+            if (LIVE && rel.taskId) {
+                location.assign(`details.html?task=${encodeURIComponent(rel.taskId)}`);
+                return;
+            }
             showToast(`Related task hook: ${rel.id} \u2014 ${rel.title} (${rel.badge}).`);
         });
 
@@ -793,8 +857,8 @@ function openEditModal() {
         const cb = document.createElement("input");
         cb.type = "checkbox";
         cb.className = "tf-checkbox";
-        cb.value = member.name;
-        cb.checked = t.assigneeNames.includes(member.name);
+        cb.value = LIVE ? member.id : member.name;
+        cb.checked = LIVE ? t.assigneeIds.includes(member.id) : t.assigneeNames.includes(member.name);
 
         const txt = document.createElement("span");
         txt.textContent = member.name;
@@ -848,6 +912,20 @@ function handleEditFormSubmit(event) {
 
     const prevStatus = uiState.task.status;
     const nextStatus = els.editStatusSelect.value;
+
+    if (LIVE) {
+        els.editTaskDialog.close();
+        liveWrite(() => liveApi.live.save(uiState.task, {
+            title: nextTitle,
+            status: nextStatus,
+            priority: els.editPrioritySelect.value,
+            startDate: nextStart,
+            dueDate: nextDue,
+            description: els.editDescriptionInput.value.trim(),
+            assigneeIds: selectedAssignees
+        }), ["task"], "Task changes saved.");
+        return;
+    }
 
     uiState.task.title = nextTitle;
     uiState.task.status = nextStatus;
@@ -919,7 +997,7 @@ function showToast(message) {
    ====================================================================== */
 function bindEvents() {
     // Mobile drawer
-    els.mobileMenuBtn.addEventListener("click", () => {
+    els.mobileMenuBtn?.addEventListener("click", () => {
         const open = els.sidebar.classList.toggle("is-open");
         els.sidebarBackdrop.classList.toggle("is-open", open);
         els.mobileMenuBtn.setAttribute("aria-expanded", String(open));
@@ -935,8 +1013,12 @@ function bindEvents() {
     document.querySelectorAll("[data-route]").forEach((el) => {
         el.addEventListener("click", (ev) => {
             ev.preventDefault();
-            els.sidebar.classList.remove("is-open");
-            els.sidebarBackdrop.classList.remove("is-open");
+            els.sidebar?.classList.remove("is-open");
+            els.sidebarBackdrop?.classList.remove("is-open");
+            if (LIVE) {
+                location.assign(el.id === "breadcrumbProjectLink" ? `../projects/overview.html?project=${encodeURIComponent(uiState.task.projectId)}` : "../dashboard/index.html");
+                return;
+            }
             const route = el.dataset.route;
             if (route === "Tasks") {
                 showToast("Currently viewing Task Details (TASK-128).");
@@ -962,6 +1044,10 @@ function bindEvents() {
     });
 
     els.openArchiveTaskBtn.addEventListener("click", () => {
+        if (LIVE && uiState.task.isArchived) {
+            liveWrite(() => liveApi.live.restore(uiState.task), ["task"], `${uiState.task.id} restored.`);
+            return;
+        }
         if (uiState.task.isArchived) {
             showToast("TASK-128 is already marked archived in this demo.");
             return;
@@ -971,6 +1057,11 @@ function bindEvents() {
     });
 
     els.confirmArchiveBtn.addEventListener("click", () => {
+        if (LIVE) {
+            els.archiveTaskDialog.close();
+            liveWrite(() => liveApi.live.archive(uiState.task), ["task"], `${uiState.task.id} archived.`);
+            return;
+        }
         uiState.task.isArchived = true;
         appendActivity("Task archived (Local Demo)");
         persistTaskState();
@@ -997,6 +1088,11 @@ function bindEvents() {
         if (!canEdit()) return;
         const val = els.newChecklistInput.value.trim();
         if (!val) return;
+        if (LIVE) {
+            els.newChecklistInput.value = "";
+            liveWrite(() => liveApi.live.addChecklist(uiState.task, val), ["checklist"], "Subtask added to checklist.");
+            return;
+        }
         uiState.task.checklist.push({
             id: `chk-${Date.now()}`,
             text: val,
@@ -1020,6 +1116,11 @@ function bindEvents() {
         ev.preventDefault();
         const val = els.newCommentInput.value.trim();
         if (!val) return;
+        if (LIVE) {
+            els.newCommentInput.value = "";
+            liveWrite(() => liveApi.live.addComment(uiState.task, val), ["comments"], "Comment posted.");
+            return;
+        }
         uiState.task.comments.push({
             id: `cmt-${Date.now()}`,
             author: "Mostafa R.",
@@ -1044,6 +1145,16 @@ function bindEvents() {
 
     els.addAttachmentForm.addEventListener("submit", (ev) => {
         ev.preventDefault();
+        if (LIVE) {
+            const file = els.newAttachmentNameInput.files?.[0];
+            if (!file) {
+                showToast("Choose a file to upload first.");
+                return;
+            }
+            els.newAttachmentNameInput.value = "";
+            liveWrite(() => liveApi.live.upload(uiState.task, file), ["attachments"], `Uploaded "${file.name}".`);
+            return;
+        }
         const rawName = els.newAttachmentNameInput.value.trim();
         if (!rawName) return;
         const ext = rawName.split(".").pop()?.toUpperCase() || "FILE";
@@ -1069,12 +1180,12 @@ function bindEvents() {
     });
 
     // Popovers & Demo Reset
-    els.workspaceSwitcherBtn.addEventListener("click", (ev) => {
+    els.workspaceSwitcherBtn?.addEventListener("click", (ev) => {
         ev.stopPropagation();
         const willOpen = els.workspacePopover.hidden;
         closePopovers();
         els.workspacePopover.hidden = !willOpen;
-        els.workspaceSwitcherBtn.setAttribute("aria-expanded", String(willOpen));
+        els.workspaceSwitcherBtn?.setAttribute("aria-expanded", String(willOpen));
     });
 
     document.querySelectorAll("[data-role]").forEach((btn) => {
@@ -1084,29 +1195,29 @@ function bindEvents() {
                 b.classList.toggle("is-selected", b.dataset.role === uiState.role);
             });
             els.workspacePlanPill.textContent = uiState.role === "editor" ? "Freelancer" : "Read-Only";
-            els.workspacePopover.hidden = true;
+            els.workspacePopover?.toggleAttribute("hidden", true);
             renderAll();
             showToast(`Demo policy mode: ${uiState.role === "editor" ? "Editor / Owner" : "Read-Only Observer"}.`);
         });
     });
 
-    els.notificationBtn.addEventListener("click", (ev) => {
+    els.notificationBtn?.addEventListener("click", (ev) => {
         ev.stopPropagation();
         const willOpen = els.notificationPopover.hidden;
         closePopovers();
         els.notificationPopover.hidden = !willOpen;
-        els.notificationBtn.setAttribute("aria-expanded", String(willOpen));
+        els.notificationBtn?.setAttribute("aria-expanded", String(willOpen));
     });
 
-    els.userMenuBtn.addEventListener("click", (ev) => {
+    els.userMenuBtn?.addEventListener("click", (ev) => {
         ev.stopPropagation();
         const willOpen = els.userMenuPopover.hidden;
         closePopovers();
         els.userMenuPopover.hidden = !willOpen;
-        els.userMenuBtn.setAttribute("aria-expanded", String(willOpen));
+        els.userMenuBtn?.setAttribute("aria-expanded", String(willOpen));
     });
 
-    els.resetTaskDemoBtn.addEventListener("click", () => {
+    els.resetTaskDemoBtn?.addEventListener("click", () => {
         closePopovers();
         uiState.task = structuredClone(INITIAL_TASK_STATE);
         uiState.replyingToCommentId = null;
@@ -1124,25 +1235,53 @@ function bindEvents() {
     document.addEventListener("keydown", (ev) => {
         if (ev.key === "Escape") {
             closePopovers();
-            els.sidebar.classList.remove("is-open");
-            els.sidebarBackdrop.classList.remove("is-open");
+            els.sidebar?.classList.remove("is-open");
+            els.sidebarBackdrop?.classList.remove("is-open");
         }
     });
 }
 
 function closePopovers() {
-    els.workspacePopover.hidden = true;
-    els.workspaceSwitcherBtn.setAttribute("aria-expanded", "false");
-    els.notificationPopover.hidden = true;
-    els.notificationBtn.setAttribute("aria-expanded", "false");
-    els.userMenuPopover.hidden = true;
-    els.userMenuBtn.setAttribute("aria-expanded", "false");
+    els.workspacePopover?.toggleAttribute("hidden", true);
+    els.workspaceSwitcherBtn?.setAttribute("aria-expanded", "false");
+    els.notificationPopover?.toggleAttribute("hidden", true);
+    els.notificationBtn?.setAttribute("aria-expanded", "false");
+    els.userMenuPopover?.toggleAttribute("hidden", true);
+    els.userMenuBtn?.setAttribute("aria-expanded", "false");
+}
+
+function renderLiveEmptyState() {
+    const main = document.querySelector("main") || document.body;
+    const box = document.createElement("div");
+
+    box.setAttribute("role", "alert");
+    box.style.cssText = "margin:24px;padding:16px 20px;border:1px solid #e5d5d5;border-radius:12px;background:#fff7f7;color:#7a2e2e";
+    box.textContent = LIVE.error ? (LIVE.error.message || "The task could not be loaded.") : "No task selected. Open a task from All Tasks or My Tasks.";
+    main.replaceChildren(box);
+}
+
+function prepareLiveChrome() {
+    document.getElementById("resetTaskDemoBtn")?.setAttribute("hidden", "");
+    els.newAttachmentNameInput.type = "file";
+    els.newAttachmentNameInput.removeAttribute("placeholder");
+    els.infoLabelsSlot.textContent = "No labels";
+    uiState.role = "editor";
 }
 
 function init() {
+    if (LIVE && !LIVE.task) {
+        renderLiveEmptyState();
+        return;
+    }
+    if (LIVE) {
+        prepareLiveChrome();
+    }
     loadTaskState();
     bindEvents();
     renderAll();
+    if (LIVE) {
+        els.infoLabelsSlot.textContent = "Not supported yet";
+    }
 }
 
 init();

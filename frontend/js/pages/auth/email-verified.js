@@ -3,8 +3,9 @@
    Success state, or expired / invalid link state.
 ======================================== */
 
-import { verifyEmailToken } from "../../services/mock/mock-auth-service.js";
-import { getQueryParam } from "../../core/paths.js";
+import { verifyEmailToken } from "../../services/auth-service.js";
+import { ROUTES, getQueryParam } from "../../core/paths.js";
+import { isApiMode } from "../../api/client.js";
 import { resetOnboardingState } from "../onboarding/onboarding-state.js";
 
 
@@ -52,14 +53,24 @@ function showError(status) {
 
 
 async function initializeEmailVerifiedPage() {
-    const token = getQueryParam("token") || "demo-valid";
+    const live = isApiMode();
+    const token = getQueryParam("token") || (live ? "" : "demo-valid");
 
     try {
-        const result = await verifyEmailToken(token);
+        const result = await verifyEmailToken(token, getQueryParam("userId"));
 
         if (result.status === "verified") {
             /* A newly verified account always starts onboarding fresh. */
             resetOnboardingState();
+
+            if (live) {
+                /* Verifying does not sign anyone in: continue at the sign-in page. */
+                const next = successSection.querySelector("a.tf-button--primary");
+
+                next.href = ROUTES.login;
+                next.querySelector(".tf-button__label").textContent = "Sign In to Continue";
+            }
+
             showSection(successSection);
 
             return;

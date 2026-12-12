@@ -1,0 +1,106 @@
+/* ========================================
+   TOPBAR
+   Search field, bell, avatar and the shared topbar layout.
+======================================== */
+
+/* ========================================
+   TOPBAR
+======================================== */
+
+@media (min-width: 1025px) {
+    .tf-app-v2 .tf-topbar {
+        gap: 2.9rem;
+
+        min-height: 4rem;
+        margin-bottom: 0;
+    }
+
+    .tf-app-v2 .tf-search {
+        width: 29.5rem;
+    }
+
+    .tf-app-v2 .tf-search__icon {
+        left: 1.3rem;
+
+        width: 1.9rem;
+        height: 1.9rem;
+
+        stroke-width: 2.2;
+
+        color: var(--tfd-text);
+    }
+
+    .tf-app-v2 .tf-search__input {
+        height: 3.4rem;
+        padding: 0 1.5rem 0 4.4rem;
+
+        border: 1.5px solid #ECE1DA;
+
+        font-size: 1.13rem;
+
+        color: var(--tfd-text);
+        background-color: #FEFAF8;
+        box-shadow: 0 2px 6px rgba(120, 70, 50, 0.06), inset 0 1px 0 #FFFFFF;
+    }
+
+    .tf-app-v2 .tf-search__input::placeholder {
+        color: var(--tfd-text-soft);
+    }
+
+    .tf-app-v2 .tf-topbar__actions {
+        gap: 1.4rem;
+
+        margin-right: 0.45rem;
+    }
+
+    .tf-app-v2 .tf-icon-trigger {
+        color: var(--tfd-text);
+    }
+
+    .tf-app-v2 .tf-icon-trigger svg {
+        width: 2.6rem;
+        height: 2.6rem;
+
+        stroke-width: 1.9;
+    }
+
+    .tf-app-v2 .tf-icon-trigger__dot {
+        top: 0.25rem;
+        right: 0.25rem;
+
+        width: 1rem;
+        height: 1rem;
+
+        border: 0;
+
+        background-color: #E8262B;
+    }
+
+    .tf-app-v2 .tf-topbar__divider {
+        height: 2.9rem;
+
+        background-color: #E2D8D1;
+    }
+
+    .tf-app-v2 .tf-avatar-button {
+        gap: 1.3rem;
+    }
+
+    .tf-app-v2 .tf-avatar {
+        width: 4rem;
+        height: 4rem;
+
+        font-size: 1.55rem;
+
+        background: radial-gradient(circle at 30% 22%, #17612F, #02371B 72%);
+    }
+
+    .tf-app-v2 .tf-avatar-button > svg {
+        width: 1.8rem;
+        height: 1.8rem;
+
+        stroke-width: 2.6;
+
+        color: var(--tfd-text);
+    }
+}

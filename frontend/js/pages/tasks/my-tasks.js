@@ -5,15 +5,25 @@
 /* ======================================================================
    1. STATE, SEED DATA & SAFE STORAGE (With Fallback When Blocked)
    ====================================================================== */
-const STORAGE_KEY = "taskflow.mytasks.standalone.v1";
-const REFERENCE_TODAY_ISO = "2026-11-23";
-const CURRENT_USER_ID = "user-mr";
+import { isApiMode } from "../../api/client.js";
 
-const PROJECTS = {
+/* API mode: the signed-in user's tasks come from GET /tasks/mine (see services/api/tasks-mine-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/tasks-mine-live.js") : null;
+const LIVE = liveApi ? await liveApi.loadMyTasksData() : null;
+
+const STORAGE_KEY = "taskflow.mytasks.standalone.v1";
+const REFERENCE_TODAY_ISO = LIVE ? new Date().toISOString().slice(0, 10) : "2026-11-23";
+const CURRENT_USER_ID = LIVE ? LIVE.userId : "user-mr";
+
+let PROJECTS = {
     "proj-restaurant": { id: "proj-restaurant", name: "Restaurant Website" },
     "proj-menu": { id: "proj-menu", name: "Menu Design" },
     "proj-globiq": { id: "proj-globiq", name: "Globiq MVP" }
 };
+
+if (LIVE) {
+    PROJECTS = Object.fromEntries(LIVE.projects.map((project) => [project.id, project]));
+}
 
 const STATUS_CYCLE = ["To Do", "In Progress", "In Review", "Completed"];
 
@@ -157,6 +167,9 @@ function cloneSeedTasks() {
 }
 
 function loadTasks() {
+    if (LIVE) {
+        return LIVE.tasks;
+    }
     try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) {
@@ -172,7 +185,23 @@ function loadTasks() {
     }
 }
 
+const sync = LIVE ? liveApi.createMineSync({
+    onError: async (error) => {
+        showToast(error?.message || "Could not save the change. Reloading from the server.");
+        const fresh = await liveApi.loadMyTasksData().catch(() => null);
+        if (fresh) {
+            state.tasks = fresh.tasks;
+            sync.reset(state.tasks);
+            render();
+        }
+    }
+}) : null;
+
 function saveTasks(tasks) {
+    if (sync) {
+        sync.push(tasks);
+        return;
+    }
     try {
         window.localStorage.setItem(
             STORAGE_KEY,
@@ -201,6 +230,9 @@ function getDateBucket(task) {
     if (task.status === "Completed") {
         return "completed";
     }
+    if (!task.dueDate) {
+        return "upcoming";
+    }
     if (task.dueDate < REFERENCE_TODAY_ISO) {
         return "overdue";
     }
@@ -211,6 +243,9 @@ function getDateBucket(task) {
 }
 
 function formatDateLabel(isoDate) {
+    if (!isoDate) {
+        return "No due date";
+    }
     const parts = isoDate.split("-").map(Number);
     const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
     return dt.toLocaleDateString("en-US", {
@@ -302,6 +337,14 @@ const dom = {
     userMenuBtn: document.getElementById("userMenuBtn"),
     userPopover: document.getElementById("userPopover")
 };
+
+if (LIVE) {
+    /* The project lists in the HTML are demo projects: replace them with the workspace's projects. */
+    const option = (value, label) => Object.assign(document.createElement("option"), { value, textContent: label });
+    dom.projectFilterSelect.replaceChildren(option("all", "Project: All"), ...LIVE.projects.map((project) => option(project.id, `Project: ${project.name}`)));
+    dom.fieldProject.replaceChildren(...LIVE.projects.map((project) => option(project.id, project.name)));
+    sync.reset(state.tasks);
+}
 
 function makeIcon(symbolId, w = 16, h = 16) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -718,7 +761,7 @@ function clearFilters() {
     state.projectFilter = "all";
     state.priorityFilter = "all";
     dom.taskSearchInput.value = "";
-    dom.globalSearchInput.value = "";
+    if (dom.globalSearchInput) { dom.globalSearchInput.value = ""; }
     dom.projectFilterSelect.value = "all";
     dom.priorityFilterSelect.value = "all";
     render();
@@ -731,13 +774,16 @@ function clearErrors() {
     dom.fieldDueDate.removeAttribute("aria-invalid");
 }
 
-function openDrawer(taskId = null) {
+async function openDrawer(taskId = null) {
     clearErrors();
     state.editingTaskId = taskId;
 
     if (taskId) {
         const task = state.tasks.find((t) => t.id === taskId);
         if (!task) return;
+        if (LIVE) {
+            await liveApi.loadDescription(task, sync).catch((error) => showToast(error.message));
+        }
         dom.drawerModeLabel.textContent = "Edit Task";
         dom.drawerHeading.textContent = task.title;
         dom.fieldTitle.value = task.title;
@@ -751,7 +797,7 @@ function openDrawer(taskId = null) {
         dom.drawerModeLabel.textContent = "New Task";
         dom.drawerHeading.textContent = "Create Task";
         dom.fieldTitle.value = "";
-        dom.fieldProject.value = "proj-restaurant";
+        dom.fieldProject.value = LIVE ? (LIVE.projects[0]?.id ?? "") : "proj-restaurant";
         dom.fieldDueDate.value = REFERENCE_TODAY_ISO;
         dom.fieldStatus.value = "To Do";
         dom.fieldPriority.value = "Medium";
@@ -760,14 +806,14 @@ function openDrawer(taskId = null) {
     }
 
     dom.drawer.classList.add("is-open");
-    dom.backdrop.classList.add("is-visible");
+    dom.backdrop?.classList.add("is-visible");
     window.setTimeout(() => dom.fieldTitle.focus(), 40);
 }
 
 function closeDrawer() {
     dom.drawer.classList.remove("is-open");
-    dom.backdrop.classList.remove("is-visible");
-    dom.sidebar.classList.remove("is-mobile-open");
+    dom.backdrop?.classList.remove("is-visible");
+    dom.sidebar?.classList.remove("is-mobile-open");
     state.editingTaskId = null;
 }
 
@@ -861,13 +907,13 @@ function handleConfirmDelete() {
 function closeMenus() {
     document.querySelectorAll(".row-dropdown.is-open").forEach((m) => m.classList.remove("is-open"));
     document.querySelectorAll(".row-more-btn").forEach((b) => b.setAttribute("aria-expanded", "false"));
-    dom.notificationsPopover.classList.remove("is-open");
-    dom.userPopover.classList.remove("is-open");
-    dom.workspaceMenu.classList.remove("is-open");
+    dom.notificationsPopover?.classList.remove("is-open");
+    dom.userPopover?.classList.remove("is-open");
+    dom.workspaceMenu?.classList.remove("is-open");
 }
 
 function bindEvents() {
-    dom.sidebarNav.addEventListener("click", (e) => {
+    dom.sidebarNav?.addEventListener("click", (e) => {
         const btn = e.target.closest(".nav-item");
         if (!btn) return;
         document.querySelectorAll(".nav-item").forEach((n) => {
@@ -883,7 +929,7 @@ function bindEvents() {
         dom.backdrop.classList.remove("is-visible");
     });
 
-    dom.mobileMenuBtn.addEventListener("click", () => {
+    dom.mobileMenuBtn?.addEventListener("click", () => {
         dom.sidebar.classList.add("is-mobile-open");
         dom.backdrop.classList.add("is-visible");
     });
@@ -893,14 +939,14 @@ function bindEvents() {
         closeMenus();
     });
 
-    dom.workspaceSwitcherBtn.addEventListener("click", (e) => {
+    dom.workspaceSwitcherBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
         const open = dom.workspaceMenu.classList.contains("is-open");
         closeMenus();
         if (!open) dom.workspaceMenu.classList.add("is-open");
     });
 
-    dom.workspaceMenu.addEventListener("click", (e) => {
+    dom.workspaceMenu?.addEventListener("click", (e) => {
         const opt = e.target.closest(".workspace-option");
         if (!opt) return;
         dom.currentWorkspaceName.textContent = opt.dataset.wsName;
@@ -911,26 +957,26 @@ function bindEvents() {
         showToast(`Workspace: ${opt.dataset.wsName}`);
     });
 
-    dom.notificationsBtn.addEventListener("click", (e) => {
+    dom.notificationsBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
         const open = dom.notificationsPopover.classList.contains("is-open");
         closeMenus();
         if (!open) dom.notificationsPopover.classList.add("is-open");
     });
 
-    document.getElementById("markReadBtn").addEventListener("click", () => {
+    document.getElementById("markReadBtn")?.addEventListener("click", () => {
         dom.notificationDot.style.display = "none";
         closeMenus();
     });
 
-    dom.userMenuBtn.addEventListener("click", (e) => {
+    dom.userMenuBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
         const open = dom.userPopover.classList.contains("is-open");
         closeMenus();
         if (!open) dom.userPopover.classList.add("is-open");
     });
 
-    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+    document.getElementById("resetDemoBtn")?.addEventListener("click", () => {
         state.tasks = cloneSeedTasks();
         saveTasks(state.tasks);
         clearFilters();
@@ -960,7 +1006,7 @@ function bindEvents() {
         render();
     });
 
-    dom.globalSearchInput.addEventListener("input", (e) => {
+    dom.globalSearchInput?.addEventListener("input", (e) => {
         state.searchQuery = e.target.value;
         dom.taskSearchInput.value = e.target.value;
         render();
@@ -993,11 +1039,10 @@ function bindEvents() {
     document.getElementById("confirmAcceptBtn").addEventListener("click", handleConfirmDelete);
 
     document.getElementById("viewCalendarBtn").addEventListener("click", () => {
-        const cal = dom.sidebarNav.querySelector('[data-nav="calendar"]');
-        if (cal) cal.click();
+        location.assign("../calendar/index.html");
     });
 
-    document.getElementById("breadcrumbTasksBtn").addEventListener("click", () => {
+    document.getElementById("breadcrumbTasksBtn")?.addEventListener("click", () => {
         const tBtn = dom.sidebarNav.querySelector('[data-nav="tasks"]');
         if (tBtn) tBtn.click();
         clearFilters();

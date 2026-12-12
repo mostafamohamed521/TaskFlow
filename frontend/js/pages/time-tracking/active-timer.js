@@ -1,3 +1,4 @@
+import { formatClock } from '../../modules/time-tracking/duration-utils.js';
 /*
  * Active Timer page controller.
  *
@@ -6,19 +7,10 @@
  * Timer rules live in modules/time-tracking/timer-service.js.
  */
 
-import {
-    formatClockTime,
-    formatDuration,
-    formatShortDate
-} from '../../modules/dates/date-utils.js';
+import { format as formatDate, getDateKey, formatTime } from '../../modules/dates/ahd-date-utils.js';
+import { formatClock as formatDuration } from '../../modules/time-tracking/duration-utils.js';
 
-import {
-    TASK_OPTIONS,
-    formatTaskLabel,
-    getTaskOptionById
-} from '../../data/time-entries.js';
-
-import {
+import { TASK_OPTIONS, formatTaskLabel, getTaskOptionById,
     beginReview,
     cancelReview,
     commitReview,
@@ -28,11 +20,132 @@ import {
     startTimer,
     switchTimerTask,
     updateTimerDetails
-} from '../../modules/time-tracking/timer-service.js';
+} from './timer-service.js';
 
 
 const TICK_INTERVAL_MS = 250;
 const TOAST_DURATION_MS = 5000;
+const timeContext = getTimeContext() || {
+    workspaceId: 'workspace-demo',
+    memberId: 'member-ahd',
+    role: 'admin'
+};
+
+
+function getTimerSnapshot() {
+    const timer = getTimer(timeContext.memberId);
+
+    if (timer.status === 'idle') {
+        return null;
+    }
+
+    const durationSeconds = getElapsedSeconds(timer);
+
+    return {
+        ...timer,
+        durationSeconds,
+        review: timer.status === 'review'
+            ? {
+                taskId: timer.taskId,
+                durationSeconds,
+                note: timer.note,
+                isBillable: timer.isBillable
+            }
+            : null
+    };
+}
+
+
+function toActionResult(result) {
+    return result.ok ? result : { ...result, error: result.reason || 'The timer action could not be completed.' };
+}
+
+
+function beginReview() {
+    return toActionResult(beginTimerReview(timeContext.memberId));
+}
+
+
+function cancelReview() {
+    return toActionResult(cancelTimerReview(timeContext.memberId));
+}
+
+
+function pauseTimer() {
+    return toActionResult(pauseSharedTimer(timeContext.memberId));
+}
+
+
+function resumeTimer() {
+    return toActionResult(resumeSharedTimer(timeContext.memberId));
+}
+
+
+function startTimer({ taskId, note, isBillable }) {
+    const task = getTaskOptionById(taskId);
+
+    if (!task) {
+        return { ok: false, field: 'task', error: 'Choose a valid task before starting the timer.' };
+    }
+
+    return toActionResult(startSharedTimer({
+        workspaceId: timeContext.workspaceId,
+        projectId: task.projectId,
+        taskId,
+        memberId: timeContext.memberId,
+        note,
+        isBillable
+    }));
+}
+
+
+function switchTimerTask(taskId) {
+    const task = getTaskOptionById(taskId);
+
+    if (!task) {
+        return { ok: false, error: 'Choose a valid task.' };
+    }
+
+    return toActionResult(updateTimerMeta(timeContext.memberId, {
+        projectId: task.projectId,
+        taskId
+    }));
+}
+
+
+function updateTimerDetails(changes) {
+    return toActionResult(updateTimerMeta(timeContext.memberId, changes));
+}
+
+
+function commitReview({ note, isBillable }) {
+    const stopped = stopTimer(timeContext.memberId);
+
+    if (!stopped.ok) {
+        return toActionResult(stopped);
+    }
+
+    const saved = saveTimerSession(stopped.session, { note, isBillable });
+
+    if (!saved.ok) {
+        return {
+            ok: false,
+            error: Object.values(saved.errors || {})[0] || 'The time entry could not be saved.'
+        };
+    }
+
+    return { ok: true, entry: saved.entry };
+}
+
+
+function formatClockTime(value) {
+    return value ? formatTime(value) : '--:--';
+}
+
+
+function formatShortDate(value) {
+    return value ? formatDate(getDateKey(value), { month: 'short', day: 'numeric', year: 'numeric' }) : 'No session';
+}
 
 const STATUS_LABELS = {
     idle: 'Idle',
@@ -164,7 +277,7 @@ function getTaskDisplayName(elements, timer) {
     if (timer) {
         const task = getTaskOptionById(timer.taskId);
 
-        return task ? formatTaskLabel(task) : 'Unknown task';
+        return task ? formatTaskLabel(task) : (timer.taskId ? 'Unknown task' : 'No task (project timer)');
     }
 
     const selectedTask = getTaskOptionById(elements.taskSelect.value);
@@ -191,7 +304,7 @@ function renderPanel(elements, timer) {
 
     elements.panel.dataset.state = statusKey;
     elements.statusLabel.textContent = STATUS_LABELS[statusKey];
-    elements.elapsed.textContent = formatDuration(timer ? timer.durationSeconds : 0);
+    elements.elapsed.textContent = formatClock(timer ? timer.durationSeconds : 0);
     elements.taskName.textContent = getTaskDisplayName(elements, timer);
 }
 
@@ -233,8 +346,8 @@ function renderSessionInfo(elements, timer) {
     const statusKey = timer ? timer.status : 'idle';
 
     elements.infoStarted.textContent = timer ? formatClockTime(timer.startedAt) : '--:--';
-    elements.infoDate.textContent = timer ? formatShortDate(timer.startedAt) : 'No session';
-    elements.infoElapsed.textContent = formatDuration(timer ? timer.durationSeconds : 0);
+    elements.infoDate.textContent = timer ? formatShortDate(timer.startedAt.slice(0, 10)) : 'No session';
+    elements.infoElapsed.textContent = formatClock(timer ? timer.durationSeconds : 0);
     elements.infoStatus.textContent = STATUS_LABELS[statusKey];
     elements.infoStatus.dataset.state = statusKey;
 }
@@ -580,12 +693,12 @@ function bindEvents(elements, pageState) {
     elements.switchConfirm.addEventListener('click', () => handleSwitchConfirm(elements, pageState));
     elements.switchCancel.addEventListener('click', () => elements.switchDialog.close());
 
-    elements.searchForm.addEventListener('submit', (event) => {
+    elements.searchForm?.addEventListener('submit', (event) => {
         event.preventDefault();
         showToast(elements, pageState, 'Search is not connected in this demo.');
     });
 
-    elements.notificationsButton.addEventListener('click', () => {
+    elements.notificationsButton?.addEventListener('click', () => {
         showToast(elements, pageState, 'Notifications are not connected in this demo.');
     });
 
@@ -633,6 +746,7 @@ function init() {
     bindEvents(elements, pageState);
     render(elements, pageState);
     announceRecovery(elements, pageState);
+    if (new URLSearchParams(location.search).get('review') === '1') handleStop(elements, pageState);
 
     window.setInterval(() => render(elements, pageState), TICK_INTERVAL_MS);
 }

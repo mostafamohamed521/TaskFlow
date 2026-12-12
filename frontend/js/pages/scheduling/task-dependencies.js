@@ -1,7 +1,8 @@
+import { isApiMode } from '../../api/client.js';
 import { getWorkspace, listProjects, getProject } from '../../services/mock/workspace-projects.js';
 import { listTasks, getTask } from '../../services/mock/tasks.js';
 import { listDependencies, listAllDependencies, saveDependencies } from '../../services/mock/dependencies.js';
-import { getToday } from '../../modules/dates/date-utils.js';
+import { getToday } from '../../modules/dates/ahd-date-utils.js';
 import { DEPENDENCY_TYPES, formatDependencyId, getNextDependencyNumber } from '../../modules/dependencies/dependency-graph.js';
 import { validateNewDependency } from '../../modules/dependencies/dependency-validation.js';
 import {
@@ -25,7 +26,7 @@ const WARNING_TITLES = {
 };
 
 const DEFAULT_SELECTIONS = {
-    'prj-oncology': { predecessorTaskId: 'tsk-120', successorTaskId: 'tsk-121' }
+    'p-oncology': { predecessorTaskId: 't-p-oncology-1', successorTaskId: 't-p-oncology-2' }
 };
 
 const state = {
@@ -39,6 +40,31 @@ const state = {
 };
 
 const elements = {};
+
+
+function getWorkspace() {
+    return workspace;
+}
+
+
+function listProjects(workspaceId) {
+    return projects.filter((project) => project.workspaceId === workspaceId);
+}
+
+
+function getProject(projectId) {
+    return projects.find((project) => project.id === projectId) ?? null;
+}
+
+
+function listTasks(projectId) {
+    return tasks.filter((task) => task.projectId === projectId);
+}
+
+
+function getTask(taskId) {
+    return tasks.find((task) => task.id === taskId) ?? null;
+}
 
 
 function collectElements() {
@@ -392,12 +418,13 @@ function handleTableClick(event) {
 function handleSave() {
     saveDependencies(state.projectId, getDraft(state.projectId));
     renderSaveButton();
-    showToast('Changes saved to the demo data. Nothing is sent to a server.');
+    showToast(isApiMode() ? 'Dependencies saved.' : 'Changes saved to the demo data. Nothing is sent to a server.');
 }
 
 
 function handleGanttClick(event) {
     if (!hasAnyUnsavedChanges()) {
+        elements.ganttLink.href = '../gantt/index.html?project=' + encodeURIComponent(state.projectId);
         return;
     }
 
@@ -424,7 +451,7 @@ function initMobileMenu() {
     const menuButton = document.getElementById('tf-shell-menu-button');
     const sidebar = document.getElementById('tf-shell-sidebar');
 
-    menuButton.addEventListener('click', () => {
+    menuButton?.addEventListener('click', () => {
         const isOpen = sidebar.classList.toggle('is-open');
 
         menuButton.setAttribute('aria-expanded', String(isOpen));
@@ -446,7 +473,7 @@ function bindEvents() {
     elements.saveButton.addEventListener('click', handleSave);
     elements.ganttLink.addEventListener('click', handleGanttClick);
     document.addEventListener('click', handlePendingClick);
-    document.getElementById('tf-shell-search').addEventListener('submit', (event) => {
+    document.getElementById('tf-shell-search')?.addEventListener('submit', (event) => {
         event.preventDefault();
         showToast('Global search is part of the shared app shell and is not connected in this demo.');
     });
@@ -473,10 +500,11 @@ function init() {
     collectElements();
     state.isReadOnly = role === 'viewer';
     elements.readOnlyNotice.hidden = !state.isReadOnly;
-    renderProjectSelect(elements.projectSelect, projects, projects[0].id);
+    const project = projects.find(project=>project.id==='prj-website') ?? projects[0];
+    renderProjectSelect(elements.projectSelect, projects, project.id);
     bindEvents();
     initMobileMenu();
-    selectProject(projects[0].id);
+    selectProject(project.id);
 }
 
 

@@ -8,7 +8,7 @@
 import {
     getHomeRouteFor,
     getSession
-} from "../../services/mock/mock-auth-service.js";
+} from "../../services/auth-service.js";
 
 import { initModals } from "../../modules/modal-manager.js";
 import { showToast } from "../../modules/toast-manager.js";

@@ -23,46 +23,36 @@
         <link rel="stylesheet" href="../../css/pages/onboarding/complete.css" />
         <link rel="stylesheet" href="../../css/responsive/auth-responsive.css" />
         <link rel="stylesheet" href="../../css/responsive/onboarding-responsive.css" />
-    </head>
+        <link rel="stylesheet" href="../../css/components/brand-lockup.css">
+</head>
 
     <body>
-        <div class="tf-auth tf-auth--onboarding">
+        <div class="tf-auth tf-auth--onboarding tf-auth--complete">
             <aside class="tf-auth__brand">
-                <a class="tf-brand" href="../../index.html" aria-label="TaskFlow home">
-                    <img
-                        class="tf-brand__mark"
-                        src="../../public/assets/branding/logo-mark.png"
-                        width="92"
-                        height="112"
-                        alt=""
-                    />
-
-                    <span class="tf-brand__text" aria-hidden="true">
-                        <span class="tf-brand__name">Task<span>Flow</span></span>
-                        <span class="tf-brand__tagline">Plan &middot; Organize &middot; Achieve</span>
-                    </span>
+                <a class="tf-brand tf-logo-link tf-logo-link--on-dark-surface" href="../../index.html" aria-label="TaskFlow home">
+                    <img class="tf-brand-lockup tf-logo tf-logo--auth" src="../../public/assets/branding/taskflow-gradient-lockup.png" width="2172" height="724" alt="TaskFlow — Plan, Organize, Achieve">
                 </a>
 
                 <div class="tf-auth__brand-copy">
                     <h2 class="tf-auth__brand-title">
+                        You&rsquo;re<br />
                         All Set!
                     </h2>
 
                 <span class="tf-onboarding__accent" aria-hidden="true"></span>
 
                     <p class="tf-auth__brand-text">
-                        Your workspace is ready<br />
-                        to go. Start planning,<br />
-                        organizing, and achieving<br />
-                        your goals with TaskFlow.
+                        Your workspace is ready.<br />
+                        Now it&rsquo;s time to turn<br />
+                        your plans into progress.
                     </p>
                 </div>
 
                 <img
                     class="tf-auth__illustration"
                     src="../../public/assets/illustrations/onboarding/complete.png"
-                    width="1196"
-                    height="1040"
+                    width="700"
+                    height="810"
                     alt=""
                 />
             </aside>
@@ -115,97 +105,74 @@
                         <img
                             class="tf-onboarding__success"
                             src="../../public/assets/illustrations/onboarding/complete-check.png"
-                            width="680"
-                            height="406"
+                            width="820"
+                            height="560"
                             alt=""
                         />
 
-                        <h1 class="tf-auth__title">Your Workspace Is Ready!</h1>
+                        <h1 class="tf-auth__title">Your Workspace is Ready!</h1>
 
                         <p class="tf-auth__subtitle">
                             You&rsquo;ve successfully created your workspace and set up the basics.<br />
-                            Now you can start organizing your work.
+                            Now you can start organizing your work, creating projects, and collaborating with your team.
                         </p>
                     </div>
 
-                    <dl class="tf-workspace-summary" aria-label="Workspace summary">
-                        <div class="tf-workspace-summary__item">
-                            <dt>Workspace</dt>
-                            <dd id="summary-name">My Workspace</dd>
-                        </div>
-
-                        <div class="tf-workspace-summary__item">
-                            <dt>Type</dt>
-                            <dd id="summary-type">Personal</dd>
-                        </div>
-
-                        <div class="tf-workspace-summary__item">
-                            <dt>Your Role</dt>
-                            <dd id="summary-role">Owner</dd>
-                        </div>
-
-                        <div class="tf-workspace-summary__item">
-                            <dt>Pending Invitations</dt>
-                            <dd id="summary-invitations">0</dd>
-                        </div>
-                    </dl>
-
                     <ul class="tf-feature-grid">
-                        <li class="tf-feature-card">
-                            <span class="tf-feature-card__icon tf-feature-card__icon--green" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <li class="tf-feature-card tf-feature-card--green">
+                            <span class="tf-feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z" />
+                                </svg>
+                            </span>
+
+                            <h2 class="tf-feature-card__title">Create Projects</h2>
+                            <p class="tf-feature-card__text">Organize your work<br />into clear projects.</p>
+                        </li>
+
+                        <li class="tf-feature-card tf-feature-card--peach">
+                            <span class="tf-feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20 12.5V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18V6.5A2.5 2.5 0 0 1 6.5 4H14" />
+                                    <path d="m8.5 11.5 3.5 3.5L21 6" />
+                                </svg>
+                            </span>
+
+                            <h2 class="tf-feature-card__title">Manage Tasks</h2>
+                            <p class="tf-feature-card__text">Create, assign, and<br />track tasks easily.</p>
+                        </li>
+
+                        <li class="tf-feature-card tf-feature-card--green">
+                            <span class="tf-feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="7.5" r="3.5" />
+                                    <path d="M5.5 20c.5-3.6 3-5.5 6.5-5.5s6 1.9 6.5 5.5" />
+                                    <circle cx="4.8" cy="10" r="2.2" />
+                                    <circle cx="19.2" cy="10" r="2.2" />
+                                </svg>
+                            </span>
+
+                            <h2 class="tf-feature-card__title">Collaborate</h2>
+                            <p class="tf-feature-card__text">Work with your team<br />in one place.</p>
+                        </li>
+
+                        <li class="tf-feature-card tf-feature-card--peach">
+                            <span class="tf-feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
                                     <path d="M3.5 10h17" />
                                     <path d="M8 3v4M16 3v4" />
                                 </svg>
                             </span>
 
-                            <h2 class="tf-feature-card__title">Create Projects</h2>
-                            <p class="tf-feature-card__text">Plan and manage<br />your work</p>
-                        </li>
-
-                        <li class="tf-feature-card">
-                            <span class="tf-feature-card__icon tf-feature-card__icon--green" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m3.5 6.5 1.8 1.8 3.2-3.3" />
-                                    <path d="m3.5 14.5 1.8 1.8 3.2-3.3" />
-                                    <path d="M12 7h8.5M12 15h8.5" />
-                                </svg>
-                            </span>
-
-                            <h2 class="tf-feature-card__title">Add Tasks</h2>
-                            <p class="tf-feature-card__text">Turn goals into<br />actionable tasks</p>
-                        </li>
-
-                        <li class="tf-feature-card">
-                            <span class="tf-feature-card__icon tf-feature-card__icon--peach" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3.5" />
-                                    <path d="M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3" />
-                                    <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
-                                    <path d="M18 14.9c2 .6 3.2 2.2 3.5 5.1" />
-                                </svg>
-                            </span>
-
-                            <h2 class="tf-feature-card__title">Collaborate</h2>
-                            <p class="tf-feature-card__text">Work with your<br />team easily</p>
-                        </li>
-
-                        <li class="tf-feature-card">
-                            <span class="tf-feature-card__icon tf-feature-card__icon--green" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 20v-6M10 20V9M15 20v-8M20 20V4" />
-                                </svg>
-                            </span>
-
-                            <h2 class="tf-feature-card__title">Track Progress</h2>
-                            <p class="tf-feature-card__text">Stay on top of<br />your goals</p>
+                            <h2 class="tf-feature-card__title">Plan &amp; Track</h2>
+                            <p class="tf-feature-card__text">Use the calendar and<br />reports to stay on track.</p>
                         </li>
                     </ul>
 
                     <div class="tf-onboarding__finish">
                         <button
-                            class="tf-button tf-button--primary "
+                            class="tf-button tf-button--primary"
                             type="button"
                             id="finish-onboarding"
                         >
@@ -222,6 +189,18 @@
                                 <path d="M4 12h15" />
                                 <path d="m13 6 6 6-6 6" />
                             </svg>
+                        </button>
+
+                        <button
+                            class="tf-button tf-button--secondary"
+                            type="button"
+                            id="start-tour"
+                        >
+                            <svg class="tf-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 4.5v15l12-7.5Z" />
+                            </svg>
+
+                            <span class="tf-button__label">Take a Quick Tour</span>
                         </button>
                     </div>
                 </div>

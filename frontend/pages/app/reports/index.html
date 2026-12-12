@@ -23,6 +23,7 @@
         <link rel="stylesheet" href="../../../css/components/toggles.css" />
         <link rel="stylesheet" href="../../../css/components/segmented-control.css" />
         <link rel="stylesheet" href="../../../css/components/modal.css" />
+        <link rel="stylesheet" href="../../../css/pages/time-tracking/time-tracking-dashboard.css" />
         <link rel="stylesheet" href="../../../css/layouts/app-shell.css" />
         <link rel="stylesheet" href="../../../css/layouts/settings-layout.css" />
         <link rel="stylesheet" href="../../../css/components/settings-navigation.css" />
@@ -36,7 +37,7 @@
         <link rel="stylesheet" href="../../../css/components/form-polish.css" /></head>
 
     <body data-module="reports">
-        <a class="tf-visually-hidden" href="#settings-content">Skip to content</a>
+        <a class="tf-visually-hidden" href="#reports-content">Skip to content</a>
 
         <div class="tf-app">
             <aside class="tf-sidebar" id="app-sidebar" aria-label="Main navigation">
@@ -104,6 +105,24 @@
                                 <span>Reports</span>
                             </a>
                         </li>
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/gantt/index.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 6h4M10 6h10M4 12h8M14 12h6M4 18h3M9 18h11" />
+                                </svg>
+                                Gantt
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="tf-sidebar__link" href="../../../pages/app/scheduling/milestones.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 21V4M6 5h12l-3.5 4L18 13H6" />
+                                </svg>
+                                Milestones
+                            </a>
+                        </li>
+
                         <li>
                             <a class="tf-sidebar__link" href="../../../pages/app/settings/profile.html">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
@@ -285,7 +304,7 @@
                             aria-controls="profile-menu"
                             aria-label="Open profile menu"
                         >
-                            <span class="tf-avatar" data-shell="avatar">U</span>
+                            <span class="tf-avatar">MR</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="m6 9 6 6 6-6" />
                             </svg>
@@ -293,11 +312,10 @@
 
                         <div class="tf-menu tf-menu--account" id="profile-menu" hidden>
                             <div class="tf-account-card">
-                                <span class="tf-account-card__avatar" data-shell="avatar">U</span>
+                                <span class="tf-account-card__avatar">MR</span>
                                 <div class="tf-account-card__text">
-                                    <p class="tf-account-card__name" data-shell="name">User</p>
-                                    <p class="tf-account-card__email" data-shell="email"></p>
-                                    <span class="tf-account-card__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.3 2.8 2.8L16 9.5" /></svg>Verified account</span>
+                                    <p class="tf-account-card__name">Mostafa R.</p>
+                                    <p class="tf-account-card__email">Demo Preview Mode</p>
                                 </div>
                             </div>
 

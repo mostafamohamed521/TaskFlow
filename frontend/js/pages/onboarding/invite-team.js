@@ -11,12 +11,13 @@ import {
     updateOnboardingState
 } from "./onboarding-state.js";
 
-import { createPendingInvitations } from "../../services/mock/mock-invitation-service.js";
-import { getSession } from "../../services/mock/mock-auth-service.js";
+import { createPendingInvitations } from "../../services/invitation-service.js";
+import { getSession } from "../../services/auth-service.js";
 import { ROUTES, navigateTo } from "../../core/paths.js";
 import { isBlank, isValidEmail, setFieldError } from "../../modules/form-validation.js";
 import { handleAsyncSubmit, showFormAlert } from "../../modules/form-state.js";
 import { showToast } from "../../modules/toast-manager.js";
+import { isApiMode } from "../../api/client.js";
 
 
 const MAX_ROWS = 10;
@@ -181,10 +182,13 @@ function goToComplete(invitations) {
 
 const runSubmit = handleAsyncSubmit(inviteForm, {
     onSubmit: async (invitations) => {
-        const pending = await createPendingInvitations(invitations);
+        const pending = await createPendingInvitations(invitations, getOnboardingState().workspace?.id);
+        const plural = pending.length === 1 ? "" : "s";
 
         showToast(
-            `${pending.length} invitation${pending.length === 1 ? "" : "s"} added in demo mode. No emails were sent.`,
+            isApiMode()
+                ? `${pending.length} invitation${plural} sent.`
+                : `${pending.length} invitation${plural} added in demo mode. No emails were sent.`,
             { type: "success" }
         );
 

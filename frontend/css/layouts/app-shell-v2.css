@@ -1,0 +1,17 @@
+/* ========================================
+   APP SHELL (v2)
+   One stylesheet to link on every signed-in page (Overview,
+   Settings and the workspace modules). It only pulls in the
+   separate files below, in the order they must apply.
+======================================== */
+
+@import url("../themes/app-theme.css");
+@import url("app-frame.css");
+@import url("../components/sidebar.css");
+@import url("../components/workspace-switcher.css");
+@import url("../components/topbar.css");
+@import url("../components/topbar-popups.css");
+@import url("../components/account-menu.css");
+@import url("../components/notifications-menu.css");
+@import url("../components/search-panel.css");
+@import url("../responsive/app-shell-responsive.css");
