@@ -27,29 +27,43 @@ const DEFAULT_SETTINGS = {
         timeFormat: "12",
         weekStart: "sunday",
         defaultView: "overview",
-        emailDigest: true
+        emailDigest: true,
+        density: "comfortable",
+        showCompleted: true,
+        reduceMotion: false,
+        keepSidebar: true
     },
 
     notifications: {
         channels: {
-            email: true,
             inApp: true,
+            email: true,
             push: false
         },
 
         types: {
-            taskUpdates: true,
+            taskAssignments: true,
+            dueReminders: true,
+            statusChanges: true,
             projectUpdates: true,
-            teamActivity: true,
             mentions: true,
-            calendar: true,
-            reports: false
+            teamInvitations: true,
+            clientFeedback: true,
+            deliverableReviews: true
+        },
+
+        schedule: {
+            digest: "weekly",
+            quietHours: false
         }
     },
 
     privacy: {
         profileVisibility: "workspace",
-        showActivity: true
+        showActivity: true,
+        usageAnalytics: false,
+        productFeedback: false,
+        emailVisibility: "private"
     },
 
     pendingEmail: null
@@ -76,6 +90,18 @@ function mergeDeep(base, override) {
     });
 
     return result;
+}
+
+
+/** The built-in preference values (used by "Reset to Defaults"). */
+export function getDefaultNotifications() {
+    return structuredClone(DEFAULT_SETTINGS.notifications);
+}
+
+
+/** The built-in preference values (used by "Reset to Defaults"). */
+export function getDefaultPreferences() {
+    return { ...DEFAULT_SETTINGS.preferences };
 }
 
 
