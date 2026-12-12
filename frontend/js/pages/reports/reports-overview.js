@@ -6,11 +6,12 @@
 import { workspace, projects as mockProjects } from '../../services/mock/workspace-projects.js';
 import { tasks as mockTasks } from '../../services/mock/tasks.js';
 import { timeEntries as mockTimeEntries } from '../../services/mock/time-entries.js';
-import { addDays, formatHours, formatRange, formatShortDate } from '../../modules/dates/date-utils.js';
+import { addDays, formatHours, formatRange, formatShortDate, DEMO_TODAY as UTILS_TODAY } from '../../modules/dates/date-utils.js';
+import { isApiMode } from '../../api/client.js';
 import { summarize } from '../../modules/reports/metrics.js';
 import { showToast } from '../../modules/ui/toast.js';
 
-const DEMO_TODAY = '2026-11-13';
+const DEMO_TODAY = isApiMode() ? UTILS_TODAY : '2026-11-30';
 const WORKSPACE_ID = workspace.id;
 const WORKSPACE_PROJECTS = mockProjects.filter((project) => project.workspaceId === WORKSPACE_ID);
 const WORKSPACE_PROJECT_IDS = new Set(WORKSPACE_PROJECTS.map((project) => project.id));
@@ -66,7 +67,8 @@ function computeSummary({ tasks, projects, entries, filters, todayIso }) {
 
     return {
         hasData: result.plannedCount > 0 || result.completedCount > 0 || result.periodEntries.length > 0,
-        completionRate: result.completionRate,
+        /* Tasks finished in the range that were due earlier can push completed above due; the ring and bar stop at 100%. */
+        completionRate: result.completionRate === null ? null : Math.min(100, result.completionRate),
         completedCount: result.completedCount,
         dueCount: result.plannedCount,
         loggedSeconds: result.seconds,
@@ -149,7 +151,7 @@ const params = new URLSearchParams(window.location.search);
 const forcedState = params.get('state');
 
 const state = {
-    rangeKey: RANGE_OPTIONS.some((option) => option.key === params.get('range')) ? params.get('range') : 'last30',
+    rangeKey: RANGE_OPTIONS.some((option) => option.key === params.get('range')) ? params.get('range') : 'thisMonth',
     projectId: 'all'
 };
 
@@ -272,7 +274,7 @@ function buildChartSvg(buckets) {
         return `<polyline class="${className}" points="${points}" fill="none" />${dots}`;
     };
 
-    return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="tf-chart-title tf-chart-summary">`
+    return `<svg preserveAspectRatio="none" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="tf-chart-title tf-chart-summary">`
         + grid + labels
         + series('loggedHours', 'tf-report-chart__line-hours', 'hours')
         + series('completedTasks', 'tf-report-chart__line-tasks', 'tasks completed')
@@ -382,7 +384,7 @@ function renderStatus(screen, filters) {
     const messages = {
         nodata: 'This workspace has no data yet.',
         'filtered-empty': `No data for ${filters.label} (${rangeText}) in ${getProjectName(filters.projectId)}.`,
-        populated: `Showing ${filters.label} (${rangeText}) for ${getProjectName(filters.projectId)}. Demo data, UTC dates.`
+        populated: `Showing ${filters.label} (${rangeText}) for ${getProjectName(filters.projectId)}. ${isApiMode() ? 'UTC dates.' : 'Demo data, UTC dates.'}`
     };
 
     el('status').textContent = messages[screen];
@@ -445,7 +447,7 @@ function exportSummary() {
     link.download = `taskflow-demo-report-summary-${filters.to}.csv`;
     link.click();
     URL.revokeObjectURL(url);
-    showToast('Demo CSV downloaded. It contains mock data only.');
+    showToast(isApiMode() ? 'CSV downloaded.' : 'Demo CSV downloaded. It contains mock data only.');
 }
 
 
