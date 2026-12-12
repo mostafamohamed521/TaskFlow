@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add sample data — TaskFlow (developer tool)</title>
+    <style>
+        body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color: #14301f; background: #faf6f1; }
+        h1 { margin-bottom: 4px; }
+        button { font: inherit; padding: 10px 18px; border: 0; border-radius: 10px; background: #246b3f; color: #fff; cursor: pointer; }
+        button:disabled { opacity: .5; cursor: wait; }
+        pre { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; min-height: 160px; white-space: pre-wrap; }
+        .note { color: #5a6b60; }
+    </style>
+</head>
+<body>
+    <h1>Add sample data</h1>
+    <p class="note">Developer helper. Adds example projects, tasks, checklists, comments, dependencies, time entries and calendar events to the
+        workspace you are signed in to, through the real API. Running it twice does not duplicate projects (existing names are skipped).</p>
+    <p class="note">Sign in first at <a href="../pages/auth/login.html">the login page</a> (same host name: <code>localhost</code>), then come back here.</p>
+    <p><button id="run" type="button">Add sample data to my workspace</button></p>
+    <pre id="log" aria-live="polite">Ready.</pre>
+    <script type="module" src="add-sample-data.js"></script>
+</body>
+</html>
