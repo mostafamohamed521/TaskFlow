@@ -9,6 +9,6 @@
   </PropertyGroup>
   <PropertyGroup>
     <!-- Single place to bump Microsoft package versions. -->
-    <MicrosoftPackageVersion>10.0.16</MicrosoftPackageVersion>
+    <MicrosoftPackageVersion>11.0.1</MicrosoftPackageVersion>
   </PropertyGroup>
 </Project>
