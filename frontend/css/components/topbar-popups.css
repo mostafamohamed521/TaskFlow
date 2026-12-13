@@ -1,0 +1,44 @@
+/* ========================================
+   TOPBAR POPUP SURFACE
+   Shared look of the account menu, notifications and search panel.
+======================================== */
+
+.tf-app-v2 .tf-menu--account,
+.tf-app-v2 .tf-menu--notifications,
+.tf-app-v2 .tf-search-panel {
+    z-index: 40;
+
+    border: 1px solid rgba(220, 205, 195, 0.6);
+    border-radius: 1.7rem;
+
+    color: var(--tfd-ink);
+    background-color: var(--tfd-popup-bg);
+    box-shadow: var(--tfd-popup-shadow);
+}
+
+.tf-app-v2 .tf-menu--account::before,
+.tf-app-v2 .tf-menu--notifications::before,
+.tf-app-v2 .tf-search-panel::before {
+    content: "";
+    position: absolute;
+    top: -0.45rem;
+    right: 5.4rem;
+
+    width: 0.9rem;
+    height: 0.9rem;
+
+    border-top: 1px solid rgba(220, 205, 195, 0.6);
+    border-left: 1px solid rgba(220, 205, 195, 0.6);
+
+    background-color: var(--tfd-popup-bg);
+    transform: rotate(45deg);
+}
+
+.tf-app-v2 .tf-menu--notifications::before {
+    right: 12.4rem;
+}
+
+.tf-app-v2 .tf-search-panel::before {
+    right: auto;
+    left: calc(50% - 0.45rem);
+}

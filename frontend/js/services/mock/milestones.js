@@ -2,9 +2,12 @@
  * milestone {id, workspaceId, projectId, title, description, dueDate, status, linkedTaskIds, visibility}
  * status is stored as upcoming | in_progress | completed. Overdue is derived in milestone-model.js.
  * visibility: "internal" (default) or "client". Client Portal sharing is a choice, never automatic.
- * Changes live in memory only. Deleting a milestone never touches tasks.
+ * Changes are stored in the signed-in browser demo. Deleting a milestone never touches tasks.
  */
 import { WORKSPACE_ID, ACME_WORKSPACE_ID } from './workspace-projects.js';
+import { getSession } from './mock-auth-service.js';
+import { store } from '../../core/storage.js';
+import { isApiMode } from '../../api/client.js';
 
 const range = (from, to) => Array.from({ length: to - from + 1 }, (_, index) => `tsk-onc-${String(from + index).padStart(2, '0')}`);
 
@@ -31,9 +34,13 @@ const acmeMilestones = [
     { id: 'mls-acme-api-1', projectId: 'prj-acme-api', title: 'API v1 Launch', dueDate: '2025-11-18', status: 'completed' }
 ].map((item) => ({ workspaceId: ACME_WORKSPACE_ID, description: '', linkedTaskIds: [], visibility: 'internal', ...item }));
 
-export const milestones = [...calendarMilestones, ...oncologyMilestones, ...acmeMilestones].map((item) => ({ workspaceId: WORKSPACE_ID, ...item }));
+const seedMilestones = [...calendarMilestones, ...oncologyMilestones, ...acmeMilestones].map((item) => ({ workspaceId: WORKSPACE_ID, ...item }));
 
-let nextNumber = 1;
+const key = 'scheduling:milestones:' + (getSession()?.email ?? 'demo');
+const saved = store.get(key);
+/* API mode: there is no milestone endpoint, so no sample milestones are shown; milestones created on the page stay in this browser. */
+export const milestones = Array.isArray(saved) ? saved : (isApiMode() ? [] : seedMilestones);
+const persist = () => store.set(key,milestones);
 
 
 export function listProjectMilestones(projectId) {
@@ -42,9 +49,10 @@ export function listProjectMilestones(projectId) {
 
 
 export function createMilestone(input) {
-    const milestone = { id: `mls-demo-${nextNumber++}`, workspaceId: WORKSPACE_ID, ...input };
+    const milestone = { id: `mls-demo-${crypto.randomUUID()}`, workspaceId: WORKSPACE_ID, ...input };
 
     milestones.push(milestone);
+    persist();
 
     return milestone;
 }
@@ -53,7 +61,9 @@ export function createMilestone(input) {
 export function updateMilestone(id, changes) {
     const milestone = milestones.find((item) => item.id === id);
 
+    if (!milestone) return null;
     Object.assign(milestone, changes);
+    persist();
 
     return milestone;
 }
@@ -62,5 +72,8 @@ export function updateMilestone(id, changes) {
 export function deleteMilestone(id) {
     const index = milestones.findIndex((item) => item.id === id);
 
-    if (index >= 0) milestones.splice(index, 1);
+    if (index >= 0) {
+        milestones.splice(index, 1);
+        persist();
+    }
 }

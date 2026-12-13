@@ -10,7 +10,8 @@
  * Milestones are project-level: counted for the selected projects, not filtered by period or status.
  * Milestone % = completed milestones / total milestones. It is never merged into task completion.
  */
-import { DEMO_TODAY, addDays } from '../dates/date-utils.js';
+import { DEMO_TODAY, addDays, formatShortDate } from '../dates/date-utils.js';
+import { isApiMode } from '../../api/client.js';
 
 export const REPORT_TODAY = DEMO_TODAY;
 export const UPCOMING_DAYS = 30;
@@ -24,12 +25,31 @@ export const STATUS_LABELS = {
     overdue: 'Overdue'
 };
 
-export const DATE_RANGES = [
-    { id: 'nov-2025', label: 'Nov 1 \u2013 Nov 30, 2025', start: '2025-11-01', end: '2025-11-30' },
-    { id: 'oct-2025', label: 'Oct 1 \u2013 Oct 31, 2025', start: '2025-10-01', end: '2025-10-31' },
-    { id: 'dec-2025', label: 'Dec 1 \u2013 Dec 31, 2025', start: '2025-12-01', end: '2025-12-31' },
-    { id: 'q4-2025', label: 'Oct 1 \u2013 Dec 31, 2025', start: '2025-10-01', end: '2025-12-31' }
+const DEMO_DATE_RANGES = [
+    { id: 'nov-2026', label: 'Nov 1 \u2013 Nov 30, 2026', start: '2026-11-01', end: '2026-11-30' },
+    { id: 'oct-2026', label: 'Oct 1 \u2013 Oct 31, 2026', start: '2026-10-01', end: '2026-10-31' },
+    { id: 'dec-2026', label: 'Dec 1 \u2013 Dec 31, 2026', start: '2026-12-01', end: '2026-12-31' },
+    { id: 'q4-2026', label: 'Oct 1 \u2013 Dec 31, 2026', start: '2026-10-01', end: '2026-12-31' }
 ];
+
+/* API mode: ranges are built around the real current date. */
+function liveDateRanges(today) {
+    const lastDay = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const [year, month] = today.split('-').map(Number);
+    const previous = month === 1 ? [year - 1, 12] : [year, month - 1];
+    const pad = value => String(value).padStart(2, '0');
+    const label = (start, end) => `${formatShortDate(start)} \u2013 ${formatShortDate(end)}, ${end.slice(0, 4)}`;
+    const ranges = [
+        { id: 'this-month', start: `${year}-${pad(month)}-01`, end: `${year}-${pad(month)}-${pad(lastDay(year, month))}` },
+        { id: 'last-month', start: `${previous[0]}-${pad(previous[1])}-01`, end: `${previous[0]}-${pad(previous[1])}-${pad(lastDay(previous[0], previous[1]))}` },
+        { id: 'last-30', start: addDays(today, -29), end: today },
+        { id: 'last-90', start: addDays(today, -89), end: today }
+    ];
+
+    return ranges.map(range => ({ ...range, label: label(range.start, range.end) }));
+}
+
+export const DATE_RANGES = isApiMode() ? liveDateRanges(DEMO_TODAY) : DEMO_DATE_RANGES;
 
 
 export function getTaskBucket(task, today = REPORT_TODAY) {

@@ -10,7 +10,7 @@
 
 /* Login sessions span the full row under the header */
 .tf-setting-row--sessions {
-    row-gap: 1rem;
+    row-gap: 0.625rem;
 }
 
 .tf-session-list {
@@ -33,7 +33,7 @@
     gap: 1.25rem;
     align-items: center;
 
-    padding: 0.875rem 1.25rem;
+    padding: 0.625rem 1.25rem;
 }
 
 .tf-session + .tf-session {

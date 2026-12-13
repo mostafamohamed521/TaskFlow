@@ -1,0 +1,108 @@
+name: TaskFlow CI & Security
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  backend:
+    name: Backend Build, Test & NuGet Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore backend/TaskFlow.slnx
+
+      - name: Build solution
+        run: dotnet build backend/TaskFlow.slnx --no-restore --configuration Release
+
+      - name: Check vulnerable packages
+        run: |
+          out=$(dotnet list backend/TaskFlow.slnx package --vulnerable --include-transitive)
+          echo "$out"
+          if echo "$out" | grep -qiE "has the following vulnerable packages"; then
+            echo "Vulnerable packages found!"
+            exit 1
+          fi
+
+      - name: Run unit & integration tests
+        run: dotnet test backend/TaskFlow.slnx --no-build --configuration Release --verbosity normal
+
+  frontend:
+    name: Frontend Checks & Adapter Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check JS syntax
+        run: find frontend/js -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Check CSP compliance (no inline scripts or on* handlers)
+        run: |
+          if grep -rnE '<script(?![^>]*\bsrc\b)|\bon(click|change|submit|load|error|input|keydown|keyup)=' frontend/ --include='*.html'; then
+            echo "Inline script or event handler found!"
+            exit 1
+          fi
+
+      - name: Check imports, links, SDK sync & contract
+        run: |
+          node frontend/tests/check-imports.mjs
+          node frontend/tests/check-links.mjs
+          node frontend/tests/check-sdk-sync.mjs
+          node backend/frontend-api-sdk/contract-tests/check-sdk-contract.mjs
+
+      - name: Run adapter & demo mode tests
+        run: |
+          node frontend/tests/run-adapter-tests.mjs
+          node frontend/tests/run-demo-mode-test.mjs
+
+  secret-scan:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  codeql:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ csharp, javascript-typescript ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+      - name: Setup .NET 10
+        if: matrix.language == 'csharp'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build C# for CodeQL
+        if: matrix.language == 'csharp'
+        run: dotnet build backend/TaskFlow.slnx --configuration Release
+      - uses: github/codeql-action/analyze@v3

@@ -7,46 +7,87 @@ import { closeModal, initModals } from "../../modules/modal-manager.js";
 import { getAccountSettings } from "../../modules/settings-state.js";
 import { setButtonLoading } from "../../modules/form-state.js";
 import { showToast } from "../../modules/toast-manager.js";
-import { initSettingsForm } from "./settings-form.js";
 
 import {
     clearSavedSettings,
-    exportAccountData
-} from "../../services/mock/mock-preferences-service.js";
+    exportAccountData,
+    saveSection
+} from "../../services/preferences-service.js";
 
 import { previewTheme, getThemePreference } from "../../modules/theme.js";
+import { isApiMode } from "../../api/client.js";
 
 
 const privacyForm = document.querySelector("#privacy-form");
+const privacyStatus = document.querySelector("#privacy-status");
 
 let context = null;
-let tracker = null;
 
 
 function fillPrivacy(values) {
-    privacyForm.elements.profileVisibility.value = values.profileVisibility;
-    privacyForm.elements.showActivity.checked = values.showActivity;
+    const fields = privacyForm.elements;
+
+    fields.profileVisibility.value = values.profileVisibility;
+    fields.usageAnalytics.checked = values.usageAnalytics;
+    fields.productFeedback.checked = values.productFeedback;
+    fields.emailVisibility.value = values.emailVisibility;
 }
 
 
 function readPrivacy() {
+    const fields = privacyForm.elements;
+
     return {
-        profileVisibility: privacyForm.elements.profileVisibility.value,
-        showActivity: privacyForm.elements.showActivity.checked
+        ...getAccountSettings(context.email).privacy,
+        profileVisibility: fields.profileVisibility.value,
+        usageAnalytics: fields.usageAnalytics.checked,
+        productFeedback: fields.productFeedback.checked,
+        emailVisibility: fields.emailVisibility.value
     };
 }
 
 
+/* This screen has no Save button: every change is saved straight away. */
+function initAutoSave() {
+    const save = async () => {
+        await saveSection(context.email, "privacy", readPrivacy());
+        privacyStatus.textContent = "Privacy settings saved.";
+        showToast("Privacy settings saved.", { type: "success" });
+    };
+
+    privacyForm.addEventListener("change", save);
+    /* The email visibility select sits in another card, outside the form element. */
+    privacyForm.elements.emailVisibility.addEventListener("change", save);
+}
+
+
 function initDownloads() {
-    document.querySelector("#download-json").addEventListener("click", () => {
-        exportAccountData(context.email, "json");
-        showToast("JSON download started. It contains data from this browser only.", { type: "success" });
+    document.querySelector("#download-json").addEventListener("click", async () => {
+        try {
+            let stepUp = {};
+            try {
+                await exportAccountData(context.email, "json", stepUp);
+            } catch (err) {
+                if (isApiMode() && (err?.status === 403 || /step-up|password/i.test(err?.message || ""))) {
+                    const pwd = window.prompt("Confirm your current password to export your account data:");
+                    if (!pwd) return;
+                    stepUp = { currentPassword: pwd };
+                    await exportAccountData(context.email, "json", stepUp);
+                } else {
+                    throw err;
+                }
+            }
+            showToast(
+                isApiMode()
+                    ? "JSON download started. It contains your account data from the server."
+                    : "JSON download started. It contains data from this browser only.",
+                { type: "success" }
+            );
+        } catch (error) {
+            showToast(error.message || "We couldn't prepare your download.", { type: "error" });
+        }
     });
 
-    document.querySelector("#download-csv").addEventListener("click", () => {
-        exportAccountData(context.email, "csv");
-        showToast("CSV download started. It contains data from this browser only.", { type: "success" });
-    });
 }
 
 
@@ -60,7 +101,6 @@ function initClearData() {
         closeModal("clear-data-modal");
 
         fillPrivacy(getAccountSettings(context.email).privacy);
-        tracker.markClean();
         renderAccount();
         previewTheme(getThemePreference());
 
@@ -78,16 +118,8 @@ function initializeDataPrivacyPage() {
 
     initModals();
 
-    tracker = initSettingsForm({
-        form: privacyForm,
-        section: "privacy",
-        email: context.email,
-        fill: fillPrivacy,
-        read: readPrivacy,
-        statusElement: document.querySelector("#privacy-status"),
-        successMessage: "Privacy settings saved."
-    });
-
+    fillPrivacy(getAccountSettings(context.email).privacy);
+    initAutoSave();
     initDownloads();
     initClearData();
 }

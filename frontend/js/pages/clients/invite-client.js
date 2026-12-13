@@ -33,7 +33,18 @@ document.querySelector("#projectSearch")?.addEventListener("input", (event) => {
 function updateSummary() {
   const count = form.querySelectorAll("input[name='projects']:checked").length;
   const output = document.querySelector("#inviteSummary");
-  if (output && client) output.innerHTML = `<i data-lucide="info"></i><span>The invitation will be prepared for <strong>${form.elements.email.value}</strong> with access to <b>${count} projects</b>. No email will be sent in this demo.</span>`;
+  if (output && client) {
+    output.replaceChildren();
+    const icon = document.createElement("i");
+    icon.dataset.lucide = "info";
+    const span = document.createElement("span");
+    const strong = document.createElement("strong");
+    strong.textContent = form.elements.email.value;
+    const bold = document.createElement("b");
+    bold.textContent = `${count} projects`;
+    span.append("The invitation will be prepared for ", strong, " with access to ", bold, ". No email will be sent in this demo.");
+    output.append(icon, span);
+  }
   refreshIcons();
 }
 

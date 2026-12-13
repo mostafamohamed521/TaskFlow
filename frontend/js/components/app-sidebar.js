@@ -15,89 +15,70 @@
 
 const ROOT = "../../../";
 
-/* Official logo files: frontend/assets/images/logo/
-   Change a path or the switch below and every page that uses this
-   sidebar changes with it. */
-const LOGO_MARK = `${ROOT}assets/images/logo/taskflow-mark.png`;
-const LOGO_FULL = `${ROOT}assets/images/logo/taskflow-logo.png`;
+const LOGO_MARK = `${ROOT}public/assets/branding/logo-mark.png`;
+const LOGO_FULL = `${ROOT}public/assets/branding/taskflow-gradient-lockup.png`;
 
-/* false: the mark image + "TaskFlow" text (same layout as the other pages).
-   true: the full logo image on its own. */
-const USE_FULL_LOGO = false;
-
-
-/* A module turns into a real link when its page exists.
-   Add its key here when the page is built. */
-const LIVE_KEYS = new Set([
-    "dashboard",
-    "calendar",
-    "gantt",
-    "milestones",
-    "reports",
-    "settings",
-    "time-tracking"
-]);
 
 const NAV_ITEMS = [
     {
-        key: "dashboard",
-        label: "Dashboard",
-        href: `${ROOT}pages/app/dashboard/index.html`,
-        icon: `<path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9M9 20v-6h6v6" />`
+        "key": "dashboard",
+        "label": "Overview",
+        "href": "../../../pages/app/dashboard/index.html",
+        "icon": "<path d=\"M3.5 11 12 4l8.5 7\" /><path d=\"M5.5 9.5V20h13V9.5\" /><path d=\"M10 20v-5.5h4V20\" />"
     },
     {
-        key: "projects",
-        label: "Projects",
-        href: `${ROOT}pages/app/projects/index.html`,
-        icon: `<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />`
+        "key": "projects",
+        "label": "Projects",
+        "href": "../../../pages/app/projects/index.html",
+        "icon": "<path d=\"m12 3 9 5-9 5-9-5Z\" /><path d=\"m3 12.5 9 5 9-5\" /><path d=\"m3 16.5 9 5 9-5\" />"
     },
     {
-        key: "tasks",
-        label: "Tasks",
-        href: `${ROOT}pages/app/tasks/index.html`,
-        icon: `<rect x="3" y="4" width="18" height="17" rx="2.5" /><path d="m7 9 1.5 1.5L11 8M13.5 9H17M7 15l1.5 1.5L11 14M13.5 15H17" />`
+        "key": "workspaces",
+        "label": "Workspace",
+        "href": "../../../pages/app/workspaces/index.html",
+        "icon": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\" /><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\" /><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\" /><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\" />"
     },
     {
-        key: "time-tracking",
-        label: "Time Tracking",
-        href: `${ROOT}pages/app/time-tracking/entries.html`,
-        icon: `<circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" />`
+        "key": "tasks",
+        "label": "Tasks",
+        "href": "../../../pages/app/tasks/index.html",
+        "icon": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\" /><path d=\"m8 12.3 3 3 5.5-6\" />"
     },
     {
-        key: "reports",
-        label: "Reports",
-        href: `${ROOT}pages/app/reports/index.html`,
-        icon: `<path d="M5 20V14M12 20V8M19 20V4" />`
+        "key": "calendar",
+        "label": "Calendar",
+        "href": "../../../pages/app/calendar/index.html",
+        "icon": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\" /><path d=\"M3.5 10h17\" /><path d=\"M8 3v4M16 3v4\" />"
     },
     {
-        key: "team",
-        label: "Team",
-        href: `${ROOT}pages/app/team/index.html`,
-        icon: `<circle cx="9" cy="8" r="3.2" /><path d="M2.5 20c.4-3.2 2.7-5 6.5-5s6.1 1.8 6.5 5M16 5.3a3 3 0 0 1 0 5.7M18 15c2 .7 3.2 2.3 3.5 5" />`
+        "key": "time-tracking",
+        "label": "Time Tracking",
+        "href": "../../../pages/app/time-tracking/index.html",
+        "icon": "<circle cx=\"12\" cy=\"13.5\" r=\"7.5\" /><path d=\"M12 9.5v4l2.5 1.5\" /><path d=\"M9.5 2.5h5\" />"
     },
     {
-        key: "calendar",
-        label: "Calendar",
-        href: `${ROOT}pages/app/calendar/index.html`,
-        icon: `<rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M3 10h18M8 3v4M16 3v4M7 13h2M12 13h2M7 17h2M12 17h2" />`
+        "key": "team",
+        "label": "Team",
+        "href": "../../../pages/app/team/index.html",
+        "icon": "<circle cx=\"9\" cy=\"8\" r=\"3.5\" /><path d=\"M2.5 20c.6-3.4 3-5.3 6.5-5.3s5.9 1.9 6.5 5.3\" /><path d=\"M16 4.6a3.5 3.5 0 0 1 0 6.8\" /><path d=\"M18 14.9c2 .6 3.2 2.2 3.5 5.1\" />"
     },
     {
-        key: "gantt",
-        label: "Gantt",
-        href: `${ROOT}pages/app/gantt/index.html`,
-        icon: `<path d="M4 6h4M10 6h10M4 12h8M14 12h6M4 18h3M9 18h11" />`
+        "key": "clients",
+        "label": "Clients",
+        "href": "../../../pages/app/clients/index.html",
+        "icon": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2.5\" /><path d=\"M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7\" /><path d=\"M3 12.5h18\" /><path d=\"M10.5 12.5v2h3v-2\" />"
     },
     {
-        key: "milestones",
-        label: "Milestones",
-        href: `${ROOT}pages/app/scheduling/milestones.html`,
-        icon: `<path d="M5 21V4M6 5h12l-3.5 4L18 13H6" />`
+        "key": "reports",
+        "label": "Reports",
+        "href": "../../../pages/app/reports/index.html",
+        "icon": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z\" /><path d=\"M14 3v5h5\" /><path d=\"M9 17v-2M12 17v-4M15 17v-6\" />"
     },
     {
-        key: "settings",
-        label: "Settings",
-        href: `${ROOT}pages/app/settings/profile.html`,
-        icon: `<path d="M12 3.5 14 4l1.2 2.1 2.4.2 1.5 1.7-.7 2.3 1.1 2.1-.8 2.3-2.2.9-.8 2.2-2.3.8-2.1-1.1-2.3.7-1.7-1.5-.2-2.4L5 12l.5-2-1.2-2.1 1.5-1.7 2.4.2L10 4.2z" /><circle cx="12" cy="12" r="3" />`
+        "key": "settings",
+        "label": "Settings",
+        "href": "../../../pages/app/settings/profile.html",
+        "icon": "<circle cx=\"12\" cy=\"12\" r=\"3\" /><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z\" />"
     }
 ];
 
@@ -108,18 +89,6 @@ function svg(inner) {
 
 
 function renderNavItem(item, activeKey) {
-    const isLive = LIVE_KEYS.has(item.key) && item.href;
-
-    if (!isLive) {
-        return `
-            <li>
-                <span class="tf-sidebar__link tf-sidebar__link--soon" aria-disabled="true">
-                    ${svg(item.icon)}
-                    <span>${item.label}</span>
-                </span>
-            </li>`;
-    }
-
     const current = item.key === activeKey ? ' aria-current="page"' : "";
 
     return `
@@ -133,20 +102,9 @@ function renderNavItem(item, activeKey) {
 
 
 function renderBrandHtml() {
-    if (USE_FULL_LOGO) {
-        return `
-        <a class="tf-sidebar__brand" href="${ROOT}index.html" aria-label="TaskFlow home">
-            <img src="${LOGO_FULL}" alt="" />
-        </a>`;
-    }
-
     return `
         <a class="tf-sidebar__brand" href="${ROOT}index.html" aria-label="TaskFlow home">
-            <img src="${LOGO_MARK}" width="50" height="60" alt="" />
-            <span class="tf-sidebar__brand-copy" aria-hidden="true">
-                <span class="tf-sidebar__brand-name">TaskFlow</span>
-                <span class="tf-sidebar__tagline">Plan &middot; Organize &middot; Achieve</span>
-            </span>
+            <img class="tf-brand-lockup" src="${LOGO_FULL}" width="2172" height="724" alt="" />
         </a>`;
 }
 
@@ -171,7 +129,7 @@ function renderSidebarHtml(activeKey) {
         ${renderBrandHtml()}
 
         <nav class="tf-sidebar__menu" aria-label="Main navigation">
-            <ul class="tf-sidebar__nav">${NAV_ITEMS.map((item) => renderNavItem(item, activeKey)).join("")}
+            <ul class="tf-sidebar__nav dashboard-nav">${NAV_ITEMS.map((item) => renderNavItem(item, activeKey)).join("")}
             </ul>
         </nav>
         <div class="tf-sidebar__footer">
@@ -197,7 +155,7 @@ export function renderAppSidebar() {
     }
 
     sidebar.classList.add("tf-unified-sidebar");
-    sidebar.innerHTML = renderSidebarHtml(sidebar.dataset.active || "");
+    sidebar.innerHTML = renderSidebarHtml(["gantt", "milestones"].includes(sidebar.dataset.active) ? "calendar" : sidebar.dataset.active);
 }
 
 if (document.querySelector("[data-unified-sidebar]")) {

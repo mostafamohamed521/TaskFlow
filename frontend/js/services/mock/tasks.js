@@ -44,6 +44,7 @@ function buildTask(projectId, number, dueDate, completedDate) {
         projectId,
         title: `Task ${number}`,
         dueDate,
+        status: completedDate ? "done" : "not_started",
         completedAt: completedDate ? `${completedDate}T15:00:00+02:00` : null,
         estimateMinutes: projectId === 'p-frontend' && number % 7 === 0 ? null : 60
     };
@@ -62,4 +63,28 @@ function buildProjectTasks(plan) {
     return tasks;
 }
 
-export const tasks = PLAN.flatMap(buildProjectTasks);
+const scheduledTasks = [
+    ['tsk-120','prj-website','Design Homepage','2026-11-03','2026-11-08','done','Website Redesign'],
+    ['tsk-121','prj-website','Develop Frontend','2026-11-09','2026-11-12','in_progress','Website Redesign'],
+    ['tsk-122','prj-website','Test Website','2026-11-13','2026-11-15','not_started','Website Redesign'],
+    ['tsk-123','prj-website','Deploy to Production','2026-11-16','2026-11-18','not_started','Website Redesign'],
+    ['tsk-130','prj-oncology','Design new homepage','2026-11-03','2026-11-04','done','Website Redesign'],
+    ['tsk-131','prj-oncology','Develop responsive layout','2026-11-04','2026-11-06','in_progress','Website Redesign'],
+    ['tsk-132','prj-oncology','Test across devices','2026-11-05','2026-11-06','not_started','Website Redesign'],
+    ['tsk-133','prj-oncology','Integrate payment gateway','2026-11-04','2026-11-05','in_progress','API Integration'],
+    ['tsk-134','prj-oncology','Update API documentation','2026-11-05','2026-11-06','not_started','API Integration'],
+    ['tsk-135','prj-internal','Design Dashboard UI','2026-11-09','2026-11-09','in_progress','Design'],
+    ['tsk-136','prj-internal','Fix Responsive Issues','2026-11-13','2026-11-13','not_started','Development']
+].map(([id,projectId,title,startDate,dueDate,status,group])=>({id,projectId,title,startDate,dueDate,status,group,assigneeIds:[],completedAt:status==='done'?`${dueDate}T15:00:00+02:00`:null}));
+export const tasks = [...PLAN.flatMap(buildProjectTasks),...scheduledTasks];
+
+/* API mode: the sample tasks are replaced by the workspace's real tasks (see services/api/live-time-data.js). */
+if ((await import('../../api/client.js')).isApiMode()) {
+    const live = await (await import('../api/live-time-data.js')).hydrate().catch(() => null);
+
+    if (live) tasks.splice(0, tasks.length, ...(await import('../api/live-time-data.js')).toReportTasks(live));
+}
+
+export const getTasks = () => tasks.map(task=>({...task,assigneeIds:task.assigneeIds??[]}));
+export const listTasks = projectId => getTasks().filter(task => task.projectId === projectId);
+export const getTask = id => getTasks().find(task => task.id === id);

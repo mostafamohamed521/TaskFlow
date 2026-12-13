@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>14</LangVersion><RootNamespace>TaskFlow.Api</RootNamespace><AssemblyName>TaskFlow.Api</AssemblyName>
+    <NoWarn>$(NoWarn);CS1591</NoWarn><GenerateDocumentationFile>true</GenerateDocumentationFile><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../src/TaskFlow.Api/**/*.cs" Exclude="../../../src/TaskFlow.Api/obj/**;../../../src/TaskFlow.Api/bin/**;../../../src/TaskFlow.Api/Data/Migrations/**" />
+    <Compile Include="Stubs/**/*.cs" />
+    <InternalsVisibleTo Include="TaskFlow.UnitTests" /><InternalsVisibleTo Include="TaskFlow.IntegrationTests" />
+  </ItemGroup>
+</Project>

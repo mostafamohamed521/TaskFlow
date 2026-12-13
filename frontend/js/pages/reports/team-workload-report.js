@@ -2,9 +2,10 @@
  * Team Workload Report page controller.
  * Wires mock data -> metrics -> DOM. Demo only: no backend, no real permissions.
  */
-import { members, projects, dateRanges, currentUserId, DEMO_TODAY } from '../../services/mock/workspace-projects.js';
-import { getTasks } from '../../services/mock/tasks.js';
-import { getTimeEntries } from '../../services/mock/time-entries.js';
+import { dateRanges, DEMO_TODAY } from '../../services/mock/workspace-projects.js';
+import { getTimeContext } from '../../modules/time-tracking/time-context.js';
+import { listTimeEntries } from '../../services/mock/mock-time-entries-service.js';
+import { getMembers, getProjects, getTasks } from '../../services/mock/mock-planning-seed.js';
 import { scenarios, applyScenario } from '../../services/mock/report-scenarios.js';
 import {
     CLASS_ORDER,
@@ -15,10 +16,14 @@ import {
     findOverloadedMembers,
     getMaxBarTotal,
     buildBarSegments
-} from '../../modules/reports/metrics.js';
+} from '../../modules/reports/entry-workload-metrics.js';
 import { formatRange, formatDate, formatHours, formatMinutesAsHours } from '../../modules/dates/date-utils.js';
 
 
+const context = getTimeContext();
+const currentUserId = context?.memberId;
+const projects = context ? getProjects(context.workspaceId) : [];
+const members = context ? getMembers(context.workspaceId).filter(member=>context.canViewTeam||member.id===currentUserId) : [];
 const state = {
     scenarioId: 'balanced',
     memberId: 'all',
@@ -62,8 +67,8 @@ function createElement(tag, options = {}, children = []) {
 function getScenarioData() {
     return applyScenario(state.scenarioId, {
         members,
-        tasks: getTasks(),
-        entries: getTimeEntries(),
+        tasks: context ? getTasks(context.workspaceId) : [],
+        entries: context?.workspaceId ? listTimeEntries({workspaceId:context.workspaceId,memberId:context.canViewTeam?undefined:currentUserId}) : [],
         currentUserId
     });
 }
@@ -134,7 +139,7 @@ function renderFilters(scenarioData) {
 
     fillSelect(
         byId('tf-report-range'),
-        dateRanges.map((range) => ({ value: range.id, label: formatRange(range) })),
+        dateRanges.map((range) => ({ value: range.id, label: formatRange(range.from,range.to) })),
         state.rangeId
     );
 

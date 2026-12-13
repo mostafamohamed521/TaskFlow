@@ -1,43 +1,19 @@
 /* ========================================
    PASSWORD UTILITIES (pure, no DOM)
-   Rules follow the approved copy:
-   "Use at least 8 characters, including a number and a symbol."
+   Minimum 12 characters with no composition theatre
+   (breached passwords and personal info checks happen server-side).
 ======================================== */
 
 export const PASSWORD_REQUIREMENTS = [
     {
         id: "length",
-        label: "8+ characters",
-        test: (password) => password.length >= 8
-    },
-    {
-        id: "number",
-        label: "A number",
-        test: (password) => /\d/.test(password)
-    },
-    {
-        id: "symbol",
-        label: "A symbol",
-        test: (password) => /[^A-Za-z0-9\s]/.test(password)
+        label: "12+ characters",
+        test: (password) => password.length >= 12
     }
 ];
 
-/* Stricter rule set used when changing a password in Security settings. */
-export const STRONG_PASSWORD_REQUIREMENTS = [
-    PASSWORD_REQUIREMENTS[0],
-    {
-        id: "upper",
-        label: "An uppercase letter",
-        test: (password) => /[A-Z]/.test(password)
-    },
-    {
-        id: "lower",
-        label: "A lowercase letter",
-        test: (password) => /[a-z]/.test(password)
-    },
-    PASSWORD_REQUIREMENTS[1],
-    PASSWORD_REQUIREMENTS[2]
-];
+/* Used for both registration and Security settings password change. */
+export const STRONG_PASSWORD_REQUIREMENTS = PASSWORD_REQUIREMENTS;
 
 const STRENGTH_LABELS = ["", "Weak", "Fair", "Good", "Strong"];
 
@@ -65,12 +41,21 @@ export function getPasswordStrength(password) {
         };
     }
 
-    const metCount = getRequirementResults(password).filter((result) => result.met).length;
-    const hasMixedCase = /[a-z]/.test(password) && /[A-Z]/.test(password);
+    const hasLower = /[a-z]/.test(password);
+    const hasUpper = /[A-Z]/.test(password);
+    const hasDigit = /\d/.test(password);
+    const hasSymbol = /[^A-Za-z0-9\s]/.test(password);
+    const variety = [hasLower, hasUpper, hasDigit, hasSymbol].filter(Boolean).length;
 
-    let level = Math.max(1, metCount);
+    let level = 1;
 
-    if (metCount === PASSWORD_REQUIREMENTS.length && (hasMixedCase || password.length >= 12)) {
+    if (password.length >= 12 && variety >= 2) {
+        level = 3;
+    } else if (password.length >= 8) {
+        level = 2;
+    }
+
+    if (password.length >= 16 || (password.length >= 12 && variety >= 3)) {
         level = 4;
     }
 
@@ -87,9 +72,7 @@ export function validateNewPassword(password, requirements = PASSWORD_REQUIREMEN
     }
 
     if (!meetsAllRequirements(password, requirements)) {
-        return requirements === PASSWORD_REQUIREMENTS
-            ? "Use at least 8 characters, including a number and a symbol."
-            : "Use at least 8 characters with uppercase and lowercase letters, a number and a symbol.";
+        return "Use at least 12 characters. Avoid common words or personal details.";
     }
 
     return "";

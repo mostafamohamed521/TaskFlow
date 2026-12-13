@@ -1,0 +1,156 @@
+/* ========================================
+   SIDEBAR
+   Brand, navigation links and the workspace card at the bottom.
+======================================== */
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+@media (min-width: 1025px) {
+    .tf-app-v2 .tf-sidebar__brand {
+        align-items: flex-start;
+        gap: 0.35rem;
+
+        margin: 0 0 3.3rem 0.9rem;
+    }
+
+    .tf-app-v2 .tf-sidebar__brand .tf-logo--sidebar {
+        width: 14.5rem;
+        margin: 0;
+    }
+
+    .tf-app-v2 .tf-sidebar__nav {
+        gap: 0.27rem;
+
+        width: calc(100% - .75rem);
+    }
+
+    .tf-app-v2 .tf-sidebar__nav > li:first-child {
+        margin-bottom: 0.2rem;
+    }
+
+    .tf-app-v2 .tf-sidebar__link {
+        gap: 1.05rem;
+
+        min-height: 3.4rem;
+        padding: 0 1.1rem;
+
+        border-radius: 1.25rem;
+
+        font-size: 1.3rem;
+        font-weight: 400;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .tf-app-v2 .tf-sidebar__link svg {
+        width: 2.6rem;
+        height: 2.6rem;
+
+        stroke-width: 2;
+    }
+
+    .tf-app-v2 .tf-sidebar__link--soon {
+        color: #FFFFFF;
+    }
+
+    .tf-app-v2 .tf-sidebar__link[aria-current="page"] {
+        font-weight: 600;
+
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 65%),
+            linear-gradient(90deg, #04812C 0%, #11923A 50%, #04792B 100%);
+        box-shadow: 0 0.55rem 1.1rem rgba(0, 0, 0, 0.22);
+    }
+}
+
+
+/* Workspace card (bottom of the sidebar) */
+
+@media (min-width: 1025px) {
+    .tf-app-v2 .tf-workspace-switch {
+        width: calc(100% - .75rem);
+        padding-top: 0;
+    }
+
+    .tf-app-v2 .tf-workspace-switch__button {
+        display: grid;
+        grid-template-columns: 3.6rem minmax(0, 1fr) 1.15rem;
+        gap: 0.55rem;
+        height: 6.05rem;
+        padding: 0 0.7rem;
+
+        border: 1.5px solid rgba(58, 176, 88, 0.7);
+        border-radius: 1.6rem;
+
+        background: linear-gradient(180deg, rgba(6, 118, 44, 0.55), rgba(2, 84, 32, 0.55));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .tf-app-v2 .tf-workspace-switch__button:hover {
+        background: linear-gradient(180deg, rgba(8, 128, 50, 0.62), rgba(3, 92, 36, 0.62));
+    }
+
+    .tf-app-v2 .tf-workspace-switch__icon {
+        width: 3.6rem;
+        height: 3.6rem;
+
+        border-radius: 50%;
+
+        background: radial-gradient(circle at 35% 25%, #14A042, #066B27 75%);
+        box-shadow: 0 0 0 1.5px rgba(80, 200, 110, 0.35);
+    }
+
+    .tf-app-v2 .tf-workspace-switch__icon svg {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+
+    .tf-app-v2 .tf-workspace-switch__text {
+        gap: 0.6rem;
+
+        white-space: nowrap;
+    }
+
+    .tf-app-v2 .tf-workspace-switch__name {
+        font-size: 1.13rem;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .tf-app-v2 .tf-workspace-switch__type {
+        max-width: 100%;
+        padding: 0.25rem 0.55rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        border-radius: 0.7rem;
+
+        font-size: 1.1rem;
+        font-weight: 600;
+        line-height: 1.25;
+
+        color: #0B3D22;
+        background-color: #C4EBBA;
+    }
+
+    .tf-app-v2 .tf-workspace-switch__chevron {
+        width: 1.15rem;
+        height: 1.15rem;
+        margin: 0;
+
+        transition: transform 160ms ease;
+    }
+}
+
+.tf-app-v2 .tf-workspace-switch__button[aria-expanded="true"] .tf-workspace-switch__chevron {
+    transform: rotate(180deg);
+}
+
+.tf-app-v2 .tf-workspace-switch__button[aria-expanded="true"] {
+    background-color: rgba(255, 255, 255, 0.09);
+}

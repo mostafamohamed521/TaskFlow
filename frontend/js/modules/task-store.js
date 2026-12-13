@@ -8,6 +8,25 @@ import { createSeedTasks } from "../services/mock/mock-task-service.js";
 const STORAGE_KEY = "taskflow_archived_demo_v1";
 const DEFAULT_SELECTED_TASK_ID = "TSK-0487";
 
+/** API mode: the page loads the archive from the server and calls the API itself; this store only holds the result. */
+let liveLoader = null;
+
+export function useLiveArchive(loader) {
+    liveLoader = loader;
+}
+
+export async function loadLiveStore() {
+    const loaded = await liveLoader();
+
+    state.tasks = loaded.tasks;
+    state.restoredHistory = [];
+    state.checkedIds.clear();
+    state.selectedTaskId = state.tasks[0]?.id ?? null;
+    state.role = loaded.role;
+
+    return loaded;
+}
+
 export const state = {
     tasks: [],
     restoredHistory: [],
@@ -52,6 +71,9 @@ export function loadStoreFromStorage() {
 }
 
 export function saveStoreToStorage() {
+    if (liveLoader) {
+        return;
+    }
     try {
         const payload = {
             version: 1,

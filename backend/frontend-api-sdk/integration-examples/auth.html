@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow SDK example — Auth</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" onerror="window.TASKFLOW_CONFIG={apiBaseUrl:'',loginPage:'auth.html'}"></script>
+</head>
+<body>
+<header><h1>TaskFlow</h1><a href="auth.html">Auth</a><a href="workspace-projects.html">Workspaces</a><a href="kanban.html">Kanban</a><a href="time-tracker.html">Time</a><a href="clients-deliverables.html">Clients</a><a href="dashboard.html">Dashboard</a></header>
+<main>
+  <section id="session"><h2>Session</h2><p class="status" id="session-status">Checking session…</p><button class="secondary" id="logout" hidden>Sign out</button></section>
+
+  <section>
+    <h2>Register</h2>
+    <form id="register" novalidate>
+      <label>Full name<input name="fullName" autocomplete="name" required></label><small data-error-for="fullName"></small>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required></label><small data-error-for="email"></small>
+      <label>Password<input name="password" type="password" autocomplete="new-password" required></label><small data-error-for="password"></small>
+      <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" required></label><small data-error-for="confirmPassword"></small>
+      <button>Create account</button><p class="status" id="register-status"></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Sign in</h2>
+    <form id="login" novalidate>
+      <label>E-mail<input name="email" type="email" autocomplete="username" required></label><small data-error-for="email"></small>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label><small data-error-for="password"></small>
+      <label><input name="rememberMe" type="checkbox" style="width:auto"> Remember me</label>
+      <button>Sign in</button><p class="status" id="login-status"></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Forgot password</h2>
+    <form id="forgot" novalidate>
+      <label>E-mail<input name="email" type="email" required></label><small data-error-for="email"></small>
+      <button class="secondary">Send reset link</button><p class="status" id="forgot-status"></p>
+    </form>
+  </section>
+</main>
+<script type="module">
+  import { api, bindForm, setStatus, qs, describeError } from './shared.js';
+  const sessionStatus = document.getElementById('session-status');
+  const logoutBtn = document.getElementById('logout');
+
+  async function refreshSession() {
+    const s = await api.auth.currentSession();
+    setStatus(sessionStatus, s ? `Signed in as ${s.user.fullName} (${s.user.email})${s.needsOnboarding ? ' — create or join a workspace next.' : ''}` : 'Not signed in.');
+    logoutBtn.hidden = !s;
+  }
+
+  // E-mail confirmation link lands here: auth.html?userId=...&token=... (configure App:ConfirmEmailPath accordingly)
+  if (qs('userId') && qs('token')) {
+    try { await api.auth.verifyEmail({ userId: qs('userId'), token: qs('token') }); setStatus(sessionStatus, 'E-mail confirmed. You can sign in now.'); }
+    catch (e) { setStatus(sessionStatus, describeError(e), true); }
+  }
+
+  bindForm(document.getElementById('register'), document.getElementById('register-status'),
+    (d) => api.auth.register(d), () => setStatus(document.getElementById('register-status'), 'Check your inbox for the confirmation link.'));
+  bindForm(document.getElementById('login'), document.getElementById('login-status'),
+    (d) => api.auth.login(d), async () => { await refreshSession(); const back = qs('returnUrl'); if (back) location.assign(back); });
+  bindForm(document.getElementById('forgot'), document.getElementById('forgot-status'),
+    (d) => api.auth.forgotPassword(d.email), () => setStatus(document.getElementById('forgot-status'), 'If the account exists, a link was sent.'));
+  logoutBtn.addEventListener('click', async () => { await api.auth.logout(); await refreshSession(); });
+
+  await refreshSession().catch((e) => setStatus(sessionStatus, describeError(e), true));
+</script>
+</body>
+</html>

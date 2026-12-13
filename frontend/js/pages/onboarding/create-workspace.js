@@ -11,7 +11,7 @@ import {
     updateOnboardingState
 } from "./onboarding-state.js";
 
-import { createWorkspace } from "../../services/mock/mock-workspace-service.js";
+import { createWorkspace } from "../../services/workspace-service.js";
 import { ROUTES, navigateTo } from "../../core/paths.js";
 
 import {

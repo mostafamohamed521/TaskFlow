@@ -5,7 +5,7 @@
    have accounts.
 ======================================== */
 
-import { requestPasswordReset } from "../../services/mock/mock-auth-service.js";
+import { requestPasswordReset } from "../../services/auth-service.js";
 
 import {
     applyFormErrors,

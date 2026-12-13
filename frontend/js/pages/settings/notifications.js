@@ -5,10 +5,20 @@
 ======================================== */
 
 import { initAppShell } from "../../core/app-shell.js";
+import { getDefaultNotifications } from "../../modules/settings-state.js";
 import { initSettingsForm } from "./settings-form.js";
 
 
-const TYPE_KEYS = ["taskUpdates", "projectUpdates", "teamActivity", "mentions", "calendar", "reports"];
+const TYPE_KEYS = [
+    "taskAssignments",
+    "dueReminders",
+    "statusChanges",
+    "projectUpdates",
+    "mentions",
+    "teamInvitations",
+    "clientFeedback",
+    "deliverableReviews"
+];
 
 const notificationsForm = document.querySelector("#notifications-form");
 
@@ -23,6 +33,9 @@ function fillNotifications(values) {
     TYPE_KEYS.forEach((key) => {
         fields[key].checked = values.types[key];
     });
+
+    fields.digest.value = values.schedule.digest;
+    fields.quietHours.checked = values.schedule.quietHours;
 }
 
 
@@ -35,7 +48,11 @@ function readNotifications() {
             inApp: fields["channel-inApp"].checked,
             push: false
         },
-        types: Object.fromEntries(TYPE_KEYS.map((key) => [key, fields[key].checked]))
+        types: Object.fromEntries(TYPE_KEYS.map((key) => [key, fields[key].checked])),
+        schedule: {
+            digest: fields.digest.value,
+            quietHours: fields.quietHours.checked
+        }
     };
 }
 
@@ -55,6 +72,12 @@ function initializeNotificationsPage() {
         read: readNotifications,
         statusElement: document.querySelector("#notifications-status"),
         successMessage: "Notification settings saved. Delivery starts once the server is connected."
+    });
+
+    document.querySelector("#reset-notifications").addEventListener("click", () => {
+        fillNotifications(getDefaultNotifications());
+        /* Let the form notice the change so Save becomes available. */
+        notificationsForm.dispatchEvent(new Event("change", { bubbles: true }));
     });
 }
 

@@ -16,6 +16,39 @@
 
 import { store } from "../../core/storage.js";
 import { toWholeSeconds } from "./duration-utils.js";
+import { isApiMode, call } from "../../api/client.js";
+
+/* API mode: the one timer per user lives on the server (/timers/*). This module keeps a local copy for instant redraws
+   and sends every action to the API in order; a failed call shows a banner and reloads the timer from the server. */
+const LIVE = isApiMode() ? await import("../../services/api/live-time-data.js") : null;
+let liveState = null;
+let liveChain = Promise.resolve();
+
+if (LIVE) {
+    const snapshot = await LIVE.hydrate().catch(() => null);
+
+    liveState = snapshot?.timer ?? null;
+    LIVE.timerFlag.active = Boolean(liveState);
+}
+
+function adoptServerTimer(dto, memberId) {
+    const next = LIVE.toTimer(dto, memberId, liveState?.workspaceId ?? null);
+
+    liveState = next;
+    window.dispatchEvent(new CustomEvent(TIMER_CHANGE_EVENT, { detail: { memberId } }));
+}
+
+function serverAction(memberId, action) {
+    liveChain = liveChain.then(action).catch(async (error) => {
+        LIVE.reportWriteError(error);
+
+        const fresh = await LIVE.hydrate(true).catch(() => null);
+
+        liveState = fresh?.timer ?? null;
+        LIVE.timerFlag.active = Boolean(liveState);
+        window.dispatchEvent(new CustomEvent(TIMER_CHANGE_EVENT, { detail: { memberId } }));
+    });
+}
 
 
 export const TIMER_CHANGE_EVENT = "tf:timer-change";
@@ -64,6 +97,13 @@ function sanitize(saved, memberId) {
 
 
 function persist(timer) {
+    if (LIVE) {
+        liveState = timer.status === "idle" ? null : timer;
+        window.dispatchEvent(new CustomEvent(TIMER_CHANGE_EVENT, { detail: { memberId: timer.memberId } }));
+
+        return timer;
+    }
+
     if (timer.status === "idle") {
         store.remove(storageKey(timer.memberId));
     } else {
@@ -86,7 +126,7 @@ function secondsSince(isoTime, now) {
 ---------------------------------------- */
 
 export function getTimer(memberId) {
-    return sanitize(store.get(storageKey(memberId)), memberId);
+    return sanitize(LIVE ? liveState : store.get(storageKey(memberId)), memberId);
 }
 
 
@@ -104,7 +144,7 @@ export function getElapsedSeconds(timer, now = new Date()) {
    Actions (each returns { ok, timer } or { ok: false, reason })
 ---------------------------------------- */
 
-export function startTimer({ workspaceId, projectId, taskId = null, memberId, now = new Date() }) {
+export function startTimer({ workspaceId, projectId, taskId = null, memberId, note = "", isBillable = true, now = new Date() }) {
     if (!memberId || !projectId) {
         return { ok: false, reason: "missing-target" };
     }
@@ -123,8 +163,14 @@ export function startTimer({ workspaceId, projectId, taskId = null, memberId, no
         memberId,
         startedAt: now.toISOString(),
         accumulatedSeconds: 0,
+        note, isBillable,
         lastResumedAt: now.toISOString()
     });
+
+    if (LIVE) {
+        LIVE.timerFlag.active = true;
+        serverAction(memberId, async () => adoptServerTimer(await call((api) => api.time.start({ projectId, taskId: taskId || undefined, description: note || undefined, isBillable })), memberId));
+    }
 
     return { ok: true, timer };
 }
@@ -144,6 +190,10 @@ export function pauseTimer(memberId, now = new Date()) {
         lastResumedAt: null
     });
 
+    if (LIVE) {
+        serverAction(memberId, async () => adoptServerTimer((await call((api) => api.time.pause())) ?? null, memberId));
+    }
+
     return { ok: true, timer };
 }
 
@@ -160,6 +210,10 @@ export function resumeTimer(memberId, now = new Date()) {
         status: "running",
         lastResumedAt: now.toISOString()
     });
+
+    if (LIVE) {
+        serverAction(memberId, async () => adoptServerTimer((await call((api) => api.time.resume())) ?? null, memberId));
+    }
 
     return { ok: true, timer };
 }
@@ -197,6 +251,12 @@ export function stopTimer(memberId, now = new Date()) {
 export function discardTimer(memberId) {
     persist(createIdleTimer(memberId));
 
+    /* After a saved session the server timer is already stopped (see saveTimerSession), so only a real discard calls the API. */
+    if (LIVE && LIVE.timerFlag.active) {
+        LIVE.timerFlag.active = false;
+        serverAction(memberId, () => call((api) => api.time.discard()));
+    }
+
     return { ok: true };
 }
 
@@ -227,4 +287,15 @@ export function subscribeToTimer(memberId, callback) {
         window.removeEventListener(TIMER_CHANGE_EVENT, onLocalChange);
         window.removeEventListener("storage", onStorageChange);
     };
+}
+export function reassignTimer(memberId, projectId, taskId) {
+    const current = getTimer(memberId);
+    if (current.status === 'idle') return {ok:false,reason:'timer-not-active'};
+    return {ok:true,timer:persist({...current,projectId,taskId})};
+}
+
+export function updateTimerMetadata(memberId, changes) {
+    const current = getTimer(memberId);
+    if (current.status === 'idle') return;
+    persist({...current,note:changes.note ?? current.note,isBillable:changes.isBillable ?? current.isBillable});
 }

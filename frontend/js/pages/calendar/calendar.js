@@ -1,4 +1,5 @@
 import { projects, WORKSPACE_ID, listWorkspaceProjects } from '../../services/mock/workspace-projects.js';
+import { isApiMode } from '../../api/client.js';
 import { createEvent } from '../../services/mock/calendar-events.js';
 import { buildItems, filterItems, groupByDate, describeWhen, isOpen, TYPE_LABELS } from '../../modules/calendar/calendar-model.js';
 import { DEMO_TODAY, addDays, addMonths, startOfWeek, getRange, getMonthGridDates, format, parseKey } from '../../modules/dates/date-utils.js';
@@ -6,7 +7,7 @@ import { DEMO_TODAY, addDays, addMonths, startOfWeek, getRange, getMonthGridDate
 const MONTH_CHIP_LIMIT = 1;
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-const state = { view: 'month', date: '2025-11-26', project: 'all', type: 'all', showAll: false };
+const state = { view: 'week', date: DEMO_TODAY, project: 'all', type: 'all', showAll: false };
 
 const byId = (id) => document.getElementById(id);
 const projectName = (id) => projects.find((project) => project.id === id)?.name ?? 'No project';
@@ -91,7 +92,7 @@ function createCell(key, items) {
     const isOutside = state.view === 'month' && key.slice(0, 7) !== state.date.slice(0, 7);
     const cell = el('div', 'tf-cell');
     const number = el('button', 'tf-cell-number', String(parseKey(key).getUTCDate()));
-    const limit = state.view === 'month' ? MONTH_CHIP_LIMIT : items.length;
+    const limit = state.view === 'month' ? MONTH_CHIP_LIMIT : 4;
 
     number.type = 'button';
     number.setAttribute('aria-label', `Open ${format(key, { weekday: 'long', month: 'long', day: 'numeric' })}`);
@@ -100,7 +101,29 @@ function createCell(key, items) {
     cell.classList.toggle('is-today', key === DEMO_TODAY);
     cell.classList.toggle('is-outside', isOutside);
     cell.append(number);
-    items.slice(0, limit).forEach((item) => cell.append(createChip(item)));
+    if (state.view === 'month') {
+        items.slice(0, limit).forEach(item=>cell.append(createChip(item)));
+    } else {
+        const allDay = el('div','tf-calendar-allday');
+        const timed = el('div','tf-calendar-timed');
+        const minutes = value => Number(value.slice(11,13))*60+Number(value.slice(14,16));
+        const displayed = [...items.filter(item=>item.allDay).slice(0,2),...items.filter(item=>!item.allDay).slice(0,4)];
+        for(const item of displayed) {
+            const chip=createChip(item);
+            if(item.allDay) {
+                allDay.append(chip);
+                continue;
+            }
+            const start=item.startAt.slice(0,10)===key?minutes(item.startAt):0;
+            const end=item.endAt.slice(0,10)===key?minutes(item.endAt):1440;
+            const displayStart=Math.max(8*60,Math.min(18*60-25,start));
+            chip.style.top=`${(displayStart-8*60)/6}%`;
+            chip.style.minHeight=`${Math.max(25,Math.min(end-displayStart,18*60-displayStart))/6}%`;
+            chip.append(el('small','',describeWhen(item)));
+            timed.append(chip);
+        }
+        cell.append(allDay,timed);
+    }
 
     if (items.length > limit) {
         const more = el('button', 'tf-more', `+${items.length - limit} more`);
@@ -116,7 +139,7 @@ function createCell(key, items) {
 
 function renderGrid(dates, grouped) {
     const region = byId('tf-grid-region');
-    const headings = state.view === 'day' ? [format(state.date, { weekday: 'long' })] : WEEKDAYS;
+    const headings = state.view === 'day' ? [format(state.date, { weekday: 'long' })] : state.view === 'week' ? dates.map(key => format(key,{weekday:'short',month:'short',day:'numeric'})) : WEEKDAYS;
 
     region.dataset.view = state.view;
     region.style.setProperty('--cols', headings.length);
@@ -263,6 +286,8 @@ function openDetails(itemId) {
     ];
 
     if (item.kind === 'task') rows.push(['Status', item.status === 'done' ? 'Done' : 'Open']);
+    if (item.category) rows.push(['Event type', item.category]);
+    if (item.location) rows.push(['Location', item.location]);
     if (item.description) rows.push(['Notes', item.description]);
 
     byId('tf-details-title').textContent = item.title;
@@ -285,7 +310,7 @@ function validateEventForm(values) {
     const errors = {
         title: values.title.trim() ? '' : 'Enter a title for the event.',
         date: values.date ? '' : 'Choose a date for the event.',
-        end: values.end > values.start ? '' : 'End time must be after the start time.'
+        end: values.endDate && values.endDate >= values.date && (values.allDay || (values.start && values.end && (values.endDate > values.date || values.end > values.start))) ? '' : 'End must be after the start.'
     };
 
     Object.entries(errors).forEach(([field, message]) => setError(field, message));
@@ -298,7 +323,7 @@ function handleCreateSubmit(event) {
     event.preventDefault();
 
     const data = new FormData(event.target);
-    const values = { title: data.get('title'), date: data.get('date'), start: data.get('start'), end: data.get('end') };
+    const values = { title: data.get('title'), date: data.get('date'), start: data.get('start'), end: data.get('end'), endDate: data.get('endDate'), allDay: data.has('allDay') };
 
     if (!validateEventForm(values)) return;
 
@@ -306,21 +331,25 @@ function handleCreateSubmit(event) {
         projectId: data.get('projectId'),
         title: values.title.trim(),
         startAt: `${values.date}T${values.start}:00`,
-        endAt: `${values.date}T${values.end}:00`,
-        allDay: false,
-        description: ''
+        endAt: `${values.endDate || values.date}T${values.end}:00`,
+        allDay: values.allDay,
+        description: String(data.get('description') || '').trim(), category: data.get('type'), location: String(data.get('location') || '').trim()
     });
 
     event.target.reset();
     byId('tf-create-dialog').close();
     setDate(values.date);
-    showToast('Event saved for this browser tab only (demo data).');
+    showToast(isApiMode() ? 'Event saved.' : 'Event saved in this browser (demo data).');
 }
 
 
 function openCreateDialog() {
     ['title', 'date', 'end'].forEach((field) => setError(field, ''));
-    byId('tf-event-date').value = state.date;
+    const form = byId('tf-create-form');
+    form.reset();
+    form.elements.date.value = state.date;
+    form.elements.endDate.value = state.date;
+    form.elements.allDay.dispatchEvent(new Event('change'));
     byId('tf-create-dialog').showModal();
     byId('tf-event-title').focus();
 }
@@ -384,6 +413,14 @@ function bindEvents() {
     byId('tf-create-event').addEventListener('click', openCreateDialog);
     byId('tf-create-form').addEventListener('submit', handleCreateSubmit);
     document.addEventListener('keydown', handleKeyboard);
+    const form = byId('tf-create-form');
+    form.elements.allDay.addEventListener('change', () => {
+        for (const input of [form.elements.start, form.elements.end]) {
+            input.disabled = form.elements.allDay.checked;
+            input.closest('label').hidden = input.disabled;
+        }
+    });
+    if (new URLSearchParams(location.search).get('event') === 'create') openCreateDialog();
 
     byId('tf-view-switch').addEventListener('click', (event) => {
         const button = event.target.closest('button[data-view]');
@@ -411,7 +448,7 @@ function bindEvents() {
         if (demo) showToast(demo.dataset.demoMessage);
     });
 
-    document.querySelector('form[data-demo-message]').addEventListener('submit', (event) => {
+    document.querySelector('form[data-demo-message]')?.addEventListener('submit', (event) => {
         event.preventDefault();
         showToast(event.target.dataset.demoMessage);
     });
@@ -421,3 +458,6 @@ function bindEvents() {
 populateProjectOptions();
 bindEvents();
 render();
+
+/* API mode: the created event's server id arrives after the save; redraw so the chip opens the saved event. */
+window.addEventListener('tf:calendar-change', () => render());
