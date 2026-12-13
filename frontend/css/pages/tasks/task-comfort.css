@@ -1,0 +1,59 @@
+/* =====================================================================
+   Task pages – comfortable reading size for the right-hand column.
+   The side rails (task info, summary, preview, activity…) were built for a
+   small mock-up and rendered with 7–10px text. They are scaled up a little,
+   given a wider track and left-aligned headings. Scoped to [data-task-reference].
+   ===================================================================== */
+
+/* one content width for every task page (some had extra side padding) */
+[data-task-reference] main { padding-left: 0; padding-right: 0; }
+
+/* wider right column */
+[data-task-reference] main .workspace-grid,
+[data-task-reference] main .checklist-workspace-grid,
+[data-task-reference] main .task-editor-grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(360px, 1fr);
+    gap: 20px;
+}
+[data-task-reference] main .tf-editor-layout { grid-template-columns: minmax(0, 1.7fr) minmax(380px, 1fr); gap: 20px; }
+[data-task-reference] main .workspace-split { grid-template-columns: minmax(0, 1.6fr) minmax(400px, 1fr); gap: 20px; }
+
+/* bigger text inside the side rails */
+[data-task-reference] main :is(.right-rail, .checklist-right-stack, .tf-sidebar-stack, .task-summary-card, .preview-panel, .right-rail-stack) {
+    zoom: 1.18;
+    min-width: 0;
+}
+[data-task-reference] main :is(.right-rail, .checklist-right-stack, .tf-sidebar-stack, .task-summary-card, .preview-panel, .right-rail-stack) :is(h2, h3, h4, .card-title, .side-card-title) {
+    text-align: left;
+}
+[data-task-reference] main :is(.right-rail, .checklist-right-stack, .tf-sidebar-stack) :is(.info-row, .tf-summary-row, .task-summary-section__label) {
+    gap: 8px;
+}
+
+/* left column text that was under 11px */
+[data-task-reference] main :is(.form-field__hint, .comment-timestamp, .activity-time, .activity-timestamp, .file-desc-sub, .attachment-sub, .item-date-text, .form-field__label) {
+    font-size: max(12px, 1em);
+}
+
+/* side-card headings: icon + title on one line, left aligned, sensible size */
+[data-task-reference] main :is(.side-card-header, .rail-heading, .task-summary-card__header, .side-card h2, .rail-card h3) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    text-align: left;
+    margin-block: 0 12px;
+}
+[data-task-reference] main :is(.side-card-header, .rail-heading, .task-summary-card__header) svg {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+}
+[data-task-reference] main :is(.side-card-title, .rail-heading, .rail-heading span, .task-summary-card__header span) {
+    font-size: 16px;
+    line-height: 1.25;
+    margin: 0;
+    text-align: left;
+}
+[data-task-reference] main :is(.side-card-header > div) { text-align: left; min-width: 0; }

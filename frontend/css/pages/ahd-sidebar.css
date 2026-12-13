@@ -1,0 +1,6 @@
+/* Keep Ahd module navigation consistent without changing the shared app shell. */
+.ahd-sidebar-nav,
+.tf-unified-sidebar .tf-sidebar__nav {
+    display: flex;
+    flex-direction: column;
+}

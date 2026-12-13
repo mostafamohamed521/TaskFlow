@@ -6,40 +6,33 @@
 import { workspace, projects as mockProjects } from '../../services/mock/workspace-projects.js';
 import { tasks as mockTasks } from '../../services/mock/tasks.js';
 import { timeEntries as mockTimeEntries } from '../../services/mock/time-entries.js';
-import { addDays, formatHours, formatRange, formatShortDate } from '../../modules/dates/date-utils.js';
+import { addDays, formatHours, formatRange, formatShortDate, DEMO_TODAY as UTILS_TODAY } from '../../modules/dates/date-utils.js';
+import { isApiMode } from '../../api/client.js';
 import { summarize } from '../../modules/reports/metrics.js';
 import { showToast } from '../../modules/ui/toast.js';
+import { initAppShell } from '../../core/app-shell.js';
 
-const DEMO_TODAY = '2026-11-13';
+const DEMO_TODAY = isApiMode() ? UTILS_TODAY : '2026-11-30';
 const WORKSPACE_ID = workspace.id;
 const WORKSPACE_PROJECTS = mockProjects.filter((project) => project.workspaceId === WORKSPACE_ID);
 const WORKSPACE_PROJECT_IDS = new Set(WORKSPACE_PROJECTS.map((project) => project.id));
 const RANGE_OPTIONS = [
-    { key: 'last7', label: 'Last 7 days' },
-    { key: 'last30', label: 'Last 30 days' },
-    { key: 'thisMonth', label: 'This month' }
+    { key: 'thisMonth', label: 'Nov 1 – Nov 30, 2026' },
+    { key: 'last7', label: 'Nov 24 – Nov 30, 2026' },
+    { key: 'last30', label: 'Last 30 days' }
 ];
 const LOADING_DELAY_MS = 600;
 const RING_CIRCUMFERENCE = 2 * Math.PI * 34;
 
 function getRangeBounds(rangeKey, today) {
-    let from;
-
-    if (rangeKey === 'last7') {
-        from = addDays(today, -6);
-    } else if (rangeKey === 'thisMonth') {
-        from = `${today.slice(0, 7)}-01`;
-    } else {
-        from = addDays(today, -29);
-    }
-
+    const from = rangeKey === 'last7' ? addDays(today, -6) : `${today.slice(0, 7)}-01`;
     const option = RANGE_OPTIONS.find((item) => item.key === rangeKey);
 
     return {
         from,
         to: today,
         days: Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000) + 1,
-        label: option.label
+        label: rangeKey === 'last30' ? 'Nov 1 – Nov 30, 2026' : option.label
     };
 }
 
@@ -66,11 +59,14 @@ function computeSummary({ tasks, projects, entries, filters, todayIso }) {
 
     return {
         hasData: result.plannedCount > 0 || result.completedCount > 0 || result.periodEntries.length > 0,
-        completionRate: result.completionRate,
+        /* Tasks finished in the range that were due earlier can push completed above due; the ring and bar stop at 100%. */
+        completionRate: result.completionRate === null ? null : Math.min(100, result.completionRate),
         completedCount: result.completedCount,
         dueCount: result.plannedCount,
         loggedSeconds: result.seconds,
         entryCount: result.periodEntries.length,
+        taskChange: result.taskChange,
+        hoursChange: result.hoursChange,
         activeProjectCount: projects.filter((project) => activeProjectIds.has(project.id)
             && (filters.projectId === 'all' || project.id === filters.projectId)).length,
         overdueTasks
@@ -98,16 +94,14 @@ function buildTrend({ tasks, entries, filters }) {
 }
 
 function buildInsights({ summary, filters, projects }) {
-    const insights = [
-        {
-            title: 'Task completion',
-            detail: `${summary.completedCount} of ${summary.dueCount} tasks due in this period were completed.`
-        },
-        {
-            title: 'Time recorded',
-            detail: `${formatHours(summary.loggedSeconds)} recorded across ${summary.entryCount} time entries.`
-        }
-    ];
+    const rate = summary.completionRate === null ? 'No task completion data' : `Task completion is ${summary.completionRate}%`;
+    const hoursTrend = summary.hoursChange === null
+        ? 'with no previous-period comparison'
+        : `with ${Math.abs(summary.hoursChange)}% ${summary.hoursChange >= 0 ? 'more' : 'fewer'} logged hours than the previous period`;
+    const insights = [{
+        title: 'Performance Summary',
+        detail: `${rate}, and ${formatHours(summary.loggedSeconds)} were logged ${hoursTrend}.`
+    }];
 
     if (summary.overdueTasks.length > 0) {
         insights.push({
@@ -148,8 +142,10 @@ function buildSummaryCsv({ summary, filters, rangeLabel, projectName }) {
 const params = new URLSearchParams(window.location.search);
 const forcedState = params.get('state');
 
+initAppShell();
+
 const state = {
-    rangeKey: RANGE_OPTIONS.some((option) => option.key === params.get('range')) ? params.get('range') : 'last30',
+    rangeKey: RANGE_OPTIONS.some((option) => option.key === params.get('range')) ? params.get('range') : 'thisMonth',
     projectId: 'all'
 };
 
@@ -212,7 +208,9 @@ function renderKpis(summary, filters) {
 
     el('ring').setAttribute('stroke-dasharray', `${ringLength} ${RING_CIRCUMFERENCE}`);
     el('ring-label').textContent = rate === null ? '--' : `${rate}%`;
-    el('completion-note').textContent = filters.label;
+    el('completion-note').textContent = rate === null
+        ? 'No tasks due in this period'
+        : `${summary.completedCount} of ${summary.dueCount} tasks`;
     el('hours-value').textContent = formatHours(summary.loggedSeconds);
     el('hours-note').textContent = filters.label;
     el('projects-value').textContent = String(summary.activeProjectCount);
@@ -220,7 +218,7 @@ function renderKpis(summary, filters) {
 
     el('def-completion').textContent = `Tasks marked done divided by tasks due ${rangeText} (${summary.completedCount} of ${summary.dueCount}). Shows -- when no tasks are due.`;
     el('def-hours').textContent = `Sum of time entries started ${rangeText} (${summary.entryCount} entries). Dates use UTC.`;
-    el('def-projects').textContent = 'Projects with status active in this workspace. Not limited by the date range.';
+    el('def-projects').textContent = 'Projects with tasks or recorded time in this workspace. Not limited by the date range.';
     el('def-overdue').textContent = `Open tasks with a due date before ${formatShortDate(DEMO_TODAY)} (the fixed demo date). Not limited by the date range.`;
 }
 
@@ -236,22 +234,26 @@ function niceStep(value) {
 
 function buildChartSvg(buckets) {
     const width = 900;
-    const height = 260;
-    const margin = { left: 40, right: 16, top: 12, bottom: 32 };
+    const height = 190;
+    const margin = { left: 40, right: 40, top: 8, bottom: 28 };
     const plotWidth = width - margin.left - margin.right;
     const plotHeight = height - margin.top - margin.bottom;
-    const maxValue = Math.max(1, ...buckets.flatMap((b) => [b.completedTasks, b.loggedHours]));
-    const step = niceStep(maxValue / 4);
-    const yMax = step * 4;
+    const taskMax = Math.max(1, ...buckets.map((bucket) => bucket.completedTasks));
+    const hourMax = Math.max(1, ...buckets.map((bucket) => bucket.loggedHours));
+    const taskStep = niceStep(taskMax / 4);
+    const taskYMax = taskStep * 4;
+    const hourYMax = niceStep(hourMax / 4) * 4;
 
     const xAt = (index) => margin.left + (index / (buckets.length - 1)) * plotWidth;
-    const yAt = (value) => margin.top + plotHeight - (value / yMax) * plotHeight;
+    const yAt = (value, max) => margin.top + plotHeight - (value / max) * plotHeight;
 
     const grid = [0, 1, 2, 3, 4].map((tick) => {
-        const y = yAt(tick * step);
+        const y = yAt(tick * taskStep, taskYMax);
+        const hourLabel = Math.round((tick / 4) * hourYMax);
 
         return `<line class="tf-report-chart__grid" x1="${margin.left}" x2="${width - margin.right}" y1="${y}" y2="${y}" />`
-            + `<text class="tf-report-chart__tick" x="${margin.left - 8}" y="${y + 4}" text-anchor="end">${tick * step}</text>`;
+            + `<text class="tf-report-chart__tick" x="${margin.left - 8}" y="${y + 4}" text-anchor="end">${tick * taskStep}</text>`
+            + `<text class="tf-report-chart__tick" x="${width - margin.right - 4}" y="${y + 4}" text-anchor="end">${hourLabel}</text>`;
     }).join('');
 
     const labelEvery = Math.ceil(buckets.length / 11);
@@ -263,19 +265,19 @@ function buildChartSvg(buckets) {
         return `<text class="tf-report-chart__tick" x="${xAt(index)}" y="${height - 8}" text-anchor="middle">${formatShortDate(bucket.start)}</text>`;
     }).join('');
 
-    const series = (key, className, unit) => {
-        const points = buckets.map((bucket, index) => `${xAt(index)},${yAt(bucket[key])}`).join(' ');
+    const series = (key, className, unit, max) => {
+        const points = buckets.map((bucket, index) => `${xAt(index)},${yAt(bucket[key], max)}`).join(' ');
         const dots = buckets.map((bucket, index) => {
-            return `<circle class="${className}-dot" cx="${xAt(index)}" cy="${yAt(bucket[key])}" r="4"><title>${formatShortDate(bucket.start)}: ${bucket[key]} ${unit}</title></circle>`;
+            return `<circle class="${className}-dot" cx="${xAt(index)}" cy="${yAt(bucket[key], max)}" r="4"><title>${formatShortDate(bucket.start)}: ${bucket[key]} ${unit}</title></circle>`;
         }).join('');
 
         return `<polyline class="${className}" points="${points}" fill="none" />${dots}`;
     };
 
-    return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="tf-chart-title tf-chart-summary">`
+    return `<svg preserveAspectRatio="none" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="tf-chart-title tf-chart-summary">`
         + grid + labels
-        + series('loggedHours', 'tf-report-chart__line-hours', 'hours')
-        + series('completedTasks', 'tf-report-chart__line-tasks', 'tasks completed')
+        + series('loggedHours', 'tf-report-chart__line-hours', 'hours', hourYMax)
+        + series('completedTasks', 'tf-report-chart__line-tasks', 'tasks completed', taskYMax)
         + '</svg>';
 }
 
@@ -382,7 +384,7 @@ function renderStatus(screen, filters) {
     const messages = {
         nodata: 'This workspace has no data yet.',
         'filtered-empty': `No data for ${filters.label} (${rangeText}) in ${getProjectName(filters.projectId)}.`,
-        populated: `Showing ${filters.label} (${rangeText}) for ${getProjectName(filters.projectId)}. Demo data, UTC dates.`
+        populated: `Showing ${filters.label} (${rangeText}) for ${getProjectName(filters.projectId)}. ${isApiMode() ? 'UTC dates.' : 'Demo data, UTC dates.'}`
     };
 
     el('status').textContent = messages[screen];
@@ -445,12 +447,12 @@ function exportSummary() {
     link.download = `taskflow-demo-report-summary-${filters.to}.csv`;
     link.click();
     URL.revokeObjectURL(url);
-    showToast('Demo CSV downloaded. It contains mock data only.');
+    showToast(isApiMode() ? 'CSV downloaded.' : 'Demo CSV downloaded. It contains mock data only.');
 }
 
 
 function resetFilters() {
-    state.rangeKey = 'last30';
+    state.rangeKey = 'thisMonth';
     state.projectId = 'all';
     el('range-select').value = state.rangeKey;
     el('project-select').value = state.projectId;

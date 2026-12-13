@@ -1,0 +1,25 @@
+{
+  "source_zip": "TaskFlow(1).zip",
+  "total_source_files": 564,
+  "overlaid_files": [
+    "TaskFlow/frontend/pages/app/projects/create.html",
+    "TaskFlow/frontend/pages/app/projects/overview.html",
+    "TaskFlow/frontend/css/pages/app/taskflow-ai-features.css",
+    "TaskFlow/frontend/js/api/taskflow-ai-api.js",
+    "TaskFlow/frontend/js/pages/app/projects/taskflow-ai-panels.js",
+    "TaskFlow/README_AI_FEATURES_AR.md",
+    "TaskFlow/APPLY_AI_PATCH.ps1",
+    "TaskFlow/docs/ai-n8n/01_AI_Task_Generator.n8n.json",
+    "TaskFlow/docs/ai-n8n/02_AI_Project_Summary_Risks.n8n.json",
+    "TaskFlow/docs/ai-n8n/SETUP_AR.md",
+    "TaskFlow/docs/ai-n8n/appsettings.AI.example.json",
+    "TaskFlow/docs/ai-n8n/INTEGRATION_CHECKLIST.md",
+    "TaskFlow/docs/ai-n8n/API_CONTRACTS.md",
+    "TaskFlow/backend/src/TaskFlow.Api/Features/Ai/AiServiceCollectionExtensions.cs",
+    "TaskFlow/backend/src/TaskFlow.Api/Features/Ai/AiController.cs",
+    "TaskFlow/backend/src/TaskFlow.Api/Features/Ai/N8nAiClient.cs",
+    "TaskFlow/backend/src/TaskFlow.Api/Features/Ai/AiContracts.cs"
+  ],
+  "excluded_development_and_sensitive_files": 6846,
+  "note": "Backend source csproj and Program.cs missing from uploaded original"
+}

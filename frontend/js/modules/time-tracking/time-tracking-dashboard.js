@@ -6,8 +6,6 @@
    timer-service, the same one the Task Details widget uses.
 ======================================== */
 
-import { renderAppSidebar } from "../../components/app-sidebar.js";
-import { renderAppTopbar } from "../../components/app-topbar.js";
 import { initAppShell } from "../../core/app-shell.js";
 import { showToast } from "../../modules/toast-manager.js";
 import { getTimeContext } from "../../modules/time-tracking/time-context.js";
@@ -18,7 +16,6 @@ import {
     pauseTimer,
     resumeTimer,
     startTimer,
-    stopTimer,
     subscribeToTimer
 } from "../../modules/time-tracking/timer-service.js";
 import {
@@ -32,7 +29,7 @@ import {
     weekdayLabel
 } from "../../modules/dates/date-utils.js";
 import { getProjects, getTasks } from "../../services/mock/mock-planning-seed.js";
-import { TIME_ENTRIES_CHANGE_EVENT, listTimeEntries, saveTimerSession } from "../../services/mock/mock-time-entries-service.js";
+import { TIME_ENTRIES_CHANGE_EVENT, listTimeEntries } from "../../services/mock/mock-time-entries-service.js";
 import { loadDemoEntries } from "../../services/mock/mock-time-entries-demo.js";
 
 
@@ -282,21 +279,7 @@ function tickClock() {
 }
 
 
-function stopAndSave() {
-    const result = stopTimer(context.memberId);
 
-    if (!result.ok) {
-        return;
-    }
-
-    const saved = saveTimerSession(result.session);
-
-    if (saved.ok) {
-        showToast(`Saved ${formatHoursAndMinutes(saved.entry.durationSeconds)} to ${projectName(saved.entry.projectId)}.`);
-    } else {
-        showToast("The timer ran for less than a second, so no entry was saved.");
-    }
-}
 
 
 function handleTimerClick(event) {
@@ -313,7 +296,7 @@ function handleTimerClick(event) {
     } else if (action === "resume") {
         resumeTimer(context.memberId);
     } else if (action === "stop") {
-        stopAndSave();
+        location.assign("active-timer.html?review=1");
     } else if (action === "start") {
         const result = startTimer({
             workspaceId: context.workspaceId,
@@ -635,14 +618,6 @@ function bindEvents() {
 
 
 function init() {
-    renderAppSidebar();
-    renderAppTopbar({
-        breadcrumbs: [
-            { label: "Overview", href: "../dashboard/index.html", icon: "home" },
-            { label: "Time Tracking" }
-        ]
-    });
-
     if (!initAppShell()) {
         return;
     }

@@ -2,10 +2,16 @@
  * TaskFlow — page script (04-create-task).
  */
 
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: projects, members and the create call come from the backend (services/api/tasks-create-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/tasks-create-live.js") : null;
+const LIVE = liveApi ? await liveApi.loadCreateData() : null;
+
 const STORAGE_KEY = "taskflow.preview.tasks.v1";
 const DRAFT_STORAGE_KEY = "taskflow.preview.draft.v1";
 
-const PROJECTS = [
+let PROJECTS = [
     {
         id: "proj-restaurant",
         name: "Restaurant Website",
@@ -24,7 +30,7 @@ const PROJECTS = [
     }
 ];
 
-const MEMBERS = [
+let MEMBERS = [
     { id: "usr-as", name: "Alaa Salem", initials: "AS", tone: "sage", avatarClass: "summary-avatar--as" },
     { id: "usr-mk", name: "Maya Khan", initials: "MK", tone: "lavender", avatarClass: "summary-avatar--mk" },
     { id: "usr-ra", name: "Rami Adel", initials: "RA", tone: "sage", avatarClass: "summary-avatar--ra" },
@@ -32,7 +38,7 @@ const MEMBERS = [
     { id: "usr-nm", name: "Nadia Mansour", initials: "NM", tone: "lavender", avatarClass: "summary-avatar--nm" }
 ];
 
-const LABELS = [
+let LABELS = [
     { id: "lbl-design", name: "Design", variant: "green" },
     { id: "lbl-homepage", name: "Homepage", variant: "purple" },
     { id: "lbl-client-review", name: "Client Review", variant: "peach" },
@@ -58,6 +64,23 @@ const DEFAULT_FORM_STATE = {
         { id: "c5", title: "Prepare handoff", completed: false }
     ]
 };
+
+if (LIVE) {
+    PROJECTS = LIVE.projects;
+    MEMBERS = LIVE.members;
+    LABELS = [];
+    DEFAULT_FORM_STATE.title = "";
+    DEFAULT_FORM_STATE.description = "";
+    DEFAULT_FORM_STATE.projectId = new URLSearchParams(location.search).get("project") || PROJECTS[0]?.id || "";
+    DEFAULT_FORM_STATE.assigneeIds = [];
+    DEFAULT_FORM_STATE.startDate = "";
+    DEFAULT_FORM_STATE.dueDate = "";
+    DEFAULT_FORM_STATE.estimateText = "";
+    DEFAULT_FORM_STATE.labelIds = [];
+    DEFAULT_FORM_STATE.checklist = [];
+    /* Labels have no backend endpoint: hide the field instead of showing demo labels. */
+    document.getElementById("labels-box")?.closest(".form-field")?.setAttribute("hidden", "");
+}
 
 function loadInitialDraft() {
     try {
@@ -444,7 +467,7 @@ function saveDraftToLocal() {
     try {
         window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(formState));
         elements.draftStatusText.textContent = "Draft saved just now";
-        showBanner("Local demo draft saved to browser storage.", false);
+        showBanner(LIVE ? "Draft saved in this browser. It is not sent to the server until you create the task." : "Local demo draft saved to browser storage.", false);
     } catch {
         elements.draftStatusText.textContent = "Draft saved in memory";
         showBanner("Saved draft in current session memory.", false);
@@ -452,6 +475,9 @@ function saveDraftToLocal() {
 }
 
 function persistCreatedTask(task) {
+    if (LIVE) {
+        return;
+    }
     try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         const list = raw ? JSON.parse(raw) : [];
@@ -501,24 +527,24 @@ function closeCreatedModal() {
 }
 
 // Event Listeners
-elements.mobileMenuBtn.addEventListener("click", () => {
+elements.mobileMenuBtn?.addEventListener("click", () => {
     elements.sidebar.classList.toggle("app-sidebar--open");
     elements.backdrop.classList.toggle("sidebar-backdrop--open");
 });
 
-elements.backdrop.addEventListener("click", () => {
-    elements.sidebar.classList.remove("app-sidebar--open");
-    elements.backdrop.classList.remove("sidebar-backdrop--open");
+elements.backdrop?.addEventListener("click", () => {
+    elements.sidebar?.classList.remove("app-sidebar--open");
+    elements.backdrop?.classList.remove("sidebar-backdrop--open");
 });
 
-elements.wsBtn.addEventListener("click", (e) => {
+elements.wsBtn?.addEventListener("click", (e) => {
     e.stopPropagation();
     const isOpen = elements.wsPopover.style.display === "block";
     elements.wsPopover.style.display = isOpen ? "none" : "block";
     elements.wsBtn.setAttribute("aria-expanded", String(!isOpen));
 });
 
-elements.wsPopover.querySelectorAll("[data-ws-name]").forEach((btn) => {
+elements.wsPopover?.querySelectorAll("[data-ws-name]").forEach((btn) => {
     btn.addEventListener("click", () => {
         elements.wsName.textContent = btn.getAttribute("data-ws-name");
         elements.wsRole.textContent = btn.getAttribute("data-ws-role");
@@ -529,7 +555,7 @@ elements.wsPopover.querySelectorAll("[data-ws-name]").forEach((btn) => {
 });
 
 document.addEventListener("click", (e) => {
-    if (!elements.wsPopover.contains(e.target) && !elements.wsBtn.contains(e.target)) {
+    if (elements.wsPopover && !elements.wsPopover.contains(e.target) && !elements.wsBtn?.contains(e.target)) {
         elements.wsPopover.style.display = "none";
         elements.wsBtn.setAttribute("aria-expanded", "false");
     }
@@ -655,10 +681,42 @@ elements.cancelBtn.addEventListener("click", () => {
     showBanner("Cancelled without creating a task; default demo values restored.", false);
 });
 
-elements.form.addEventListener("submit", (e) => {
+let submitting = false;
+
+elements.form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (submitting) {
+        return;
+    }
     if (!validateForm()) {
         showBanner("Please fix the highlighted validation errors before creating the task.", true);
+        return;
+    }
+
+    if (LIVE) {
+        submitting = true;
+        try {
+            const saved = await liveApi.createLiveTask({ ...formState, title: formState.title.trim() });
+            lastCreatedTask = {
+                ...structuredClone(formState),
+                id: saved.id,
+                title: saved.title,
+                status: saved.status,
+                priority: saved.priority,
+                createdAt: saved.createdAt
+            };
+            try {
+                window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+            } catch {
+                // Ignore storage failure
+            }
+            showBanner(`Task "${saved.title}" created.`, false);
+            openCreatedModal(lastCreatedTask);
+        } catch (error) {
+            showBanner(error?.message || "Could not create the task.", true);
+        } finally {
+            submitting = false;
+        }
         return;
     }
 

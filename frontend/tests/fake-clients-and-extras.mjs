@@ -1,10 +1,11 @@
+const TODAY = new Date(); // fixtures are relative to the real current day
 /* Fake endpoints for Clients, Deliverables, Client Portal, Milestones, Task Templates,
    Notifications, and Global Search so live browser & adapter tests run offline. */
 
 import { guid, registerSeeder } from "./fake-domain.mjs";
 
-const iso = (daysAgo = 0) => new Date(Date.UTC(2026, 11, 11, 9, 0) - daysAgo * 86400000).toISOString();
-const dateOnly = (offset = 0) => new Date(Date.UTC(2026, 11, 11) + offset * 86400000).toISOString().slice(0, 10);
+const iso = (daysAgo = 0) => new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate(), 9, 0) - daysAgo * 86400000).toISOString();
+const dateOnly = (offset = 0) => new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate()) + offset * 86400000).toISOString().slice(0, 10);
 
 registerSeeder((state) => {
     const d = state.domain;

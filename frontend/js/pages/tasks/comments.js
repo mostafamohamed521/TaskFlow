@@ -8,6 +8,22 @@
  * @mention autocomplete, inline edit, threaded replies, and accessible modal confirmation.
  */
 
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: the task, comments and history come from the backend (services/api/tasks-comments-live.js). */
+const liveApi = isApiMode() ? await import("../../services/api/tasks-comments-live.js") : null;
+const LIVE = liveApi ? ((await liveApi.loadCommentsState().catch((error) => ({ error }))) ?? { error: null }) : null;
+
+if (LIVE && !LIVE.store) {
+    const box = document.createElement("div");
+
+    box.setAttribute("role", "alert");
+    box.style.cssText = "margin:24px;padding:16px 20px;border:1px solid #e5d5d5;border-radius:12px;background:#fff7f7;color:#7a2e2e";
+    box.textContent = LIVE.error?.message || "No task selected. Open a task from All Tasks or My Tasks.";
+    (document.querySelector("main") || document.body).replaceChildren(box);
+    throw new Error("comments: nothing to show");
+}
+
 const STORAGE_KEY = "taskflow.comments.task128.v1";
 
 const CURRENT_USER = {
@@ -24,6 +40,11 @@ const TEAM_MEMBERS = [
     { id: "user-rk", name: "Rami Khoury", initials: "RK", avatarClass: "avatar-rk", role: "Visual Designer" },
     CURRENT_USER
 ];
+
+if (LIVE) {
+    Object.assign(CURRENT_USER, LIVE.currentUser);
+    TEAM_MEMBERS.splice(0, TEAM_MEMBERS.length, ...LIVE.team);
+}
 
 const INITIAL_STORE = {
     taskId: "TASK-128",
@@ -134,6 +155,9 @@ function cloneInitialStore() {
 }
 
 function loadStoreFromStorage() {
+    if (LIVE) {
+        return LIVE.store;
+    }
     try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) {
@@ -152,6 +176,9 @@ function loadStoreFromStorage() {
 }
 
 function persistStore() {
+    if (LIVE) {
+        return;
+    }
     try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(uiState.store));
     } catch (error) {
@@ -534,7 +561,10 @@ function renderCommentCard(comment) {
             renderAll();
         });
 
-        main.appendChild(replyBtn);
+        if (!LIVE) {
+            /* The backend stores flat comments: no threaded replies in API mode. */
+            main.appendChild(replyBtn);
+        }
     }
 
     // Nested Replies Thread
@@ -748,7 +778,29 @@ function addActivityEntry(actor, action) {
     });
 }
 
+/** Runs a live write, then replaces the thread and history with what the server stored. */
+async function liveWrite(action, successMessage, successType = "success") {
+    try {
+        await action();
+        Object.assign(uiState.store, await liveApi.reload(uiState.store.taskId));
+        renderAll();
+        showBanner(successMessage, successType);
+    } catch (error) {
+        showBanner(error?.message || "The change could not be saved.", "error");
+        try {
+            Object.assign(uiState.store, await liveApi.reload(uiState.store.taskId));
+            renderAll();
+        } catch {
+            // Keep what is on screen
+        }
+    }
+}
+
 function createComment(bodyText) {
+    if (LIVE) {
+        liveWrite(() => liveApi.live.add(uiState.store.taskId, bodyText), `Comment posted to ${LIVE.task.key}.`);
+        return;
+    }
     const newComment = {
         id: `cmt-${Date.now()}`,
         taskId: "TASK-128",
@@ -776,6 +828,11 @@ function saveEditedComment(commentId, updatedBody) {
         return;
     }
 
+    if (LIVE) {
+        uiState.editingCommentId = null;
+        liveWrite(() => liveApi.live.edit(commentId, updatedBody), "Comment updated.");
+        return;
+    }
     target.body = updatedBody;
     target.updatedAt = formatCurrentTimestamp();
     uiState.editingCommentId = null;
@@ -819,6 +876,10 @@ function deleteCommentById(commentId) {
         return;
     }
 
+    if (LIVE) {
+        liveWrite(() => liveApi.live.remove(commentId), "Comment deleted from discussion.", "info");
+        return;
+    }
     uiState.store.comments.splice(index, 1);
     addActivityEntry(CURRENT_USER.name, "deleted a comment");
     persistStore();
@@ -990,16 +1051,16 @@ function bindEvents() {
     });
 
     // Topbar live search
-    elements.searchInput.addEventListener("input", () => {
+    elements.searchInput?.addEventListener("input", () => {
         uiState.searchQuery = elements.searchInput.value;
-        elements.searchClearBtn.hidden = uiState.searchQuery.length === 0;
+        if (elements.searchClearBtn) { elements.searchClearBtn.hidden = uiState.searchQuery.length === 0; }
         renderCommentsFeed();
     });
 
-    elements.searchClearBtn.addEventListener("click", () => {
+    elements.searchClearBtn?.addEventListener("click", () => {
         uiState.searchQuery = "";
-        elements.searchInput.value = "";
-        elements.searchClearBtn.hidden = true;
+        if (elements.searchInput) { elements.searchInput.value = ""; }
+        if (elements.searchClearBtn) { elements.searchClearBtn.hidden = true; }
         renderCommentsFeed();
         elements.searchInput.focus();
     });
@@ -1010,13 +1071,13 @@ function bindEvents() {
             const memberName = btn.getAttribute("data-filter-member");
             if (uiState.searchQuery === memberName) {
                 uiState.searchQuery = "";
-                elements.searchInput.value = "";
-                elements.searchClearBtn.hidden = true;
+                if (elements.searchInput) { elements.searchInput.value = ""; }
+                if (elements.searchClearBtn) { elements.searchClearBtn.hidden = true; }
                 hideBanner();
             } else {
                 uiState.searchQuery = memberName;
-                elements.searchInput.value = memberName;
-                elements.searchClearBtn.hidden = false;
+                if (elements.searchInput) { elements.searchInput.value = memberName; }
+                if (elements.searchClearBtn) { elements.searchClearBtn.hidden = false; }
                 showBanner(`Showing discussion activity involving ${memberName}.`, "info");
             }
             renderCommentsFeed();
@@ -1043,7 +1104,7 @@ function bindEvents() {
     });
 
     // Topbar popovers & workspace switcher
-    elements.notifBtn.addEventListener("click", (event) => {
+    elements.notifBtn?.addEventListener("click", (event) => {
         event.stopPropagation();
         const willOpen = elements.notifPopover.hidden;
         elements.notifPopover.hidden = !willOpen;
@@ -1051,7 +1112,7 @@ function bindEvents() {
         elements.notifBtn.setAttribute("aria-expanded", String(willOpen));
     });
 
-    elements.profileBtn.addEventListener("click", (event) => {
+    elements.profileBtn?.addEventListener("click", (event) => {
         event.stopPropagation();
         const willOpen = elements.profilePopover.hidden;
         elements.profilePopover.hidden = !willOpen;
@@ -1059,7 +1120,7 @@ function bindEvents() {
         elements.profileBtn.setAttribute("aria-expanded", String(willOpen));
     });
 
-    elements.workspaceBtn.addEventListener("click", (event) => {
+    elements.workspaceBtn?.addEventListener("click", (event) => {
         event.stopPropagation();
         const willOpen = elements.workspaceMenu.hidden;
         elements.workspaceMenu.hidden = !willOpen;
@@ -1081,14 +1142,14 @@ function bindEvents() {
     });
 
     // Reset demo state button
-    elements.resetDemoBtn.addEventListener("click", () => {
+    elements.resetDemoBtn?.addEventListener("click", () => {
         uiState.store = cloneInitialStore();
         uiState.editingCommentId = null;
         uiState.replyingToCommentId = null;
         uiState.stagedFiles = [];
         uiState.searchQuery = "";
-        elements.searchInput.value = "";
-        elements.searchClearBtn.hidden = true;
+        if (elements.searchInput) { elements.searchInput.value = ""; }
+        if (elements.searchClearBtn) { elements.searchClearBtn.hidden = true; }
         elements.profilePopover.hidden = true;
         persistStore();
         renderAll();
@@ -1098,6 +1159,9 @@ function bindEvents() {
     // Sidebar & Breadcrumb navigation feedback
     document.querySelectorAll("[data-nav-route]").forEach((navBtn) => {
         navBtn.addEventListener("click", (event) => {
+            if (LIVE && navBtn.dataset.liveHref) {
+                return;
+            }
             event.preventDefault();
             const route = navBtn.getAttribute("data-nav-route");
             if (route === "Tasks") {
@@ -1110,6 +1174,9 @@ function bindEvents() {
 
     document.querySelectorAll("[data-breadcrumb]").forEach((link) => {
         link.addEventListener("click", (event) => {
+            if (LIVE && link.dataset.liveHref) {
+                return;
+            }
             event.preventDefault();
             const target = link.getAttribute("data-breadcrumb");
             showBanner(`Demo navigation: returning to ${target} view.`, "info");
@@ -1117,7 +1184,7 @@ function bindEvents() {
     });
 
     // Mobile sidebar toggle
-    elements.mobileMenuBtn.addEventListener("click", () => {
+    elements.mobileMenuBtn?.addEventListener("click", () => {
         elements.sidebar.classList.add("is-open");
         elements.sidebarOverlay.hidden = false;
     });
@@ -1130,17 +1197,17 @@ function bindEvents() {
     // Global click outside & Escape key handling
     document.addEventListener("click", (event) => {
         if (!event.target.closest(".popover-anchor")) {
-            elements.notifPopover.hidden = true;
-            elements.profilePopover.hidden = true;
-            elements.notifBtn.setAttribute("aria-expanded", "false");
-            elements.profileBtn.setAttribute("aria-expanded", "false");
+            elements.notifPopover?.toggleAttribute("hidden", true);
+            elements.profilePopover?.toggleAttribute("hidden", true);
+            elements.notifBtn?.setAttribute("aria-expanded", "false");
+            elements.profileBtn?.setAttribute("aria-expanded", "false");
         }
         if (!event.target.closest(".sidebar-bottom")) {
-            elements.workspaceMenu.hidden = true;
-            elements.workspaceBtn.setAttribute("aria-expanded", "false");
+            elements.workspaceMenu?.toggleAttribute("hidden", true);
+            elements.workspaceBtn?.setAttribute("aria-expanded", "false");
         }
         if (!event.target.closest(".composer-input-shell")) {
-            elements.mentionPopover.hidden = true;
+            elements.mentionPopover?.toggleAttribute("hidden", true);
         }
     });
 
@@ -1149,14 +1216,43 @@ function bindEvents() {
             if (!elements.confirmModal.hidden) {
                 closeDeleteConfirmation();
             }
-            elements.mentionPopover.hidden = true;
-            elements.notifPopover.hidden = true;
-            elements.profilePopover.hidden = true;
-            elements.workspaceMenu.hidden = true;
-            elements.sidebar.classList.remove("is-open");
-            elements.sidebarOverlay.hidden = true;
+            elements.mentionPopover?.toggleAttribute("hidden", true);
+            elements.notifPopover?.toggleAttribute("hidden", true);
+            elements.profilePopover?.toggleAttribute("hidden", true);
+            elements.workspaceMenu?.toggleAttribute("hidden", true);
+            elements.sidebar?.classList.remove("is-open");
+            elements.sidebarOverlay?.toggleAttribute("hidden", true);
         }
     });
+}
+
+function prepareLiveChrome() {
+    liveApi.paintTaskStrip(LIVE.task);
+    elements.resetDemoBtn?.closest("li, div, button")?.setAttribute("hidden", "");
+    if (elements.resetDemoBtn) { elements.resetDemoBtn.hidden = true; }
+    /* Files cannot be attached to a comment in the API; attach them to the task instead. */
+    if (elements.attachTrigger) { elements.attachTrigger.hidden = true; }
+    if (LIVE.workspace) {
+        if (elements.workspaceName) { elements.workspaceName.textContent = LIVE.workspace.name; }
+        if (elements.workspaceRole) { elements.workspaceRole.textContent = LIVE.workspace.type; }
+    }
+    document.querySelectorAll("[data-workspace-choice]").forEach((choice) => choice.remove());
+
+    const routes = { Overview: "../dashboard/index.html", Projects: "../projects/index.html", Tasks: "index.html", "TASK-128 Details": `details.html?task=${encodeURIComponent(LIVE.task.id)}` };
+
+    document.querySelectorAll("[data-nav-route], [data-breadcrumb]").forEach((link) => {
+        const key = link.getAttribute("data-nav-route") ?? link.getAttribute("data-breadcrumb");
+        const target = key === "Restaurant Website" || link.textContent.trim() === LIVE.task.projectName ? `../projects/overview.html?project=${encodeURIComponent(LIVE.task.projectId)}` : routes[key];
+
+        if (target) {
+            link.setAttribute("href", target);
+            link.dataset.liveHref = target;
+        }
+    });
+}
+
+if (LIVE) {
+    prepareLiveChrome();
 }
 
 // Initialize application

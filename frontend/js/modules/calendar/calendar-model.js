@@ -2,19 +2,25 @@
 import { tasks } from '../../services/mock/tasks.js';
 import { milestones } from '../../services/mock/milestones.js';
 import { listEvents } from '../../services/mock/calendar-events.js';
-import { formatTime } from '../dates/date-utils.js';
+import { formatTime, listDateKeys } from '../dates/date-utils.js';
 import { WORKSPACE_ID, getProjectWorkspace } from '../../services/mock/workspace-projects.js';
 
 export const TYPE_LABELS = { task: 'Task Due', milestone: 'Milestone', event: 'Event' };
+const WORKSPACE_ID = projects[0]?.workspaceId;
+
+
+function getProjectWorkspace(projectId) {
+    return projects.find((project) => project.id === projectId)?.workspaceId ?? null;
+}
 
 
 export function buildItems() {
-    const taskItems = tasks.map((task) => ({ ...task, kind: 'task', date: task.dueDate, allDay: true }));
+    const taskItems = tasks.filter((task) => task.dueDate).map((task) => ({ ...task, kind: 'task', date: task.dueDate, allDay: true }));
     const milestoneItems = milestones.map((item) => ({ ...item, kind: 'milestone', date: item.dueDate, allDay: true }));
-    const eventItems = listEvents().map((event) => ({ ...event, kind: 'event', date: event.startAt.slice(0, 10) }));
+    const eventItems = listEvents().flatMap(event => listDateKeys(event.startAt.slice(0, 10),event.endAt.slice(0, 10)).map(date=>({...event,kind:'event',date})));
 
     return [...taskItems, ...milestoneItems, ...eventItems]
-        .filter((item) => getProjectWorkspace(item.projectId) === WORKSPACE_ID)
+        .filter((item) => (item.kind === 'event' && !item.projectId && item.workspaceId === WORKSPACE_ID) || getProjectWorkspace(item.projectId) === WORKSPACE_ID)
         .sort(compareItems);
 }
 

@@ -1008,3 +1008,6 @@
         transition: none !important;
     }
 }
+
+.tf-report-bar__segment--active { background: #1c803d; }
+.tf-report-bar__segment--overdue { background: #d14338; }

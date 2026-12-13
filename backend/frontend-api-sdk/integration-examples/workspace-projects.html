@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow SDK example — Workspaces &amp; Projects</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" onerror="window.TASKFLOW_CONFIG={apiBaseUrl:'',loginPage:'auth.html'}"></script>
+</head>
+<body>
+<header><h1>TaskFlow</h1><a href="auth.html">Auth</a><a href="workspace-projects.html">Workspaces</a><a href="kanban.html">Kanban</a><a href="time-tracker.html">Time</a><a href="clients-deliverables.html">Clients</a><a href="dashboard.html">Dashboard</a></header>
+<main>
+  <section>
+    <h2>My workspaces</h2>
+    <input id="ws-search" placeholder="Search workspaces">
+    <table><thead><tr><th>Name</th><th>Role</th><th>Members</th><th>Projects</th></tr></thead><tbody id="ws-list"></tbody></table>
+    <p class="status" id="ws-status"></p>
+  </section>
+
+  <section>
+    <h2>Create workspace</h2>
+    <form id="ws-create" class="row" novalidate>
+      <div><label>Name<input name="name" required></label><small data-error-for="name"></small></div>
+      <div><label>Type<select name="type"><option>Team</option><option>Personal</option><option>Freelancer</option><option>Company</option></select></label></div>
+      <div><label>Time zone<input name="timeZone" value="Africa/Cairo"></label><small data-error-for="timeZone"></small></div>
+      <div><label>Currency<input name="currency" value="EGP" maxlength="3"></label><small data-error-for="currency"></small></div>
+      <div><button>Create</button><p class="status" id="ws-create-status"></p></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Invite member <span class="status" id="selected-ws"></span></h2>
+    <form id="invite" class="row" novalidate>
+      <div><label>E-mail<input name="email" type="email" required></label><small data-error-for="email"></small></div>
+      <div><label>Role<select name="role"><option>Member</option><option>Viewer</option><option>Admin</option></select></label><small data-error-for="role"></small></div>
+      <div><button>Send invitation</button><p class="status" id="invite-status"></p></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Create project</h2>
+    <form id="project-create" class="row" novalidate>
+      <div><label>Name<input name="name" required></label><small data-error-for="name"></small></div>
+      <div><label>Visibility<select name="visibility"><option>Workspace</option><option>Private</option></select></label></div>
+      <div><label>Priority<select name="priority"><option>Medium</option><option>Low</option><option>High</option><option>Urgent</option></select></label></div>
+      <div><label>Due date<input name="dueDate" type="date"></label><small data-error-for="dueDate"></small></div>
+      <div><button>Create project</button><p class="status" id="project-status"></p></div>
+    </form>
+    <table><thead><tr><th>Project</th><th>Status</th><th>Progress</th><th></th></tr></thead><tbody id="project-list"></tbody></table>
+  </section>
+</main>
+<script type="module">
+  import { api, bindForm, setStatus, describeError, esc } from './shared.js';
+  let selectedWorkspace = localStorage.getItem('tf-demo-ws'); // UI preference only, never credentials
+
+  async function loadWorkspaces() {
+    const status = document.getElementById('ws-status');
+    try {
+      const page = await api.workspaces.list({ search: document.getElementById('ws-search').value, pageSize: 50 });
+      const body = document.getElementById('ws-list');
+      body.innerHTML = page.items.length ? page.items.map((w) =>
+        `<tr data-id="${w.id}"><td><a href="#" data-select="${w.id}">${esc(w.name)}</a></td><td>${w.myRole}</td><td>${w.memberCount}</td><td>${w.projectCount}</td></tr>`).join('')
+        : '<tr><td colspan="4" class="empty">No workspaces yet — create one below.</td></tr>';
+      if (!selectedWorkspace && page.items[0]) select(page.items[0].id, page.items[0].name);
+      setStatus(status, `${page.totalCount} workspace(s)`);
+    } catch (e) { setStatus(status, describeError(e), true); }
+  }
+
+  async function loadProjects() {
+    if (!selectedWorkspace) return;
+    const page = await api.projects.list(selectedWorkspace, { pageSize: 50, sortBy: 'updatedAt', sortDir: 'desc' });
+    document.getElementById('project-list').innerHTML = page.items.length ? page.items.map((p) =>
+      `<tr><td>${esc(p.name)}</td><td>${p.status}</td><td><div class="bar" style="width:${p.progressPercent}%"></div> ${p.progressPercent}%</td>
+       <td><a href="kanban.html?projectId=${p.id}">Board</a></td></tr>`).join('') : '<tr><td colspan="4" class="empty">No projects.</td></tr>';
+  }
+
+  function select(id, name) {
+    selectedWorkspace = id; localStorage.setItem('tf-demo-ws', id);
+    document.getElementById('selected-ws').textContent = name ? `(${name})` : '';
+    loadProjects();
+  }
+
+  document.getElementById('ws-list').addEventListener('click', (e) => {
+    const id = e.target.dataset.select; if (!id) return; e.preventDefault(); select(id, e.target.textContent);
+  });
+  document.getElementById('ws-search').addEventListener('input', () => loadWorkspaces());
+  bindForm(document.getElementById('ws-create'), document.getElementById('ws-create-status'), (d) => api.workspaces.create(d), async (w) => { select(w.id, w.name); await loadWorkspaces(); });
+  bindForm(document.getElementById('invite'), document.getElementById('invite-status'), (d) => api.workspaces.invite(selectedWorkspace, d));
+  bindForm(document.getElementById('project-create'), document.getElementById('project-status'), (d) => api.projects.create(selectedWorkspace, d), loadProjects);
+
+  await loadWorkspaces();
+  await loadProjects();
+</script>
+</body>
+</html>

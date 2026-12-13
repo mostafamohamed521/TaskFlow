@@ -1,9 +1,10 @@
+const TODAY = new Date(); // fixtures are relative to the real current day
 /* Tasks, checklist, comments, attachments, activity and Kanban for the fake API (follows the C# DTOs). */
 
 import { guid, registerSeeder } from "./fake-domain.mjs";
 
-const iso = (daysAgo = 0) => new Date(Date.UTC(2026, 11, 11, 9, 0) - daysAgo * 86400000).toISOString();
-export const dateOnly = (offset = 0) => new Date(Date.UTC(2026, 11, 11) + offset * 86400000).toISOString().slice(0, 10);
+const iso = (daysAgo = 0) => new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate(), 9, 0) - daysAgo * 86400000).toISOString();
+export const dateOnly = (offset = 0) => new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate()) + offset * 86400000).toISOString().slice(0, 10);
 
 const STATUS_FOR_COLUMN = { "To Do": "Todo", "In Progress": "InProgress", "In Review": "InReview", Done: "Done" };
 

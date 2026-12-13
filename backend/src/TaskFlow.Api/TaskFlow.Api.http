@@ -1,0 +1,301 @@
+### TaskFlow API samples (VS / Rider / VS Code REST Client). Cookies persist between requests in these tools.
+### Flow: csrf -> register -> (open dev e-mail file for userId/token) -> verify -> login (copy csrfToken into @csrf) -> ...
+@host = http://localhost:5080
+@api = {{host}}/api/v1
+@csrf = paste-token-here
+@workspaceId = 00000000-0000-0000-0000-000000000000
+@projectId = 00000000-0000-0000-0000-000000000000
+@taskId = 00000000-0000-0000-0000-000000000000
+@columnId = 00000000-0000-0000-0000-000000000000
+@clientId = 00000000-0000-0000-0000-000000000000
+@deliverableId = 00000000-0000-0000-0000-000000000000
+@versionId = 00000000-0000-0000-0000-000000000000
+@userId = 00000000-0000-0000-0000-000000000000
+
+### ---------------- Auth
+GET {{api}}/auth/csrf-token
+
+###
+POST {{api}}/auth/register
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "fullName": "Mona Member", "email": "mona@example.com", "password": "Str0ngPassw0rd", "confirmPassword": "Str0ngPassw0rd" }
+
+###
+POST {{api}}/auth/verify-email
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "userId": "{{userId}}", "token": "token-from-dev-email" }
+
+###
+POST {{api}}/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "email": "owner@taskflow.local", "password": "your-Seed:DemoPassword", "rememberMe": false }
+
+###
+GET {{api}}/auth/me
+
+###
+POST {{api}}/auth/forgot-password
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "email": "mona@example.com" }
+
+###
+POST {{api}}/auth/change-password
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "currentPassword": "Str0ngPassw0rd", "newPassword": "N3wStr0ngPass", "confirmPassword": "N3wStr0ngPass" }
+
+### ---------------- Users
+GET {{api}}/users/me
+
+###
+PATCH {{api}}/users/me
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "fullName": "Mona M.", "jobTitle": "Designer" }
+
+###
+PUT {{api}}/users/me/preferences
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "timeZone": "Africa/Cairo", "currency": "EGP", "language": "en", "theme": "Dark", "weekStartsOn": "Saturday" }
+
+###
+GET {{api}}/users/me/invitations
+
+### ---------------- Workspaces
+GET {{api}}/workspaces?page=1&pageSize=20&sortBy=name
+
+###
+POST {{api}}/workspaces
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "name": "Acme Studio", "type": "Company", "description": "Brand work", "timeZone": "Africa/Cairo", "currency": "EGP" }
+
+###
+GET {{api}}/workspaces/{{workspaceId}}/overview
+
+###
+PATCH {{api}}/workspaces/{{workspaceId}}
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "description": "Updated", "rowVersion": null }
+
+###
+GET {{api}}/workspaces/{{workspaceId}}/members
+
+###
+POST {{api}}/workspaces/{{workspaceId}}/invitations
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "email": "new.member@example.com", "role": "Member" }
+
+###
+GET {{api}}/workspaces/{{workspaceId}}/invitations?status=Pending
+
+###
+POST {{api}}/workspaces/{{workspaceId}}/transfer-ownership
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "newOwnerUserId": "{{userId}}" }
+
+### ---------------- Projects
+POST {{api}}/workspaces/{{workspaceId}}/projects
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "name": "Website Redesign", "status": "Active", "priority": "High", "visibility": "Workspace", "startDate": "2026-12-01", "dueDate": "2027-01-31" }
+
+###
+GET {{api}}/projects?workspaceId={{workspaceId}}&archived=false&sortBy=dueDate
+
+###
+GET {{api}}/projects/{{projectId}}/overview
+
+###
+POST {{api}}/projects/{{projectId}}/members
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "userId": "{{userId}}", "accessLevel": "Editor" }
+
+###
+POST {{api}}/projects/{{projectId}}/archive
+X-XSRF-TOKEN: {{csrf}}
+
+### ---------------- Tasks & Kanban
+POST {{api}}/projects/{{projectId}}/tasks
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "title": "Wireframe home page", "priority": "High", "dueDate": "2026-12-20" }
+
+###
+GET {{api}}/projects/{{projectId}}/tasks?status=Todo&sortBy=dueDate
+
+###
+GET {{api}}/tasks/mine
+
+###
+GET {{api}}/projects/{{projectId}}/kanban
+
+###
+PATCH {{api}}/tasks/{{taskId}}/position
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "columnId": "{{columnId}}", "position": 0 }
+
+###
+PATCH {{api}}/tasks/{{taskId}}/status
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "status": "Done" }
+
+###
+POST {{api}}/tasks/{{taskId}}/checklist
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "title": "Mobile layout" }
+
+###
+POST {{api}}/tasks/{{taskId}}/comments
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "body": "Looks good — ship it." }
+
+###
+POST {{api}}/tasks/{{taskId}}/attachments
+X-XSRF-TOKEN: {{csrf}}
+Content-Type: multipart/form-data; boundary=TFBOUNDARY
+
+--TFBOUNDARY
+Content-Disposition: form-data; name="file"; filename="brief.txt"
+Content-Type: text/plain
+
+Project brief
+--TFBOUNDARY--
+
+###
+POST {{api}}/projects/{{projectId}}/kanban/columns
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "name": "Backlog", "position": 0 }
+
+### ---------------- Time / Calendar / Gantt
+POST {{api}}/timers/start
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "projectId": "{{projectId}}", "taskId": "{{taskId}}", "description": "Focus", "isBillable": true }
+
+###
+GET {{api}}/timers/active
+
+###
+POST {{api}}/timers/stop
+X-XSRF-TOKEN: {{csrf}}
+
+###
+POST {{api}}/time-entries
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "projectId": "{{projectId}}", "startedAt": "2026-12-09T09:00:00Z", "endedAt": "2026-12-09T10:30:00Z", "isBillable": true }
+
+###
+GET {{api}}/timesheets?from=2026-12-06&to=2026-12-12&timeZone=Africa/Cairo
+
+###
+GET {{api}}/calendar/events?from=2026-12-01T00:00:00Z&to=2027-01-01T00:00:00Z
+
+###
+GET {{api}}/projects/{{projectId}}/gantt
+
+### ---------------- Reports / Dashboard / Search
+GET {{api}}/dashboard/overview
+
+###
+GET {{api}}/reports/dashboard?workspaceId={{workspaceId}}
+
+###
+GET {{api}}/reports/time?workspaceId={{workspaceId}}&groupBy=project
+
+###
+GET {{api}}/reports/time/export?workspaceId={{workspaceId}}
+
+###
+GET {{api}}/search?q=web
+
+### ---------------- Clients / Portal / Deliverables
+POST {{api}}/clients
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "workspaceId": "{{workspaceId}}", "displayName": "Nile Coffee Co.", "contactEmail": "ops@nile.example" }
+
+###
+POST {{api}}/clients/{{clientId}}/invitations
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "email": "client@nile.example" }
+
+###
+POST {{api}}/clients/{{clientId}}/projects/{{projectId}}/access
+X-XSRF-TOKEN: {{csrf}}
+
+###
+GET {{api}}/client-portal/projects
+
+###
+POST {{api}}/projects/{{projectId}}/deliverables
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "title": "Logo concepts" }
+
+###
+POST {{api}}/deliverables/{{deliverableId}}/publish
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "versionId": "{{versionId}}" }
+
+###
+POST {{api}}/deliverables/{{deliverableId}}/reviews
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf}}
+
+{ "versionId": "{{versionId}}", "decision": "ChangesRequested", "comment": "Bigger logo please" }
+
+### ---------------- Notifications
+GET {{api}}/notifications?unreadOnly=true
+
+###
+GET {{api}}/notifications/unread-count
+
+###
+POST {{api}}/notifications/mark-all-read
+X-XSRF-TOKEN: {{csrf}}
+
+### ---------------- Health
+GET {{host}}/health/ready

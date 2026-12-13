@@ -1,0 +1,67 @@
+/* Invitation and session states share the same curved two-panel layout. */
+@media (min-width: 861px) {
+    .tf-auth--onboarding.tf-reference-auth {
+        --tf-brand-width: 23.6%;
+        --tf-edge-offset: 5rem;
+        --tf-edge-clip: polygon(5rem 0, 100% 0, 100% 100%, 3.8rem 100%, 1rem 78%, 0 50%, 1rem 23%);
+    }
+
+    @supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+        .tf-auth--onboarding.tf-reference-auth {
+            --tf-edge-clip: shape(from var(--tf-edge-offset) 0, curve to 3.8rem 100% with -1.65rem 12% / -1.3rem 82%, line to 100% 100%, line to 100% 0, close);
+        }
+    }
+
+    .tf-auth--onboarding.tf-reference-auth .tf-auth__brand {
+        padding: 4.15rem 0 0 3rem;
+        background:
+            radial-gradient(110% 60% at -20% 115%, #39745a, transparent 80%),
+            radial-gradient(90% 70% at -5% -25%, #28684d, transparent 68%),
+            #043222;
+    }
+
+    .tf-reference-auth .tf-logo.tf-logo--auth {
+        width: min(21rem, 75%);
+    }
+
+    .tf-auth--onboarding.tf-reference-auth .tf-auth__illustration {
+        width: min(85%, 22rem);
+        height: min(33vh, 22rem);
+        max-height: none;
+        margin: min(8vh, 5rem) 0 0 -2rem;
+        object-fit: contain;
+        object-position: left bottom;
+    }
+
+    .tf-auth--onboarding.tf-reference-auth .tf-auth__brand-copy {
+        max-width: min(72%, 19rem);
+        margin: 1.6rem 0 2rem;
+    }
+
+    .tf-auth--onboarding.tf-reference-auth .tf-auth__panel {
+        padding-inline: calc(var(--tf-edge-offset) - .3rem) 2.5rem;
+        background:
+            radial-gradient(ellipse at top right, #fbe5d2, transparent 26%),
+            radial-gradient(ellipse at bottom left, #fce8d7, transparent 22%),
+            #faf3ef;
+    }
+
+    .tf-reference-auth .tf-status-page {
+        max-width: 59rem;
+    }
+
+    .tf-reference-auth .tf-status-hero {
+        width: min(29rem, 48%);
+        max-height: 35vh;
+        object-fit: contain;
+    }
+
+    .tf-reference-auth .tf-status-page__stack {
+        width: min(100%, 39rem);
+        gap: 1.8rem;
+    }
+
+    .tf-reference-auth .tf-invite {
+        max-width: 69rem;
+    }
+}

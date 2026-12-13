@@ -21,7 +21,7 @@ import {
     getTodayKey,
     getWeekStartKey,
     shiftDateKey
-} from '../../modules/dates/date-utils.js';
+} from '../../modules/dates/ahd-date-utils.js';
 
 import { downloadTextFile } from '../../modules/time-tracking/entries-csv.js';
 import { buildTimesheet } from '../../modules/time-tracking/timesheet-metrics.js';
@@ -356,12 +356,12 @@ function bindEvents(elements, pageState) {
     elements.exportButton.addEventListener('click', () => handleExport(elements, pageState));
     elements.tableBody.addEventListener('click', (event) => handleBodyClick(event, elements, pageState));
 
-    elements.searchForm.addEventListener('submit', (event) => {
+    elements.searchForm?.addEventListener('submit', (event) => {
         event.preventDefault();
         showToast(elements, pageState, 'Search is not connected in this demo.');
     });
 
-    elements.notificationsButton.addEventListener('click', () => {
+    elements.notificationsButton?.addEventListener('click', () => {
         showToast(elements, pageState, 'Notifications are not connected in this demo.');
     });
 }

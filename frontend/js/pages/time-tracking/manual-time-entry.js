@@ -1,52 +1,19 @@
-/* ==========================================================
-   Manual Time Entry - page controller (ES module)
+import {getTimeContext} from '../../modules/time-tracking/time-context.js';
+import {getProjects,getTasks} from '../../services/mock/mock-planning-seed.js';
+import {addTimeEntry} from '../../services/mock/mock-time-entries-service.js';
+import {resolveTimeZone,zonedDateTimeToIso} from '../../modules/dates/date-utils.js';
 
-   TEMPORARY standalone version. The sections "Mock data",
-   "Entry storage" and "Date and duration helpers" should be
-   replaced by imports from the shared services when merging:
-   workspace-projects.js, tasks.js, time-entries.js, date-utils.js
-   ========================================================== */
-
-const ENTRIES_PAGE_URL = "entries.html";
-const STORAGE_KEY = "taskflow.demo.timeEntries";
-const MAX_DURATION_SECONDS = 24 * 60 * 60;
+const context = getTimeContext();
+const ENTRIES_PAGE_URL = 'entries.html';
+const MAX_DURATION_SECONDS = 24*60*60;
 const SAVE_DELAY_MS = 600;
 
-/* ---------------- Mock data (demo only) ---------------- */
-
-const CURRENT_USER_ID = "demo-user";
-const WORKSPACE_ID = "ws-design-team";
-
-const MOCK_PROJECTS = [
-    { id: "p-website", workspaceId: WORKSPACE_ID, name: "Website Redesign" },
-    { id: "p-mobile", workspaceId: WORKSPACE_ID, name: "Mobile App" }
-];
-
-const MOCK_TASKS = [
-    { id: "t-ui-dev", projectId: "p-website", title: "UI Development" },
-    { id: "t-wireframes", projectId: "p-website", title: "Wireframes" },
-    { id: "t-onboarding", projectId: "p-mobile", title: "Onboarding Screens" }
-];
-
+const WORKSPACE_ID=context?.workspaceId;
+const CURRENT_USER_ID=context?.memberId;
+const MOCK_PROJECTS=WORKSPACE_ID?getProjects(WORKSPACE_ID):[];
+const MOCK_TASKS=WORKSPACE_ID?getTasks(WORKSPACE_ID):[];
 function getTasksForProject(projectId) {
-    return MOCK_TASKS.filter((task) => task.projectId === projectId);
-}
-
-/* ---------------- Entry storage (demo only) ---------------- */
-
-function loadEntries() {
-    try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch (error) {
-        return [];
-    }
-}
-
-function persistEntry(entry) {
-    const entries = loadEntries();
-
-    entries.push(entry);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    return MOCK_TASKS.filter(task=>task.projectId===projectId);
 }
 
 /* ---------------- Date and duration helpers ---------------- */
@@ -91,14 +58,8 @@ function parseDuration(text) {
 }
 
 /* Local date + time to ISO 8601 with the browser's UTC offset. */
-function toIsoWithOffset(dateText, timeText) {
-    const localDate = new Date(`${dateText}T${timeText}:00`);
-    const offsetMinutes = -localDate.getTimezoneOffset();
-    const sign = offsetMinutes >= 0 ? "+" : "-";
-    const absolute = Math.abs(offsetMinutes);
-    const offset = `${sign}${padNumber(Math.floor(absolute / 60))}:${padNumber(absolute % 60)}`;
-
-    return `${dateText}T${timeText}:00${offset}`;
+function toIsoWithOffset(dateText,timeText) {
+    return zonedDateTimeToIso(dateText,timeText,resolveTimeZone(context?.preferences));
 }
 
 /* ---------------- DOM references ---------------- */
@@ -334,18 +295,18 @@ function buildEntry(values) {
     const isRange = state.mode === "range";
     const durationSeconds = calculateDurationSeconds(values);
 
+    const startedAt=toIsoWithOffset(values.workDate,isRange?values.startTime:"00:00");
     return {
-        id: `te-${Date.now()}`,
         workspaceId: WORKSPACE_ID,
         projectId: values.projectId,
         taskId: values.taskId,
         workDate: values.workDate,
-        startAt: isRange ? toIsoWithOffset(values.workDate, values.startTime) : null,
-        endAt: isRange ? toIsoWithOffset(values.workDate, values.endTime) : null,
+        startedAt,
+        endedAt: startedAt ? new Date(Date.parse(startedAt)+durationSeconds*1000).toISOString() : "",
         durationSeconds,
         isBillable: values.isBillable,
         note: values.note,
-        createdBy: CURRENT_USER_ID
+        memberId: CURRENT_USER_ID
     };
 }
 
@@ -368,7 +329,12 @@ function resetForm() {
 }
 
 function completeSave(entry) {
-    persistEntry(entry);
+    const result=addTimeEntry(entry);
+    if(!result.ok){
+        setSaving(false);
+        showStatus(Object.values(result.errors).join(" "),"error");
+        return;
+    }
     setSaving(false);
     resetForm();
     showStatus("Entry saved.", "success", "View time entries");

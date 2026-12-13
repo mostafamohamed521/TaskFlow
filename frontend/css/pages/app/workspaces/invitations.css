@@ -1,1 +1,10 @@
 .tfx .stat .tr{display:none}
+
+/* invitations table: fit the card (no clipped Actions column) */
+.tbl.nw { width: 100%; table-layout: auto; }
+.tbl.nw :is(th, td) { white-space: normal; padding-inline: 8px; }
+.tbl.nw td:last-child, .tbl.nw th:last-child { white-space: nowrap; }
+.tbl.nw td:last-child { display: table-cell; }
+.tf-workspace-page .tfx .split { grid-template-columns: minmax(0, 3.3fr) minmax(0, 1fr) !important; }
+.tbl.nw :is(th, td) { padding-inline: 6px; font-size: 13px; }
+.tbl.nw td:last-child .btn, .tbl.nw td:last-child button { padding-inline: 8px; }

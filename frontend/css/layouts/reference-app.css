@@ -1,0 +1,145 @@
+.tf-reference-app .tf-reference-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 24%) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.tf-reference-app .tf-reference-settings__content {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.tf-reference-app .tf-reference-settings .tf-settings__grid {
+    display: block;
+    margin: 0;
+}
+
+.tf-reference-app .tf-reference-settings .tf-settings__grid > * {
+    grid-area: auto;
+}
+
+.tf-reference-app .tf-reference-settings .tf-settings__grid > * + * {
+    margin-top: .85rem;
+}
+
+.tf-reference-app .tf-reference-settings .tf-settings-tabs {
+    margin: 0;
+}
+
+.tf-reference-app .tf-reference-settings .tf-settings-tabs__link {
+    min-height: 3.75rem;
+}
+
+.tf-reference-app .tf-reference-settings .tf-profile-side {
+    min-width: 0;
+    padding: 2.25rem 1.25rem 1.5rem;
+    text-align: center;
+}
+
+.tf-reference-app .tf-reference-settings .tf-profile-side__banner {
+    display: grid;
+    place-items: center;
+    height: auto;
+    margin: 0;
+    background: none;
+}
+
+.tf-reference-app .tf-reference-settings .tf-profile-side__avatar {
+    position: static;
+    width: min(100%, 12.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto .9rem;
+    transform: none;
+    border: none;
+}
+
+.tf-reference-app .tf-profile-side__job {
+    overflow-wrap: anywhere;
+}
+
+.tf-reference-app .tf-reference-settings .tf-profile-side__role {
+    width: fit-content;
+    padding: .35rem 1rem;
+    margin-inline: auto;
+    border-radius: 99rem;
+    background: var(--tfd-green-pale, #e4f1dc);
+    color: #075427;
+}
+
+.tf-reference-app .tf-reference-settings .tf-profile-side__details {
+    text-align: left;
+}
+
+.tf-reference-app .tf-reference-settings .tf-profile-side__workspace {
+    justify-content: center;
+}
+
+@media (min-width: 1025px) {
+    .tf-reference-app .tf-app {
+        background-color: #033320;
+    }
+
+    .tf-reference-app .tf-app__main {
+        border-radius: 3.5rem 0 0 3.5rem / 16rem 0 0 16rem;
+    }
+
+    .tf-reference-app .tf-sidebar__nav {
+        width: auto;
+        margin-right: .75rem;
+    }
+
+    .tf-reference-app .tf-sidebar__link {
+        min-height: 3.3rem;
+        padding-block: .55rem;
+    }
+
+    .tf-reference-app .tf-settings__header {
+        margin-bottom: .7rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .tf-reference-app .tf-reference-settings {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tf-reference-app .tf-reference-settings__content {
+        grid-row: 1;
+    }
+}
+
+.tf-reference-app .tf-reference-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.tf-reference-app .tf-profile-side--account .tf-settings-tabs {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.tf-reference-app .tf-profile-side--account .tf-settings-tabs__link {
+    justify-content: flex-start;
+    text-align: start;
+}
+
+.tf-reference-app .tf-profile-side__banner {
+    position: relative;
+}
+
+.tf-reference-app .tf-profile-side__banner .tf-profile-photo__camera {
+    right: max(0px, calc((100% - 12.5rem) / 2));
+    bottom: 1rem;
+}

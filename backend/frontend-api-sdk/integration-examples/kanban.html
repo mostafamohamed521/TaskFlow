@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow SDK example — Kanban</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" onerror="window.TASKFLOW_CONFIG={apiBaseUrl:'',loginPage:'auth.html'}"></script>
+</head>
+<body>
+<header><h1>TaskFlow</h1><a href="auth.html">Auth</a><a href="workspace-projects.html">Workspaces</a><a href="kanban.html">Kanban</a><a href="time-tracker.html">Time</a><a href="clients-deliverables.html">Clients</a><a href="dashboard.html">Dashboard</a></header>
+<main>
+  <section>
+    <h2 id="board-title">Board</h2>
+    <form id="task-create" class="row" novalidate>
+      <div><label>New task<input name="title" required placeholder="Task title"></label><small data-error-for="title"></small></div>
+      <div><label>Priority<select name="priority"><option>Medium</option><option>Low</option><option>High</option><option>Urgent</option></select></label></div>
+      <div><label>Due<input name="dueDate" type="date"></label><small data-error-for="dueDate"></small></div>
+      <div><button>Add task</button><p class="status" id="task-status"></p></div>
+    </form>
+    <div class="board" id="board"></div>
+    <p class="status" id="board-status"></p>
+  </section>
+</main>
+<script type="module">
+  import { api, bindForm, setStatus, describeError, qs, esc } from './shared.js';
+  const projectId = qs('projectId');
+  const boardEl = document.getElementById('board');
+  const status = document.getElementById('board-status');
+  if (!projectId) setStatus(status, 'Open this page with ?projectId=<id> (links on the Workspaces example).', true);
+
+  async function render() {
+    try {
+      const board = await api.kanban.board(projectId);
+      document.getElementById('board-title').textContent = board.projectName + (board.isReadOnly ? ' (read-only)' : '');
+      boardEl.innerHTML = board.columns.map(({ column, cards }) => `
+        <div class="column" data-column-id="${column.id}">
+          <h3>${esc(column.name)} <small>${column.mappedStatus ?? 'no status mapping'}</small></h3>
+          ${cards.length ? cards.map((c) => `<div class="card" draggable="${!board.isReadOnly}" data-task-id="${c.id}">
+              ${esc(c.title)}<br><small>${c.priority}${c.dueDate ? ' · due ' + c.dueDate : ''}${c.isOverdue ? ' <span class="badge">overdue</span>' : ''}</small></div>`).join('')
+            : '<p class="empty">No cards</p>'}
+        </div>`).join('');
+    } catch (e) { setStatus(status, describeError(e), true); }
+  }
+
+  // HTML5 drag-and-drop: persist with PATCH /tasks/{id}/position, then reload from the server (source of truth).
+  let dragged = null;
+  boardEl.addEventListener('dragstart', (e) => { dragged = e.target.closest('[data-task-id]'); dragged?.classList.add('dragging'); });
+  boardEl.addEventListener('dragend', () => dragged?.classList.remove('dragging'));
+  boardEl.addEventListener('dragover', (e) => e.preventDefault());
+  boardEl.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    const column = e.target.closest('[data-column-id]');
+    if (!dragged || !column) return;
+    const cards = [...column.querySelectorAll('[data-task-id]')].filter((c) => c !== dragged);
+    const after = cards.findIndex((c) => e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2);
+    const position = after === -1 ? cards.length : after;
+    try {
+      await api.tasks.move(dragged.dataset.taskId, column.dataset.columnId, position);
+      setStatus(status, 'Saved. Reload the page — the order persists.');
+    } catch (err) {
+      setStatus(status, err.code === 'stale_board' || err.status === 409 ? 'Board changed elsewhere; reloaded.' : describeError(err), true);
+    }
+    await render();
+  });
+
+  bindForm(document.getElementById('task-create'), document.getElementById('task-status'), (d) => api.tasks.create(projectId, d), render);
+  if (projectId) await render();
+</script>
+</body>
+</html>

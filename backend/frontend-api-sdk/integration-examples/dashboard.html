@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow SDK example — Dashboard &amp; Reports</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" onerror="window.TASKFLOW_CONFIG={apiBaseUrl:'',loginPage:'auth.html'}"></script>
+</head>
+<body>
+<header><h1>TaskFlow</h1><a href="auth.html">Auth</a><a href="workspace-projects.html">Workspaces</a><a href="kanban.html">Kanban</a><a href="time-tracker.html">Time</a><a href="clients-deliverables.html">Clients</a><a href="dashboard.html">Dashboard</a>
+  <span style="margin-left:auto">Notifications <span class="badge" id="unread">0</span></span></header>
+<main>
+  <section><h2>Overview</h2><div class="row" id="cards"></div></section>
+  <section><h2>Task status</h2><div id="status-chart"></div></section>
+  <section>
+    <h2>Time by project (last 30 days)</h2>
+    <label>Workspace<select id="ws"></select></label>
+    <div id="time-chart"></div>
+    <button class="secondary" id="csv">Export CSV</button>
+    <p class="status" id="report-status"></p>
+  </section>
+  <section><h2>Search</h2><input id="q" placeholder="Search projects, tasks, clients…"><ul id="hits"></ul></section>
+</main>
+<script type="module">
+  import { api, setStatus, describeError, esc } from './shared.js';
+
+  // Generic bar renderer for ChartDto { labels, series:[{ name, data }] } — swap for any chart library.
+  function bars(el, chart) {
+    const data = chart.series[0]?.data ?? [];
+    const max = Math.max(1, ...data);
+    el.innerHTML = chart.labels.length && data.some((v) => v > 0)
+      ? chart.labels.map((l, i) => `<div style="margin:4px 0"><small>${esc(l)} — ${data[i]}</small><div class="bar" style="width:${(data[i] / max) * 100}%"></div></div>`).join('')
+      : '<p class="empty">No data for this period.</p>';
+  }
+
+  const overview = await api.reports.overview();
+  const c = overview.counts;
+  document.getElementById('cards').innerHTML = [
+    ['Workspaces', c.workspaces], ['Active projects', c.activeProjects], ['My open tasks', c.myOpenTasks],
+    ['Overdue', c.myOverdueTasks], ['Due this week', c.myDueThisWeek], ['Hours (7 days)', (c.myTrackedSecondsLast7Days / 3600).toFixed(1)],
+  ].map(([k, v]) => `<div><small>${k}</small><div class="timer" style="font-size:24px">${v}</div></div>`).join('');
+  bars(document.getElementById('status-chart'), overview.taskStatusDistribution);
+  api.notifications.pollUnread((n) => { document.getElementById('unread').textContent = n; });
+
+  const workspaces = await api.workspaces.list({ pageSize: 100 });
+  const wsSelect = document.getElementById('ws');
+  wsSelect.innerHTML = workspaces.items.map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
+  async function loadReport() {
+    if (!wsSelect.value) return;
+    try {
+      const report = await api.reports.time({ workspaceId: wsSelect.value, groupBy: 'project' });
+      bars(document.getElementById('time-chart'), report.chart);
+      setStatus(document.getElementById('report-status'), `Scope: ${report.range.scope} · ${report.range.from} → ${report.range.to}`);
+    } catch (e) { setStatus(document.getElementById('report-status'), describeError(e), true); }
+  }
+  wsSelect.addEventListener('change', loadReport);
+  document.getElementById('csv').addEventListener('click', async () => {
+    const { blob, fileName } = await api.reports.exportTimeCsv({ workspaceId: wsSelect.value });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: fileName ?? 'time.csv' });
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+  await loadReport();
+
+  let searchAbort;
+  document.getElementById('q').addEventListener('input', async (e) => {
+    searchAbort?.abort(); searchAbort = new AbortController();
+    if (e.target.value.trim().length < 2) { document.getElementById('hits').innerHTML = ''; return; }
+    try {
+      const result = await api.reports.search({ q: e.target.value }, { signal: searchAbort.signal });
+      document.getElementById('hits').innerHTML = result.hits.map((h) => `<li>${h.type}: ${esc(h.title)} <small>${esc(h.subtitle ?? '')}</small></li>`).join('') || '<li class="empty">No results</li>';
+    } catch (err) { if (err.name !== 'AbortError') console.warn(err); }
+  });
+</script>
+</body>
+</html>

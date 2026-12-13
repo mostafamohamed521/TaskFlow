@@ -2,9 +2,15 @@
  * TaskFlow — page script (12-task-templates).
  */
 
-(function () {
+import { isApiMode, call } from "../../api/client.js";
+import { getActiveWorkspaceId } from "../../core/workspace-context.js";
+
+(async function () {
     "use strict";
 
+    const apiMode = isApiMode();
+    let activeWorkspaceId = null;
+    let liveProjects = [];
     const STORAGE_KEY = "taskflow.demo.store.v1";
     const SCHEMA_VERSION = 1;
 
@@ -208,6 +214,7 @@
     }
 
     function saveStore() {
+        if (apiMode) return;
         try {
             window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
         } catch (_e) {
@@ -674,7 +681,9 @@
     }
 
     function renderStatus() {
-        dom.createdTasksCount.textContent = `${store.tasks.length} demo tasks created locally`;
+        dom.createdTasksCount.textContent = apiMode
+            ? `${store.tasks.length} tasks created from templates in this session`
+            : `${store.tasks.length} demo tasks created locally`;
         dom.createBtn.disabled = !store.canManageTemplates;
         dom.permissionToggle.checked = store.canManageTemplates;
         dom.statusMessage.textContent = store.canManageTemplates
@@ -751,10 +760,58 @@
         dom.useDialog.showModal();
     }
 
-    function init() {
-        store = loadStore();
+    function mapApiTemplate(t) {
+        return {
+            id: t.id,
+            name: t.name,
+            title: t.title,
+            description: t.description ?? "",
+            category: "Development",
+            iconKey: "layout",
+            defaultPriority: t.defaultPriority || "Medium",
+            defaultLabels: [],
+            estimatedMinutes: t.estimateMinutes ?? 0,
+            projectScope: "",
+            updatedAt: t.updatedAt || t.createdAt || new Date().toISOString(),
+            checklist: (t.checklistItems ?? []).map((text, idx) => ({ id: `chk-${idx}`, text, done: false }))
+        };
+    }
 
-        SEED_PROJECTS.forEach((p) => {
+    async function loadLiveState() {
+        activeWorkspaceId = getActiveWorkspaceId();
+        if (!activeWorkspaceId) {
+            const ws = await call((api) => api.workspaces.list({ page: 1, pageSize: 10 })).catch(() => ({ items: [] }));
+            activeWorkspaceId = ws?.items?.[0]?.id ?? null;
+        }
+        if (!activeWorkspaceId) {
+            liveProjects = [];
+            store = { version: SCHEMA_VERSION, canManageTemplates: true, templates: [], tasks: [] };
+            return;
+        }
+        const [projRes, tplList] = await Promise.all([
+            call((api) => api.projects.list(activeWorkspaceId, { page: 1, pageSize: 100, archived: false })),
+            call((api) => api.tasks.templates(activeWorkspaceId))
+        ]);
+        liveProjects = (projRes?.items ?? []).map((p) => ({ id: p.id, name: p.name }));
+        store = {
+            version: SCHEMA_VERSION,
+            canManageTemplates: true,
+            templates: (tplList ?? []).map(mapApiTemplate),
+            tasks: store.tasks || []
+        };
+    }
+
+    async function init() {
+        if (apiMode) {
+            await loadLiveState();
+            if (dom.resetDemoBtn) dom.resetDemoBtn.hidden = true;
+            if (dom.permissionToggle?.closest("label")) dom.permissionToggle.closest("label").hidden = true;
+        } else {
+            store = loadStore();
+        }
+
+        const projectOptions = apiMode ? liveProjects : SEED_PROJECTS;
+        projectOptions.forEach((p) => {
             [dom.projectSelect, dom.editorForm.elements.projectScope, dom.useForm.elements.projectId].forEach((sel) => {
                 const opt = document.createElement("option");
                 opt.value = p.id;
@@ -791,7 +848,7 @@
             renderGrid();
         });
 
-        dom.editorForm.addEventListener("submit", (e) => {
+        dom.editorForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             const fd = new FormData(dom.editorForm);
             const name = String(fd.get("name") || "").trim();
@@ -811,6 +868,35 @@
             }
 
             const id = String(fd.get("id") || "").trim();
+            if (apiMode) {
+                if (!activeWorkspaceId) {
+                    window.alert("Select or create a workspace first.");
+                    return;
+                }
+                const estRaw = Number(fd.get("estimatedMinutes") || 0);
+                const payload = {
+                    name,
+                    title: name,
+                    description: String(fd.get("description") || "").trim() || null,
+                    defaultPriority: String(fd.get("defaultPriority") || "Medium"),
+                    estimateMinutes: estRaw > 0 ? estRaw : null,
+                    checklistItems: steps.map((s) => s.text)
+                };
+                try {
+                    const saved = id
+                        ? await call((api) => api.tasks.updateTemplate(id, payload))
+                        : await call((api) => api.tasks.createTemplate(activeWorkspaceId, payload));
+                    await loadLiveState();
+                    state.selectedTemplateId = saved?.id || store.templates[0]?.id || null;
+                    state.isDrawerOpen = true;
+                    dom.editorDialog.close();
+                    renderAll();
+                } catch (error) {
+                    window.alert(error?.message || "Could not save task template.");
+                }
+                return;
+            }
+
             const record = {
                 id: id || `tpl-${Date.now()}`,
                 name: name,
@@ -843,7 +929,7 @@
             renderAll();
         });
 
-        dom.useForm.addEventListener("submit", (e) => {
+        dom.useForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             const fd = new FormData(dom.useForm);
             const projectId = String(fd.get("projectId") || "");
@@ -860,6 +946,28 @@
                 return;
             }
 
+            if (apiMode) {
+                const templateId = String(fd.get("templateId") || state.selectedTemplateId || "");
+                try {
+                    const created = await call((api) => api.tasks.createFromTemplate(projectId, templateId, {
+                        dueDate: String(fd.get("dueDate") || "") || null
+                    }));
+                    store.tasks.unshift({
+                        id: created?.id || `task-${Date.now()}`,
+                        projectId,
+                        title: created?.title || title,
+                        priority: String(fd.get("priority") || "Medium"),
+                        dueDate: String(fd.get("dueDate") || ""),
+                        createdAt: new Date().toISOString()
+                    });
+                    dom.useDialog.close();
+                    renderStatus();
+                } catch (error) {
+                    window.alert(error?.message || "Could not create task from template.");
+                }
+                return;
+            }
+
             store.tasks.unshift({
                 id: `task-${Date.now()}`,
                 projectId: projectId,
@@ -873,8 +981,23 @@
             renderStatus();
         });
 
-        dom.confirmDeleteBtn.addEventListener("click", () => {
+        dom.confirmDeleteBtn.addEventListener("click", async () => {
             if (state.pendingDeleteId) {
+                if (apiMode) {
+                    try {
+                        await call((api) => api.tasks.deleteTemplate(state.pendingDeleteId));
+                        state.pendingDeleteId = null;
+                        await loadLiveState();
+                        if (!store.templates.some((t) => t.id === state.selectedTemplateId)) {
+                            state.selectedTemplateId = store.templates[0]?.id || null;
+                        }
+                        renderAll();
+                    } catch (error) {
+                        window.alert(error?.message || "Could not delete template.");
+                    }
+                    dom.deleteDialog.close();
+                    return;
+                }
                 store.templates = store.templates.filter((t) => t.id !== state.pendingDeleteId);
                 if (state.selectedTemplateId === state.pendingDeleteId) {
                     state.selectedTemplateId = store.templates[0]?.id || null;
@@ -923,16 +1046,16 @@
             }
         });
 
-        dom.mobileMenuBtn.addEventListener("click", () => {
-            const open = dom.sidebar.classList.toggle("is-open");
-            dom.mobileBackdrop.classList.toggle("is-open", open);
-            dom.mobileMenuBtn.setAttribute("aria-expanded", String(open));
+        dom.mobileMenuBtn?.addEventListener("click", () => {
+            const open = dom.sidebar?.classList.toggle("is-open");
+            dom.mobileBackdrop?.classList.toggle("is-open", open);
+            dom.mobileMenuBtn?.setAttribute("aria-expanded", String(open));
         });
 
-        dom.mobileBackdrop.addEventListener("click", () => {
-            dom.sidebar.classList.remove("is-open");
-            dom.mobileBackdrop.classList.remove("is-open");
-            dom.mobileMenuBtn.setAttribute("aria-expanded", "false");
+        dom.mobileBackdrop?.addEventListener("click", () => {
+            dom.sidebar?.classList.remove("is-open");
+            dom.mobileBackdrop?.classList.remove("is-open");
+            dom.mobileMenuBtn?.setAttribute("aria-expanded", "false");
         });
 
         renderAll();

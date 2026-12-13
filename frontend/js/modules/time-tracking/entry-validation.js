@@ -7,7 +7,7 @@
  */
 
 import { getTaskOptionById } from '../../data/time-entries.js';
-import { getTodayKey, zonedDateTimeToIso } from '../dates/date-utils.js';
+import { getTodayKey, zonedDateTimeToIso } from '../dates/ahd-date-utils.js';
 
 export const MAX_NOTE_LENGTH = 200;
 

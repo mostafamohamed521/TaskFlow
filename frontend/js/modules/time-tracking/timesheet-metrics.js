@@ -9,7 +9,7 @@
  * No payroll or invoice amounts are calculated.
  */
 
-import { getDateKey, getWeekDayKeys } from '../dates/date-utils.js';
+import { getDateKey, getWeekDayKeys } from '../dates/ahd-date-utils.js';
 
 const DAYS_IN_WEEK = 7;
 

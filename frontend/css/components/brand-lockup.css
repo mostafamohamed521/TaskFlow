@@ -1,0 +1,17 @@
+.tf-brand-lockup {
+    display: block;
+    width: min(190px, 100%);
+    max-width: 100%;
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* Preserve the gradient mark and use light lettering on dark surfaces. */
+.tf-logo-link--on-dark-surface .tf-brand-lockup,
+.tf-auth__brand .tf-brand-lockup,
+.auth-side .tf-brand-lockup,
+.foot .tf-brand-lockup,
+aside:has(.dashboard-nav) .tf-brand-lockup,
+[data-theme="dark"] .tf-brand-lockup {
+    content: url("../../public/assets/branding/logo-light.png");
+}

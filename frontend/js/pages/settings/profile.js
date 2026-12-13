@@ -4,7 +4,7 @@
 
 import { initAppShell, getAccountContext, renderAccount } from "../../core/app-shell.js";
 import { getAccountSettings } from "../../modules/settings-state.js";
-import { preparePhoto, saveProfile, validatePhoto } from "../../services/mock/mock-profile-service.js";
+import { preparePhoto, saveProfile, validatePhoto } from "../../services/profile-service.js";
 import { ensureTimeZoneOption, getBrowserTimeZone } from "../../modules/time-zones.js";
 
 import {
@@ -26,7 +26,8 @@ const photoInput = document.querySelector("#profile-photo-input");
 const removePhotoButton = document.querySelector("#remove-photo-button");
 const cancelButton = document.querySelector('[data-action="cancel"]');
 const saveButton = document.querySelector('[type="submit"][form="profile-form"]');
-const statusOutput = document.querySelector("#profile-status");
+const statusOutput = document.querySelector("#profile-status span");
+const DEFAULT_STATUS = statusOutput.textContent;
 
 let context = null;
 let pendingPhoto;
@@ -39,14 +40,17 @@ let changeTracker = null;
 
 function readProfileValues() {
     const fields = profileForm.elements;
+    /* Phone and location are not on this screen; keep what is already saved. */
+    const saved = getAccountSettings(context.email).profile;
 
     return {
         fullName: fields.fullName.value.trim(),
         jobTitle: fields.jobTitle.value.trim(),
-        phone: fields.phone.value.trim(),
-        location: fields.location.value.trim(),
+        phone: fields.phone ? fields.phone.value.trim() : saved.phone,
+        location: fields.location ? fields.location.value.trim() : saved.location,
         bio: fields.bio.value.trim(),
-        timeZone: fields.timeZone.value
+        timeZone: fields.timeZone.value,
+        language: fields.language.value
     };
 }
 
@@ -82,8 +86,7 @@ function fillForm() {
     fields.fullName.value = settings.profile.fullName || context.session.name || "";
     fields.email.value = context.email;
     fields.jobTitle.value = settings.profile.jobTitle;
-    fields.phone.value = settings.profile.phone;
-    fields.location.value = settings.profile.location;
+    fields.language.value = settings.preferences.language || "en";
     fields.bio.value = settings.profile.bio;
     fields.timeZone.value = timeZone || fields.timeZone.options[0].value;
 
@@ -99,7 +102,7 @@ function setDirty(isDirty) {
 
     saveButton.disabled = !hasChanges;
     cancelButton.disabled = !hasChanges;
-    statusOutput.textContent = hasChanges ? "You have unsaved changes." : "";
+    statusOutput.textContent = hasChanges ? "You have unsaved changes." : DEFAULT_STATUS;
 }
 
 
@@ -172,7 +175,8 @@ const runSave = handleAsyncSubmit(profileForm, {
                 bio: values.bio,
                 photo
             },
-            values.timeZone
+            values.timeZone,
+            values.language
         );
 
         context = getAccountContext();
@@ -226,7 +230,7 @@ function initializeProfilePage() {
     removePhotoButton.addEventListener("click", handleRemovePhoto);
 
     if (window.location.hash === "#profile-photo-input") {
-        document.querySelector(".tf-profile-card__camera")?.focus();
+        document.querySelector(".tf-profile-photo__camera")?.focus();
     }
 }
 

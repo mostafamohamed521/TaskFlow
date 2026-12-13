@@ -1,3 +1,4 @@
+const TODAY = new Date(); // fixtures are relative to the real current day
 /* In-memory stand-in for the workspace / project / task / time ... endpoints.
    Plugged into fake-api.mjs. It follows the C# DTO shapes (camelCase JSON,
    string enums, PagedResult envelope) so the live adapters can be tested
@@ -10,8 +11,8 @@ export const guid = (prefix = "a") => {
     return `${prefix.padEnd(8, "0").slice(0, 8)}-0000-4000-8000-${String(counter).padStart(12, "0")}`;
 };
 
-const iso = (daysAgo = 0) => new Date(Date.UTC(2026, 11, 11, 9, 0) - daysAgo * 86400000).toISOString();
-const dateOnly = (offset = 0) => new Date(Date.UTC(2026, 11, 11) + offset * 86400000).toISOString().slice(0, 10);
+const iso = (daysAgo = 0) => new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate(), 9, 0) - daysAgo * 86400000).toISOString();
+const dateOnly = (offset = 0) => new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate()) + offset * 86400000).toISOString().slice(0, 10);
 
 export function seedDomain(state) {
     counter = 0;

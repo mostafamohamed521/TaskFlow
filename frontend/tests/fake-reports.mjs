@@ -1,3 +1,4 @@
+const TODAY = new Date(); // fixtures are relative to the real current day
 /* Dashboard and report endpoints of the fake API (shapes follow Features/Reports and Features/Dashboard DTOs). */
 
 import { dateOnly, isOverdue, listItem } from "./fake-tasks.mjs";
@@ -155,7 +156,7 @@ import { guid } from "./fake-domain.mjs";
 registerSeeder((state) => {
     const d = state.domain;
     const landing = d.projects[0];
-    const at = (daysAhead, hour) => new Date(Date.UTC(2026, 11, 11 + daysAhead, hour, 0, 0)).toISOString();
+    const at = (daysAhead, hour) => new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate() + daysAhead, hour, 0, 0)).toISOString();
 
     d.events = [
         { id: guid("evnt"), workspaceId: landing.workspaceId, projectId: landing.id, projectName: landing.name, title: "Team sync", description: null, location: null, startAt: at(1, 10), endAt: at(1, 11), allDay: false, visibility: "Workspace", createdById: state.user.id },

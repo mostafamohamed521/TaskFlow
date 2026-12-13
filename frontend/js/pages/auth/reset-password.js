@@ -7,7 +7,7 @@
 import {
     checkResetLink,
     resetPassword
-} from "../../services/mock/mock-auth-service.js";
+} from "../../services/auth-service.js";
 
 import { ROUTES, getQueryParam, navigateTo } from "../../core/paths.js";
 
@@ -65,7 +65,14 @@ function validateReset(values) {
 
 const runSubmit = handleAsyncSubmit(resetForm, {
     onSubmit: async () => {
-        await resetPassword();
+        const { password, confirmPassword } = getResetValues();
+
+        await resetPassword({
+            email: getQueryParam("email"),
+            token: getQueryParam("token"),
+            newPassword: password,
+            confirmPassword
+        });
         navigateTo(ROUTES.passwordResetSuccess);
     },
     loadingText: "Resetting...",
@@ -109,7 +116,10 @@ function initializeForm() {
 
 
 async function initializeResetPasswordPage() {
-    const { status } = await checkResetLink(getQueryParam("state"));
+    const { status } = await checkResetLink(getQueryParam("state"), {
+        email: getQueryParam("email"),
+        token: getQueryParam("token")
+    });
 
     checkingSection.hidden = true;
 

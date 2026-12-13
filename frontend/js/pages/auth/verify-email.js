@@ -8,10 +8,11 @@ import {
     getPendingRegistration,
     maskEmail,
     resendVerificationEmail
-} from "../../services/mock/mock-auth-service.js";
+} from "../../services/auth-service.js";
 
 import { ROUTES, getQueryParam, navigateTo } from "../../core/paths.js";
 import { showToast } from "../../modules/toast-manager.js";
+import { isApiMode } from "../../api/client.js";
 
 
 const RESEND_COOLDOWN_SECONDS = 30;
@@ -61,7 +62,9 @@ async function handleResend() {
     try {
         await resendVerificationEmail();
 
-        const message = "Demo: a new verification email would be sent now. No email is sent in this demo.";
+        const message = isApiMode()
+            ? "If this address can be verified, a new email is on its way."
+            : "Demo: a new verification email would be sent now. No email is sent in this demo.";
 
         statusOutput.textContent = message;
         showToast(message, { type: "success" });
@@ -69,7 +72,7 @@ async function handleResend() {
     } catch (error) {
         resendButton.disabled = false;
         resendButton.textContent = "Resend Email";
-        showToast("We couldn't resend the email. Please try again.", { type: "error" });
+        showToast(error?.message || "We couldn't resend the email. Please try again.", { type: "error" });
     }
 }
 
@@ -83,7 +86,12 @@ function handleOpenEmail() {
 function initializeVerifyEmailPage() {
     renderMaskedEmail();
 
-    openEmailButton.addEventListener("click", handleOpenEmail);
+    if (isApiMode()) {
+        /* The real link arrives by email; there is nothing to simulate. */
+        openEmailButton.hidden = true;
+    } else {
+        openEmailButton.addEventListener("click", handleOpenEmail);
+    }
     resendButton.addEventListener("click", handleResend);
 
     if (getQueryParam("resend") === "1") {

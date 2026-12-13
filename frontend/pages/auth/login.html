@@ -20,24 +20,14 @@
         <link rel="stylesheet" href="../../css/components/form-feedback.css" />
         <link rel="stylesheet" href="../../css/pages/auth/login.css" />
         <link rel="stylesheet" href="../../css/responsive/auth-responsive.css" />
-    </head>
+        <link rel="stylesheet" href="../../css/components/brand-lockup.css">
+</head>
 
     <body>
         <div class="tf-auth tf-auth--split">
             <aside class="tf-auth__brand">
-                <a class="tf-brand" href="../../index.html" aria-label="TaskFlow home">
-                    <img
-                        class="tf-brand__mark"
-                        src="../../public/assets/branding/logo-mark.png"
-                        width="92"
-                        height="112"
-                        alt=""
-                    />
-
-                    <span class="tf-brand__text" aria-hidden="true">
-                        <span class="tf-brand__name">Task<span>Flow</span></span>
-                        <span class="tf-brand__tagline">Plan &middot; Organize &middot; Achieve</span>
-                    </span>
+                <a class="tf-brand tf-logo-link tf-logo-link--on-dark-surface" href="../../index.html" aria-label="TaskFlow home">
+                    <img class="tf-brand-lockup tf-logo tf-logo--auth" src="../../public/assets/branding/taskflow-gradient-lockup.png" width="2172" height="724" alt="TaskFlow — Plan, Organize, Achieve">
                 </a>
 
                 <div class="tf-auth__brand-copy">
@@ -61,10 +51,10 @@
             </aside>
 
             <main class="tf-auth__panel" id="main-content">
-                <div class="tf-auth__content">
+                <div class="tf-auth__content tf-login-page">
                     <nav class="tf-auth-tabs" aria-label="Account">
                         <a class="tf-auth-tabs__link" href="login.html" aria-current="page">Sign In</a>
-                        <a class="tf-auth-tabs__link" href="register.html">Create Account</a>
+                        <a class="tf-auth-tabs__link" href="register.html">Sign Up</a>
                     </nav>
 
                     <header class="tf-auth__header">
@@ -196,6 +186,64 @@
                         </button>
                     </form>
 
+                    <div id="google-signin-section" hidden style="margin-top: 14px;">
+                        <a class="tf-button tf-button--secondary tf-button--block" id="google-signin-button" href="#">
+                            <span class="tf-button__label">Sign in with Google</span>
+                        </a>
+                    </div>
+
+                    <form id="two-factor-form" class="tf-form tf-login-form" novalidate hidden>
+                        <div
+                            id="two-factor-alert"
+                            class="tf-alert tf-alert--error"
+                            role="alert"
+                            hidden
+                        >
+                            <div>
+                                <strong class="tf-alert__title">Verification failed</strong>
+                                <span data-alert-message></span>
+                            </div>
+                        </div>
+
+                        <p class="tf-auth__subtitle" style="margin-bottom: 12px;">
+                            Enter the 6-digit code from your authenticator app, or use a one-time recovery code.
+                        </p>
+
+                        <div class="tf-field">
+                            <label class="tf-field__label" for="login-2fa-code">Verification code</label>
+                            <input
+                                id="login-2fa-code"
+                                class="tf-input"
+                                type="text"
+                                name="code"
+                                placeholder="123456 or ABCD-1234"
+                                autocomplete="one-time-code"
+                                required
+                                aria-describedby="login-2fa-error"
+                            />
+                            <p class="tf-field__error" id="login-2fa-error" aria-live="polite"></p>
+                        </div>
+
+                        <div class="tf-form__row">
+                            <label class="tf-checkbox" for="login-2fa-recovery">
+                                <input id="login-2fa-recovery" class="tf-checkbox__input" type="checkbox" name="isRecoveryCode" />
+                                <span>Use recovery code</span>
+                            </label>
+                            <label class="tf-checkbox" for="login-2fa-trust">
+                                <input id="login-2fa-trust" class="tf-checkbox__input" type="checkbox" name="rememberDevice" />
+                                <span>Trust this device</span>
+                            </label>
+                        </div>
+
+                        <button class="tf-button tf-button--primary tf-button--block" type="submit">
+                            <span class="tf-button__label">Verify &amp; Sign In</span>
+                        </button>
+
+                        <button class="tf-button tf-button--secondary tf-button--block" type="button" id="two-factor-back" style="margin-top: 8px;">
+                            <span class="tf-button__label">Back to password</span>
+                        </button>
+                    </form>
+
                     <hr class="tf-auth__divider" />
 
                     <p class="tf-auth__switch">
@@ -207,5 +255,6 @@
         </div>
 
         <script type="module" src="../../js/pages/auth/login.js"></script>
-    </body>
+    <script type="module" src="../../js/shell/landing-session.js"></script>
+</body>
 </html>

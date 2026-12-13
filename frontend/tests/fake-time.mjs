@@ -1,8 +1,9 @@
+const TODAY = new Date(); // fixtures are relative to the real current day
 /* Timers, time entries and timesheets for the fake API (follows Features/TimeTracking DTOs). */
 
 import { guid, registerSeeder } from "./fake-domain.mjs";
 
-const at = (daysAgo, hour) => new Date(Date.UTC(2026, 11, 11 - daysAgo, hour, 0, 0)).toISOString();
+const at = (daysAgo, hour) => new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate() - daysAgo, hour, 0, 0)).toISOString();
 
 registerSeeder((state) => {
     const d = state.domain;

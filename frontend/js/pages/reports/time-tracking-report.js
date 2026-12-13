@@ -1,17 +1,30 @@
-import { WORKSPACE, CURRENT_USER, MEMBERS, PROJECTS, TASKS, getTimeEntries, findById } from '../../services/mock/time-entries.js';
-import { filterEntries, summarize, groupByWeek, groupByProject, formatHours, percentOf, previousRange, toCsv } from '../../modules/reports/metrics.js';
+import { getTimeContext } from '../../modules/time-tracking/time-context.js';
+import { listTimeEntries } from '../../services/mock/mock-time-entries-service.js';
+import { getMembers, getProjects, getTasks } from '../../services/mock/mock-planning-seed.js';
+import { getDateKey, todayKey } from '../../modules/dates/date-utils.js';
+import { filterEntries, summarizeEntries as summarize, groupByWeek, groupByProject, formatHours, percentOf, previousRange, toCsv } from '../../modules/reports/entry-workload-metrics.js';
 import { formatDate, formatShortDate } from '../../modules/dates/date-utils.js';
+import { isApiMode } from '../../api/client.js';
 
+const context = getTimeContext();
+const WORKSPACE = {name:context?.workspaceName || 'Workspace'};
+const CURRENT_USER = {id:context?.memberId,name:context?.name || 'User',role:context?.canViewTeam?'manager':'member'};
+const MEMBERS = context ? getMembers(context.workspaceId) : [];
+if (context && !MEMBERS.some(member=>member.id===context.memberId)) MEMBERS.push(CURRENT_USER);
+const PROJECTS = context ? getProjects(context.workspaceId) : [];
+const TASKS = context ? getTasks(context.workspaceId) : [];
+const findById = (items,id) => items.find(item=>item.id===id) ?? {name:'Unknown',title:'Unassigned'};
+const today = todayKey();
+const month = today.slice(0,7);
 const RANGES = [
-    { id: 'nov', label: 'Nov 1 – Nov 30, 2025', from: '2025-11-01', to: '2025-11-30' },
-    { id: 'nov-1', label: 'Nov 1 – Nov 15, 2025', from: '2025-11-01', to: '2025-11-15' },
-    { id: 'nov-2', label: 'Nov 16 – Nov 30, 2025', from: '2025-11-16', to: '2025-11-30' }
+    {id:'current',label:'This month',from:month+'-01',to:today},
+    {id:'sample',label:'Nov 1 – Nov 30, 2026',from:'2026-11-01',to:'2026-11-30'}
 ];
 
 const COLORS = ['#123B31', '#4CAF7B', '#E8934A'];
-const allEntries = getTimeEntries();
+const allEntries = context?.workspaceId ? listTimeEntries({workspaceId:context.workspaceId,memberId:context.canViewTeam?undefined:context.memberId}).map(entry=>({...entry,date:getDateKey(entry.startedAt),billable:entry.isBillable})) : [];
 const byId = (id) => document.getElementById(id);
-const state = { rangeId: 'nov', projectId: 'all', memberId: 'all', type: 'all', query: '' };
+const state = { rangeId: 'current', projectId: 'all', memberId: 'all', type: 'all', query: '' };
 let currentRows = [];
 
 
@@ -40,8 +53,10 @@ function setupFilters() {
     fillSelect(byId('memberSelect'), CURRENT_USER.role === 'manager' ? [{ value: 'all', label: 'All Members' }, ...memberOptions] : memberOptions);
     state.memberId = byId('memberSelect').value;
 
-    byId('workspaceName').textContent = WORKSPACE.name;
-    byId('userName').textContent = `${CURRENT_USER.name} (demo user)`;
+    const workspaceName = byId('workspaceName');
+    if (workspaceName) workspaceName.textContent = WORKSPACE.name;
+    const userName = byId('userName');
+    if (userName) userName.textContent = `${CURRENT_USER.name} (demo user)`;
 }
 
 
@@ -59,10 +74,10 @@ function getFilteredEntries(range) {
 
 
 function renderKpis(entries, range) {
-    const { total, billable, nonBillable } = summarize(entries);
+    const { total, billable, nonBillable } = summarizeEntries(entries);
     const previous = previousRange(range.from, range.to);
     const prevEntries = filterEntries(allEntries, { ...previous, projectId: state.projectId, memberId: state.memberId, type: state.type });
-    const prevTotal = summarize(prevEntries).total;
+    const prevTotal = summarizeEntries(prevEntries).total;
 
     byId('kpiTotal').textContent = formatHours(total);
     byId('kpiBillable').textContent = formatHours(billable);
@@ -136,7 +151,7 @@ function renderDonut(entries) {
 
 function renderTable(entries) {
     currentRows = entries.slice().sort((a, b) => a.date.localeCompare(b.date));
-    const { total, billable } = summarize(currentRows);
+    const { total, billable } = summarizeEntries(currentRows);
 
     byId('entriesBody').innerHTML = currentRows.map((entry) => `
         <tr>
@@ -188,16 +203,16 @@ function bindEvents() {
         });
     });
 
-    byId('searchInput').addEventListener('input', (event) => {
+    byId('searchInput')?.addEventListener('input', (event) => {
         state.query = event.target.value;
         render();
     });
 
     byId('exportButton').addEventListener('click', exportCsv);
-    byId('bellButton').addEventListener('click', () => showToast('Demo only: no real notifications are delivered.'));
+    byId('bellButton')?.addEventListener('click', () => showToast(isApiMode() ? 'No new notifications.' : 'Demo only: no real notifications are delivered.'));
     byId('entriesBody').addEventListener('click', (event) => {
         if (event.target.closest('.tf-time-row-action')) {
-            showToast('Demo only: entries are edited in Time Tracking, not in this read-only report.');
+            showToast(isApiMode() ? 'Entries are edited in Time Tracking, not in this read-only report.' : 'Demo only: entries are edited in Time Tracking, not in this read-only report.');
         }
     });
 }

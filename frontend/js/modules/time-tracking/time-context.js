@@ -10,8 +10,12 @@
    with the ids the API returns.
 ======================================== */
 
-import { getSession } from "../../services/mock/mock-auth-service.js";
+import { getSession } from "../../services/auth-service.js";
 import { getAccountSettings } from "../settings-state.js";
+import { isApiMode } from "../../api/client.js";
+
+/* API mode: ids come from the signed-in session and the hydrated workspace snapshot, not from names. */
+const LIVE = isApiMode() ? await (await import("../../services/api/live-time-data.js")).hydrate().catch(() => null) : null;
 
 
 const TEAM_VIEW_ROLES = ["owner", "admin"];
@@ -40,6 +44,8 @@ export function memberIdFromEmail(email) {
 }
 
 
+import "../../shell/live-identity.js";
+
 /**
  * Returns null when nobody is signed in. A signed-in person without a
  * workspace gets workspaceId null (pages show an empty state).
@@ -51,7 +57,20 @@ export function getTimeContext() {
         return null;
     }
 
-    const role = String(session.role || "member").toLowerCase();
+    const role = String(LIVE?.role || session.role || "member").toLowerCase();
+
+    if (LIVE) {
+        return {
+            email: session.email,
+            name: session.name || session.email,
+            role,
+            workspaceId: LIVE.workspaceId,
+            workspaceName: LIVE.workspaceName || session.workspace || "",
+            memberId: LIVE.userId,
+            preferences: getAccountSettings(session.email).preferences,
+            canViewTeam: LIVE.canViewTeam
+        };
+    }
 
     return {
         email: session.email,

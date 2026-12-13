@@ -32,7 +32,7 @@ import {
     getDateKey,
     getTimeInputValue,
     getTodayKey
-} from '../../modules/dates/date-utils.js';
+} from '../../modules/dates/ahd-date-utils.js';
 
 import {
     calculateTotals,
@@ -401,7 +401,7 @@ function handleMemberChange(elements, pageState) {
 function clearAllFilters(elements, pageState) {
     pageState.filters = createDefaultFilters();
     pageState.filters.rangeId = 'all';
-    elements.searchInput.value = '';
+    if (elements.searchInput) { elements.searchInput.value = ''; }
     renderFilterControls(elements, pageState);
     render(elements, pageState);
     showToast(elements, pageState, 'Filters cleared. Showing all entries.');
@@ -832,7 +832,7 @@ function ensureEntryIsVisible(elements, pageState, entry) {
 
     pageState.filters = createDefaultFilters();
     pageState.filters.rangeId = 'all';
-    elements.searchInput.value = '';
+    if (elements.searchInput) { elements.searchInput.value = ''; }
     renderFilterControls(elements, pageState);
 
     return true;
@@ -1004,7 +1004,7 @@ function bindDialogEvents(elements, pageState) {
 
 
 function bindShellEvents(elements, pageState) {
-    elements.searchForm.addEventListener('submit', (event) => {
+    elements.searchForm?.addEventListener('submit', (event) => {
         event.preventDefault();
 
         pageState.filters.search = elements.searchInput.value;
@@ -1018,7 +1018,7 @@ function bindShellEvents(elements, pageState) {
         );
     });
 
-    elements.notificationsButton.addEventListener('click', () => {
+    elements.notificationsButton?.addEventListener('click', () => {
         showToast(elements, pageState, 'Notifications are not connected in this demo.');
     });
 }
