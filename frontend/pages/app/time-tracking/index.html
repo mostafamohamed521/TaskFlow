@@ -545,101 +545,6 @@
                     </button>
                 </header>
 
-                <div class="tf-dash-dialog__grid">
-                    <div class="tf-dash-field">
-                        <label for="manual-project">Project <span class="tf-required" aria-hidden="true">*</span></label>
-                        <select id="manual-project" name="projectId" aria-describedby="manual-project-error" required></select>
-                        <p class="tf-dash-field-error" id="manual-project-error" hidden></p>
-                    </div>
-
-                    <div class="tf-dash-field">
-                        <label for="manual-task">Task <span class="tf-required" aria-hidden="true">*</span></label>
-                        <select id="manual-task" name="taskId" aria-describedby="manual-task-error" required></select>
-                        <p class="tf-dash-field-error" id="manual-task-error" hidden></p>
-                    </div>
-                </div>
-
-                <div class="tf-dash-dialog__grid tf-dash-dialog__grid--3">
-                    <div class="tf-dash-field">
-                        <label for="manual-date">Work Date <span class="tf-required" aria-hidden="true">*</span></label>
-                        <input type="date" id="manual-date" name="workDate" aria-describedby="manual-date-error" required />
-                        <p class="tf-dash-field-error" id="manual-date-error" hidden></p>
-                    </div>
-
-                    <div class="tf-dash-field">
-                        <label for="manual-start">Start Time</label>
-                        <input type="time" id="manual-start" name="startTime" aria-describedby="manual-time-error" />
-                    </div>
-
-                    <div class="tf-dash-field">
-                        <label for="manual-end">End Time</label>
-                        <input type="time" id="manual-end" name="endTime" aria-describedby="manual-time-error" />
-                    </div>
-                </div>
-
-                <p class="tf-dash-field-error" id="manual-time-error" role="alert" hidden></p>
-
-                <div class="tf-dash-dialog__grid">
-                    <div class="tf-dash-field">
-                        <label for="manual-duration">Or enter duration</label>
-                        <input
-                            type="text"
-                            id="manual-duration"
-                            name="duration"
-                            placeholder="e.g. 2h 30m, 1:30, 1.5"
-                            autocomplete="off"
-                            aria-describedby="manual-duration-error"
-                        />
-                        <p class="tf-dash-field-error" id="manual-duration-error" hidden></p>
-                    </div>
-
-                    <div class="tf-dash-field">
-                        <span class="tf-dash-field__label">Duration Preview</span>
-                        <div class="tf-dash-preview" id="manual-duration-preview" aria-live="polite">--</div>
-                    </div>
-                </div>
-
-                <div class="tf-dash-field">
-                    <label for="manual-note">Note (optional)</label>
-                    <input
-                        type="text"
-                        id="manual-note"
-                        name="note"
-                        maxlength="500"
-                        placeholder="What did you work on?"
-                        autocomplete="off"
-                        aria-describedby="manual-note-error"
-                    />
-                    <p class="tf-dash-field-error" id="manual-note-error" hidden></p>
-                </div>
-
-                <label class="tf-dash-check">
-                    <input type="checkbox" id="manual-billable" checked />
-                    <span>Mark this entry as billable</span>
-                </label>
-
-                <footer class="tf-dash-dialog__actions">
-                    <button class="tf-dash-btn tf-dash-btn--outline" type="button" id="manual-cancel-btn">Cancel</button>
-                    <button class="tf-dash-btn tf-dash-btn--forest" type="submit" id="manual-save-btn">Save Entry</button>
-                </footer>
-            </form>
-        </dialog>
-
-        <!-- Stop / Pending Entry Review Modal -->
-        <dialog class="tf-dash-dialog" id="stop-review-dialog" aria-labelledby="review-title">
-            <form class="tf-dash-dialog__form" id="stop-review-form" novalidate>
-                <header class="tf-dash-dialog__head">
-                    <div>
-                        <h2 class="tf-dash-dialog__title" id="review-title">Save Tracked Time</h2>
-                        <p class="tf-dash-dialog__sub">Timer paused for review. Confirm details before saving.</p>
-                    </div>
-                    <button class="tf-dash-dialog__close" type="button" id="review-close-btn" aria-label="Keep tracking">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M6 6l12 12M18 6 6 18" />
-                        </svg>
-                    </button>
-                </header>
-
                 <main class="tf-dash" id="settings-content">
     <header class="tf-dash__header"><div><h1 class="tf-dash__title">Time Tracking</h1><p class="tf-dash__subtitle">Track your work and review recorded hours.</p></div>
         <div id="dash-actions" class="tf-dash__actions"><button class="tf-dash-btn" type="button" data-range="last-week">Last Week</button><button class="tf-dash-btn" type="button" data-range="this-week">This Week</button><button class="tf-dash-btn" type="button" id="dash-custom-toggle" data-range="custom" aria-expanded="false">Custom Range</button><a class="tf-dash-btn tf-dash-btn--primary" href="manual-entry.html">＋ Add Time</a></div>
@@ -656,6 +561,11 @@
                 <div id="dash-recent-empty" class="tf-dash-empty" hidden><p>No time entries yet.</p><button class="tf-dash-btn" type="button" id="dash-load-demo">Load demo entries</button></div>
             </section>
             <div class="tf-ops-stack"><section class="tf-dash-card"><header class="tf-dash-card__head"><h2>Hours by Project</h2></header><div id="dash-bars"></div></section><section class="tf-dash-card"><header class="tf-dash-card__head"><h2 id="dash-breakdown-title">Week Breakdown</h2></header><ul class="tf-dash-days" id="dash-days"></ul></section></div>
+        </div>
+        <nav class="tf-ops-links" aria-label="Time tracking sections"><a href="active-timer.html">Active Timer →</a><a href="entries.html">Time Entries →</a><a href="timesheets.html">Timesheets →</a></nav>
+    </div>
+</main>
+            </div>
         </div>
         <nav class="tf-ops-links" aria-label="Time tracking sections"><a href="active-timer.html">Active Timer →</a><a href="entries.html">Time Entries →</a><a href="timesheets.html">Timesheets →</a></nav>
     </div>

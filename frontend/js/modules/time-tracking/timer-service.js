@@ -233,67 +233,6 @@ export function resumeTimer(memberId, now = new Date()) {
 }
 
 
-/** Locks elapsed seconds and transitions active timer into pending review before saving. */
-export function beginTimerReview(memberId, now = new Date()) {
-    const current = getTimer(memberId);
-
-    if (current.status === "idle") {
-        return { ok: false, reason: "timer-not-active", timer: current };
-    }
-
-    const lockedSeconds = current.status === "running"
-        ? getElapsedSeconds(current, now)
-        : current.accumulatedSeconds;
-
-    const timer = persist({
-        ...current,
-        status: "review",
-        accumulatedSeconds: lockedSeconds,
-        lastResumedAt: null
-    });
-
-    return { ok: true, timer };
-}
-
-
-/** Cancels pending review and keeps the timer paused with accumulatedSeconds intact. */
-export function cancelTimerReview(memberId) {
-    const current = getTimer(memberId);
-
-    if (current.status !== "review") {
-        return { ok: false, reason: "timer-not-in-review", timer: current };
-    }
-
-    const timer = persist({
-        ...current,
-        status: "paused",
-        lastResumedAt: null
-    });
-
-    return { ok: true, timer };
-}
-
-
-/** Updates project, task, note, or billable metadata on an active timer without altering elapsed seconds. */
-export function updateTimerMeta(memberId, changes = {}) {
-    const current = getTimer(memberId);
-
-    if (current.status === "idle") {
-        return { ok: false, reason: "timer-not-active", timer: current };
-    }
-
-    const timer = persist({
-        ...current,
-        projectId: changes.projectId ?? current.projectId,
-        taskId: changes.taskId !== undefined ? changes.taskId : current.taskId,
-        note: changes.note !== undefined ? String(changes.note).trim() : current.note,
-        isBillable: changes.isBillable !== undefined ? Boolean(changes.isBillable) : current.isBillable
-    });
-
-    return { ok: true, timer };
-}
-
-
 /**
  * Ends the timer and returns the finished session:
  * { entryId, workspaceId, projectId, taskId, memberId, startedAt, endedAt, durationSeconds, note, isBillable }.

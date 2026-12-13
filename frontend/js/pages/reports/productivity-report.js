@@ -19,6 +19,13 @@ const RANGES = isApiMode() ? [
     { id: 'empty', start: addDays(DEMO_TODAY, -20), end: addDays(DEMO_TODAY, -14) }
 ] : DEMO_RANGES;
 
+/* API mode: three consecutive real weeks ending today (the third was the "empty" demo state). */
+const RANGES = isApiMode() ? [
+    { id: 'current', start: addDays(DEMO_TODAY, -6), end: DEMO_TODAY },
+    { id: 'previous', start: addDays(DEMO_TODAY, -13), end: addDays(DEMO_TODAY, -7) },
+    { id: 'empty', start: addDays(DEMO_TODAY, -20), end: addDays(DEMO_TODAY, -14) }
+] : DEMO_RANGES;
+
 const isFirstUse = new URLSearchParams(window.location.search).get('state') === 'first-use';
 const tasks = isFirstUse ? [] : allTasks;
 const entries = isFirstUse ? [] : allEntries;
