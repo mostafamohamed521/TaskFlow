@@ -74,10 +74,10 @@ function getFilteredEntries(range) {
 
 
 function renderKpis(entries, range) {
-    const { total, billable, nonBillable } = summarize(entries);
+    const { total, billable, nonBillable } = summarizeEntries(entries);
     const previous = previousRange(range.from, range.to);
     const prevEntries = filterEntries(allEntries, { ...previous, projectId: state.projectId, memberId: state.memberId, type: state.type });
-    const prevTotal = summarize(prevEntries).total;
+    const prevTotal = summarizeEntries(prevEntries).total;
 
     byId('kpiTotal').textContent = formatHours(total);
     byId('kpiBillable').textContent = formatHours(billable);
@@ -151,7 +151,7 @@ function renderDonut(entries) {
 
 function renderTable(entries) {
     currentRows = entries.slice().sort((a, b) => a.date.localeCompare(b.date));
-    const { total, billable } = summarize(currentRows);
+    const { total, billable } = summarizeEntries(currentRows);
 
     byId('entriesBody').innerHTML = currentRows.map((entry) => `
         <tr>

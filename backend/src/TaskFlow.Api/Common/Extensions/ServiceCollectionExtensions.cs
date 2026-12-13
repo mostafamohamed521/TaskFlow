@@ -18,7 +18,6 @@ using TaskFlow.Api.Infrastructure.Email;
 using TaskFlow.Api.Infrastructure.Security;
 using TaskFlow.Api.Infrastructure.Storage;
 using TaskFlow.Api.Infrastructure.Identity;
-using TaskFlow.Api.Features.Ai;
 using TaskFlow.Api.Features.Admin;
 using TaskFlow.Api.Features.Auth;
 using TaskFlow.Api.Features.Calendar;
@@ -314,8 +313,6 @@ public static class ServiceCollectionExtensions
 
     public static IServiceCollection AddTaskFlowFeatures(this IServiceCollection services)
     {
-        services.AddHttpClient<AiN8nClient>(client => client.Timeout = TimeSpan.FromSeconds(45));
-        services.AddScoped<AiProjectService>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<IWorkspaceService, WorkspaceService>();

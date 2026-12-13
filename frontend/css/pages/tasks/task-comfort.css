@@ -20,6 +20,7 @@
 
 /* bigger text inside the side rails */
 [data-task-reference] main :is(.right-rail, .checklist-right-stack, .tf-sidebar-stack, .task-summary-card, .preview-panel, .right-rail-stack) {
+    zoom: 1.18;
     min-width: 0;
 }
 [data-task-reference] main :is(.right-rail, .checklist-right-stack, .tf-sidebar-stack, .task-summary-card, .preview-panel, .right-rail-stack) :is(h2, h3, h4, .card-title, .side-card-title) {
@@ -56,17 +57,3 @@
     text-align: left;
 }
 [data-task-reference] main :is(.side-card-header > div) { text-align: left; min-width: 0; }
-
-/* whole task page content: one comfortable size (the mock-up text was 8-11px) */
-[data-task-reference] main > :not(.tf-topbar):not(header):not(script):not(style) { zoom: 1.15; }
-[data-task-reference] main .workspace-grid,
-[data-task-reference] main .checklist-workspace-grid,
-[data-task-reference] main .task-editor-grid { grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); }
-[data-task-reference] main .tf-editor-layout { grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); }
-[data-task-reference] main .workspace-split { grid-template-columns: minmax(0, 1.6fr) minmax(330px, 1fr); }
-
-/* attachments table: compact cells + action buttons so "Download" is never cut off */
-[data-task-reference] main .attachments-table :is(th, td) { padding-inline: 6px; }
-[data-task-reference] main .attachments-table td:last-child > * { flex-wrap: wrap; gap: 4px; }
-[data-task-reference] main .attachments-table :is(.btn, button) { padding-inline: 8px; white-space: nowrap; }
-[data-task-reference] main .workspace-grid { grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr); }

@@ -7,11 +7,8 @@ import { formatClock } from '../../modules/time-tracking/duration-utils.js';
  * Timer rules live in modules/time-tracking/timer-service.js.
  */
 
-import {
-    formatClockTime,
-    formatDuration,
-    formatShortDate
-} from '../../modules/dates/date-utils.js';
+import { format as formatDate, getDateKey, formatTime } from '../../modules/dates/ahd-date-utils.js';
+import { formatClock as formatDuration } from '../../modules/time-tracking/duration-utils.js';
 
 import { TASK_OPTIONS, formatTaskLabel, getTaskOptionById,
     beginReview,
@@ -28,6 +25,127 @@ import { TASK_OPTIONS, formatTaskLabel, getTaskOptionById,
 
 const TICK_INTERVAL_MS = 250;
 const TOAST_DURATION_MS = 5000;
+const timeContext = getTimeContext() || {
+    workspaceId: 'workspace-demo',
+    memberId: 'member-ahd',
+    role: 'admin'
+};
+
+
+function getTimerSnapshot() {
+    const timer = getTimer(timeContext.memberId);
+
+    if (timer.status === 'idle') {
+        return null;
+    }
+
+    const durationSeconds = getElapsedSeconds(timer);
+
+    return {
+        ...timer,
+        durationSeconds,
+        review: timer.status === 'review'
+            ? {
+                taskId: timer.taskId,
+                durationSeconds,
+                note: timer.note,
+                isBillable: timer.isBillable
+            }
+            : null
+    };
+}
+
+
+function toActionResult(result) {
+    return result.ok ? result : { ...result, error: result.reason || 'The timer action could not be completed.' };
+}
+
+
+function beginReview() {
+    return toActionResult(beginTimerReview(timeContext.memberId));
+}
+
+
+function cancelReview() {
+    return toActionResult(cancelTimerReview(timeContext.memberId));
+}
+
+
+function pauseTimer() {
+    return toActionResult(pauseSharedTimer(timeContext.memberId));
+}
+
+
+function resumeTimer() {
+    return toActionResult(resumeSharedTimer(timeContext.memberId));
+}
+
+
+function startTimer({ taskId, note, isBillable }) {
+    const task = getTaskOptionById(taskId);
+
+    if (!task) {
+        return { ok: false, field: 'task', error: 'Choose a valid task before starting the timer.' };
+    }
+
+    return toActionResult(startSharedTimer({
+        workspaceId: timeContext.workspaceId,
+        projectId: task.projectId,
+        taskId,
+        memberId: timeContext.memberId,
+        note,
+        isBillable
+    }));
+}
+
+
+function switchTimerTask(taskId) {
+    const task = getTaskOptionById(taskId);
+
+    if (!task) {
+        return { ok: false, error: 'Choose a valid task.' };
+    }
+
+    return toActionResult(updateTimerMeta(timeContext.memberId, {
+        projectId: task.projectId,
+        taskId
+    }));
+}
+
+
+function updateTimerDetails(changes) {
+    return toActionResult(updateTimerMeta(timeContext.memberId, changes));
+}
+
+
+function commitReview({ note, isBillable }) {
+    const stopped = stopTimer(timeContext.memberId);
+
+    if (!stopped.ok) {
+        return toActionResult(stopped);
+    }
+
+    const saved = saveTimerSession(stopped.session, { note, isBillable });
+
+    if (!saved.ok) {
+        return {
+            ok: false,
+            error: Object.values(saved.errors || {})[0] || 'The time entry could not be saved.'
+        };
+    }
+
+    return { ok: true, entry: saved.entry };
+}
+
+
+function formatClockTime(value) {
+    return value ? formatTime(value) : '--:--';
+}
+
+
+function formatShortDate(value) {
+    return value ? formatDate(getDateKey(value), { month: 'short', day: 'numeric', year: 'numeric' }) : 'No session';
+}
 
 const STATUS_LABELS = {
     idle: 'Idle',

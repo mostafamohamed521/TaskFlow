@@ -10,7 +10,7 @@ import {
     formatTimeRange,
     formatWeekdayShort,
     getDateKey
-} from '../../modules/dates/date-utils.js';
+} from '../../modules/dates/ahd-date-utils.js';
 
 import { getCellKind } from '../../modules/time-tracking/timesheet-metrics.js';
 

@@ -16,6 +16,8 @@ export function getTaskProgress(task) {
 
 export function calculateProgress(milestone, tasks) {
     if (milestone.status === 'completed') return 100;
+    if (milestone.status === 'upcoming') return 0;
+    if (Number.isFinite(milestone.progress)) return Math.max(0, Math.min(100, Math.round(milestone.progress)));
 
     const linked = tasks.filter((task) => milestone.linkedTaskIds.includes(task.id));
 
@@ -37,7 +39,6 @@ export function getDisplayStatus(milestone, today = MILESTONES_DEMO_TODAY) {
 
 export function matchesFilter(status, filter) {
     if (filter === 'all') return true;
-    if (filter === 'upcoming') return status === 'upcoming' || status === 'in_progress';
 
     return status === filter;
 }
@@ -52,6 +53,7 @@ export function summarize(rows) {
         total,
         percent: total ? Math.round(sum / total) : 0,
         completed: rows.filter((row) => row.status === 'completed').length,
+        inProgress: rows.filter((row) => row.status === 'in_progress').length,
         overdue: rows.filter((row) => row.status === 'overdue').length,
         finishDate: dates.at(-1) ?? null
     };

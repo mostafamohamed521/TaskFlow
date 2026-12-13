@@ -14,6 +14,14 @@ export function toDateKey(isoTimestamp, timeZone) {
     return timeZone ? getDateKey(isoTimestamp,timeZone) : isoTimestamp.slice(0, 10);
 }
 
+
+/** Returns today's "YYYY-MM-DD" calendar key in the given timezone. */
+export function todayKey(timeZone = WORKSPACE_TIMEZONE) {
+    return toDateKey(new Date().toISOString(), timeZone);
+}
+
+
+/** Shifts a "YYYY-MM-DD" calendar key by an integer number of days. */
 export function addDays(dateKey, days) {
     const date = new Date(`${dateKey}T00:00:00Z`);
 
@@ -22,6 +30,8 @@ export function addDays(dateKey, days) {
     return date.toISOString().slice(0, 10);
 }
 
+
+/** Returns inclusive list of "YYYY-MM-DD" keys from startKey to endKey. */
 export function listDateKeys(startKey, endKey) {
     const keys = [];
 
@@ -32,23 +42,88 @@ export function listDateKeys(startKey, endKey) {
     return keys;
 }
 
-function formatWith(dateKey, options) {
-    const date = new Date(`${dateKey}T00:00:00Z`);
 
-    return new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(date);
+/** Alias for listDateKeys accepting a { from, to } range object. */
+export function listDays(range) {
+    if (!range || !range.from || !range.to || range.to < range.from) {
+        return [];
+    }
+
+    return listDateKeys(range.from, range.to);
 }
+
+
+/**
+ * Computes a 7-day { from, to } week range for anchorKey + weekOffset.
+ * weekStart can be "monday", "sunday", etc., or day index 0..6.
+ */
+export function getWeekRange(anchorKey, weekOffset = 0, weekStart = "monday") {
+    const startIndex = typeof weekStart === "number"
+        ? weekStart
+        : (WEEKDAY_INDEX[String(weekStart || "monday").toLowerCase()] ?? 1);
+
+    const anchorDate = new Date(`${anchorKey}T12:00:00Z`);
+    const dayOfWeek = anchorDate.getUTCDay();
+    const diffToStart = (dayOfWeek - startIndex + 7) % 7;
+    const from = addDays(anchorKey, -diffToStart + weekOffset * 7);
+
+    return {
+        from,
+        to: addDays(from, 6)
+    };
+}
+
+
+function formatWith(dateKey, options) {
+    const date = new Date(`${dateKey}T12:00:00Z`);
+
+    return new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(date);
+}
+
 
 export function formatShortDate(dateKey) {
-    return formatWith(dateKey, { month: 'short', day: 'numeric' });
+    return formatWith(dateKey, { month: "short", day: "numeric" });
 }
 
-export function formatWeekday(dateKey) {
-    return formatWith(dateKey, { weekday: 'short' });
+
+export function formatFullDate(dateKey) {
+    return formatWith(dateKey, { month: "short", day: "numeric", year: "numeric" });
 }
+
+
+export function formatWeekday(dateKey) {
+    return formatWith(dateKey, { weekday: "short" });
+}
+
+
+/** Formats the wall-clock time in a date-time string without shifting date-only event times. */
+export function formatTime(dateTime) {
+    const match = String(dateTime || "").match(/T(\d{2}):(\d{2})/);
+
+    if (!match) {
+        return "";
+    }
+
+    const hour = Number(match[1]);
+    const minute = match[2];
+    const hour12 = hour % 12 || 12;
+    const period = hour < 12 ? "AM" : "PM";
+
+    return `${hour12}:${minute} ${period}`;
+}
+
+
+export function weekdayLabel(dateKey) {
+    const index = new Date(`${dateKey}T12:00:00Z`).getUTCDay();
+
+    return SHORT_WEEKDAYS[index] || formatWeekday(dateKey);
+}
+
 
 export function formatRange(startKey, endKey) {
     return `${formatShortDate(startKey)}, ${startKey.slice(0, 4)} \u2013 ${formatShortDate(endKey)}, ${endKey.slice(0, 4)}`;
 }
+
 
 export function formatHours(seconds) {
     const hours = seconds / 3600;

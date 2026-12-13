@@ -1,4 +1,4 @@
-import { isValidISODate } from '../dates/date-utils.js';
+import { isValidISODate } from '../dates/ahd-date-utils.js';
 
 export const TITLE_MAX_LENGTH = 80;
 export const DESCRIPTION_MAX_LENGTH = 160;

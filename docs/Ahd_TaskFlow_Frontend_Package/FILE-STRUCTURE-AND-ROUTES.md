@@ -13,9 +13,9 @@
 | 03 | Time Entries | `frontend/pages/app/time-tracking/entries.html` | `frontend/css/pages/time-tracking/time-entries.css` | `frontend/js/pages/time-tracking/time-entries.js` |
 | 04 | Manual Time Entry | `frontend/pages/app/time-tracking/manual-entry.html` | `frontend/css/pages/time-tracking/manual-time-entry.css` | `frontend/js/pages/time-tracking/manual-time-entry.js` |
 | 05 | Timesheets | `frontend/pages/app/time-tracking/timesheets.html` | `frontend/css/pages/time-tracking/timesheets.css` | `frontend/js/pages/time-tracking/timesheets.js` |
-| 06 | Calendar | `frontend/pages/app/calendar/index.html` | `frontend/css/pages/calendar/calendar.css` | `frontend/js/pages/calendar/calendar.js` |
+| 06 | Calendar | `frontend/pages/app/calendar/index.html` | `frontend/css/pages/app/modules.css` | `frontend/js/pages/app/calendar-page.js` |
 | 07 | Create Calendar Event | `frontend/pages/app/calendar/create-event.html` | `frontend/css/pages/calendar/create-event.css` | `frontend/js/pages/calendar/create-event.js` |
-| 08 | Gantt Chart | `frontend/pages/app/scheduling/gantt.html` | `frontend/css/pages/scheduling/gantt-chart.css` | `frontend/js/pages/scheduling/gantt-chart.js` |
+| 08 | Gantt Chart | `frontend/pages/app/scheduling/gantt.html` (alias to `frontend/pages/app/gantt/index.html`) | `frontend/css/pages/scheduling/gantt-chart.css` | `frontend/js/pages/scheduling/gantt-chart.js` |
 | 09 | Milestones | `frontend/pages/app/scheduling/milestones.html` | `frontend/css/pages/scheduling/milestones.css` | `frontend/js/pages/scheduling/milestones.js` |
 | 10 | Task Dependencies | `frontend/pages/app/scheduling/dependencies.html` | `frontend/css/pages/scheduling/task-dependencies.css` | `frontend/js/pages/scheduling/task-dependencies.js` |
 | 11 | Reports Overview | `frontend/pages/app/reports/index.html` | `frontend/css/pages/reports/reports-overview.css` | `frontend/js/pages/reports/reports-overview.js` |
@@ -74,7 +74,7 @@ TaskFlow/
 
 - `active-timer.html`: واجهة متخصصة + widget مشترك، لكن timer-service واحد.
 - `manual-entry.html`: يمكن يكون Modal/Drawer قابل للوصول من صفحة Entries أو Dashboard؛ لا تكرري implementation.
-- `create-event.html`: نفس الفكرة، غالباً Modal قابل للاستخدام داخل Calendar.
+- `create-event.html`: مسار مستقل يعيد استخدام نافذة الإنشاء نفسها الموجودة في Calendar، دون تكرار نموذج أو منطق حفظ.
 - `dependencies.html`: ممكن يكون تبويب داخل Gantt ولكن يعتمد على نفس وحدة التحقق.
 - لا تكرري Sidebar/Topbar/Inputs الجاهزة من مصطفى.
 
@@ -91,3 +91,10 @@ milestoneId -> Ahd (milestone identity)
 ```
 
 التقارير Derived Views فقط، لا تخلق مصدر بيانات منفصل. أسماء Routes ومسارات CSS/JS هنا مقترحة ومعتمدة للحزمة؛ إذا مشروع الفريق الموجود عنده مسار آخر منظم، احفظي المسارات النهائية في README بعد التعديل بدل إنشاء نسختين.
+
+## حالة التنفيذ الحالية
+
+- Calendar supports month/week/day views, project/type filters, task deadlines from shared mock data, and session-only event creation. Milestone integration and persisted event storage remain unimplemented.
+- Reports Overview يحسب الملخص والاتجاهات من بيانات mock المشتركة، ويصدر CSV تجريبيًا؛ لا تمثل النتائج خدمة Backend.
+- Create Event has a dedicated route wrapper around Calendar's reusable modal; events remain in memory for the current page session.
+- مسار Gantt المعتمد يعيد التوجيه إلى تنفيذ Gantt الحالي لتجنب إنشاء نسخة ثانية.

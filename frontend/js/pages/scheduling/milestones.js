@@ -4,7 +4,7 @@ import { projects as mockProjects, WORKSPACE_ID, listWorkspaceProjects } from '.
 import { tasks as mockTasks } from '../../services/mock/tasks.js';
 import { listProjectMilestones as listMockMilestones, createMilestone as createMockMilestone, updateMilestone as updateMockMilestone, deleteMilestone as deleteMockMilestone } from '../../services/mock/milestones.js';
 import { STATUS_LABELS, calculateProgress, getDisplayStatus, matchesFilter, summarize, validateMilestone } from '../../modules/milestones/milestone-model.js';
-import { format } from '../../modules/dates/date-utils.js';
+import { format } from '../../modules/dates/ahd-date-utils.js';
 
 const apiMode = isApiMode();
 const RING_LENGTH = 301.6;
@@ -173,36 +173,24 @@ function createRow({ milestone, progress, status }) {
 function renderSummary(summary) {
     byId('tf-ms-percent').textContent = `${summary.percent}%`;
     byId('tf-ms-ring').style.strokeDashoffset = String(RING_LENGTH * (1 - summary.percent / 100));
-    byId('tf-ms-bar').style.width = `${summary.percent}%`;
     byId('tf-ms-count').textContent = `${summary.completed} of ${summary.total} milestones completed`;
+    byId('tf-ms-total').textContent = String(summary.total);
+    byId('tf-ms-completed').textContent = String(summary.completed);
+    byId('tf-ms-in-progress').textContent = String(summary.inProgress);
+    byId('tf-ms-overdue').textContent = String(summary.overdue);
 }
 
 
-function renderBanner(summary) {
-    const finish = summary.finishDate ? formatDate(summary.finishDate) : '';
-    const banner = byId('tf-ms-banner');
-    let title = 'On Track';
-    let text = `You're on track to complete this project by ${finish}.`;
-
-    if (summary.total && summary.completed === summary.total) {
-        title = 'Complete';
-        text = `All milestones are completed. The last due date was ${finish}.`;
-    } else if (summary.overdue) {
-        title = 'At Risk';
-        text = `${summary.overdue} overdue ${summary.overdue === 1 ? 'milestone needs' : 'milestones need'} attention. Final due date is ${finish}.`;
-    }
-
-    banner.classList.toggle('is-risk', summary.overdue > 0);
-    byId('tf-ms-banner-title').textContent = title;
-    byId('tf-ms-banner-text').textContent = text;
-    byId('tf-ms-details').href = `../projects/index.html?project=${state.projectId}`;
-}
-
-
-function renderFilters(hasRows) {
+function renderFilters(rows) {
     document.querySelectorAll('#tf-ms-filters button').forEach((button) => {
+        const filter = button.dataset.filter;
+        const count = filter === 'all'
+            ? rows.length
+            : rows.filter((row) => row.status === filter).length;
+
+        button.textContent = `${FILTER_LABELS[filter]} (${count})`;
         button.setAttribute('aria-pressed', String(button.dataset.filter === state.filter));
-        button.disabled = !hasRows;
+        button.disabled = !rows.length || count === 0;
     });
 }
 
@@ -214,15 +202,12 @@ function render() {
     const filterEmpty = byId('tf-ms-filter-empty');
     const hasRows = rows.length > 0;
 
-    byId('tf-ms-crumb').textContent = getProject().name;
     byId('tf-ms-table-card').hidden = !hasRows;
-    byId('tf-ms-banner').hidden = !hasRows;
     byId('tf-ms-empty').hidden = hasRows;
     byId('tf-ms-empty-text').textContent = `Add the first milestone for ${getProject().name} to track target dates and linked tasks.`;
 
     renderSummary(summary);
-    renderFilters(hasRows);
-    if (hasRows) renderBanner(summary);
+    renderFilters(rows);
 
     byId('tf-ms-body').replaceChildren(...visible.map(createRow));
     filterEmpty.hidden = visible.length > 0 || !hasRows;

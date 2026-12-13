@@ -402,14 +402,9 @@
                     <article class="tf-report-kpi">
                         <span class="tf-report-kpi-icon"><svg class="tf-icon"><use href="#i-cal"/></svg></span>
                         <div>
-                            <h2>Planned Tasks</h2>
-                            <div class="tf-report-planned">
-                                <p class="tf-report-big" id="tf-kpi-planned"></p>
-                                <div>
-                                    <p class="tf-report-rate" id="tf-kpi-rate"></p>
-                                    <div class="tf-report-bar"><span id="tf-kpi-rate-bar"></span></div>
-                                </div>
-                            </div>
+                            <h2>Productivity Rate</h2>
+                            <p class="tf-report-big" id="tf-kpi-rate"></p>
+                            <p class="tf-report-note" id="tf-kpi-rate-note"></p>
                         </div>
                     </article>
 
@@ -444,16 +439,16 @@
                 </div>
 
                 <section class="tf-report-card tf-report-perf" aria-labelledby="tf-projects-title">
-                    <h2 id="tf-projects-title"><svg class="tf-icon"><use href="#i-list"/></svg>Performance by Project</h2>
+                    <h2 id="tf-projects-title"><svg class="tf-icon"><use href="#i-list"/></svg>Detailed Summary</h2>
                     <div class="tf-report-scroll" role="region" aria-labelledby="tf-projects-title" tabindex="0">
                         <table class="tf-report-table">
                             <thead>
                                 <tr>
                                     <th scope="col">Project</th>
-                                    <th scope="col">Completed Tasks</th>
-                                    <th scope="col">Planned Tasks</th>
-                                    <th scope="col">Completion Rate</th>
+                                    <th scope="col">Tasks Completed</th>
                                     <th scope="col">Logged Hours</th>
+                                    <th scope="col">Productivity Rate</th>
+                                    <th scope="col">Trend</th>
                                 </tr>
                             </thead>
                             <tbody id="tf-report-projects"></tbody>

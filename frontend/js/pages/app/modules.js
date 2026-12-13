@@ -4,7 +4,6 @@
    Time Tracking, Team and Reports pages. The page is
    chosen with <body data-module="...">. Changes are
    kept in localStorage for this browser only.
-======================================== */
 
 import { isApiMode, call } from "../../api/client.js";
 import { getActiveWorkspaceId } from "../../core/workspace-context.js";

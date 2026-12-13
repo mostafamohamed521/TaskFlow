@@ -1,5 +1,3 @@
-> **AI + n8n update:** See [`docs/ai-n8n/README_SETUP_AR.md`](docs/ai-n8n/README_SETUP_AR.md) for setup, security, endpoints and verification notes.
-
 # TaskFlow
 
 **Plan · Organize · Achieve.** Multi-workspace productivity platform (DEPI Full Stack .NET graduation project):
