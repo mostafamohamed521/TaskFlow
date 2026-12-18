@@ -94,7 +94,7 @@ jobs:
         language: [ csharp, javascript-typescript ]
     steps:
       - uses: actions/checkout@v7
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
       - name: Setup .NET 10
@@ -105,4 +105,4 @@ jobs:
       - name: Build C# for CodeQL
         if: matrix.language == 'csharp'
         run: dotnet build backend/TaskFlow.slnx --configuration Release
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
