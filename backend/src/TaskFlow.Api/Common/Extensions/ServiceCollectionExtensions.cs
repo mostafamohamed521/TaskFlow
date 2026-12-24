@@ -19,6 +19,7 @@ using TaskFlow.Api.Infrastructure.Security;
 using TaskFlow.Api.Infrastructure.Storage;
 using TaskFlow.Api.Infrastructure.Identity;
 using TaskFlow.Api.Features.Admin;
+using TaskFlow.Api.Features.Ai;
 using TaskFlow.Api.Features.Auth;
 using TaskFlow.Api.Features.Calendar;
 using TaskFlow.Api.Features.ClientPortal;
@@ -254,6 +255,10 @@ public static class ServiceCollectionExtensions
                 {
                     PermitLimit = Settings(ctx).AuthRequestsPerMinute, Window = TimeSpan.FromMinutes(1), QueueLimit = 0
                 }));
+            // AI calls are slow and cost money: cap them per signed-in user.
+            o.AddPolicy(AiController.RateLimitPolicy, ctx => RateLimitPartition.GetFixedWindowLimiter(
+                ctx.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? ClientKey(ctx),
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = 12, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
             o.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(ctx => RateLimitPartition.GetFixedWindowLimiter(
                 ctx.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? ClientKey(ctx),
                 _ => new FixedWindowRateLimiterOptions
@@ -335,6 +340,14 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IDeliverableService, DeliverableService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<Data.Seed.DevelopmentSeeder>();
+
+        // AI assistant: the browser only talks to this API; the n8n webhook + shared secret stay on the server.
+        services.AddHttpClient<AiN8nClient>(c =>
+        {
+            c.Timeout = TimeSpan.FromSeconds(40);
+            c.DefaultRequestHeaders.UserAgent.ParseAdd("TaskFlow-AI/1.0");
+        });
+        services.AddScoped<AiProjectService>();
         return services;
     }
 

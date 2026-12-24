@@ -47,6 +47,8 @@ if (args.Contains("--check-smtp", StringComparer.OrdinalIgnoreCase))
     return;
 }
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseTaskFlowPipeline();          // Common/Extensions/WebApplicationExtensions.cs
 app.MapTaskFlowEndpoints();
 await app.InitializeDatabaseAsync();

@@ -248,6 +248,14 @@ public static class EmailTemplates
     private static bool IsArabic(string? lang) =>
         !string.IsNullOrWhiteSpace(lang) && lang.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
 
+    private enum Tone { Default, Security }
+
+    private static IReadOnlyList<(string Label, string Value)> Details(params (string Label, string? Value)[] rows) =>
+        rows.Where(r => !string.IsNullOrWhiteSpace(r.Value)).Select(r => (r.Label, r.Value!)).ToList();
+
+    private static string Row(string label, string value, string align) =>
+        $"""<tr><td style="padding:8px 0;border-top:1px solid #E6EEE9;color:#64748B;font-size:13px;text-align:{align}">{Html.Encode(label)}</td><td style="padding:8px 0;border-top:1px solid #E6EEE9;color:#0D2C26;font-size:14px;font-weight:600;text-align:{(align == "right" ? "left" : "right")}">{Html.Encode(value)}</td></tr>""";
+
     private static EmailMessage Make(
         string to,
         string templateName,
@@ -258,36 +266,105 @@ public static class EmailTemplates
         string? url,
         string footer,
         string? lang = null,
-        string? idempotencyKey = null)
+        string? idempotencyKey = null,
+        IReadOnlyList<(string Label, string Value)>? details = null,
+        Tone tone = Tone.Default)
     {
-        var dir = IsArabic(lang) ? "rtl" : "ltr";
-        var htmlLang = IsArabic(lang) ? "ar" : "en";
-        var actionBlock = !string.IsNullOrWhiteSpace(actionText) && !string.IsNullOrWhiteSpace(url)
-            ? $"""<p style="margin:28px 0"><a href="{Html.Encode(url)}" style="background:#4CAF7B;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:600">{Html.Encode(actionText)}</a></p>"""
+        var rtl = IsArabic(lang);
+        var dir = rtl ? "rtl" : "ltr";
+        var htmlLang = rtl ? "ar" : "en";
+        var align = rtl ? "right" : "left";
+        var font = rtl
+            ? "'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif"
+            : "'Segoe UI',Inter,-apple-system,Roboto,Helvetica,Arial,sans-serif";
+        var accent = tone == Tone.Security ? "#D97706" : "#2E9E67";
+        var accentSoft = tone == Tone.Security ? "#FFF7E6" : "#EAF6EF";
+        var hasAction = !string.IsNullOrWhiteSpace(actionText) && !string.IsNullOrWhiteSpace(url);
+        var brandTag = rtl ? "خطّط · نظّم · أنجز" : "Plan · Organize · Achieve";
+        var fallbackLabel = rtl ? "إذا لم يعمل الزر، انسخ هذا الرابط والصقه في المتصفح:" : "If the button doesn't work, copy and paste this link into your browser:";
+        var autoNote = rtl ? "هذه رسالة آلية من TaskFlow، يرجى عدم الرد عليها." : "This is an automated message from TaskFlow. Please do not reply.";
+        var badge = tone == Tone.Security ? (rtl ? "تنبيه أمني" : "Security notice") : string.Empty;
+
+        var badgeHtml = badge.Length == 0 ? string.Empty
+            : $"""<div style="display:inline-block;background:{accentSoft};color:{accent};border:1px solid {accent};border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin-bottom:14px">{Html.Encode(badge)}</div>""";
+
+        var actionBlock = !hasAction ? string.Empty : $"""
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 8px">
+                  <tr>
+                    <td bgcolor="{accent}" style="border-radius:10px;background:{accent}">
+                      <a href="{Html.Encode(url!)}" target="_blank"
+                         style="display:inline-block;padding:14px 28px;font-family:{font};font-size:16px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:10px">{Html.Encode(actionText!)}</a>
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin:18px 0 4px;color:#64748B;font-size:12px;line-height:1.6">{Html.Encode(fallbackLabel)}</p>
+                <p style="margin:0 0 8px;font-size:12px;line-height:1.6;word-break:break-all"><a href="{Html.Encode(url!)}" target="_blank" style="color:{accent};text-decoration:underline">{Html.Encode(url!)}</a></p>
+            """;
+
+        var detailsBlock = details is { Count: > 0 }
+            ? $"""
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 4px;background:{accentSoft};border-radius:10px">
+                  <tr><td style="padding:6px 18px 10px">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      {string.Join("\n                      ", details.Select(d => Row(d.Label, d.Value, align)))}
+                    </table>
+                  </td></tr>
+                </table>
+            """
             : string.Empty;
 
         var html = $"""
             <!DOCTYPE html>
-            <html lang="{htmlLang}" dir="{dir}">
-            <body style="margin:0;padding:0;background:#FCFAF6;">
-            <div style="font-family:Inter,Arial,sans-serif;background:#FCFAF6;padding:24px;color:#1F2937">
-              <div style="max-width:560px;margin:auto;background:#ffffff;border-radius:12px;padding:32px;border:1px solid #E6F4EC">
-                <div style="font-size:13px;font-weight:700;color:#4CAF7B;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">TaskFlow</div>
-                <h1 style="color:#0D2C26;font-size:22px;margin:0 0 12px">{Html.Encode(heading)}</h1>
-                <p style="line-height:1.6;margin:0 0 16px">{Html.Encode(intro)}</p>
-                {actionBlock}
-                <p style="color:#64748B;font-size:13px;line-height:1.6;margin:16px 0 8px">{Html.Encode(footer)}</p>
-                <p style="color:#94A3B8;font-size:12px;margin:16px 0 0">TaskFlow — Plan · Organize · Achieve</p>
-              </div>
+            <html lang="{htmlLang}" dir="{dir}" xmlns="http://www.w3.org/1999/xhtml">
+            <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="color-scheme" content="light only">
+            <meta name="supported-color-schemes" content="light only">
+            <title>{Html.Encode(subject)}</title>
+            </head>
+            <body style="margin:0;padding:0;background:#F3F6F4;-webkit-text-size-adjust:100%">
+            <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px">
+            {Html.Encode(intro.Length > 110 ? intro[..110] : intro)}
             </div>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3F6F4">
+              <tr><td align="center" style="padding:28px 12px">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px">
+                  <tr><td style="padding:0 4px 16px" align="center">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                      <td style="background:#14573B;border-radius:10px;width:38px;height:38px;text-align:center;font-family:{font};font-size:22px;font-weight:800;color:#FFFFFF;line-height:38px">T</td>
+                      <td style="padding:0 10px;font-family:{font};font-size:22px;font-weight:800;color:#0D2C26;letter-spacing:-.2px">TaskFlow</td>
+                    </tr></table>
+                  </td></tr>
+                  <tr><td style="background:#FFFFFF;border:1px solid #DDE8E1;border-radius:16px;overflow:hidden">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr><td height="6" style="height:6px;line-height:6px;font-size:0;background:{accent}">&nbsp;</td></tr>
+                      <tr><td style="padding:34px 32px 30px;font-family:{font};color:#1F2937;text-align:{align}" dir="{dir}">
+                {badgeHtml}
+                <h1 style="margin:0 0 14px;font-size:24px;line-height:1.3;font-weight:800;color:#0D2C26">{Html.Encode(heading)}</h1>
+                <p style="margin:0 0 6px;font-size:16px;line-height:1.7;color:#334155">{Html.Encode(intro)}</p>
+                {detailsBlock}
+                {actionBlock}
+                <p style="margin:22px 0 0;padding-top:18px;border-top:1px solid #E6EEE9;color:#64748B;font-size:13px;line-height:1.7">{Html.Encode(footer)}</p>
+                      </td></tr>
+                    </table>
+                  </td></tr>
+                  <tr><td align="center" dir="{dir}" style="padding:18px 8px 0;font-family:{font};color:#94A3B8;font-size:12px;line-height:1.7">
+                    <div style="font-weight:700;color:#64748B">TaskFlow — {Html.Encode(brandTag)}</div>
+                    <div>{Html.Encode(autoNote)}</div>
+                  </td></tr>
+                </table>
+              </td></tr>
+            </table>
             </body>
             </html>
             """;
 
-        var textAction = !string.IsNullOrWhiteSpace(actionText) && !string.IsNullOrWhiteSpace(url)
-            ? $"\n\n{actionText}: {url}"
+        var textAction = hasAction ? $"\n\n{actionText}: {url}" : string.Empty;
+        var textDetails = details is { Count: > 0 }
+            ? "\n\n" + string.Join("\n", details.Select(d => $"{d.Label}: {d.Value}"))
             : string.Empty;
-        var text = $"{heading}\n\n{intro}{textAction}\n\n{footer}\n\nTaskFlow — Plan · Organize · Achieve";
+        var text = $"{heading}\n\n{intro}{textDetails}{textAction}\n\n{footer}\n\nTaskFlow — Plan · Organize · Achieve";
         return new EmailMessage(to, subject, html, text, templateName, idempotencyKey);
     }
 
@@ -339,10 +416,12 @@ public static class EmailTemplates
         IsArabic(lang)
             ? Make(to, "WorkspaceInvitation", $"دعوة للانضمام إلى {workspace} على TaskFlow", $"انضم إلى {workspace}",
                 $"دعاك {inviter} للانضمام إلى مساحة العمل \"{workspace}\" بدور {role}.",
-                "مراجعة الدعوة", url, $"تنتهي هذه الدعوة في {expiresAt:yyyy-MM-dd HH:mm} UTC وتُستخدم مرة واحدة.", lang)
+                "مراجعة الدعوة", url, $"تنتهي هذه الدعوة في {expiresAt:yyyy-MM-dd HH:mm} UTC وتُستخدم مرة واحدة.", lang,
+                details: Details(("مساحة العمل", workspace), ("الدور", role), ("المُرسِل", inviter)))
             : Make(to, "WorkspaceInvitation", $"You are invited to {workspace} on TaskFlow", $"Join {workspace}",
                 $"{inviter} invited you to join the workspace \"{workspace}\" as {role}.",
-                "Review invitation", url, $"This invitation expires on {expiresAt:yyyy-MM-dd HH:mm} UTC and can be used once.", lang);
+                "Review invitation", url, $"This invitation expires on {expiresAt:yyyy-MM-dd HH:mm} UTC and can be used once.", lang,
+                details: Details(("Workspace", workspace), ("Role", role), ("Invited by", inviter)));
 
     public static EmailMessage ClientInvitation(string to, string workspace, string client, string url, DateTime expiresAt, string? lang = null) =>
         IsArabic(lang)
@@ -358,7 +437,8 @@ public static class EmailTemplates
             $"Hi {name}, your account was temporarily locked on {occurredAtUtc:yyyy-MM-dd HH:mm} UTC after multiple failed sign-in attempts" +
             (string.IsNullOrWhiteSpace(ipPrefix) ? "." : $" from network {ipPrefix}."),
             "Reset password", resetUrl,
-            "If this was not you, reset your password immediately and review your active sessions.", lang);
+            "If this was not you, reset your password immediately and review your active sessions.", lang,
+            details: Details(("When", $"{occurredAtUtc:yyyy-MM-dd HH:mm} UTC"), ("Network", ipPrefix)), tone: Tone.Security);
 
     public static EmailMessage SecurityAlertNewDevice(string to, string name, DateTime occurredAtUtc, string? userAgent, string? ipPrefix, string securityUrl, string? lang = null) =>
         Make(to, "SecurityAlertNewDevice", "TaskFlow security alert: new device sign-in", "New sign-in to your account",
@@ -366,26 +446,30 @@ public static class EmailTemplates
             (string.IsNullOrWhiteSpace(userAgent) ? "" : $" ({userAgent})") +
             (string.IsNullOrWhiteSpace(ipPrefix) ? "." : $" from network {ipPrefix}."),
             "Review security settings", securityUrl,
-            "If you do not recognize this sign-in, change your password and sign out everywhere immediately.", lang);
+            "If you do not recognize this sign-in, change your password and sign out everywhere immediately.", lang,
+            details: Details(("When", $"{occurredAtUtc:yyyy-MM-dd HH:mm} UTC"), ("Device", userAgent), ("Network", ipPrefix)), tone: Tone.Security);
 
     public static EmailMessage SecurityAlertPasswordChanged(string to, string name, DateTime occurredAtUtc, string securityUrl, string? lang = null) =>
         Make(to, "SecurityAlertPasswordChanged", "TaskFlow security alert: password changed", "Your password was changed",
             $"Hi {name}, the password for your TaskFlow account was changed on {occurredAtUtc:yyyy-MM-dd HH:mm} UTC.",
             "Review security settings", securityUrl,
-            "If you did not make this change, reset your password immediately.", lang);
+            "If you did not make this change, reset your password immediately.", lang,
+            details: Details(("When", $"{occurredAtUtc:yyyy-MM-dd HH:mm} UTC")), tone: Tone.Security);
 
     public static EmailMessage SecurityAlertEmailChangeOldAddress(string to, string name, string newEmailMasked, DateTime occurredAtUtc, string securityUrl, string? lang = null) =>
         Make(to, "SecurityAlertEmailChange", "TaskFlow security alert: e-mail change requested", "E-mail change requested",
             $"Hi {name}, a request was made on {occurredAtUtc:yyyy-MM-dd HH:mm} UTC to change your TaskFlow sign-in e-mail to {newEmailMasked}.",
             "Review security settings", securityUrl,
-            "If you did not request this change, sign out everywhere and change your password immediately.", lang);
+            "If you did not request this change, sign out everywhere and change your password immediately.", lang,
+            details: Details(("When", $"{occurredAtUtc:yyyy-MM-dd HH:mm} UTC"), ("New e-mail", newEmailMasked)), tone: Tone.Security);
 
     public static EmailMessage SecurityAlertTwoFactorChanged(string to, string name, bool enabled, DateTime occurredAtUtc, string securityUrl, string? lang = null) =>
         Make(to, "SecurityAlertTwoFactor", $"TaskFlow security alert: two-factor authentication {(enabled ? "enabled" : "disabled")}",
             $"Two-factor authentication {(enabled ? "enabled" : "disabled")}",
             $"Hi {name}, two-factor authentication on your TaskFlow account was {(enabled ? "enabled" : "disabled")} on {occurredAtUtc:yyyy-MM-dd HH:mm} UTC.",
             "Review security settings", securityUrl,
-            "If you did not make this change, secure your account immediately.", lang);
+            "If you did not make this change, secure your account immediately.", lang,
+            details: Details(("When", $"{occurredAtUtc:yyyy-MM-dd HH:mm} UTC")), tone: Tone.Security);
 
     public static EmailMessage TestEmail(string to, string requestedBy, DateTime sentAtUtc, string? lang = null) =>
         Make(to, "TestEmail", "TaskFlow SMTP test e-mail", "SMTP configuration verified",

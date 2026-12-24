@@ -51,6 +51,13 @@ public static class WebApplicationExtensions
             h["Cross-Origin-Opener-Policy"] = "same-origin";
             if (!h.ContainsKey("Content-Security-Policy"))
                 h["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'";
+            // API responses carry personal data: keep them out of shared/browser caches unless an endpoint opts in.
+            ctx.Response.OnStarting(() =>
+            {
+                if (ctx.Request.Path.StartsWithSegments("/api") && !ctx.Response.Headers.ContainsKey("Cache-Control"))
+                    ctx.Response.Headers.CacheControl = "private, no-store";
+                return Task.CompletedTask;
+            });
             await next();
         });
 
