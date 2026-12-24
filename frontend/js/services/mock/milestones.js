@@ -9,8 +9,6 @@ import { getSession } from './mock-auth-service.js';
 import { store } from '../../core/storage.js';
 import { isApiMode } from '../../api/client.js';
 
-const WORKSPACE_ID = workspace.id;
-const ACME_WORKSPACE_ID = WORKSPACE_ID;
 const range = (from, to) => Array.from({ length: to - from + 1 }, (_, index) => `t-p-oncology-${from + index}`);
 
 const calendarMilestones = [

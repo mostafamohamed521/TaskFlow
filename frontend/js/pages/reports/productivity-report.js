@@ -4,6 +4,7 @@ import { timeEntries as allEntries } from '../../services/mock/time-entries.js';
 import { summarize } from '../../modules/reports/metrics.js';
 import { formatRange, formatShortDate, formatWeekday, formatHours, addDays, DEMO_TODAY } from '../../modules/dates/date-utils.js';
 import { isApiMode } from '../../api/client.js';
+import { escapeHtml as esc } from '../../core/html.js';
 
 const DEMO_RANGES = [
     { id: 'current', start: '2026-11-10', end: '2026-11-16' },
@@ -11,13 +12,6 @@ const DEMO_RANGES = [
     { id: 'empty', start: '2026-10-27', end: '2026-11-02' }
 ];
 const PROJECT_COLORS = ['#123B31', '#4CAF7B', '#C96F4A', '#F2A33C', '#8BBE82'];
-
-/* API mode: three consecutive real weeks ending today (the third was the "empty" demo state). */
-const RANGES = isApiMode() ? [
-    { id: 'current', start: addDays(DEMO_TODAY, -6), end: DEMO_TODAY },
-    { id: 'previous', start: addDays(DEMO_TODAY, -13), end: addDays(DEMO_TODAY, -7) },
-    { id: 'empty', start: addDays(DEMO_TODAY, -20), end: addDays(DEMO_TODAY, -14) }
-] : DEMO_RANGES;
 
 /* API mode: three consecutive real weeks ending today (the third was the "empty" demo state). */
 const RANGES = isApiMode() ? [
@@ -69,7 +63,7 @@ function renderFilters() {
         .join('');
 
     byId('tf-report-project').innerHTML = [`<option value="all">All Projects</option>`]
-        .concat(projects.map((project) => `<option value="${project.id}">${project.name}</option>`))
+        .concat(projects.map((project) => `<option value="${esc(project.id)}">${esc(project.name)}</option>`))
         .join('');
 }
 
@@ -191,7 +185,7 @@ function renderProjectProductivity(summary) {
             ? 'no planned-task baseline'
             : `${projectSummary.completionRate}% completion`;
 
-        return `${project.name}: ${projectSummary.completedCount} completed tasks, ${projectRate}`;
+        return `${esc(project.name)}: ${projectSummary.completedCount} completed tasks, ${projectRate}`;
     }).join('; ');
     const projectRows = rows.map(({ project, summary: projectSummary }, index) => {
         const projectRate = projectSummary.completionRate === null
@@ -199,7 +193,7 @@ function renderProjectProductivity(summary) {
             : `${projectSummary.completionRate}%`;
 
         return `<li><span class="tf-report-project-swatch" style="--tf-project-color:${PROJECT_COLORS[index % PROJECT_COLORS.length]}"></span>`
-            + `<span class="tf-report-project-name">${project.name}</span><strong>${projectRate}</strong></li>`;
+            + `<span class="tf-report-project-name">${esc(project.name)}</span><strong>${projectRate}</strong></li>`;
     }).join('');
 
     output.innerHTML = `
@@ -221,7 +215,7 @@ function renderProjectTrend(summary, name) {
     }).join(' ');
 
     return `<svg class="tf-report-sparkline" viewBox="0 0 100 34" role="img"`
-        + ` aria-label="${name} completed-task trend, ${formatRange(getRange().start, getRange().end)}">`
+        + ` aria-label="${esc(name)} completed-task trend, ${formatRange(getRange().start, getRange().end)}">`
         + `<polyline points="${points}" fill="none" stroke="#1E6B45" stroke-width="2.5" `
         + 'stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
@@ -236,7 +230,7 @@ function projectRow(project) {
     const rate = summary.completionRate;
 
     return `<tr>
-        <td><button type="button" class="tf-report-link" data-project="${project.id}">${project.name}</button></td>
+        <td><button type="button" class="tf-report-link" data-project="${esc(project.id)}">${esc(project.name)}</button></td>
         <td>${summary.completedCount}</td>
         <td>${formatHours(summary.seconds)}</td>
         <td><div class="tf-report-rate-cell"><span>${rate === null ? '-' : rate + '%'}</span>
@@ -309,6 +303,21 @@ function getStateMessage(summary) {
     return null;
 }
 
+function renderInsights(summary) {
+    const list = byId('tf-report-insights');
+    if (!list) { return; }
+    const items = [];
+    const rate = summary.completionRate;
+
+    items.push(`${summary.completedCount} task${summary.completedCount === 1 ? '' : 's'} completed (${formatChange(summary.taskChange)} vs the previous period).`);
+    items.push(`${formatHours(summary.seconds)} logged (${formatChange(summary.hoursChange)} vs the previous period).`);
+    items.push(rate === null
+        ? 'There is no planned-task baseline for this range.'
+        : `${rate}% of planned tasks were completed (${summary.completedCount} of ${summary.plannedCount}).`);
+
+    list.innerHTML = items.map((text) => `<li>${text}</li>`).join('');
+}
+
 function render() {
     const summary = summarize({ tasks, entries, range: getRange(), projectId: state.projectId });
     const message = getStateMessage(summary);
@@ -354,7 +363,7 @@ function openProjectDialog(projectId) {
 
     byId('tf-dialog-title').textContent = `${projectName(projectId)}: ${summary.completedCount} completed tasks`;
     byId('tf-dialog-list').innerHTML = summary.completed.length
-        ? summary.completed.map((task) => `<li>${task.title}, due ${formatShortDate(task.dueDate)}</li>`).join('')
+        ? summary.completed.map((task) => `<li>${esc(task.title)}, due ${formatShortDate(task.dueDate)}</li>`).join('')
         : '<li>No completed tasks in this range.</li>';
 
     byId('tf-report-dialog').showModal();

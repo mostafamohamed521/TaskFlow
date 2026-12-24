@@ -21,6 +21,7 @@ export const ROUTES = {
     onboardingStart: "../onboarding/choose-workspace-type.html",
     createWorkspace: "../onboarding/create-workspace.html",
     inviteTeam: "../onboarding/invite-team.html",
+    completeProfile: "../onboarding/complete-profile.html",
     onboardingComplete: "../onboarding/complete.html",
 
     /* Temporary destinations (stub pages until the app is built) */

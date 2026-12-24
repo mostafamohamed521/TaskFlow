@@ -59,7 +59,7 @@ function createDependencyRow(dependency, getTaskTitle, isReadOnly) {
 
     idCell.scope = 'row';
     typeCell.appendChild(typePill);
-    createdTime.dateTime = dependency.createdOn;
+    if (dependency.createdOn) createdTime.dateTime = dependency.createdOn;
     createdCell.appendChild(createdTime);
     actions.append(
         createActionButton('edit', dependency, `Edit dependency ${pairLabel}`, 'pencil', isReadOnly),

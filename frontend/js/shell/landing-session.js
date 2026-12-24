@@ -37,9 +37,20 @@ if (session) {
     const home = homeUrlFor(session);
     const path = window.location.pathname;
 
-    if (/\/pages\/auth\/(login|register)\.html$/.test(path)) {
+    const isClient = session.workspaceType === "client";
+
+    if (/\/pages\/client-portal\/login\.html$/.test(path)) {
+        /* Only a signed-in client skips this page; anyone else may still sign in as a client. */
+        if (isClient) window.location.replace(home);
+    } else if (/\/pages\/auth\/(login|register)\.html$/.test(path)) {
         window.location.replace(home);
     } else {
+        if (isClient) {
+            document.querySelectorAll('a[href$="client-portal/login.html"]').forEach((link) => {
+                link.setAttribute("href", home);
+                relabel(link, "Open Client Portal");
+            });
+        }
         document.querySelectorAll('a[href$="auth/login.html"], a[href$="auth/register.html"]').forEach((link) => {
             link.setAttribute("href", home);
             relabel(link, "Go to Overview");

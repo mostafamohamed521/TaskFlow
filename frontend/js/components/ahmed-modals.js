@@ -51,17 +51,22 @@ document.addEventListener('click', event => {
     if (LIVE) dialog.querySelector('form').addEventListener('submit', event => {
         const action = event.submitter?.value;
         if (action !== 'save' && action !== 'remove') return;
-        if (action === 'remove' && !confirm('Remove '+member.n+' from this workspace?')) { event.preventDefault(); return; }
         event.preventDefault();
         const button = event.submitter;
         const select = dialog.querySelector('select');
-        button.disabled = true;
-        const request = action === 'remove' ? TF_LIVE.removeMember(activeWorkspace.id, member.id) : TF_LIVE.changeMemberRole(activeWorkspace.id, member.id, select.value);
-        request.then(() => {
-            if (action === 'remove') DB.members.splice(DB.members.indexOf(member), 1); else member.r = select.value;
-            dialog.close('applied');
-            renderMembers();
-        }).catch(error => { button.disabled = false; dialog.querySelector('[data-dialog-error]').textContent = error.message; });
+        const run = () => {
+            button.disabled = true;
+            const request = action === 'remove' ? TF_LIVE.removeMember(activeWorkspace.id, member.id) : TF_LIVE.changeMemberRole(activeWorkspace.id, member.id, select.value);
+            request.then(() => {
+                if (action === 'remove') DB.members.splice(DB.members.indexOf(member), 1); else member.r = select.value;
+                dialog.close('applied');
+                renderMembers();
+            }).catch(error => { button.disabled = false; dialog.querySelector('[data-dialog-error]').textContent = error.message; });
+        };
+        if (action === 'remove') {
+            const ask = window.tfConfirm ? window.tfConfirm : o => Promise.resolve(window.confirm(o.body || o.title));
+            ask({ title: 'Remove member?', body: member.n + ' will lose access to this workspace right away.', confirmText: 'Remove', danger: true }).then(ok => { if (ok) run(); });
+        } else run();
     });
     dialog.querySelector('select').value = member.r;
     document.querySelector('main.tfx').append(dialog);

@@ -22,6 +22,12 @@ import {
 const root = document.querySelector('[data-invitation-kind="client"]');
 
 
+/* The invitation URL itself (same site) so sign in / sign up can come straight back to it. */
+function currentInvitePath() {
+    return window.location.pathname + window.location.search;
+}
+
+
 function getStateCopy(invitation) {
     return {
         "new-account": {
@@ -29,8 +35,8 @@ function getStateCopy(invitation) {
             title: "Sign in or create an account to accept",
             message: `This invitation was sent to ${invitation.invitedEmail}. Sign in with that address, or create an account and verify it first.`,
             actions: [
-                { label: "Sign In", href: ROUTES.login, variant: "primary" },
-                { label: "Create Account", href: ROUTES.register }
+                { label: "Sign In", href: `${ROUTES.login}?returnUrl=${encodeURIComponent(currentInvitePath())}`, variant: "primary" },
+                { label: "Create Account", href: `${ROUTES.register}?type=client&returnUrl=${encodeURIComponent(currentInvitePath())}` }
             ],
             disableCard: false
         },

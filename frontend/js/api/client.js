@@ -61,8 +61,11 @@ export function toUserError(error) {
     }
 
     const firstField = error.errors ? Object.values(error.errors).flat()[0] : null;
+    // 502/503/504 are deliberate, sanitized upstream/availability errors (e.g. the AI service is not
+    // configured or unreachable): show their message. Other 5xx stay generic and carry the trace id.
+    const upstream = error.status === 502 || error.status === 503 || error.status === 504;
     const friendly = new Error(firstField || (error.status >= 500
-        ? `Something went wrong on our side. Reference: ${error.traceId ?? "n/a"}`
+        ? (upstream && error.message ? `${error.message} (Reference: ${error.traceId ?? "n/a"})` : `Something went wrong on our side. Reference: ${error.traceId ?? "n/a"}`)
         : error.message));
 
     friendly.code = error.code;

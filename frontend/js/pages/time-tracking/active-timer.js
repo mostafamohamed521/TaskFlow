@@ -25,119 +25,6 @@ import { TASK_OPTIONS, formatTaskLabel, getTaskOptionById,
 
 const TICK_INTERVAL_MS = 250;
 const TOAST_DURATION_MS = 5000;
-const timeContext = getTimeContext() || {
-    workspaceId: 'workspace-demo',
-    memberId: 'member-ahd',
-    role: 'admin'
-};
-
-
-function getTimerSnapshot() {
-    const timer = getTimer(timeContext.memberId);
-
-    if (timer.status === 'idle') {
-        return null;
-    }
-
-    const durationSeconds = getElapsedSeconds(timer);
-
-    return {
-        ...timer,
-        durationSeconds,
-        review: timer.status === 'review'
-            ? {
-                taskId: timer.taskId,
-                durationSeconds,
-                note: timer.note,
-                isBillable: timer.isBillable
-            }
-            : null
-    };
-}
-
-
-function toActionResult(result) {
-    return result.ok ? result : { ...result, error: result.reason || 'The timer action could not be completed.' };
-}
-
-
-function beginReview() {
-    return toActionResult(beginTimerReview(timeContext.memberId));
-}
-
-
-function cancelReview() {
-    return toActionResult(cancelTimerReview(timeContext.memberId));
-}
-
-
-function pauseTimer() {
-    return toActionResult(pauseSharedTimer(timeContext.memberId));
-}
-
-
-function resumeTimer() {
-    return toActionResult(resumeSharedTimer(timeContext.memberId));
-}
-
-
-function startTimer({ taskId, note, isBillable }) {
-    const task = getTaskOptionById(taskId);
-
-    if (!task) {
-        return { ok: false, field: 'task', error: 'Choose a valid task before starting the timer.' };
-    }
-
-    return toActionResult(startSharedTimer({
-        workspaceId: timeContext.workspaceId,
-        projectId: task.projectId,
-        taskId,
-        memberId: timeContext.memberId,
-        note,
-        isBillable
-    }));
-}
-
-
-function switchTimerTask(taskId) {
-    const task = getTaskOptionById(taskId);
-
-    if (!task) {
-        return { ok: false, error: 'Choose a valid task.' };
-    }
-
-    return toActionResult(updateTimerMeta(timeContext.memberId, {
-        projectId: task.projectId,
-        taskId
-    }));
-}
-
-
-function updateTimerDetails(changes) {
-    return toActionResult(updateTimerMeta(timeContext.memberId, changes));
-}
-
-
-function commitReview({ note, isBillable }) {
-    const stopped = stopTimer(timeContext.memberId);
-
-    if (!stopped.ok) {
-        return toActionResult(stopped);
-    }
-
-    const saved = saveTimerSession(stopped.session, { note, isBillable });
-
-    if (!saved.ok) {
-        return {
-            ok: false,
-            error: Object.values(saved.errors || {})[0] || 'The time entry could not be saved.'
-        };
-    }
-
-    return { ok: true, entry: saved.entry };
-}
-
-
 function formatClockTime(value) {
     return value ? formatTime(value) : '--:--';
 }
@@ -202,6 +89,9 @@ function getElements() {
         panel: byId('timer-panel'),
         statusLabel: byId('timer-status-label'),
         taskName: byId('timer-task-name'),
+        projectName: byId('timer-project-name'),
+        infoProject: byId('info-project'),
+        detailsLink: byId('info-task-link'),
         elapsed: byId('timer-elapsed'),
         actionButtons: Array.from(document.querySelectorAll('[data-tf-action]')),
 
@@ -305,7 +195,21 @@ function renderPanel(elements, timer) {
     elements.panel.dataset.state = statusKey;
     elements.statusLabel.textContent = STATUS_LABELS[statusKey];
     elements.elapsed.textContent = formatClock(timer ? timer.durationSeconds : 0);
-    elements.taskName.textContent = getTaskDisplayName(elements, timer);
+    const option = getTaskOptionById(timer ? timer.taskId : elements.taskSelect.value);
+
+    elements.taskName.textContent = option ? option.taskTitle : getTaskDisplayName(elements, timer);
+
+    if (elements.projectName) {
+        elements.projectName.textContent = option ? option.projectName : 'No project selected';
+    }
+
+    if (elements.infoProject) {
+        elements.infoProject.textContent = option ? option.projectName : '—';
+    }
+
+    if (elements.detailsLink) {
+        elements.detailsLink.href = option ? `../tasks/details.html?task=${encodeURIComponent(option.taskId)}` : '../tasks/index.html';
+    }
 }
 
 

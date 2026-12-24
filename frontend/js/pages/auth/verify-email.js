@@ -23,6 +23,15 @@ const resendButton = document.querySelector("#resend-button");
 const statusOutput = document.querySelector("#verify-status");
 
 
+function showClientNote() {
+    const note = document.querySelector("#verify-client-note");
+
+    if (note && getQueryParam("context") === "client") {
+        note.hidden = false;
+    }
+}
+
+
 function renderMaskedEmail() {
     const pending = getPendingRegistration();
 
@@ -85,6 +94,7 @@ function handleOpenEmail() {
 
 function initializeVerifyEmailPage() {
     renderMaskedEmail();
+    showClientNote();
 
     if (isApiMode()) {
         /* The real link arrives by email; there is nothing to simulate. */

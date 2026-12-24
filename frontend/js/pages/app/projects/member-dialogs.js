@@ -36,11 +36,14 @@ document.addEventListener('click',event => {
             const fail = error => { button.disabled = false; note.textContent = error.message; };
             const button = event.submitter;
             if (action==='remove') {
-                if (!confirm('Remove this member from the project?')) return;
-                button.disabled = true;
-                TF_LIVE.removeProjectMember(currentProject.id, member.id).then(() => {
-                    DB.pm.splice(DB.pm.indexOf(member),1); dialog.close('removed'); renderProjectMembers();
-                }).catch(fail);
+                const ask = window.tfConfirm ? window.tfConfirm : o => Promise.resolve(window.confirm(o.body || o.title));
+                ask({ title: 'Remove from project?', body: 'This member loses access to the project right away.', confirmText: 'Remove', danger: true }).then(ok => {
+                    if (!ok) return;
+                    button.disabled = true;
+                    TF_LIVE.removeProjectMember(currentProject.id, member.id).then(() => {
+                        DB.pm.splice(DB.pm.indexOf(member),1); dialog.close('removed'); renderProjectMembers();
+                    }).catch(fail);
+                });
             } else if (member) {
                 button.disabled = true;
                 TF_LIVE.changeProjectMember(currentProject.id, member.id, access.value).then(() => {
@@ -60,8 +63,15 @@ document.addEventListener('click',event => {
             return;
         }
         if (action==='remove') {
-            if (!confirm('Remove this member from the project?')) {event.preventDefault();return;}
-            DB.pm.splice(DB.pm.indexOf(member),1);
+            event.preventDefault();
+            const ask = window.tfConfirm ? window.tfConfirm : o => Promise.resolve(window.confirm(o.body || o.title));
+            ask({ title: 'Remove from project?', body: 'This member loses access to the project right away.', confirmText: 'Remove', danger: true }).then(ok => {
+                if (!ok) return;
+                DB.pm.splice(DB.pm.indexOf(member),1);
+                persistProject({...currentProject,m:DB.pm.map(item=>item.i)});
+                dialog.close('removed');
+            });
+            return;
         } else if (member) {
             member.a = access.value;
         } else {

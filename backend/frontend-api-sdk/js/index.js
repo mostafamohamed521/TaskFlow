@@ -13,6 +13,7 @@ import { clientApi } from './clientApi.js';
 import { clientPortalApi } from './clientPortalApi.js';
 import { deliverableApi } from './deliverableApi.js';
 import { notificationApi } from './notificationApi.js';
+import { aiApi } from './aiApi.js';
 
 export { ApiError, guardSubmit, showFieldErrors, describeError, CONTRACT_VERSION } from './apiClient.js';
 
@@ -39,5 +40,6 @@ export function createTaskFlowSdk(options = {}) {
     portal: clientPortalApi(client),
     deliverables: deliverableApi(client),
     notifications: notificationApi(client),
+    ai: aiApi(client),
   };
 }

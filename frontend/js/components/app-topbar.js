@@ -1,3 +1,4 @@
+import { escapeHtml } from "../core/html.js";
 /* ========================================
    APP TOPBAR (single source)
    Same markup and classes as the Overview page topbar, plus
@@ -26,14 +27,14 @@ function renderBreadcrumbs(items) {
 
     const list = items.map((item, index) => {
         if (index === items.length - 1) {
-            return `<li><span aria-current="page">${item.label}</span></li>`;
+            return `<li><span aria-current="page">${escapeHtml(item.label)}</span></li>`;
         }
 
         if (item.icon === "home") {
-            return `<li><a href="${item.href}" aria-label="${item.label}">${svg(HOME_ICON)}</a></li>`;
+            return `<li><a href="${escapeHtml(item.href)}" aria-label="${escapeHtml(item.label)}">${svg(HOME_ICON)}</a></li>`;
         }
 
-        return `<li><a href="${item.href}">${item.label}</a></li>`;
+        return `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`;
     });
 
     return `<nav class="tf-breadcrumbs" aria-label="Breadcrumb"><ol>${list.join("")}</ol></nav>`;

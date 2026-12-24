@@ -24,7 +24,7 @@ const root = document.querySelector('[data-invitation-kind="team"]');
 
 function getStateCopy(invitation) {
     const signInActions = [
-        { label: "Sign In", href: ROUTES.login, variant: "primary" },
+        { label: "Sign In", href: `${ROUTES.login}?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`, variant: "primary" },
         { label: "Create Account", href: ROUTES.register }
     ];
 

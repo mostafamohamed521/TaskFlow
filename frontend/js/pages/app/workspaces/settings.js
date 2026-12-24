@@ -25,6 +25,9 @@ document.addEventListener('click',e=>{
     .then(w=>{Object.assign(W,{name:w.name,desc:w.description??'',type:w.type,timeZone:w.timeZone,currency:w.currency,upd:'Just now'});$('on').textContent=W.name;$('ot').textContent=W.type;$('msg').textContent='Workspace saved.';$('msg').className='ok'})
     .catch(err=>liveError(err,$('wne'))).finally(()=>{b.disabled=false});return}
   W.name=n;W.desc=$('wd').value.trim();W.type=$('wt').value;W.upd='Just now';W.timeZone=$('tz').value;W.currency=$('cu').value;W.visibility=$('dv').value;W.iconImage=$('workspace-icon').dataset.image||W.iconImage;save();$('on').textContent=n;$('ot').textContent=W.type;$('wne').textContent='';$('msg').textContent='Workspace saved.';$('msg').className='ok'}
- if(e.target.closest('#ar')&&confirm('Archive this workspace? Its data and projects are kept.')){
+ if(e.target.closest('#ar')){
+  tfAsk({title:'Archive this workspace?',body:'Its data and projects are kept, and you can restore it later.',confirmText:'Archive',danger:true}).then(ok=>{if(!ok)return;
   if(LIVE){TF_LIVE.archiveWorkspace(W.id).then(()=>go('../workspaces/index.html')).catch(err=>liveError(err,$('wne')));return}
-  W.archived=true;save();go('../workspaces/index.html')}});
+  W.archived=true;save();go('../workspaces/index.html')})}});
+const tfAsk=o=>window.tfConfirm?window.tfConfirm(o):Promise.resolve(window.confirm(o.body||o.title));
+

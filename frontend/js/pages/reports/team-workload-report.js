@@ -65,13 +65,6 @@ function createElement(tag, options = {}, children = []) {
 /* ---------- Data ---------- */
 
 function getScenarioData() {
-    const tasks = taskRecords.map((task, index) => ({
-        ...task,
-        status: task.completedAt ? 'done' : index % 2 ? 'in_progress' : 'todo',
-        assigneeIds: [members[index % members.length].id],
-        estimatedMinutes: task.estimateMinutes
-    }));
-
     return applyScenario(state.scenarioId, {
         members,
         tasks: context ? getTasks(context.workspaceId) : [],

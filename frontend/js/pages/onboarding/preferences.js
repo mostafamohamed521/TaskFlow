@@ -10,6 +10,7 @@ import { isApiMode, call } from "../../api/client.js";
 import { ROUTES, navigateTo } from "../../core/paths.js";
 import { saveTheme } from "../../modules/theme.js";
 import { getBrowserTimeZone } from "../../modules/time-zones.js";
+import { showToast } from "../../modules/toast-manager.js";
 
 
 const DEFAULTS = {
@@ -87,7 +88,7 @@ function initializePreferencesPage() {
                     notifyProjectMembership: Boolean(values.emailSummary)
                 }));
             } catch (error) {
-                window.alert(error?.message || "Could not save preferences.");
+                showToast(error?.message || "Could not save preferences.", { type: "error" });
                 return;
             }
         }

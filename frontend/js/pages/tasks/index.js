@@ -1621,7 +1621,7 @@ function renderTaskDrawerContent(taskId) {
     timerBox.className = "drawer-section";
     const timerTitle = document.createElement("h3");
     timerTitle.className = "drawer-section-title";
-    timerTitle.textContent = "Time Tracking (Ahd Module Slot)";
+    timerTitle.textContent = "Time Tracking";
     timerBox.appendChild(timerTitle);
 
     const timerRow = document.createElement("div");

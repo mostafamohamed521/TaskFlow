@@ -1,13 +1,14 @@
 import { projects, WORKSPACE_ID, listWorkspaceProjects } from '../../services/mock/workspace-projects.js';
 import { isApiMode } from '../../api/client.js';
-import { createEvent } from '../../services/mock/calendar-events.js';
+import { createEvent, updateEvent, deleteEvent, listEvents } from '../../services/mock/calendar-events.js';
+import { confirmDialog } from '../../modules/modal-manager.js';
 import { buildItems, filterItems, groupByDate, describeWhen, isOpen, TYPE_LABELS } from '../../modules/calendar/calendar-model.js';
 import { DEMO_TODAY, addDays, addMonths, startOfWeek, getRange, getMonthGridDates, format, parseKey } from '../../modules/dates/date-utils.js';
 
 const MONTH_CHIP_LIMIT = 1;
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-const state = { view: 'week', date: DEMO_TODAY, project: 'all', type: 'all', showAll: false };
+const state = { view: 'week', date: DEMO_TODAY, project: 'all', type: 'all', showAll: false, editingId: null, detailsId: null };
 
 const byId = (id) => document.getElementById(id);
 const projectName = (id) => projects.find((project) => project.id === id)?.name ?? 'No project';
@@ -292,6 +293,8 @@ function openDetails(itemId) {
 
     byId('tf-details-title').textContent = item.title;
     byId('tf-details-body').replaceChildren(...rows.flatMap(([term, value]) => [el('dt', '', term), el('dd', '', value)]));
+    state.detailsId = item.kind === 'event' ? item.id : null;
+    byId('tf-details-actions').hidden = item.kind !== 'event';
     byId('tf-details-dialog').showModal();
 }
 
@@ -327,31 +330,100 @@ function handleCreateSubmit(event) {
 
     if (!validateEventForm(values)) return;
 
-    createEvent({
+    const payload = {
         projectId: data.get('projectId'),
         title: values.title.trim(),
-        startAt: `${values.date}T${values.start}:00`,
-        endAt: `${values.endDate || values.date}T${values.end}:00`,
+        startAt: `${values.date}T${values.start || '00:00'}:00`,
+        endAt: `${values.endDate || values.date}T${values.end || '00:00'}:00`,
         allDay: values.allDay,
         description: String(data.get('description') || '').trim(), category: data.get('type'), location: String(data.get('location') || '').trim()
-    });
+    };
+    const editing = state.editingId;
 
+    if (editing) updateEvent(editing, payload);
+    else createEvent(payload);
+
+    state.editingId = null;
     event.target.reset();
     byId('tf-create-dialog').close();
     setDate(values.date);
+    render();
     showToast(isApiMode() ? 'Event saved.' : 'Event saved in this browser (demo data).');
+}
+
+
+function setDialogMode(editing) {
+    byId('tf-create-heading').textContent = editing ? 'Edit Event' : 'Create Event';
+    byId('tf-create-intro').textContent = editing ? 'Update the details of this event.' : 'Add a meeting, reminder, or other event to your calendar.';
+    byId('tf-create-submit').textContent = editing ? 'Save Changes' : 'Create Event';
+    /* The API fixes an event's project at creation time, so the project can only be chosen for new events. */
+    byId('tf-event-project').disabled = Boolean(editing) && isApiMode();
 }
 
 
 function openCreateDialog() {
     ['title', 'date', 'end'].forEach((field) => setError(field, ''));
     const form = byId('tf-create-form');
+    state.editingId = null;
     form.reset();
+    setDialogMode(false);
     form.elements.date.value = state.date;
     form.elements.endDate.value = state.date;
     form.elements.allDay.dispatchEvent(new Event('change'));
     byId('tf-create-dialog').showModal();
     byId('tf-event-title').focus();
+}
+
+
+function openEditDialog(id) {
+    const found = listEvents().find((candidate) => candidate.id === id);
+
+    if (!found) return;
+
+    ['title', 'date', 'end'].forEach((field) => setError(field, ''));
+    const form = byId('tf-create-form');
+    form.reset();
+    state.editingId = found.id;
+    setDialogMode(true);
+    form.elements.title.value = found.title;
+    form.elements.description.value = found.description || '';
+    form.elements.date.value = found.startAt.slice(0, 10);
+    form.elements.endDate.value = found.endAt.slice(0, 10);
+    form.elements.start.value = found.allDay ? '10:00' : found.startAt.slice(11, 16);
+    form.elements.end.value = found.allDay ? '11:00' : found.endAt.slice(11, 16);
+    form.elements.allDay.checked = Boolean(found.allDay);
+    form.elements.projectId.value = found.projectId || '';
+    form.elements.location.value = found.location || '';
+
+    if (found.category && [...form.elements.type.options].some((option) => option.value === found.category || option.text === found.category)) form.elements.type.value = found.category;
+
+    form.elements.allDay.dispatchEvent(new Event('change'));
+    byId('tf-create-dialog').showModal();
+    byId('tf-event-title').focus();
+}
+
+
+async function handleDeleteEvent() {
+    const id = state.detailsId;
+    const found = id && listEvents().find((candidate) => candidate.id === id);
+
+    if (!found) return;
+
+    /* A modal <dialog> sits in the browser's top layer above the confirm overlay, so close it first. */
+    byId('tf-details-dialog').close();
+
+    const confirmed = await confirmDialog({ title: 'Delete this event?', body: `"${found.title}" will be removed from the calendar. This cannot be undone.`, confirmText: 'Delete event', danger: true });
+
+    if (!confirmed) {
+        openDetails(id);
+
+        return;
+    }
+
+    deleteEvent(id);
+    state.detailsId = null;
+    render();
+    showToast('Event deleted.');
 }
 
 
@@ -412,6 +484,13 @@ function bindEvents() {
     byId('tf-reset-filters').addEventListener('click', resetFilters);
     byId('tf-create-event').addEventListener('click', openCreateDialog);
     byId('tf-create-form').addEventListener('submit', handleCreateSubmit);
+    byId('tf-details-edit').addEventListener('click', () => {
+        const id = state.detailsId;
+
+        byId('tf-details-dialog').close();
+        if (id) openEditDialog(id);
+    });
+    byId('tf-details-delete').addEventListener('click', handleDeleteEvent);
     document.addEventListener('keydown', handleKeyboard);
     const form = byId('tf-create-form');
     form.elements.allDay.addEventListener('change', () => {

@@ -2,9 +2,10 @@ import { getTimeContext } from '../../modules/time-tracking/time-context.js';
 import { listTimeEntries } from '../../services/mock/mock-time-entries-service.js';
 import { getMembers, getProjects, getTasks } from '../../services/mock/mock-planning-seed.js';
 import { getDateKey, todayKey } from '../../modules/dates/date-utils.js';
-import { filterEntries, summarizeEntries as summarize, groupByWeek, groupByProject, formatHours, percentOf, previousRange, toCsv } from '../../modules/reports/entry-workload-metrics.js';
+import { filterEntries, summarizeEntries, summarizeEntries as summarize, groupByWeek, groupByProject, formatHours, percentOf, previousRange, toCsv } from '../../modules/reports/entry-workload-metrics.js';
 import { formatDate, formatShortDate } from '../../modules/dates/date-utils.js';
-import { isApiMode } from '../../api/client.js';
+import { isApiMode, call } from '../../api/client.js';
+import { escapeHtml as esc } from '../../core/html.js';
 
 const context = getTimeContext();
 const WORKSPACE = {name:context?.workspaceName || 'Workspace'};
@@ -38,7 +39,7 @@ function showToast(message) {
 
 
 function fillSelect(select, options) {
-    select.innerHTML = options.map((option) => `<option value="${option.value}">${option.label}</option>`).join('');
+    select.innerHTML = options.map((option) => `<option value="${esc(option.value)}">${esc(option.label)}</option>`).join('');
 }
 
 
@@ -144,7 +145,7 @@ function renderDonut(entries) {
 
     byId('donutChart').innerHTML = total ? `<svg viewBox="0 0 140 140" width="140" role="img" aria-label="Hours by project">${arcs.join('')}</svg>` : '';
     byId('projectLegend').innerHTML = groups.map((group, i) => `
-        <li><span class="tf-time-dot" style="background:${COLORS[i % 3]}"></span>${findById(PROJECTS, group.projectId).name}
+        <li><span class="tf-time-dot" style="background:${COLORS[i % 3]}"></span>${esc(findById(PROJECTS, group.projectId).name)}
             <strong>${percentOf(group.seconds, total)}% (${formatHours(group.seconds)})</strong></li>`).join('');
 }
 
@@ -156,9 +157,9 @@ function renderTable(entries) {
     byId('entriesBody').innerHTML = currentRows.map((entry) => `
         <tr>
             <td>${formatDate(entry.date)}</td>
-            <td>${findById(PROJECTS, entry.projectId).name}</td>
-            <td>${findById(TASKS, entry.taskId).title}</td>
-            <td>${findById(MEMBERS, entry.memberId).name}</td>
+            <td>${esc(findById(PROJECTS, entry.projectId).name)}</td>
+            <td>${esc(findById(TASKS, entry.taskId).title)}</td>
+            <td>${esc(findById(MEMBERS, entry.memberId).name)}</td>
             <td>${formatHours(entry.durationSeconds)}</td>
             <td><span class="tf-time-pill ${entry.billable ? 'is-yes' : 'is-no'}">${entry.billable ? 'Yes' : 'No'}</span></td>
             <td><button type="button" class="tf-time-row-action" aria-label="Entry actions for ${formatDate(entry.date)}">&#8942;</button></td>
@@ -181,7 +182,39 @@ function render() {
 }
 
 
+async function exportLiveCsv() {
+    const range = RANGES.find((r) => r.id === state.rangeId);
+    const query = { workspaceId: context.workspaceId, from: range.from, to: range.to, groupBy: 'day' };
+    const button = byId('exportButton');
+
+    if (state.projectId !== 'all') query.projectId = state.projectId;
+    if (state.memberId !== 'all' && context.canViewTeam) query.userId = state.memberId;
+    if (state.type === 'billable') query.isBillable = true;
+    if (state.type === 'non-billable') query.isBillable = false;
+    button.disabled = true;
+
+    try {
+        const { blob, fileName } = await call((api) => api.reports.exportTimeCsv(query));
+        const link = document.createElement('a');
+
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName || `taskflow-time-report-${range.from}-${range.to}.csv`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(link.href);
+        showToast('Time report downloaded.');
+    } catch (error) {
+        showToast(error?.message || 'The export failed. Please try again.');
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
 function exportCsv() {
+    if (isApiMode() && context?.workspaceId) return exportLiveCsv();
+
     const rows = currentRows.map((e) => [e.date, findById(PROJECTS, e.projectId).name, findById(TASKS, e.taskId).title, findById(MEMBERS, e.memberId).name, (e.durationSeconds / 3600).toFixed(2), e.billable ? 'Yes' : 'No']);
     const link = document.createElement('a');
 

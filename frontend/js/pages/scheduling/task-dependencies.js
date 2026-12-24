@@ -42,31 +42,6 @@ const state = {
 const elements = {};
 
 
-function getWorkspace() {
-    return workspace;
-}
-
-
-function listProjects(workspaceId) {
-    return projects.filter((project) => project.workspaceId === workspaceId);
-}
-
-
-function getProject(projectId) {
-    return projects.find((project) => project.id === projectId) ?? null;
-}
-
-
-function listTasks(projectId) {
-    return tasks.filter((task) => task.projectId === projectId);
-}
-
-
-function getTask(taskId) {
-    return tasks.find((task) => task.id === taskId) ?? null;
-}
-
-
 function collectElements() {
     elements.projectSelect = document.getElementById('tf-dep-project-select');
     elements.breadcrumbProject = document.getElementById('tf-dep-breadcrumb-project');

@@ -7,6 +7,7 @@
    ========================================================================== */
 
 import { isApiMode } from "../../api/client.js";
+import { escapeHtml as esc } from "../../core/html.js";
 
 /* API mode: projects, members and tasks come from the backend (services/api/kanban-board-live.js). */
 const liveApi = isApiMode() ? await import("../../services/api/kanban-board-live.js") : null;
@@ -542,11 +543,11 @@ function renderKanbanColumns(filteredTasks) {
         headerEl.innerHTML = `
             <div class="column-title-group">
                 <span class="column-status-icon">${createColumnHeaderIcon(col.id)}</span>
-                <h2 class="column-title">${col.title}</h2>
+                <h2 class="column-title">${esc(col.title)}</h2>
                 <span class="column-count-badge">${colTasks.length}</span>
                 ${wipLimit > 0 ? `<span class="column-wip-tag ${totalColCount >= wipLimit ? "is-warning" : ""}">WIP ${totalColCount}/${wipLimit}</span>` : ""}
             </div>
-            <button type="button" class="column-menu-btn" aria-label="Configure ${col.title} WIP limit" data-col-settings="${col.id}">
+            <button type="button" class="column-menu-btn" aria-label="Configure ${esc(col.title)} WIP limit" data-col-settings="${esc(col.id)}">
                 ${createHorizontalDotsSvg()}
             </button>
         `;
@@ -583,7 +584,7 @@ function renderKanbanColumns(filteredTasks) {
                     <line x1="12" y1="8" x2="12" y2="16"/>
                     <line x1="8" y1="12" x2="16" y2="12"/>
                 </svg>
-                <span>No tasks in ${col.title}.<br>Drag a card here or click Add Task.</span>
+                <span>No tasks in ${esc(col.title)}.<br>Drag a card here or click Add Task.</span>
             `;
             cardsListEl.appendChild(emptyCol);
         } else {
@@ -616,14 +617,14 @@ function buildTaskCardElement(task) {
     const assigneesHtml = task.assigneeIds
         .map((memberId) => {
             const member = TEAM_MEMBERS[memberId] || { id: memberId, name: memberId, avatarClass: "avatar-as" };
-            return `<span class="avatar-chip ${member.avatarClass}" title="${member.name}">${member.initials ?? member.id}</span>`;
+            return `<span class="avatar-chip ${member.avatarClass}" title="${esc(member.name)}">${esc(member.initials ?? member.id)}</span>`;
         })
         .join("");
 
     const labelsHtml = (task.labels || [])
         .map((lbl) => {
             const cls = ["Design", "Setup", "Planning"].includes(lbl) ? `label-${lbl.toLowerCase()}` : "label-default";
-            return `<span class="label-chip ${cls}">${lbl}</span>`;
+            return `<span class="label-chip ${cls}">${esc(lbl)}</span>`;
         })
         .join("");
 
@@ -631,19 +632,19 @@ function buildTaskCardElement(task) {
         <div class="task-card-top">
             <div class="task-card-title-row">
                 ${createGripSvg()}
-                <button type="button" class="task-card-title-btn" data-open-detail="${task.id}"></button>
+                <button type="button" class="task-card-title-btn" data-open-detail="${esc(task.id)}"></button>
             </div>
-            <button type="button" class="task-kebab-btn" aria-label="More actions for ${task.key ?? task.id}" aria-haspopup="menu" aria-expanded="false" data-kebab-task="${task.id}">
+            <button type="button" class="task-kebab-btn" aria-label="More actions for ${esc(task.key ?? task.id)}" aria-haspopup="menu" aria-expanded="false" data-kebab-task="${esc(task.id)}">
                 ${createDotsSvg()}
             </button>
         </div>
 
-        <div class="task-key">${task.key ?? task.id}</div>
+        <div class="task-key">${esc(task.key ?? task.id)}</div>
 
         <div class="task-meta-row">
             <span class="priority-badge ${priorityClass}">
                 ${createFlagSvg()}
-                <span>${task.priority}</span>
+                <span>${esc(task.priority)}</span>
             </span>
             <div class="assignee-group" aria-label="Assignees">
                 ${assigneesHtml}
@@ -708,25 +709,25 @@ function renderListTable(filteredTasks) {
         const tr = document.createElement("tr");
 
         tr.innerHTML = `
-            <td style="font-weight: 600; color: var(--tf-slate);">${task.key ?? task.id}</td>
+            <td style="font-weight: 600; color: var(--tf-slate);">${esc(task.key ?? task.id)}</td>
             <td>
-                <button type="button" class="task-card-title-btn" data-open-detail="${task.id}"></button>
+                <button type="button" class="task-card-title-btn" data-open-detail="${esc(task.id)}"></button>
             </td>
             <td>
-                <label for="list-status-${task.id}" class="sr-only">Status for ${task.id}</label>
-                <select id="list-status-${task.id}" class="form-control" style="min-height: 34px; padding: 4px 10px;" data-list-move="${task.id}">
-                    ${BOARD_COLUMNS.map((c) => `<option value="${c.id}" ${c.id === task.columnId ? "selected" : ""}>${c.title}</option>`).join("")}
+                <label for="list-status-${esc(task.id)}" class="sr-only">Status for ${esc(task.id)}</label>
+                <select id="list-status-${esc(task.id)}" class="form-control" style="min-height: 34px; padding: 4px 10px;" data-list-move="${esc(task.id)}">
+                    ${BOARD_COLUMNS.map((c) => `<option value="${esc(c.id)}" ${c.id === task.columnId ? "selected" : ""}>${esc(c.title)}</option>`).join("")}
                 </select>
             </td>
             <td>
                 <span class="priority-badge priority-${task.priority.toLowerCase()}">
                     ${createFlagSvg()}
-                    <span>${task.priority}</span>
+                    <span>${esc(task.priority)}</span>
                 </span>
             </td>
             <td>
                 <div class="assignee-group">
-                    ${task.assigneeIds.map((id) => `<span class="avatar-chip ${TEAM_MEMBERS[id]?.avatarClass || "avatar-as"}">${TEAM_MEMBERS[id]?.initials ?? id}</span>`).join("")}
+                    ${task.assigneeIds.map((id) => `<span class="avatar-chip ${TEAM_MEMBERS[id]?.avatarClass || "avatar-as"}">${esc(TEAM_MEMBERS[id]?.initials ?? id)}</span>`).join("")}
                 </div>
             </td>
             <td>${formatDisplayDate(task.dueDate)}</td>
@@ -1145,7 +1146,7 @@ function renderDetailBody(task) {
             <div class="form-field">
                 <label for="detail-status-select">Workflow Status</label>
                 <select id="detail-status-select" class="form-control">
-                    ${BOARD_COLUMNS.map((c) => `<option value="${c.id}" ${c.id === task.columnId ? "selected" : ""}>${c.title}</option>`).join("")}
+                    ${BOARD_COLUMNS.map((c) => `<option value="${esc(c.id)}" ${c.id === task.columnId ? "selected" : ""}>${esc(c.title)}</option>`).join("")}
                 </select>
             </div>
             <div class="form-field">

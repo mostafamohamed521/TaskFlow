@@ -8,7 +8,7 @@ import { format } from '../../modules/dates/ahd-date-utils.js';
 
 const apiMode = isApiMode();
 const RING_LENGTH = 301.6;
-const FILTER_LABELS = { all: 'All', upcoming: 'upcoming', completed: 'completed', overdue: 'overdue' };
+const FILTER_LABELS = { all: 'All', upcoming: 'Upcoming', in_progress: 'In Progress', completed: 'Completed', overdue: 'Overdue' };
 const STATUS_TO_API = { upcoming: 'Upcoming', in_progress: 'InProgress', completed: 'Completed', overdue: 'Missed' };
 const STATUS_FROM_API = { Upcoming: 'upcoming', InProgress: 'in_progress', Completed: 'completed', Missed: 'overdue' };
 
@@ -211,7 +211,7 @@ function render() {
 
     byId('tf-ms-body').replaceChildren(...visible.map(createRow));
     filterEmpty.hidden = visible.length > 0 || !hasRows;
-    filterEmpty.textContent = `No ${FILTER_LABELS[state.filter]} milestones in this project.`;
+    filterEmpty.textContent = `No ${FILTER_LABELS[state.filter].toLowerCase()} milestones in this project.`;
 }
 
 

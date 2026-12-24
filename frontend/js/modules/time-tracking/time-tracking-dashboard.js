@@ -29,7 +29,7 @@ import {
     weekdayLabel
 } from "../../modules/dates/date-utils.js";
 import { getProjects, getTasks } from "../../services/mock/mock-planning-seed.js";
-import { TIME_ENTRIES_CHANGE_EVENT, listTimeEntries } from "../../services/mock/mock-time-entries-service.js";
+import { TIME_ENTRIES_CHANGE_EVENT, deleteTimeEntry, listTimeEntries } from "../../services/mock/mock-time-entries-service.js";
 import { loadDemoEntries } from "../../services/mock/mock-time-entries-demo.js";
 
 
@@ -48,7 +48,13 @@ const ICONS = {
     stop: `<rect x="5" y="5" width="14" height="14" rx="2" />`,
     calendar: `<rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" />`,
     coins: `<ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />`,
-    ban: `<circle cx="12" cy="12" r="9" /><path d="M6 6l12 12" />`
+    ban: `<circle cx="12" cy="12" r="9" /><path d="M6 6l12 12" />`,
+    check: `<path d="m5 12.5 4.5 4.5L19 7.5" />`,
+    scale: `<path d="M12 4v16M7 20h10M5 7h14" /><path d="m5 7-3 7a3 3 0 0 0 6 0Z" /><path d="m19 7-3 7a3 3 0 0 0 6 0Z" />`,
+    folder: `<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />`,
+    history: `<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5" /><path d="M3.5 4v4.5H8M12 7.5V12l3 2" />`,
+    filter: `<path d="M4 5h16l-6 7.5V19l-4-2v-4.5Z" />`,
+    more: `<circle cx="12" cy="5" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="12" cy="19" r="1.4" />`
 };
 
 const RANGE_LABELS = { "this-week": "This Week", "last-week": "Last Week", custom: "Custom Range" };
@@ -82,7 +88,7 @@ function escapeHtml(value) {
 
 
 function icon(name) {
-    return `<svg class="tf-dash-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+    return `<svg class="tf-dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 }
 
 
@@ -223,29 +229,28 @@ function renderIdleTimer(root) {
 
 function renderActiveTimer(root, timer) {
     const isRunning = timer.status === "running";
-    const target = timer.taskId
-        ? `${projectName(timer.projectId)} &ndash; ${taskName(timer.taskId)}`
-        : projectName(timer.projectId);
+    const title = timer.taskId ? taskName(timer.taskId) : projectName(timer.projectId);
 
     root.innerHTML = `
         <div class="tf-dash-ring" data-status="${timer.status}">${icon(isRunning ? "pause" : "play")}</div>
         <span class="tf-dash-timer-divider" aria-hidden="true"></span>
 
         <div class="tf-dash-timer-info">
-            <span>Active Timer${isRunning ? "" : " (paused)"}</span>
-            <strong>${target}</strong>
-            <time class="tf-dash-time" id="dash-clock">${formatClock(getElapsedSeconds(timer))}</time>
+            <strong class="tf-dash-timer-title">${escapeHtml(title)}</strong>
+            ${timer.taskId ? `<span class="tf-dash-timer-project">${icon("folder")}${escapeHtml(projectName(timer.projectId))}</span>` : `<span class="tf-dash-timer-project">${icon("folder")}Project timer</span>`}
         </div>
 
+        <span class="tf-dash-live ${isRunning ? "" : "tf-dash-live--paused"}">${isRunning ? "Running" : "Paused"}</span>
+        <span class="tf-dash-timer-divider" aria-hidden="true"></span>
+        <time class="tf-dash-time" id="dash-clock">${formatClock(getElapsedSeconds(timer))}</time>
+        <span class="tf-dash-timer-divider" aria-hidden="true"></span>
+
         <div class="tf-dash-timer-actions">
-            <button class="tf-dash-btn tf-dash-btn--primary" type="button" data-timer="pause"${isRunning ? "" : " disabled"}>
-                ${icon("pause")}Pause
+            <button class="tf-dash-btn tf-dash-btn--outline" type="button" data-timer="${isRunning ? "pause" : "resume"}">
+                ${icon(isRunning ? "pause" : "play")}${isRunning ? "Pause" : "Resume"}
             </button>
-            <button class="tf-dash-btn tf-dash-btn--outline" type="button" data-timer="resume"${isRunning ? " disabled" : ""}>
-                ${icon("play")}Resume
-            </button>
-            <button class="tf-dash-btn tf-dash-btn--outline" type="button" data-timer="stop">
-                ${icon("stop")}Stop and save
+            <button class="tf-dash-btn tf-dash-btn--terracotta" type="button" data-timer="stop">
+                ${icon("stop")}Stop
             </button>
         </div>`;
 }
@@ -377,27 +382,25 @@ function renderStats(entries) {
 
     el("dash-stats").innerHTML = `
         <article class="tf-dash-stat">
-            <span class="tf-dash-stat__icon">${icon("clock")}</span>
+            <span class="tf-dash-stat__icon tf-dash-stat__icon--calendar">${icon("calendar")}</span>
             <div class="tf-dash-stat__body">
                 <span class="tf-dash-stat__label">Today</span>
                 <span class="tf-dash-stat__value">${formatHoursAndMinutes(todaySeconds)}</span>
                 <span class="tf-dash-stat__note">${signedDuration(todaySeconds - yesterdaySeconds)} vs yesterday</span>
             </div>
-            ${sparkline(lastSeven)}
         </article>
 
         <article class="tf-dash-stat">
-            <span class="tf-dash-stat__icon">${icon("calendar")}</span>
+            <span class="tf-dash-stat__icon tf-dash-stat__icon--clock">${icon("clock")}</span>
             <div class="tf-dash-stat__body">
                 <span class="tf-dash-stat__label">${RANGE_LABELS[state.preset]}</span>
                 <span class="tf-dash-stat__value">${formatHoursAndMinutes(total)}</span>
                 <span class="tf-dash-stat__note">${describeChange(total, entries)}</span>
             </div>
-            ${sparkline(rangeDays)}
         </article>
 
         <article class="tf-dash-stat">
-            <span class="tf-dash-stat__icon">${icon("coins")}</span>
+            <span class="tf-dash-stat__icon tf-dash-stat__icon--check">${icon("check")}</span>
             <div class="tf-dash-stat__body">
                 <span class="tf-dash-stat__label">Billable</span>
                 <span class="tf-dash-stat__value">${formatHoursAndMinutes(billable)}</span>
@@ -407,7 +410,7 @@ function renderStats(entries) {
         </article>
 
         <article class="tf-dash-stat">
-            <span class="tf-dash-stat__icon tf-dash-stat__icon--warm">${icon("ban")}</span>
+            <span class="tf-dash-stat__icon tf-dash-stat__icon--warm">${icon("scale")}</span>
             <div class="tf-dash-stat__body">
                 <span class="tf-dash-stat__label">Non-billable</span>
                 <span class="tf-dash-stat__value">${formatHoursAndMinutes(nonBillable)}</span>
@@ -432,16 +435,17 @@ function renderRecent(entries) {
     el("dash-recent-body").innerHTML = rows.map((entry) => {
         const colorIndex = Math.max(0, projects.findIndex((project) => project.id === entry.projectId));
         const pill = entry.isBillable
-            ? `<span class="tf-dash-pill tf-dash-pill--yes">Yes</span>`
-            : `<span class="tf-dash-pill tf-dash-pill--no">No</span>`;
+            ? `<span class="tf-dash-pill tf-dash-pill--yes">Billable</span>`
+            : `<span class="tf-dash-pill tf-dash-pill--no">Non-billable</span>`;
 
         return `
             <tr>
                 <td><span class="tf-dash-dot" style="background-color:${PROJECT_COLORS[colorIndex % PROJECT_COLORS.length]}"></span>${escapeHtml(projectName(entry.projectId))}</td>
                 <td>${escapeHtml(taskName(entry.taskId))}</td>
-                <td>${formatHoursAndMinutes(entry.durationSeconds)}</td>
+                <td class="tf-dash-num">${formatHoursAndMinutes(entry.durationSeconds)}</td>
                 <td>${formatShortDate(entry.date)}</td>
                 <td>${pill}</td>
+                <td class="tf-dash-more-cell"><button class="tf-dash-more" type="button" data-entry-menu="${escapeHtml(entry.id)}" aria-label="Entry actions" aria-haspopup="menu">${icon("more")}</button></td>
             </tr>`;
     }).join("");
 }
@@ -492,8 +496,7 @@ function renderProjectBars(entries) {
     });
 
     el("dash-bars").innerHTML = `${bars.join("")}
-        <div class="tf-dash-axis"><span></span><ol aria-hidden="true">${ticks.join("")}</ol><span></span></div>
-        <p class="tf-dash-axis__unit">Hours per project</p>`;
+        <div class="tf-dash-axis"><span></span><ol aria-hidden="true">${ticks.join("")}</ol><span></span></div>`;
 }
 
 
@@ -510,8 +513,16 @@ function renderBreakdown(entries) {
         return;
     }
 
-    el("dash-days").innerHTML = days.map((day) => {
-        return `<li><strong>${weekdayLabel(day)}</strong>${formatHoursAndMinutes(secondsOnDay(rangeEntries, day))}</li>`;
+    const values = days.map((day) => secondsOnDay(rangeEntries, day));
+    const max = Math.max(...values, 1);
+
+    el("dash-days").innerHTML = days.map((day, index) => {
+        const seconds = values[index];
+        const height = seconds === 0 ? 4 : Math.max(8, Math.round((seconds / max) * 100));
+        const hours = seconds === 0 ? "0h" : `${Math.round((seconds / SECONDS_PER_HOUR) * 10) / 10}h`;
+        const isToday = day === todayKey(timeZone);
+
+        return `<li class="${isToday ? "is-today" : ""}"><span class="tf-dash-col__value">${hours}</span><span class="tf-dash-col__bar" style="height:${height}%"></span><strong>${weekdayLabel(day)}</strong></li>`;
     }).join("");
 }
 
@@ -536,6 +547,12 @@ function setPreset(preset) {
     document.querySelectorAll("[data-range]").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.range === preset));
     });
+
+    const label = el("dash-range-label");
+
+    if (label) {
+        label.textContent = RANGE_LABELS[preset];
+    }
 
     renderAll();
 }
@@ -566,7 +583,7 @@ function applyCustomRange(event) {
 
 
 function handleRangeClick(button) {
-    const panel = el("dash-custom");
+    const panel = el("dash-custom") || { hidden: true };
 
     if (button.dataset.range === "custom") {
         panel.hidden = !panel.hidden;
@@ -580,7 +597,7 @@ function handleRangeClick(button) {
     }
 
     panel.hidden = true;
-    el("dash-custom-toggle").setAttribute("aria-expanded", "false");
+    el("dash-custom-toggle")?.setAttribute("aria-expanded", "false");
     setPreset(button.dataset.range);
 }
 
@@ -597,7 +614,7 @@ function bindEvents() {
         button.addEventListener("click", () => handleRangeClick(button));
     });
 
-    el("dash-custom").addEventListener("submit", applyCustomRange);
+    el("dash-custom")?.addEventListener("submit", applyCustomRange);
 
     el("dash-load-demo").addEventListener("click", () => {
         const result = loadDemoEntries(context);
@@ -607,6 +624,8 @@ function bindEvents() {
             : "No tasks are assigned to you in this workspace, so there is nothing to load.");
     });
 
+    bindRowMenu();
+
     subscribeToTimer(context.memberId, renderTimer);
     window.addEventListener(TIME_ENTRIES_CHANGE_EVENT, renderAll);
     window.addEventListener("storage", renderAll);
@@ -614,6 +633,96 @@ function bindEvents() {
     const clockHandle = window.setInterval(tickClock, 1000);
 
     window.addEventListener("pagehide", () => window.clearInterval(clockHandle));
+}
+
+
+let menuEntryId = null;
+
+function closeRowMenu() {
+    const menu = el("entry-row-menu");
+
+    if (menu) {
+        menu.hidden = true;
+    }
+
+    menuEntryId = null;
+}
+
+
+function bindRowMenu() {
+    const menu = el("entry-row-menu");
+    const dialog = el("delete-entry-dialog");
+
+    if (!menu) {
+        return;
+    }
+
+    el("dash-recent-body").addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-entry-menu]");
+
+        if (!trigger) {
+            return;
+        }
+
+        event.stopPropagation();
+
+        if (menuEntryId === trigger.dataset.entryMenu && !menu.hidden) {
+            closeRowMenu();
+
+            return;
+        }
+
+        menuEntryId = trigger.dataset.entryMenu;
+
+        const box = trigger.getBoundingClientRect();
+
+        menu.hidden = false;
+        menu.style.position = "fixed";
+        menu.style.top = `${Math.min(box.bottom + 6, window.innerHeight - menu.offsetHeight - 8)}px`;
+        menu.style.left = `${Math.max(8, box.right - menu.offsetWidth)}px`;
+        menu.style.zIndex = "60";
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!event.target.closest("#entry-row-menu")) {
+            closeRowMenu();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeRowMenu();
+        }
+    });
+
+    menu.addEventListener("click", (event) => {
+        const action = event.target.closest("[data-row-action]")?.dataset.rowAction;
+        const entryId = menuEntryId;
+
+        closeRowMenu();
+
+        if (action === "view") {
+            location.assign("entries.html");
+        } else if (action === "delete" && dialog && entryId) {
+            const entry = getEntries().find((item) => item.id === entryId);
+
+            el("delete-entry-message").textContent = entry
+                ? `Delete ${formatHoursAndMinutes(entry.durationSeconds)} on ${projectName(entry.projectId)}? This cannot be undone.`
+                : "Delete this time entry?";
+            dialog.dataset.entryId = entryId;
+            dialog.showModal();
+        }
+    });
+
+    el("delete-entry-cancel")?.addEventListener("click", () => dialog.close());
+
+    el("delete-entry-confirm")?.addEventListener("click", () => {
+        const result = deleteTimeEntry(context.workspaceId, dialog.dataset.entryId);
+
+        dialog.close();
+        showToast(result.ok ? "Time entry deleted." : "That entry no longer exists.");
+        renderAll();
+    });
 }
 
 

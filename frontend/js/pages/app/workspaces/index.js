@@ -23,8 +23,7 @@ const workspaceCard = workspace => {
 const page = () => {
     const list = workspaces();
     const owned = list.filter(workspace=>workspace.role==='Owner').length;
-    return '<header class="workspace-overview-intro"><h2>Overview</h2><p class="sub">Here’s a quick look at your work, progress, and what needs your attention.</p></header>'+
-        head([['Projects','../projects/index.html'],['My Workspaces']],'My Workspaces','Manage the spaces where your teams and projects come together.',
+    return head([['Projects','../projects/index.html'],['My Workspaces']],'My Workspaces','Manage the spaces where your teams and projects come together.',
             btn('Create Workspace','create.html','pri','plus'))+
         '<div class="stats workspace-overview-stats">'+stat(list.length,'Total Workspaces','layers')+stat(owned,'Owned','crown','o')+
         stat(list.length-owned,'Member Of','users')+stat(list.reduce((total,workspace)=>total+workspace.projects,0),'Active Projects','folder','o')+'</div>'+
@@ -32,7 +31,7 @@ const page = () => {
         '<div class="workspace-overview-layout"><div class="grid workspace-overview-items">'+list.map(workspaceCard).join('')+
         '</div><aside class="card"><h2 class="sec">'+ic('pulse')+'Recent Workspace Activity</h2>'+
         (LIVE?LIVE.activity:activity).map(([icon,tone,title,description,time])=>'<div class="workspace-activity-row row"><span class="ico sq '+tone+'">'+ic(icon)+'</span><div><strong>'+
-            title+'</strong><p>'+description+'</p></div><time>'+time+'</time></div>').join('')+
+            esc(title)+'</strong><p>'+esc(description)+'</p></div><time>'+esc(time)+'</time></div>').join('')+
         '<a class="btn" href="overview.html?workspace='+encodeURIComponent(activeWorkspace?.id||'ws1')+'">View All Activity '+ic('arrow')+'</a></aside></div>';
 };
 mountPage(page);

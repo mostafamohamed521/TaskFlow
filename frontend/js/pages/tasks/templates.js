@@ -4,6 +4,7 @@
 
 import { isApiMode, call } from "../../api/client.js";
 import { getActiveWorkspaceId } from "../../core/workspace-context.js";
+import { showToast } from "../../modules/toast-manager.js";
 
 (async function () {
     "use strict";
@@ -658,6 +659,7 @@ import { getActiveWorkspaceId } from "../../core/workspace-context.js";
             const cb = document.createElement("input");
             cb.type = "checkbox";
             cb.checked = Boolean(item.done);
+            cb.setAttribute("aria-label", item.title || item.text || item.label || "Checklist item");
             cb.addEventListener("change", () => {
                 item.done = cb.checked;
                 saveStore();
@@ -870,7 +872,7 @@ import { getActiveWorkspaceId } from "../../core/workspace-context.js";
             const id = String(fd.get("id") || "").trim();
             if (apiMode) {
                 if (!activeWorkspaceId) {
-                    window.alert("Select or create a workspace first.");
+                    showToast("Select or create a workspace first.", { type: "error" });
                     return;
                 }
                 const estRaw = Number(fd.get("estimatedMinutes") || 0);
@@ -880,6 +882,7 @@ import { getActiveWorkspaceId } from "../../core/workspace-context.js";
                     description: String(fd.get("description") || "").trim() || null,
                     defaultPriority: String(fd.get("defaultPriority") || "Medium"),
                     estimateMinutes: estRaw > 0 ? estRaw : null,
+                    ...(id && !(estRaw > 0) ? { clearEstimate: true } : {}),
                     checklistItems: steps.map((s) => s.text)
                 };
                 try {
@@ -892,7 +895,7 @@ import { getActiveWorkspaceId } from "../../core/workspace-context.js";
                     dom.editorDialog.close();
                     renderAll();
                 } catch (error) {
-                    window.alert(error?.message || "Could not save task template.");
+                    showToast(error?.message || "Could not save task template.", { type: "error" });
                 }
                 return;
             }
@@ -963,7 +966,7 @@ import { getActiveWorkspaceId } from "../../core/workspace-context.js";
                     dom.useDialog.close();
                     renderStatus();
                 } catch (error) {
-                    window.alert(error?.message || "Could not create task from template.");
+                    showToast(error?.message || "Could not create task from template.", { type: "error" });
                 }
                 return;
             }
@@ -993,7 +996,7 @@ import { getActiveWorkspaceId } from "../../core/workspace-context.js";
                         }
                         renderAll();
                     } catch (error) {
-                        window.alert(error?.message || "Could not delete template.");
+                        showToast(error?.message || "Could not delete template.", { type: "error" });
                     }
                     dom.deleteDialog.close();
                     return;

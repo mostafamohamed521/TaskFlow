@@ -226,6 +226,7 @@ export function describeError(error) {
     case 409: return error.message || 'This was changed by someone else. Reload and try again.';
     case 422: return error.message;
     case 429: return 'Too many requests. Please wait a moment.';
+    case 502: case 503: case 504: return `${error.message || 'The service is temporarily unavailable.'} (Reference: ${error.traceId ?? 'n/a'})`;
     default: return `Server error. Reference: ${error.traceId ?? 'n/a'}`;
   }
 }

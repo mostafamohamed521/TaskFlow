@@ -9,10 +9,17 @@ export function getToday() {
 
 
 export function format(dateKey, options = {}) {
+    const date = new Date(`${dateKey}T12:00:00Z`);
+
+    /* Live data can leave a date empty (for example dependency links have no creation date): show a dash, never throw. */
+    if (!dateKey || Number.isNaN(date.getTime())) {
+        return '—';
+    }
+
     return new Intl.DateTimeFormat('en-US', {
         ...options,
         timeZone: 'UTC'
-    }).format(new Date(`${dateKey}T12:00:00Z`));
+    }).format(date);
 }
 
 

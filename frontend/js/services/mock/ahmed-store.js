@@ -43,5 +43,5 @@ const activeWorkspace = LIVE ? LIVE.active : (DB.ws.find(workspace => workspace.
 const liveError = (error, target) => {
     const text = (error && error.message) || 'Something went wrong. Please try again.';
     const box = target || document.getElementById('msg');
-    if (box) { box.textContent = text; box.className = 'err'; } else { alert(text); }
+    if (box) { box.textContent = text; box.className = 'err'; } else { import('../../modules/toast-manager.js').then((m) => m.showToast(text, { type: 'error' })); }
 };

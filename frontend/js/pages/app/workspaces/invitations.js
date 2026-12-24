@@ -17,5 +17,5 @@ document.addEventListener('click',e=>{
  const r=e.target.closest('[data-resend]');if(r){const inv=DB.inv[+r.dataset.resend];
   if(LIVE){r.disabled=true;TF_LIVE.resendInvitation(activeWorkspace.id,inv.id).then(()=>location.reload()).catch(err=>{r.disabled=false;liveError(err)});return}
   Object.assign(inv,{s:'Today',x:'+7 days',st:'Pending'});save();render()}
- const v=e.target.closest('[data-revoke]');if(v){const inv=DB.inv[+v.dataset.revoke];if(!confirm('Cancel this invitation?'))return;v.disabled=true;TF_LIVE.revokeInvitation(activeWorkspace.id,inv.id).then(()=>location.reload()).catch(err=>{v.disabled=false;liveError(err)});return}
+ const v=e.target.closest('[data-revoke]');if(v){const inv=DB.inv[+v.dataset.revoke];(window.tfConfirm?window.tfConfirm:o=>Promise.resolve(window.confirm(o.body||o.title)))({title:'Cancel this invitation?',body:'The invite link stops working immediately.',confirmText:'Cancel invitation',cancelText:'Keep it',danger:true}).then(ok=>{if(!ok)return;v.disabled=true;TF_LIVE.revokeInvitation(activeWorkspace.id,inv.id).then(()=>location.reload()).catch(err=>{v.disabled=false;liveError(err)})});return}
  const c=e.target.closest('[data-copy]');if(c)navigator.clipboard?.writeText(new URL('../../auth/accept-team-invitation.html',location.href).href);});

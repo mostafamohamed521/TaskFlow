@@ -1,7 +1,9 @@
 import { getSession, restoreSession, signOut } from "../../services/auth-service.js";
 import { isApiMode } from "../../api/client.js";
+import { confirmDialog } from "../../modules/modal-manager.js";
 import * as live from "../../services/api/clients-live.js";
 import { projects as demoProjects, clients as demoClients, deliverables as demoDeliverables, requests as demoRequests, milestones as demoMilestones, activity as demoActivity } from "./workflow-data.js";
+import { showToast } from "../../modules/toast-manager.js";
 
 const apiMode=isApiMode();
 const root=document.querySelector("[data-clients-root]");
@@ -9,6 +11,16 @@ const portal=document.body.hasAttribute("data-portal");
 try{await restoreSession();}catch{/* API unreachable: use the cache */}
 const session=getSession();
 const auth=new URL("../../../pages/auth/",import.meta.url).href;
+const portalLogin=new URL("../../../pages/client-portal/login.html",import.meta.url).href;
+/* Clean-URL servers (e.g. `serve`) drop "index.html" and the trailing slash, which breaks every relative link.
+   A bare directory path is restored to its directory form so links resolve inside the right folder. */
+{
+    const last=location.pathname.split("/").pop();
+    const pages=["activity","change-request","change-requests","create","deliverable","deliverables","details","edit","invite","milestones","project","review","reviews","submit","versions","login"];
+    if(last&&!last.includes(".")&&!pages.includes(last)){
+        location.replace(`${location.pathname}/${location.search}${location.hash}`);
+    }
+}
 const route=location.pathname.split("/").pop().replace(/\.html$/,"")||"index";
 const args=new URLSearchParams(location.search);
 const key="taskflow.clients.workflow.v1";
@@ -57,7 +69,7 @@ const select=(n,s,items)=>`<select name="${n}" aria-label="${e(s)}">${s?`<option
 const search=s=>`<input name="q" type="search" placeholder="${e(s)}" aria-label="${e(s)}">`;
 const field=(s,html)=>`<label class="cw-field"><strong>${e(s)}</strong>${html}</label>`;
 const input=(n,v="",type="text",required=false)=>`<input type="${type}" name="${n}" value="${e(v)}" ${required?"required":""}>`;
-const textarea=(n,v="",placeholder="",max=1000)=>`<textarea name="${n}" placeholder="${e(placeholder)}" maxlength="${max}" required>${e(v)}</textarea>`;
+const textarea=(n,v="",placeholder="",max=1000)=>`<textarea name="${n}" aria-label="${e(placeholder||n)}" placeholder="${e(placeholder)}" maxlength="${max}" required>${e(v)}</textarea>`;
 const filters={};
 if(args.has("project")&&["activity","change-requests"].includes(route))filters.project=args.get("project");
 const filter=(...items)=>`<div class="cw-filter" data-filters>${items.join("")}${button("↻ Reset Filters","reset")}</div>`;
@@ -275,8 +287,7 @@ function dashboard(){
     return title("Client Portal Dashboard","A summary of your shared projects, deliverables, and pending actions.",`<div data-filters>${select("project",`All Projects (${visibleProjects.length})`,pc())}</div>`)+
         stats(stat("Shared Projects",visibleProjects.length,"▱"),stat("Deliverables",list.length,"▧","violet"),stat("Pending Reviews",pending.length,"◷","amber"),stat("Approved",list.filter(d=>current(d)?.status==="Approved").length,"✓"))+
         cols(card("Your Projects",visibleProjects.map(([id,s])=>`<div class="cw-project-row"><span>${sub(s,projects[id].description)}</span>${bar(projects[id].progress)}<strong>${projects[id].progress}%</strong>${link("Open Project","project",{project:id})}</div>`).join("")||"<p>No shared projects yet.</p>"),
-        nextCard,
-        card("Pending Approvals",pending.map(d=>`<div class="cw-file"><span>${sub(d.name,pName(d.project))}</span>${link("Review","review",{item:d.id})}</div>`).join("")||"<p>No pending approvals.</p>"))+
+        nextCard+card("Pending Approvals",pending.map(d=>`<div class="cw-file"><span>${sub(d.name,pName(d.project))}</span>${link("Review","review",{item:d.id})}</div>`).join("")||"<p>No pending approvals.</p>"))+
         cols(card("Latest Deliverables",dTable(list.slice(0,3),true),link("View All Deliverables →","deliverables")),
         card("Recent Activity",timeline(timeEvents(data.activity.filter(ev=>match("project",ev[3])).slice(0,3))),link("View All Activity →","activity")));
 }
@@ -366,7 +377,7 @@ function portalFrame(){
     const nav=[["⌂","Dashboard","index"],["▱","Projects","project"],["▧","Deliverables","deliverables"],["✓","Reviews","reviews"],["↔","Change Requests","change-requests"],["⌁","Activity","activity"]];
     const active=["deliverable","review","versions"].includes(route)?"deliverables":route==="milestones"?"project":route==="change-request"?"change-requests":route;
     const displayName=session.name||(apiMode?"Client User":"Northstar Studio");
-    document.querySelector("#portal-sidebar").innerHTML=`<a href="index.html"><img src="../../public/assets/branding/taskflow-gradient-lockup.png" alt="TaskFlow"><span class="cw-portal-badge">Client Portal</span></a><nav>${nav.map(([i,s,p])=>`<a href="${url(p)}" ${active===p?'aria-current="page"':""}><span aria-hidden="true">${glyph(i)}</span>${s}</a>`).join("")}</nav><div class="cw-portal-account">${ico(e(initials(displayName||"CU")))}<div>${sub(displayName,"Client Portal")}</div></div>`;
+    document.querySelector("#portal-sidebar").innerHTML=`<a href="index.html"><img src="../../public/assets/branding/logo-light.png" alt="TaskFlow"><span class="cw-portal-badge">Client Portal</span></a><nav>${nav.map(([i,s,p])=>`<a href="${url(p)}" ${active===p?'aria-current="page"':""}><span aria-hidden="true">${glyph(i)}</span>${s}</a>`).join("")}</nav><div class="cw-portal-account">${ico(e(initials(displayName||"CU")))}<div>${sub(displayName,"Client Portal")}</div></div>`;
 }
 const routeViews={
     index:portal?dashboard:clientList, details:clientDetails, create:clientList, edit:clientList, invite:clientList,
@@ -452,7 +463,7 @@ root.addEventListener("change",async event=>{
             if(!r)return;
             if(apiMode){
                 try{await live.setRequestStatus(r,control.value);}
-                catch(error){window.alert(error.message||"Could not update request status.");}
+                catch(error){showToast(error.message||"Could not update request status.", { type: "error" });}
             }else{
                 r.status=control.value;
                 r.updates.push({title:control.value,text:"The project team updated the request status.",date:date()});
@@ -490,17 +501,17 @@ root.addEventListener("click",async event=>{
     case "request-dialog": modal="request";break;
     case "deliverable-dialog": modal="deliverable";break;
     case "archive":
-        if(!window.confirm("Archive this client?"))return;
+        if(!(await confirmDialog({title:"Archive this client?",body:"The client moves to the archive and can be restored later.",confirmText:"Archive",danger:true})))return;
         if(apiMode){
             try{await live.archiveClient(client());return go("index");}
-            catch(error){return window.alert(error.message||"Could not archive client.");}
+            catch(error){return showToast(error.message||"Could not archive client.", { type: "error" });}
         }
         client().status="Archived";save();return go("index");
-    case "signout": await signOut();return location.assign(`${auth}login.html`);
+    case "signout": await signOut();return location.assign(portal?portalLogin:`${auth}login.html`);
     case "remove": files.splice(Number(value),1);return showFiles();
     case "download":
         try{const file=await fileUrl(value);download(file.href,file.name);}
-        catch(error){window.alert(error.message);}
+        catch(error){showToast(error.message, { type: "error" });}
         return;
     case "export": {
         const csvCell=s=>`"${String(s??"").replace(/^[=+@-]/,"'$&").replaceAll('"','""')}"`;
@@ -631,12 +642,12 @@ root.addEventListener("submit",async event=>{
         }
         save();render();
     }catch(error){
-        window.alert(error.message||"The change could not be saved.");
+        showToast(error.message||"The change could not be saved.", { type: "error" });
     }finally{
         delete form.dataset.saving;
     }
 });
-if(!session)location.replace(`${auth}session-expired.html`);
+if(!session)location.replace(portal?`${portalLogin}?returnUrl=${encodeURIComponent(location.pathname+location.search)}`:`${auth}session-expired.html`);
 else if(portal!==(session.workspaceType==="client"))location.replace(`${auth}access-denied.html`);
 else{
     if(portal)portalFrame();

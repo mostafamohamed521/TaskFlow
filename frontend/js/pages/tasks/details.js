@@ -503,6 +503,7 @@ function renderChecklist() {
         cb.className = "tf-checkbox";
         cb.checked = item.completed;
         cb.disabled = !canEdit();
+        cb.setAttribute("aria-label", item.title || "Checklist item");
         cb.addEventListener("change", () => {
             if (LIVE) {
                 liveWrite(() => liveApi.live.setChecklist(uiState.task, item.id, cb.checked), ["checklist"], `${cb.checked ? "Completed" : "Reopened"} "${item.text}".`);

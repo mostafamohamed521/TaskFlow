@@ -11,6 +11,7 @@
    js/shell/theme-toggle.js     light / dark switch
 ======================================== */
 
+import { initStickyTopbar } from "../shell/sticky-topbar.js";
 import { getSession, revalidateSession } from "../services/auth-service.js";
 import { getAccountContext, redirectIfNotAllowed, renderAccount } from "../shell/account-context.js";
 import { initMenus, initSignOut } from "../shell/menus.js";
@@ -19,6 +20,10 @@ import { initSearch } from "../shell/search.js";
 import { initNotifications } from "../shell/notifications.js";
 import { initThemeToggle } from "../shell/theme-toggle.js";
 import { initSampleDataBanner } from "../shell/sample-data-banner.js";
+import { confirmDialog } from "../modules/modal-manager.js";
+
+/* Classic (non-module) page scripts reach the styled confirm window through this bridge. */
+window.tfConfirm = confirmDialog;
 
 export { getAccountContext, renderAccount };
 
@@ -45,6 +50,7 @@ export function initAppShell() {
     initSignOut();
     initWorkspaceShortcut();
     initSampleDataBanner();
+    initStickyTopbar();
 
     /* API mode: confirm the cookie is still valid and refresh the cached account.
        An expired session is redirected by the API client (see api/client.js). */

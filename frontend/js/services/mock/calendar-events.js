@@ -89,3 +89,65 @@ export function createEvent(input) {
 
     return event;
 }
+
+function liveBody(event) {
+    return {
+        title: event.title, description: event.description || undefined, location: event.location || undefined,
+        startAt: event.allDay ? `${event.startAt.slice(0, 10)}T00:00:00.000Z` : toUtc(event.startAt),
+        endAt: event.allDay ? `${new Date(Date.parse(`${event.endAt.slice(0, 10)}T00:00:00Z`) + 86400000).toISOString()}` : toUtc(event.endAt),
+        allDay: Boolean(event.allDay)
+    };
+}
+
+/* Edit an existing event. API mode sends PATCH /calendar/events/{id} (the project of an event is fixed after creation). */
+export function updateEvent(id, patch) {
+    const event = events.find((item) => item.id === id);
+
+    if (!event) return null;
+
+    const { projectId, ...changes } = patch;
+
+    Object.assign(event, changes, LIVE ? {} : { projectId: projectId ?? event.projectId });
+
+    if (LIVE) {
+        liveChain = liveChain.then(async () => {
+            await call((api) => api.calendar.updateEvent(event.id, liveBody(event)));
+            window.dispatchEvent(new CustomEvent('tf:calendar-change'));
+        }).catch(async (error) => {
+            LIVE.reportWriteError(error);
+            events.splice(0, events.length, ...(await loadLiveEvents().catch(() => events)));
+            window.dispatchEvent(new CustomEvent('tf:calendar-change'));
+        });
+
+        return event;
+    }
+
+    store.set(key, events);
+
+    return event;
+}
+
+export function deleteEvent(id) {
+    const index = events.findIndex((item) => item.id === id);
+
+    if (index < 0) return false;
+
+    const [removed] = events.splice(index, 1);
+
+    if (LIVE) {
+        liveChain = liveChain.then(async () => {
+            await call((api) => api.calendar.deleteEvent(removed.id));
+            window.dispatchEvent(new CustomEvent('tf:calendar-change'));
+        }).catch(async (error) => {
+            LIVE.reportWriteError(error);
+            events.splice(0, events.length, ...(await loadLiveEvents().catch(() => [...events, removed])));
+            window.dispatchEvent(new CustomEvent('tf:calendar-change'));
+        });
+
+        return true;
+    }
+
+    store.set(key, events);
+
+    return true;
+}

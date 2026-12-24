@@ -5,6 +5,7 @@
 import {
     getHomeRouteFor,
     signIn,
+    signOut,
     verifyTwoFactor
 } from "../../services/auth-service.js";
 
@@ -18,7 +19,7 @@ import {
     validateEmailField
 } from "../../modules/form-validation.js";
 
-import { handleAsyncSubmit } from "../../modules/form-state.js";
+import { handleAsyncSubmit, showFormAlert } from "../../modules/form-state.js";
 import { initPasswordToggles } from "../../modules/password-visibility.js";
 
 
@@ -31,6 +32,9 @@ const googleSection = document.querySelector("#google-signin-section");
 const googleButton = document.querySelector("#google-signin-button");
 
 let pendingTwoFactor = null;
+
+/* The dedicated Client Portal sign-in page (pages/client-portal/login.html). */
+const isClientLogin = document.body.hasAttribute("data-client-login");
 
 
 function getSafeRedirectUrl() {
@@ -48,7 +52,13 @@ function getSafeRedirectUrl() {
 }
 
 
-function navigateAfterLogin(session) {
+async function navigateAfterLogin(session) {
+    if (isClientLogin && session.workspaceType !== "client") {
+        /* This entrance is for client accounts only: do not leave a workspace session behind. */
+        try { await signOut(); } catch { /* nothing to clean up */ }
+        throw new Error("This sign in is for client accounts. Use the workspace sign in if you are part of a team.");
+    }
+
     const safeRedirect = getSafeRedirectUrl();
     if (safeRedirect) {
         window.location.assign(safeRedirect);
@@ -101,7 +111,7 @@ async function submitLogin() {
         return;
     }
 
-    navigateAfterLogin(result);
+    await navigateAfterLogin(result);
 }
 
 
@@ -142,7 +152,7 @@ const runTwoFactorSubmit = twoFactorForm ? handleAsyncSubmit(twoFactorForm, {
             remember: pendingTwoFactor.remember
         });
         pendingTwoFactor = null;
-        navigateAfterLogin(session);
+        await navigateAfterLogin(session);
     },
     loadingText: "Verifying...",
     alertElement: twoFactorAlert
@@ -154,9 +164,8 @@ async function initExternalProviders() {
     try {
         const providers = await call((api) => api.auth.externalProviders());
         if (providers?.googleEnabled) {
-            const safeRedirect = getSafeRedirectUrl() || "/pages/app/dashboard/index.html";
             const apiRoot = (getApiBaseUrl() || "").replace(/\/+$/, "");
-            googleButton.href = `${apiRoot}/auth/external/google/challenge?returnUrl=${encodeURIComponent(safeRedirect)}`;
+            googleButton.href = `${apiRoot}/api/v1/auth/external/google/challenge`;
             googleSection.hidden = false;
         }
     } catch {
@@ -165,9 +174,34 @@ async function initExternalProviders() {
 }
 
 
+/* Errors sent back by the API after a Google sign-in redirect (?error=code). */
+const EXTERNAL_ERRORS = {
+    external_failed: "Google sign-in could not be completed. Please try again.",
+    email_not_verified: "Your Google e-mail address is not verified, so it cannot be used to sign in.",
+    external_link_required: "An account with this e-mail already exists. Sign in with your password, then link Google in Security settings.",
+    external_auth_disabled: "Google sign-in is not available right now.",
+    invalid_credentials: "This account is unavailable."
+};
+
+
+function showExternalError() {
+    const code = new URLSearchParams(window.location.search).get("error");
+
+    if (code) {
+        showFormAlert(alertElement, EXTERNAL_ERRORS[code] || "Sign-in could not be completed. Please try again.");
+    }
+}
+
+
 function initializeLoginPage() {
     if (!loginForm) {
         return;
+    }
+
+    showExternalError();
+
+    if (isClientLogin && !isApiMode()) {
+        document.querySelector("#portal-demo-hint")?.removeAttribute("hidden");
     }
 
     initPasswordToggles(loginForm);

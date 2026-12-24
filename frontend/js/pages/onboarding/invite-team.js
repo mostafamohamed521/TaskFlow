@@ -176,7 +176,7 @@ function goToComplete(invitations) {
         currentStep: 4
     });
 
-    navigateTo(ROUTES.onboardingComplete);
+    navigateTo(ROUTES.completeProfile);
 }
 
 

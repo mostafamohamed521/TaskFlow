@@ -4,12 +4,14 @@
    Time Tracking, Team and Reports pages. The page is
    chosen with <body data-module="...">. Changes are
    kept in localStorage for this browser only.
+======================================== */
 
 import { isApiMode, call } from "../../api/client.js";
 import { getActiveWorkspaceId } from "../../core/workspace-context.js";
 import { initAppShell } from "../../core/app-shell.js";
 import { initWorkspaceSwitcher } from "../../components/workspace-switcher.js";
 import { showToast } from "../../modules/toast-manager.js";
+import { confirmDialog } from "../../modules/modal-manager.js";
 import { DEMO_TODAY } from "../../services/mock/mock-dashboard-service.js";
 import { addDays, dueText, loadWorkspace, saveWorkspace, toKey } from "../../services/mock/mock-workspace-data-service.js";
 
@@ -112,7 +114,7 @@ function bindAddForm(onSubmit) {
             return;
         }
 
-        onSubmit(value);
+        onSubmit(value, form.querySelector("select")?.value || "Member");
         form.reset();
         form.hidden = true;
     });
@@ -476,7 +478,7 @@ function renderTeam() {
                     const removeBtn = el("button", "tf-btn tf-btn--ghost", "Remove");
                     removeBtn.type = "button";
                     removeBtn.addEventListener("click", async () => {
-                        if (!window.confirm(`Remove ${member.name} from the workspace?`)) return;
+                        if (!(await confirmDialog({ title: "Remove team member?", body: `${member.name} will lose access to this workspace right away.`, confirmText: "Remove", danger: true }))) return;
                         try {
                             await call((api) => api.workspaces.removeMember(activeWorkspaceId, member.userId));
                             showToast(`${member.name} removed.`, { type: "success" });
@@ -512,7 +514,7 @@ function renderTeam() {
 
 
 function initTeam() {
-    bindAddForm(async (email) => {
+    bindAddForm(async (email, role = "Member") => {
         if (workspace.members.some((member) => member.email.toLowerCase() === email.toLowerCase())) {
             showToast("That person is already on the team.", { type: "error" });
 
@@ -521,7 +523,7 @@ function initTeam() {
 
         if (isApiMode() && activeWorkspaceId) {
             try {
-                await call((api) => api.workspaces.invite(activeWorkspaceId, { email, role: "Member" }));
+                await call((api) => api.workspaces.invite(activeWorkspaceId, { email, role: ["Admin", "Member", "Viewer"].includes(role) ? role : "Member" }));
                 await loadLiveTeam();
                 renderTeam();
                 showToast(`Invitation sent to ${email}.`, { type: "success" });

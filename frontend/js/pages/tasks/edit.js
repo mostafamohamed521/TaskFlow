@@ -467,6 +467,7 @@ function renderChecklist() {
         cb.type = "checkbox";
         cb.className = "tf-checkbox";
         cb.id = `chk-${item.id}`;
+        cb.setAttribute("aria-label", item.title || "Checklist item");
         cb.checked = Boolean(item.completed);
         cb.addEventListener("change", () => {
             item.completed = cb.checked;

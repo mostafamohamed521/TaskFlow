@@ -11,6 +11,7 @@ import { isApiMode } from '../../api/client.js';
 import { summarize } from '../../modules/reports/metrics.js';
 import { showToast } from '../../modules/ui/toast.js';
 import { initAppShell } from '../../core/app-shell.js';
+import { escapeHtml as esc } from '../../core/html.js';
 
 const DEMO_TODAY = isApiMode() ? UTILS_TODAY : '2026-11-30';
 const WORKSPACE_ID = workspace.id;
@@ -527,12 +528,12 @@ function fillSelects() {
     const projectSelect = el('project-select');
 
     rangeSelect.innerHTML = RANGE_OPTIONS
-        .map((option) => `<option value="${option.key}">${option.label}</option>`)
+        .map((option) => `<option value="${esc(option.key)}">${esc(option.label)}</option>`)
         .join('');
     rangeSelect.value = state.rangeKey;
 
     const projectOptions = workspaceData.projects
-        .map((project) => `<option value="${project.id}">${project.name}</option>`)
+        .map((project) => `<option value="${esc(project.id)}">${esc(project.name)}</option>`)
         .join('');
 
     projectSelect.innerHTML = `<option value="all">All Projects</option>${projectOptions}`;

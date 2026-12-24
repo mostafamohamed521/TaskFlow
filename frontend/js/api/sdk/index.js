@@ -40,5 +40,6 @@ export function createTaskFlowSdk(options = {}) {
     portal: clientPortalApi(client),
     deliverables: deliverableApi(client),
     notifications: notificationApi(client),
+    ai: aiApi(client),
   };
 }

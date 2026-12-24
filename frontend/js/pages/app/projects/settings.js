@@ -25,6 +25,9 @@ document.addEventListener('click',e=>{
     .then(()=>{$('sn').textContent=n;$('ss').textContent=S.st;$('msg').textContent='Project settings saved.';$('msg').className='ok'})
     .catch(err=>liveError(err)).finally(()=>{b.disabled=false});return}
   persistProject({...currentProject,...S,d:S.desc,priority:S.pr,pr:currentProject.pr});$('sn').textContent=n;$('ss').textContent=S.st;$('msg').textContent='Project settings saved.';$('msg').className='ok'}
- if(e.target.closest('#ar')&&confirm('Archive this project? It can be restored later.')){
+ if(e.target.closest('#ar')){
+  tfAsk({title:'Archive this project?',body:'It leaves your active list and can be restored later.',confirmText:'Archive',danger:true}).then(ok=>{if(!ok)return;
   if(LIVE){TF_LIVE.archiveProject(S.id).then(()=>go('../projects/archived.html')).catch(err=>liveError(err));return}
-  DB.arch.push({id:S.id,n:S.name,d:S.desc,on:'Today',by:'Mostafa Mohamed',t:currentProject.t,project:currentProject});persistProject({...currentProject,archived:true});go('../projects/archived.html')}});
+  DB.arch.push({id:S.id,n:S.name,d:S.desc,on:'Today',by:'Mostafa Mohamed',t:currentProject.t,project:currentProject});persistProject({...currentProject,archived:true});go('../projects/archived.html')})}});
+const tfAsk=o=>window.tfConfirm?window.tfConfirm(o):Promise.resolve(window.confirm(o.body||o.title));
+

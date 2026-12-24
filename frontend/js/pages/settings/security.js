@@ -5,7 +5,7 @@
 ======================================== */
 
 import { initAppShell } from "../../core/app-shell.js";
-import { closeModal, initModals, openModal } from "../../modules/modal-manager.js";
+import { closeModal, confirmDialog, initModals, openModal } from "../../modules/modal-manager.js";
 import { getAccountSettings, formatDateTime } from "../../modules/settings-state.js";
 import { maskEmail } from "../../services/auth-service.js";
 import { call, isApiMode } from "../../api/client.js";
@@ -348,7 +348,7 @@ async function loadLiveSessions(preferences) {
         if (signOutAllBtn) {
             signOutAllBtn.hidden = false;
             signOutAllBtn.addEventListener("click", async () => {
-                if (!window.confirm("Sign out of all devices including this browser?")) return;
+                if (!(await confirmDialog({ title: "Sign out everywhere?", body: "Every device, including this browser, will be signed out.", confirmText: "Sign out all", danger: true }))) return;
                 await call((api) => api.auth.signOutEverywhere()).catch(() => {});
                 window.location.assign("../../auth/login.html");
             });

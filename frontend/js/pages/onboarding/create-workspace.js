@@ -130,7 +130,7 @@ const runSubmit = handleAsyncSubmit(workspaceForm, {
         const workspace = await createWorkspace(values);
         const nextRoute = offersTeamInvitations(values.type)
             ? ROUTES.inviteTeam
-            : ROUTES.onboardingComplete;
+            : ROUTES.completeProfile;
 
         updateOnboardingState({
             workspace,
