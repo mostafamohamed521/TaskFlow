@@ -168,7 +168,7 @@ public sealed class AuthController(IAuthService auth, IOptions<GoogleAuthSetting
     {
         var g = googleOptions.Value;
         if (!g.Enabled || string.IsNullOrWhiteSpace(g.ClientId) || string.IsNullOrWhiteSpace(g.ClientSecret))
-            throw new BusinessRuleException("Google sign-in is disabled.", "external_auth_disabled");
+            return Redirect(appOptions.Value.FrontendBaseUrl.TrimEnd('/') + "/pages/auth/login.html?error=external_auth_disabled");
         var redirect = Url.Action(nameof(GoogleCallback), "Auth");
         return Challenge(new AuthenticationProperties { RedirectUri = redirect }, "Google");
     }
@@ -179,7 +179,7 @@ public sealed class AuthController(IAuthService auth, IOptions<GoogleAuthSetting
     {
         var g = googleOptions.Value;
         if (!g.Enabled || string.IsNullOrWhiteSpace(g.ClientId) || string.IsNullOrWhiteSpace(g.ClientSecret))
-            throw new BusinessRuleException("Google sign-in is disabled.", "external_auth_disabled");
+            return Redirect(appOptions.Value.FrontendBaseUrl.TrimEnd('/') + "/pages/auth/login.html?error=external_auth_disabled");
 
         var ext = await HttpContext.AuthenticateAsync("ExternalCookie");
         if (!ext.Succeeded || ext.Principal is null)
@@ -195,7 +195,17 @@ public sealed class AuthController(IAuthService auth, IOptions<GoogleAuthSetting
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(key))
             return Redirect(appOptions.Value.FrontendBaseUrl.TrimEnd('/') + "/pages/auth/login.html?error=external_failed");
 
-        await auth.CompleteExternalLoginAsync(email, name, "Google", key, ct);
+        var loginPage = appOptions.Value.FrontendBaseUrl.TrimEnd('/') + "/pages/auth/login.html";
+        try
+        {
+            await auth.CompleteExternalLoginAsync(email, name, "Google", key, ct);
+        }
+        catch (AppException ex) when (ex.StatusCode < 500)
+        {
+            // This is a browser navigation: send the user back to the sign-in page instead of showing raw JSON.
+            await HttpContext.SignOutAsync("ExternalCookie");
+            return Redirect(loginPage + "?error=" + Uri.EscapeDataString(ex.Code));
+        }
         await HttpContext.SignOutAsync("ExternalCookie");
         return Redirect(appOptions.Value.FrontendBaseUrl.TrimEnd('/') + "/pages/app/dashboard/index.html");
     }

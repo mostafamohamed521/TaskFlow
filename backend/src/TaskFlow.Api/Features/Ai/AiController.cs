@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using TaskFlow.Api.Common.Controllers;
 using TaskFlow.Api.Common.Responses;
 using TaskFlow.Api.Features.Tasks;
@@ -6,8 +7,11 @@ using TaskFlow.Api.Features.Tasks;
 namespace TaskFlow.Api.Features.Ai;
 
 /// <summary>Authenticated, permission-checked AI suggestions. No browser-to-n8n requests.</summary>
+[EnableRateLimiting(RateLimitPolicy)]
 public sealed class AiController(AiProjectService ai) : ApiControllerBase
 {
+    public const string RateLimitPolicy = "ai-assistant";
+
     [HttpPost("ai/projects/{projectId:guid}/generate-tasks")]
     public async Task<ActionResult<ApiResponse<AiTaskGenerationResult>>> GenerateTasks(
         Guid projectId, GenerateTasksRequest request, CancellationToken ct) =>
