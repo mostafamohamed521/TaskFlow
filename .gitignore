@@ -43,3 +43,18 @@ Thumbs.db
 
 # VCS
 .git/
+
+# Local secrets and deployment configuration
+backend/src/TaskFlow.Api/appsettings.Production.json
+backend/src/TaskFlow.Api/Properties/PublishProfiles/
+backend/src/TaskFlow.Api/wwwroot/
+
+# Local environment overrides
+**/.env
+**/.env.local
+**/secrets.json
+
+# Build artifacts
+**/bin/
+**/obj/
+**/.vs/

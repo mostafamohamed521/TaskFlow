@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+.env
+App_Data/uploads/
+App_Data/dev-emails/
+App_Data/dp-keys/
+tools/offline-verification/**/bin/
+tools/offline-verification/**/obj/
