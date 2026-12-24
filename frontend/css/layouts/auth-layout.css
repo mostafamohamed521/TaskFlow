@@ -65,13 +65,19 @@
 
 @media (min-width: 861px) {
     .tf-auth-root {
-        font-size: clamp(9.5px, min(1.01vw, 1.51vh), 16.25px);
+        font-size: clamp(11px, min(1.01vw, 1.51vh), 16.25px);
     }
 }
 
 @media (max-width: 860px) {
     .tf-auth-root {
-        font-size: 14px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 560px) {
+    .tf-auth-root {
+        font-size: 12.5px;
     }
 }
 
@@ -322,7 +328,7 @@
 }
 
 .tf-auth--onboarding .tf-brand__tagline {
-    font-size: 0.9rem;
+    font-size: max(12px, 0.9rem);
     letter-spacing: 0.08em;
 }
 

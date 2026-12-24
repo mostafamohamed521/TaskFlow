@@ -1,0 +1,53 @@
+/* TaskFlow — light motion layer. All of it is disabled for prefers-reduced-motion. */
+@keyframes tf-fade{from{opacity:0}to{opacity:1}}
+@keyframes tf-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes tf-pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tf-sheet{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes tf-menu{from{opacity:0;transform:translateX(-50%) translateY(-10px) scale(.98)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes tf-item{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+
+/* page enter (opacity only, so fixed children are never affected) */
+html body main,html body .tf-main,html body .tf-auth__form{animation:tf-fade .35s ease-out both}
+
+/* cards & buttons */
+html body .card,html body .tf-card,html body .tf-module-card,html body .tf-stat,html body [class*="stat-card"],html body .tf-settings-card{transition:transform .2s ease,box-shadow .2s ease}
+@media (hover:hover){
+  html body .card:hover,html body .tf-module-card:hover,html body [class*="stat-card"]:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,87,59,.12)}
+}
+html body .btn,html body button.tf-btn,html body .tf-button{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+html body .btn:active,html body button.tf-btn:active,html body .tf-button:active{transform:scale(.97)}
+
+/* dialogs & select menu */
+html body dialog[open]{animation:tf-pop .22s cubic-bezier(.2,.8,.2,1)}
+html body dialog[open].drawer,html body dialog[open].cw-dialog.drawer,html body dialog[open].tf-drawer{animation:tf-fade .22s ease-out}
+html body dialog::backdrop{animation:tf-fade .22s ease-out}
+html body .tf-sm{animation:tf-pop .16s ease-out}
+@media (max-width:560px){html body dialog[open]{animation:tf-sheet .26s cubic-bezier(.2,.8,.2,1)}html body .tf-sm{animation:tf-sheet .22s ease-out}}
+
+/* landing: menu button morph + menu open */
+.menu-btn svg{transition:transform .3s ease}
+.menu-btn[aria-expanded="true"]{background:var(--btn-outline-hover,rgba(20,87,59,.1))}
+.menu-btn[aria-expanded="true"] svg{transform:rotate(90deg)}
+@media (max-width:1100px){
+  .mobile.open{animation:tf-menu .24s cubic-bezier(.2,.8,.2,1)}
+  .mobile.open a{animation:tf-item .3s ease-out both}
+  .mobile.open a:nth-child(2){animation-delay:.03s}.mobile.open a:nth-child(3){animation-delay:.06s}
+  .mobile.open a:nth-child(4){animation-delay:.09s}.mobile.open a:nth-child(5){animation-delay:.12s}
+  .mobile.open a:nth-child(6){animation-delay:.15s}.mobile.open a:nth-child(7){animation-delay:.18s}
+  .mobile.open a:nth-child(8){animation-delay:.21s}.mobile.open a:nth-child(9){animation-delay:.24s}
+}
+.mobile-scrim{position:fixed;inset:0;z-index:998;background:rgba(10,30,20,.18);opacity:0;pointer-events:none;transition:opacity .25s}
+.mobile-scrim.show{opacity:1;pointer-events:auto}
+
+/* landing: reveal on scroll (only when JS marks the page) */
+.tf-reveal-on .tf-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.tf-reveal-on .tf-reveal.in{opacity:1;transform:none}
+
+/* app sidebar on phones */
+@media (max-width:1100px){.tf-sidebar{transition:transform .28s cubic-bezier(.2,.8,.2,1)}}
+html body .tf-sidebar a{transition:background-color .18s ease,padding-left .18s ease}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .tf-reveal-on .tf-reveal{opacity:1;transform:none}
+}

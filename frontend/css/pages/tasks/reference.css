@@ -48,8 +48,8 @@ html:has(body[data-task-reference]) {
     --font-mono: ui-monospace, Consolas, monospace;
     --font-size-2xl: 24px;
     --font-size-base: 14px;
-    --font-size-sm: 12px;
-    --font-size-xs: 11px;
+    --font-size-sm: 13px;
+    --font-size-xs: 12px;
     --radius-2xl: 24px;
     --radius-lg: 16px;
     --radius-md: 12px;
@@ -76,8 +76,8 @@ html:has(body[data-task-reference]) {
     --text-base: 14px;
     --text-lg: 17px;
     --text-md: 14px;
-    --text-sm: 12px;
-    --text-xs: 11px;
+    --text-sm: 13px;
+    --text-xs: 12px;
     --tf-amber-bg: #fbe8cc;
     --tf-amber-text: #83471c;
     --tf-banner-blue-bg: #e7f1f8;
@@ -467,7 +467,7 @@ html:has(body[data-task-reference]) {
 [data-task-reference] .task-form-card .form-field { min-width: 0; margin-bottom: .6rem; }
 [data-task-reference] .task-form-card .form-control { max-width: 100%; width: 100%; }
 [data-task-reference] .task-form-card .form-field__label { display: block; margin-bottom: .25rem; font-weight: 700; }
-[data-task-reference] .task-form-card .form-field__hint { margin: .22rem 0 0; font-size: 11px; color: #4e626c; }
+[data-task-reference] .task-form-card .form-field__hint { margin: .22rem 0 0; font-size: 12px; color: #4e626c; }
 [data-task-reference] .task-editor-footer { margin-top: 12px; flex-wrap: wrap; }
 [data-task-reference] main :is(.btn-browse,.composer-submit-btn,.btn-primary-sage,.btn--primary) { background: #07552a; color: #fff; }
 [data-task-reference] main :is(.btn-browse,.composer-submit-btn,.btn-primary-sage,.btn-secondary-outline,.composer-pill-btn,.quick-add-input,.composer-input,.form-control,.sort-select) {
@@ -482,7 +482,7 @@ html:has(body[data-task-reference]) {
     [data-task-reference] .composer-main-row { flex-wrap: wrap; }
 }
 @media (max-width: 560px) {
-    [data-task-reference] .task-form-card :is(.form-row-2,.form-row-3) { grid-template-columns: 1fr; }
+    [data-task-reference] .task-form-card :is(.form-row-2,.form-row-3) { grid-template-columns: minmax(0, 1fr); }
 }
 
 [data-task-reference] .task-summary-section { display: grid; justify-content: stretch; gap: .25rem; }
@@ -605,7 +605,7 @@ html:has(body[data-task-reference]) {
     border-radius: 50%;
     background: #073e27;
     color: #fff;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 [data-task-reference] :is(.topbar-popover,.header-popover) {
@@ -720,7 +720,7 @@ html:has(body[data-task-reference]) {
         padding: 7px 2px;
     }
     [data-task-reference] .task-row > * { min-width: 0; }
-    [data-task-reference] .task-row :is(.badge-pill,.task-due-cell) { font-size: 11px; }
+    [data-task-reference] .task-row :is(.badge-pill,.task-due-cell) { font-size: 12px; }
 }
 
 /* Match the compact desktop reference without shrinking mobile controls. */

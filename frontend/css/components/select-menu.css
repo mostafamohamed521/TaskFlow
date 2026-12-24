@@ -1,0 +1,297 @@
+/* ========================================
+   SELECT FIELD + SELECT MENU
+   One look for every <select> and for the list that opens from it.
+   Loaded after the page styles, so it sets the final size and shape.
+======================================== */
+
+html body select:not([multiple]):not([size]):not([data-embedded]) {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+
+    box-sizing: border-box;
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 0 40px 0 14px !important;
+
+    border: 1px solid var(--tf-border-field, #DCD3C7) !important;
+    border-radius: 12px !important;
+
+    font-family: inherit;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    text-overflow: ellipsis;
+
+    color: var(--tf-text-primary, #1F2D29) !important;
+    background-color: var(--tf-input-bg, #FDFAF6) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5A55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 14px center !important;
+    background-size: 16px !important;
+
+    cursor: pointer;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+html body select:not([multiple]):not([size]):not([data-embedded]):hover:not(:disabled) {
+    border-color: #B9AE9F;
+}
+
+html body select:not([multiple]):not([size]):not([data-embedded]):focus,
+html body select:not([multiple]):not([size]):not([data-embedded])[aria-expanded="true"] {
+    border-color: var(--tf-sage, #4CAF7B);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(76, 175, 123, 0.22);
+}
+
+html body select:not([multiple]):not([size]):not([data-embedded]):disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background-color: var(--tf-input-bg-readonly, #F1ECE5);
+}
+
+/* Compact variant: filters in tables and dense toolbars */
+html body table select:not([multiple]):not([size]):not([data-embedded]),
+html body select.sm:not([multiple]):not([size]):not([data-embedded]),
+html body select[data-size="sm"]:not([multiple]):not([size]):not([data-embedded]) {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding-left: 12px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+}
+
+/* Select with an icon drawn over its left edge: keep the text clear of it */
+html body select[data-icon]:not([multiple]):not([size]) {
+    padding-left: 48px !important;
+}
+
+html body select option {
+    font-size: 15px;
+    color: #1F2D29;
+    background: #fff;
+}
+
+[data-theme="dark"] body select:not([multiple]):not([size]) {
+    color: #F5EFE6;
+    background-color: #0D2C26;
+    border-color: rgba(245, 239, 230, 0.2);
+}
+
+/* ---------- The opened list ---------- */
+
+.tf-sm-root {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    pointer-events: none;
+    font-family: var(--tf-font, "Inter", system-ui, sans-serif);
+}
+
+.tf-sm {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    border: 1px solid #E4DCCF;
+    border-radius: 14px;
+
+    color: #1F2D29;
+    background: #FFFFFF;
+    box-shadow: 0 12px 32px rgba(13, 44, 38, 0.16), 0 2px 8px rgba(13, 44, 38, 0.08);
+
+    pointer-events: auto;
+    transform-origin: top center;
+    animation: tf-sm-in 140ms ease-out;
+}
+
+.tf-sm.is-up {
+    transform-origin: bottom center;
+}
+
+.tf-sm__search {
+    position: relative;
+    flex: none;
+    padding: 8px;
+    border-bottom: 1px solid #EFE8DC;
+    background: #FCFAF6;
+}
+
+.tf-sm__search svg {
+    position: absolute;
+    top: 50%;
+    left: 18px;
+    width: 16px;
+    height: 16px;
+    color: #77837E;
+    transform: translateY(-50%);
+}
+
+.tf-sm__search input {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 34px;
+
+    border: 1px solid #DCD3C7;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1F2D29;
+    background: #fff;
+}
+
+.tf-sm__search input:focus {
+    border-color: #4CAF7B;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(76, 175, 123, 0.2);
+}
+
+.tf-sm__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #CFC6B8 transparent;
+}
+
+.tf-sm__group {
+    padding: 10px 12px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #77837E;
+}
+
+.tf-sm__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    padding: 8px 12px;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #1F2D29;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+.tf-sm__option + .tf-sm__option {
+    margin-top: 1px;
+}
+
+.tf-sm__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tf-sm__check {
+    display: none;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: #237A4D;
+}
+
+.tf-sm__check svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.tf-sm__option.is-active {
+    background: #EEF5EA;
+}
+
+.tf-sm__option.is-selected {
+    font-weight: 700;
+    color: #0F5B3F;
+    background: #E3F1DE;
+}
+
+.tf-sm__option.is-selected .tf-sm__check {
+    display: block;
+}
+
+.tf-sm__option.is-placeholder:not(.is-selected) {
+    color: #77837E;
+}
+
+.tf-sm__option.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.tf-sm__empty {
+    padding: 20px 12px;
+    font-size: 15px;
+    text-align: center;
+    color: #77837E;
+}
+
+/* Phones: the list rises from the bottom edge as a sheet */
+.tf-sm-root.is-sheet {
+    pointer-events: auto;
+}
+
+.tf-sm-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 44, 38, 0.45);
+}
+
+.is-sheet .tf-sm {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: min(70dvh, 448px);
+    border: 0;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    animation: tf-sm-sheet 200ms ease-out;
+}
+
+.is-sheet .tf-sm::before {
+    content: "";
+    flex: none;
+    width: 40px;
+    height: 4px;
+    margin: 8px auto 2px;
+    border-radius: 999px;
+    background: #D8CFC2;
+}
+
+.is-sheet .tf-sm__option {
+    min-height: 48px;
+    font-size: 16px;
+}
+
+@keyframes tf-sm-in {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes tf-sm-sheet {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tf-sm, .is-sheet .tf-sm { animation: none; }
+}

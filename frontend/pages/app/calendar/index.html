@@ -2,6 +2,7 @@
 <html lang="en" data-theme="light" class="tf-app-root tf-app-v2 tf-reference-app tf-operations-page">
     <head>
         <meta charset="utf-8" />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' http://localhost:* http://127.0.0.1:* https:; object-src 'none'; base-uri 'self'; form-action 'self'" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="noindex" />
 
@@ -34,7 +35,11 @@
         <link rel="stylesheet" href="../../../css/layouts/app-shell-v2.css" />
         <link rel="stylesheet" href="../../../css/components/brand-lockup.css">
 <link rel="stylesheet" href="../../../css/pages/calendar/calendar.css"><link rel="stylesheet" href="../../../css/layouts/reference-app.css"><link rel="stylesheet" href="../../../css/pages/app/operations.css">
-        <link rel="stylesheet" href="../../../css/components/form-polish.css" /></head>
+        <link rel="stylesheet" href="../../../css/components/form-polish.css" />    <link rel="stylesheet" href="../../../css/components/select-menu.css" />
+    <link rel="stylesheet" href="../../../css/components/dialogs-unified.css" />
+    <link rel="stylesheet" href="../../../css/components/layout-fixes.css" />
+    <link rel="stylesheet" href="../../../css/components/motion.css" />
+</head>
 
     <body class="tf-calendar-body" data-module="calendar">
         <a class="tf-visually-hidden" href="#calendar-content">Skip to content</a>
@@ -342,7 +347,7 @@
     </div>
     <dialog class="tf-dialog" id="tf-create-dialog" aria-labelledby="tf-create-heading">
         <header><h2 id="tf-create-heading">Create Event</h2><button type="button" data-close aria-label="Close">×</button></header>
-        <p>Add a meeting, reminder, or other event to your calendar.</p>
+        <p id="tf-create-intro">Add a meeting, reminder, or other event to your calendar.</p>
         <form id="tf-create-form">
             <label>Event Title *<input id="tf-event-title" name="title" placeholder="Team Sync Meeting" maxlength="120" required><small id="tf-error-title" class="tf-error"></small></label>
             <label>Description (Optional)<textarea name="description" maxlength="500" rows="2"></textarea></label>
@@ -356,15 +361,18 @@
             <p class="tf-error" id="tf-error-end" aria-live="polite"></p>
             <div class="tf-time-row"><label>Project<select id="tf-event-project" name="projectId"><option value="">No project</option></select></label><label>Event Type<select name="type"><option>Meeting</option><option>Reminder</option><option>Other</option></select></label></div>
             <label>Location / Meeting URL (Optional)<input name="location" maxlength="250" placeholder="Add location or meeting link..."></label>
-            <div class="tf-dialog-actions"><button type="button" data-close>Cancel</button><button class="tf-button-solid">Create Event</button></div>
+            <div class="tf-dialog-actions"><button type="button" data-close>Cancel</button><button class="tf-button-solid" id="tf-create-submit">Create Event</button></div>
         </form>
     </dialog>
-    <dialog class="tf-dialog" id="tf-details-dialog" aria-labelledby="tf-details-title"><header><h2 id="tf-details-title"></h2><button type="button" data-close aria-label="Close">×</button></header><dl id="tf-details-body" class="tf-details"></dl></dialog>
+    <dialog class="tf-dialog" id="tf-details-dialog" aria-labelledby="tf-details-title"><header><h2 id="tf-details-title"></h2><button type="button" data-close aria-label="Close">×</button></header><dl id="tf-details-body" class="tf-details"></dl><div class="tf-dialog-actions tf-details-actions" id="tf-details-actions" hidden><button type="button" id="tf-details-delete" class="tf-danger-button">Delete</button><button type="button" id="tf-details-edit" class="tf-button-solid">Edit Event</button></div></dialog>
     <div id="tf-toast" class="tf-toast" role="status"></div>
 </main>
             </div>
         </div>
 
         <script type="module" src="../../../js/pages/app/ahmed-shell.js"></script><script type="module" src="../../../js/pages/calendar/calendar.js"></script>
-    </body>
+        <script type="module" src="../../../js/components/select-menu.js"></script>
+        <script defer src="../../../js/components/tab-scroll.js"></script>
+<script defer src="../../../js/components/schedule-tabs.js"></script>
+</body>
 </html>

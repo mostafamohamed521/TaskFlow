@@ -1,0 +1,228 @@
+/* ========================================
+   DIALOGS (unified)
+   One size scale and one look for every pop-up window:
+   native <dialog> elements, the shared .tf-modal, and the
+   script-built member / invite dialogs. Always centered,
+   never taller than the screen, body scrolls inside.
+
+   Sizes:  default 544px · .dialog-wide / review 736px
+           small (inline width, e.g. confirms) keeps its own width.
+======================================== */
+
+html body dialog[open],
+html body .tf-modal__dialog,
+html body .project-member-dialog,
+html body .workspace-invite-dialog {
+    box-sizing: border-box;
+    width: min(544px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    height: fit-content;
+    max-height: calc(100dvh - 40px);
+    margin: auto;
+    padding: 24px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    border: 1px solid #E4DCCF;
+    border-radius: 18px;
+
+    font-family: var(--tf-font, "Inter", system-ui, sans-serif);
+    font-size: 15px;
+    line-height: 1.5;
+    color: #1F2D29;
+    background: #FFFFFF;
+    box-shadow: 0 24px 64px rgba(13, 44, 38, 0.28);
+}
+
+html body dialog[open] {
+    position: fixed;
+    inset: 0 !important;
+    height: fit-content !important;
+    margin: auto !important;
+    max-height: calc(100dvh - 40px) !important;
+}
+
+/* Wider windows: forms with two columns, reviews, previews */
+html body dialog.dialog-wide[open],
+html body dialog.cw-dialog[open],
+html body dialog.tf-drawer[open],
+html body dialog.tf-report-dialog[open],
+html body dialog.tf-ms-dialog[open] {
+    width: min(736px, calc(100vw - 32px));
+}
+
+html body dialog.cw-dialog.cw-review-dialog[open] {
+    width: min(928px, calc(100vw - 32px));
+}
+
+/* Side drawers are shown as centered windows too */
+html body dialog.cw-dialog.drawer[open][open][open],
+html body dialog.tf-drawer[open][open][open],
+html body .tf-clients-page [data-screen] dialog.cw-dialog.drawer[open][open][open] {
+    width: min(736px, calc(100vw - 32px));
+    border-radius: 18px;
+    padding: 24px;
+}
+
+html body dialog::backdrop {
+    background: rgba(13, 44, 38, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+html body dialog[open] {
+    animation: tf-dialog-in 180ms ease-out;
+}
+
+/* Titles */
+html body dialog[open] h2,
+html body dialog[open] .dialog-title,
+html body dialog[open] .tf-dialog__title,
+html body dialog[open] .tf-time-dialog-title,
+html body .tf-modal__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #0E2A22;
+}
+
+html body dialog[open] h3 {
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+html body dialog[open] p,
+html body .tf-modal__text {
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Fields */
+html body dialog[open] label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1F2D29;
+}
+
+html body dialog[open] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]),
+html body dialog[open] textarea,
+html body .tf-modal input:not([type="checkbox"]):not([type="radio"]),
+html body .tf-modal textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+
+    border: 1px solid #DCD3C7;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 15px;
+    color: #1F2D29;
+    background: #FFFFFF;
+}
+
+html body dialog[open] textarea {
+    min-height: 88px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+html body dialog[open] input:focus,
+html body dialog[open] textarea:focus {
+    border-color: #4CAF7B;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(76, 175, 123, 0.22);
+}
+
+html body dialog[open] select {
+    max-width: 100%;
+}
+
+/* Buttons at the bottom */
+html body dialog[open] button:not(.tf-modal__close):not([class*="close"]):not([class*="icon"]),
+html body dialog[open] .button,
+html body dialog[open] .tf-button {
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 12px;
+}
+
+html body dialog[open] [class*="actions"],
+html body dialog[open] [class*="footer"] {
+    gap: 10px;
+}
+
+/* Close (X) button */
+html body dialog[open] [class*="close"] {
+    min-width: 36px;
+    min-height: 36px;
+}
+
+@keyframes tf-dialog-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 560px) {
+    html body dialog[open],
+    html body .tf-modal__dialog,
+    html body dialog.cw-dialog[open],
+    html body dialog.cw-dialog.drawer[open] {
+        width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+        max-height: calc(100dvh - 20px);
+        padding: 18px;
+        border-radius: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body dialog[open] { animation: none; }
+}
+
+
+/* ========================================
+   Client workflow pages: text sizes are built from em,
+   so the base size decides how small the small text gets.
+======================================== */
+html body .client-workflow {
+    font-size: clamp(14px, 1vw, 16px);
+}
+
+html body dialog.cw-dialog[open] {
+    font-size: 15px;
+}
+
+html body .client-workflow small,
+html body .client-workflow .cw-badge,
+html body dialog.cw-dialog small,
+html body dialog.cw-dialog .cw-badge {
+    font-size: max(12px, 0.85em);
+}
+
+html body .client-workflow dt,
+html body .client-workflow dd,
+html body dialog.cw-dialog dt,
+html body dialog.cw-dialog dd,
+html body dialog.cw-dialog label,
+html body dialog.cw-dialog textarea {
+    font-size: max(13px, 0.9em);
+}
+
+/* Smallest readable text anywhere */
+html body small {
+    font-size: max(12px, 0.85em);
+}
+
+
+/* Group captions that are plain text, not <label> (e.g. "Assignees") */
+html body dialog[open] .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1F2D29;
+}

@@ -459,7 +459,7 @@
 
     .tf-access-tiles,
     .tf-access-tiles--column {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-access-tiles--column .tf-access-tile {
@@ -475,7 +475,7 @@
     }
 
     .tf-access-tile__text br {
-        display: none;
+        content: " ";
     }
 
     .tf-invite__note {
@@ -484,7 +484,7 @@
     }
 
     .tf-invite__actions {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0.875rem;
     }
 

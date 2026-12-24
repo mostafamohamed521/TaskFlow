@@ -909,7 +909,7 @@
 @media (max-width: 1100px) {
     .tf-report-summary,
     .tf-report-insights__list {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-report-insight,
@@ -923,7 +923,7 @@
     }
 
     .tf-report-board {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-report-legend {
@@ -934,7 +934,7 @@
 
 @media (max-width: 860px) {
     .tf-report-shell {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-report-sidebar {

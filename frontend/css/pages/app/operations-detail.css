@@ -33,7 +33,7 @@
 .tf-operations-detail[data-screen="active-timer"] #timer-panel { display:grid;grid-template-columns:120px minmax(0,1.3fr) minmax(230px,1fr);gap:24px;align-items:center;padding:24px;background:#eaf4e8; }
 .tf-operations-detail[data-screen="active-timer"] .tf-time-summary { text-align:left;min-width:0; }
 .tf-operations-detail[data-screen="active-timer"] #timer-elapsed { font-size:clamp(38px,5vw,80px);letter-spacing:-2px;line-height:1.12;white-space:nowrap; }
-.tf-operations-detail[data-screen="active-timer"] #timer-details-form { display:grid;grid-template-columns:1fr;gap:10px;padding:0 0 0 20px;border:0;border-left:1px solid #c0d5c1;margin:0; }
+.tf-operations-detail[data-screen="active-timer"] #timer-details-form { display:grid;grid-template-columns: minmax(0, 1fr);gap:10px;padding:0 0 0 20px;border:0;border-left:1px solid #c0d5c1;margin:0; }
 .tf-operations-detail[data-screen="active-timer"] .tf-time-field--task { order:-1; }
 .tf-operations-detail[data-screen="active-timer"] main > .tf-time-actions { display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-block:24px; }
 .tf-operations-detail[data-screen="active-timer"] .tf-time-actions button { min-width:140px; }

@@ -300,13 +300,13 @@
 @media (max-width: 1024px) {
     .tf-time-charts,
     .tf-time-kpis {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
 @media (max-width: 768px) {
     .tf-time-body {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-time-sidebar nav {

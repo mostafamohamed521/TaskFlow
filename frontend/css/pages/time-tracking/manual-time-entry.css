@@ -705,7 +705,7 @@ body {
 
     .tf-time-row-selects,
     .tf-time-row-notes {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -723,7 +723,7 @@ body {
     }
 
     .tf-time-row-when {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-time-card {

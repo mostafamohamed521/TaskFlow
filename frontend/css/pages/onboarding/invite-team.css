@@ -182,7 +182,7 @@
 .tf-role-card p {
     margin: 0;
 
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
     line-height: 1.45;
 
     color: var(--tf-text-secondary);

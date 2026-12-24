@@ -97,7 +97,7 @@
     border-radius: 0.6rem;
 
     font: inherit;
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
 
     color: var(--tfd-text-soft);
 }

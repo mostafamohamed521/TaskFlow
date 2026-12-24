@@ -2,6 +2,7 @@
 <html lang="en" data-theme="light" class="tf-app-root tf-app-v2 tf-reference-app tf-operations-page">
     <head>
         <meta charset="utf-8" />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' http://localhost:* http://127.0.0.1:* https:; object-src 'none'; base-uri 'self'; form-action 'self'" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="noindex" />
 
@@ -33,7 +34,12 @@
         <link rel="stylesheet" href="../../../css/layouts/app-shell-v2.css" />
         <link rel="stylesheet" href="../../../css/components/brand-lockup.css">
 <link rel="stylesheet" href="../../../css/pages/time-tracking/time-tracking-dashboard.css"><link rel="stylesheet" href="../../../css/layouts/reference-app.css"><link rel="stylesheet" href="../../../css/pages/app/operations.css">
-        <link rel="stylesheet" href="../../../css/components/form-polish.css" /></head>
+        <link rel="stylesheet" href="../../../css/layouts/app-shell-unify.css" />
+        <link rel="stylesheet" href="../../../css/components/form-polish.css" />    <link rel="stylesheet" href="../../../css/components/select-menu.css" />
+    <link rel="stylesheet" href="../../../css/components/dialogs-unified.css" />
+    <link rel="stylesheet" href="../../../css/components/layout-fixes.css" />
+    <link rel="stylesheet" href="../../../css/components/motion.css" />
+</head>
 
     <body class="tf-dash-body" data-module="time-tracking">
         <a class="tf-visually-hidden tf-skip-link" href="#main-content">Skip to main content</a>
@@ -42,6 +48,7 @@
             <div class="tf-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
 
             <aside class="tf-sidebar" id="app-sidebar" aria-label="Main navigation">
+                <div class="tf-sidebar__top">
                 <a class="tf-sidebar__brand tf-logo-link tf-logo-link--on-dark-surface" href="../dashboard/index.html" aria-label="TaskFlow Overview">
                     <img class="tf-brand-lockup tf-logo tf-logo--sidebar" src="../../../public/assets/branding/taskflow-gradient-lockup.png" width="2172" height="724" alt="TaskFlow — Plan, Organize, Achieve">
                 </a>
@@ -268,257 +275,42 @@
 
                 <main class="tf-dash" id="main-content">
                     <header class="tf-dash__header">
-                        <div class="tf-dash__heading">
+                        <div>
                             <h1 class="tf-dash__title">Time Tracking</h1>
                             <p class="tf-dash__subtitle">Track your work and review recorded hours.</p>
                         </div>
-
-                        <div class="tf-dash__actions" id="dash-actions">
-                            <div class="tf-dash-period-wrap">
-                                <div class="tf-dash-period" role="group" aria-label="Time period navigation">
-                                    <button
-                                        class="tf-dash-period__step"
-                                        type="button"
-                                        id="period-prev"
-                                        aria-label="Previous week"
-                                    >
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="m15 18-6-6 6-6" />
-                                        </svg>
-                                    </button>
-
-                                    <button
-                                        class="tf-dash-period__trigger"
-                                        type="button"
-                                        id="period-toggle"
-                                        aria-haspopup="true"
-                                        aria-expanded="false"
-                                        aria-controls="period-menu"
-                                    >
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                                            <path d="M3.5 10h17M8 3v4M16 3v4" />
-                                        </svg>
-                                        <span id="period-label">This Week</span>
-                                    </button>
-
-                                    <button
-                                        class="tf-dash-period__step"
-                                        type="button"
-                                        id="period-next"
-                                        aria-label="Next week"
-                                    >
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="m9 18 6-6-6-6" />
-                                        </svg>
-                                    </button>
-                                </div>
-
-                                <div class="tf-menu tf-period-menu" id="period-menu" hidden>
-                                    <div class="tf-period-menu__presets" role="group" aria-label="Date range presets">
-                                        <button class="tf-period-menu__option" type="button" data-range-preset="this-week" aria-pressed="true">This Week</button>
-                                        <button class="tf-period-menu__option" type="button" data-range-preset="last-week" aria-pressed="false">Last Week</button>
-                                        <button class="tf-period-menu__option" type="button" data-range-preset="custom" aria-pressed="false">Custom Range</button>
-                                    </div>
-
-                                    <form class="tf-period-menu__custom" id="custom-range-form" novalidate hidden>
-                                        <div class="tf-dash-field">
-                                            <label for="custom-from">From</label>
-                                            <input type="date" id="custom-from" name="from" />
-                                        </div>
-                                        <div class="tf-dash-field">
-                                            <label for="custom-to">To</label>
-                                            <input type="date" id="custom-to" name="to" />
-                                        </div>
-                                        <p class="tf-dash-field-error" id="custom-range-error" role="alert" hidden></p>
-                                        <div class="tf-period-menu__custom-actions">
-                                            <button class="tf-dash-btn tf-dash-btn--outline tf-dash-btn--sm" type="button" id="custom-range-cancel">Cancel</button>
-                                            <button class="tf-dash-btn tf-dash-btn--forest tf-dash-btn--sm" type="submit">Apply</button>
-                                        </div>
-                                    </form>
-                                </div>
+                        <div id="dash-actions" class="tf-dash__actions">
+                            <div class="tf-dash-period" role="group" aria-label="Period">
+                                <button class="tf-dash-period__arrow" type="button" data-range="last-week" aria-label="Previous week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>
+                                <button class="tf-dash-period__label" type="button" id="dash-custom-toggle" data-range="custom" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></svg><span id="dash-range-label">This Week</span></button>
+                                <button class="tf-dash-period__arrow" type="button" data-range="this-week" aria-label="This week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
                             </div>
-
-                            <button class="tf-dash-btn tf-dash-btn--forest" type="button" id="add-time-btn">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M12 5v14M5 12h14" />
-                                </svg>
-                                <span>Add Time</span>
-                            </button>
+                            <a class="tf-dash-btn tf-dash-btn--primary" href="manual-entry.html">＋ Add Time</a>
                         </div>
                     </header>
-
-                    <section class="tf-dash-banner-state" id="dash-error" role="alert" hidden>
-                        <div>
-                            <h2 class="tf-dash-banner-state__title">Could not load time tracking data</h2>
-                            <p class="tf-dash-banner-state__text" id="dash-error-message">Local storage data could not be read. Try reloading the dashboard.</p>
-                        </div>
-                        <button class="tf-dash-btn tf-dash-btn--outline tf-dash-btn--sm" type="button" id="dash-retry-btn">Retry</button>
-                    </section>
-
-                    <section class="tf-dash-state" id="dash-no-workspace" hidden>
-                        <h2 class="tf-dash-state__title">No workspace selected</h2>
-                        <p class="tf-dash-state__text">Create or select a workspace before tracking time.</p>
-                        <a class="tf-dash-btn tf-dash-btn--forest" href="../../../pages/app/workspaces/index.html">Open Workspaces</a>
-                    </section>
-
-                    <section class="tf-dash-loading" id="dash-loading" aria-busy="true" aria-label="Loading time tracking dashboard" hidden>
-                        <div class="tf-skeleton tf-skeleton--timer"></div>
-                        <div class="tf-dash-stats">
-                            <div class="tf-skeleton tf-skeleton--stat"></div>
-                            <div class="tf-skeleton tf-skeleton--stat"></div>
-                            <div class="tf-skeleton tf-skeleton--stat"></div>
-                            <div class="tf-skeleton tf-skeleton--stat"></div>
-                        </div>
-                        <div class="tf-dash-lower">
-                            <div class="tf-skeleton tf-skeleton--panel"></div>
-                            <div class="tf-skeleton tf-skeleton--panel"></div>
-                        </div>
-                    </section>
-
+                    <p id="dash-no-workspace" hidden>Choose a workspace to track time.</p>
                     <div class="tf-dash__content" id="dash-content">
-                        <section class="tf-dash-timer" id="dash-timer" aria-label="Active timer"></section>
-
-                        <section class="tf-dash-stats" id="dash-stats" aria-label="Time summary"></section>
-
-                        <section class="tf-dash-zero" id="dash-zero-state" hidden>
-                            <div class="tf-dash-zero__icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="13" r="8" />
-                                    <path d="M12 9v4l2.5 1.5M9.5 2.5h5" />
-                                </svg>
-                            </div>
-                            <div class="tf-dash-zero__copy">
-                                <h2>No time recorded yet</h2>
-                                <p>Start the timer above or log your first manual entry to see daily totals, project hours, and weekly breakdowns.</p>
-                            </div>
-                            <div class="tf-dash-zero__actions">
-                                <button class="tf-dash-btn tf-dash-btn--forest" type="button" id="zero-start-tracking">Start Tracking</button>
-                                <button class="tf-dash-btn tf-dash-btn--outline" type="button" id="zero-add-time">Add Time</button>
-                                <button class="tf-dash-btn tf-dash-btn--ghost" type="button" id="zero-load-demo">Load Demo Entries</button>
-                            </div>
-                        </section>
-
-                        <div class="tf-dash-lower" id="dash-lower">
-                            <section class="tf-dash-card tf-dash-card--entries" aria-labelledby="recent-entries-heading">
-                                <header class="tf-dash-card__head">
-                                    <div class="tf-dash-card__title-group">
-                                        <span class="tf-dash-card__head-icon" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                                                <path d="M3 3v5h5" />
-                                                <path d="M12 7v5l3 2" />
-                                            </svg>
-                                        </span>
-                                        <h2 id="recent-entries-heading">Recent Entries</h2>
-                                    </div>
-
-                                    <div class="tf-dash-card__head-actions">
-                                        <div class="tf-dash-filter-wrap">
-                                            <button
-                                                class="tf-dash-filter-btn"
-                                                type="button"
-                                                id="entries-filter-btn"
-                                                aria-haspopup="true"
-                                                aria-expanded="false"
-                                                aria-controls="entries-filter-menu"
-                                            >
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <path d="M4 5h16l-6 7v6l-4 2v-8Z" />
-                                                </svg>
-                                                <span id="entries-filter-label">Filter</span>
-                                                <svg class="tf-dash-filter-btn__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <path d="m6 9 6 6 6-6" />
-                                                </svg>
-                                            </button>
-
-                                            <div class="tf-menu tf-filter-menu" id="entries-filter-menu" hidden>
-                                                <div class="tf-dash-field">
-                                                    <label for="filter-project-select">Project</label>
-                                                    <select id="filter-project-select"></select>
-                                                </div>
-                                                <div class="tf-dash-field">
-                                                    <label for="filter-billable-select">Billable</label>
-                                                    <select id="filter-billable-select">
-                                                        <option value="all">All entries</option>
-                                                        <option value="yes">Billable only</option>
-                                                        <option value="no">Non-billable only</option>
-                                                    </select>
-                                                </div>
-                                                <div class="tf-filter-menu__actions">
-                                                    <button class="tf-dash-btn tf-dash-btn--outline tf-dash-btn--sm" type="button" id="filter-reset-btn">Reset</button>
-                                                    <button class="tf-dash-btn tf-dash-btn--forest tf-dash-btn--sm" type="button" id="filter-close-btn">Done</button>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <a class="tf-dash-link" href="entries.html">
-                                            <span>View all entries</span>
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M5 12h14M13 6l6 6-6 6" />
-                                            </svg>
-                                        </a>
-                                    </div>
-                                </header>
-
-                                <div class="tf-dash-table-scroll" id="dash-recent-wrap" tabindex="0" role="region" aria-label="Recent time entries">
-                                    <table class="tf-dash-table">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col">Project</th>
-                                                <th scope="col">Task</th>
-                                                <th scope="col">Duration</th>
-                                                <th scope="col">Date</th>
-                                                <th scope="col">Billable</th>
-                                                <th scope="col" class="tf-dash-table__col-actions"><span class="tf-visually-hidden">Actions</span></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="dash-recent-body"></tbody>
-                                    </table>
-                                </div>
-
-                                <div class="tf-dash-empty-inline" id="dash-recent-empty" hidden>
-                                    <p id="dash-recent-empty-text">No entries match this date range or filter.</p>
-                                    <button class="tf-dash-btn tf-dash-btn--outline tf-dash-btn--sm" type="button" id="recent-clear-filters">Reset view</button>
-                                </div>
+                        <form class="tf-dash-custom" id="dash-custom" hidden>
+                            <label>From <input type="date" id="dash-from" required></label>
+                            <label>To <input type="date" id="dash-to" required></label>
+                            <button class="tf-dash-btn">Apply</button>
+                            <p id="dash-custom-error" role="alert" hidden></p>
+                        </form>
+                        <div class="tf-dash-timer-row"><section class="tf-dash-timer" id="dash-timer" aria-label="Active timer"></section></div>
+                        <p class="tf-visually-hidden"><span id="dash-side-project"></span><span id="dash-side-task"></span></p>
+                        <div id="dash-stats" class="tf-dash-stats"></div>
+                        <div class="tf-dash-lower">
+                            <section class="tf-dash-card">
+                                <header class="tf-dash-card__head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5" /><path d="M3.5 4v4.5H8M12 7.5V12l3 2" /></svg>Recent Entries</h2><a class="tf-dash-filter" href="entries.html">Filter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a><a class="tf-dash-link" href="entries.html">View all entries →</a></header>
+                                <div class="tf-dash-table-scroll" id="dash-recent-wrap"><table class="tf-dash-table"><thead><tr><th>Project</th><th>Task</th><th>Duration</th><th>Date</th><th>Billable</th><th><span class="tf-visually-hidden">Actions</span></th></tr></thead><tbody id="dash-recent-body"></tbody></table></div>
+                                <div id="dash-recent-empty" class="tf-dash-empty" hidden><p>No time entries yet.</p><button class="tf-dash-btn" type="button" id="dash-load-demo">Load demo entries</button></div>
                             </section>
-
-                            <div class="tf-dash-side-stack">
-                                <section class="tf-dash-card" aria-labelledby="hours-by-project-heading">
-                                    <header class="tf-dash-card__head">
-                                        <div class="tf-dash-card__title-group">
-                                            <span class="tf-dash-card__head-icon" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                    <path d="M5 19v-5M10 19V9M15 19v-8M20 19V5" />
-                                                </svg>
-                                            </span>
-                                            <h2 id="hours-by-project-heading">Hours by Project</h2>
-                                        </div>
-                                    </header>
-
-                                    <div class="tf-dash-bars" id="dash-project-bars"></div>
-                                </section>
-
-                                <section class="tf-dash-card" aria-labelledby="dash-breakdown-title">
-                                    <header class="tf-dash-card__head">
-                                        <div class="tf-dash-card__title-group">
-                                            <span class="tf-dash-card__head-icon" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                                                    <path d="M3.5 10h17M8 3v4M16 3v4" />
-                                                    <path d="M8 14h2M12 14h2M16 14h0.01M8 17h2M12 17h2" />
-                                                </svg>
-                                            </span>
-                                            <h2 id="dash-breakdown-title">Week Breakdown</h2>
-                                        </div>
-                                    </header>
-
-                                    <div class="tf-dash-week-chart" id="dash-week-bars" role="img" aria-labelledby="dash-week-summary"></div>
-                                    <p class="tf-visually-hidden" id="dash-week-summary"></p>
-                                </section>
+                            <div class="tf-ops-stack">
+                                <section class="tf-dash-card"><header class="tf-dash-card__head"><h2>Hours by Project</h2></header><div id="dash-bars"></div></section>
+                                <section class="tf-dash-card"><header class="tf-dash-card__head"><h2 id="dash-breakdown-title">Week Breakdown</h2></header><ul class="tf-dash-days" id="dash-days"></ul></section>
                             </div>
                         </div>
-
+                        <nav class="tf-ops-links" aria-label="Time tracking sections"><a href="active-timer.html">Active Timer →</a><a href="entries.html">Time Entries →</a><a href="timesheets.html">Timesheets →</a></nav>
                     </div>
                 </main>
             </div>
@@ -545,32 +337,12 @@
                     </button>
                 </header>
 
-                <main class="tf-dash" id="settings-content">
-    <header class="tf-dash__header"><div><h1 class="tf-dash__title">Time Tracking</h1><p class="tf-dash__subtitle">Track your work and review recorded hours.</p></div>
-        <div id="dash-actions" class="tf-dash__actions"><button class="tf-dash-btn" type="button" data-range="last-week">Last Week</button><button class="tf-dash-btn" type="button" data-range="this-week">This Week</button><button class="tf-dash-btn" type="button" id="dash-custom-toggle" data-range="custom" aria-expanded="false">Custom Range</button><a class="tf-dash-btn tf-dash-btn--primary" href="manual-entry.html">＋ Add Time</a></div>
-    </header>
-    <p id="dash-no-workspace" hidden>Choose a workspace to track time.</p>
-    <div class="tf-dash__content" id="dash-content">
-        <form class="tf-dash-custom" id="dash-custom" hidden><label>From <input type="date" id="dash-from" required></label><label>To <input type="date" id="dash-to" required></label><button class="tf-dash-btn">Apply</button><p id="dash-custom-error" role="alert" hidden></p></form>
-        <div class="tf-dash-timer-row"><section class="tf-dash-timer" id="dash-timer" aria-label="Active timer"></section></div>
-        <p class="tf-visually-hidden"><span id="dash-side-project"></span><span id="dash-side-task"></span></p>
-        <div id="dash-stats" class="tf-dash-stats"></div>
-        <div class="tf-dash-lower">
-            <section class="tf-dash-card"><header class="tf-dash-card__head"><h2>Recent Entries</h2><a class="tf-dash-link" href="entries.html">View all entries →</a></header>
-                <div class="tf-dash-table-scroll" id="dash-recent-wrap"><table class="tf-dash-table"><thead><tr><th>Project</th><th>Task</th><th>Duration</th><th>Date</th><th>Billable</th></tr></thead><tbody id="dash-recent-body"></tbody></table></div>
-                <div id="dash-recent-empty" class="tf-dash-empty" hidden><p>No time entries yet.</p><button class="tf-dash-btn" type="button" id="dash-load-demo">Load demo entries</button></div>
-            </section>
-            <div class="tf-ops-stack"><section class="tf-dash-card"><header class="tf-dash-card__head"><h2>Hours by Project</h2></header><div id="dash-bars"></div></section><section class="tf-dash-card"><header class="tf-dash-card__head"><h2 id="dash-breakdown-title">Week Breakdown</h2></header><ul class="tf-dash-days" id="dash-days"></ul></section></div>
-        </div>
-        <nav class="tf-ops-links" aria-label="Time tracking sections"><a href="active-timer.html">Active Timer →</a><a href="entries.html">Time Entries →</a><a href="timesheets.html">Timesheets →</a></nav>
-    </div>
-</main>
-            </div>
-        </div>
-        <nav class="tf-ops-links" aria-label="Time tracking sections"><a href="active-timer.html">Active Timer →</a><a href="entries.html">Time Entries →</a><a href="timesheets.html">Timesheets →</a></nav>
-    </div>
-</main>
-            </div>
+                <p class="tf-dash-dialog__text">Log time with the full entry form: project, task, date, duration and notes.</p>
+                <footer class="tf-dash-dialog__actions">
+                    <button class="tf-dash-btn tf-dash-btn--outline" type="button" id="manual-cancel-btn">Cancel</button>
+                    <a class="tf-dash-btn tf-dash-btn--primary" href="manual-entry.html">Open entry form</a>
+                </footer>
+            </form>
         </dialog>
 
         <!-- Delete Confirmation Modal -->
@@ -590,5 +362,7 @@
         <div class="tf-toast-region" id="dash-toasts" role="status" aria-live="polite"></div>
 
         <script type="module" src="../../../js/pages/time-tracking/time-tracking-dashboard.js"></script>
-    </body>
+        <script type="module" src="../../../js/components/select-menu.js"></script>
+        <script defer src="../../../js/components/tab-scroll.js"></script>
+</body>
 </html>

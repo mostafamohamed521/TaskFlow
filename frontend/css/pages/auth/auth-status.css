@@ -96,7 +96,7 @@
     }
 
     .tf-status-page__text br {
-        display: none;
+        content: " ";
     }
 
     .tf-status-page__stack .tf-button {

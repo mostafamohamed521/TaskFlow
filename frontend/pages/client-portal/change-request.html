@@ -2,10 +2,15 @@
 <html lang="en" class="tf-client-portal">
 <head>
 <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' http://localhost:* http://127.0.0.1:* https:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Client Portal - TaskFlow</title>
 <link rel="stylesheet" href="../../css/pages/clients/workflow.css">
+    <link rel="stylesheet" href="../../css/components/select-menu.css" />
+    <link rel="stylesheet" href="../../css/components/dialogs-unified.css" />
+    <link rel="stylesheet" href="../../css/components/layout-fixes.css" />
+    <link rel="stylesheet" href="../../css/components/motion.css" />
 </head>
 <body data-portal>
 <div id="portal-frame">
@@ -13,5 +18,7 @@
   <main class="client-workflow" data-clients-root></main>
 </div>
 <script type="module" src="../../js/pages/clients/workflow.js"></script>
+    <script type="module" src="../../js/components/select-menu.js"></script>
+    <script defer src="../../js/components/tab-scroll.js"></script>
 </body>
 </html>

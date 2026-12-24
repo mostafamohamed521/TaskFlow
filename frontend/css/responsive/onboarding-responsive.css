@@ -44,12 +44,12 @@
     }
 
     .tf-stepper__label {
-        font-size: 0.85rem;
+        font-size: max(12px, 0.85rem);
     }
 
     .tf-workspace-layout,
     .tf-invite-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-workspace-layout__fields {
@@ -104,7 +104,7 @@
     .tf-feature-grid,
     .tf-workspace-summary,
     .tf-workspace-layout .tf-form__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-workspace-summary__item + .tf-workspace-summary__item {
@@ -121,7 +121,7 @@
     .tf-type-card__text br,
     .tf-feature-card__text br,
     .tf-onboarding .tf-auth__subtitle br {
-        display: none;
+        content: " ";
     }
 
     .tf-invite-row {

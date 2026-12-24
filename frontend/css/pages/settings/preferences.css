@@ -24,7 +24,7 @@
 
     margin: 0;
 
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
     text-align: right;
 
     color: var(--tf-text-secondary);

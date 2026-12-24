@@ -840,7 +840,7 @@
 
 @media (max-width: 1120px) {
     .tf-editor-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -889,7 +889,7 @@
 
     .tf-row-2,
     .tf-row-3 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-action-bar {

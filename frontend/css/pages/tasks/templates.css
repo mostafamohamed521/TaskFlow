@@ -57,7 +57,7 @@
 .btn-sm {
     min-height: 36px;
     padding: 0 12px;
-    font-size: 0.8125rem;
+    font-size: max(12px, 0.8125rem);
     border-radius: 10px;
 }
 
@@ -67,7 +67,7 @@
     gap: 5px;
     padding: 4px 10px;
     border-radius: var(--radius-sm);
-    font-size: 0.75rem;
+    font-size: max(12px, 0.75rem);
     font-weight: 600;
     line-height: 1.2;
 }
@@ -103,7 +103,7 @@
     gap: 6px;
     padding: 4px 10px;
     border-radius: var(--radius-pill);
-    font-size: 0.75rem;
+    font-size: max(12px, 0.75rem);
     font-weight: 600;
     background-color: var(--color-sage-tint);
     color: var(--color-forest-primary);
@@ -662,7 +662,7 @@
     }
 
     .templates-workspace {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .preview-drawer {
@@ -690,6 +690,6 @@
 
     .templates-grid,
     .form-grid-2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }

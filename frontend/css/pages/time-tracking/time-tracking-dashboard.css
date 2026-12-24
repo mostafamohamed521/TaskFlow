@@ -134,7 +134,7 @@
 }
 
 .tf-sidebar__tagline {
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.02em;
     color: rgba(255, 255, 255, 0.85);
@@ -265,7 +265,7 @@
     width: fit-content;
     padding: 2px 8px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--tf-forest);
     background-color: #E6F4EC;
@@ -350,7 +350,7 @@
 }
 
 .tf-workspace-list small {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--tf-slate);
 }
 
@@ -1030,7 +1030,7 @@
 }
 
 .tf-dash-timer-idle-field label {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--tf-forest);
 }
@@ -1063,7 +1063,7 @@
     gap: 6px;
     padding: 5px 11px;
     border-radius: 999px;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -1691,7 +1691,7 @@
 }
 
 .tf-dash-day-col__hours {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--tf-charcoal);
@@ -1920,7 +1920,7 @@
 }
 
 .tf-dash-review-summary dt {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--tf-slate);
 }
@@ -2006,7 +2006,7 @@
     }
 
     .tf-dash-lower {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -2077,13 +2077,13 @@
     .tf-dash-dialog__grid,
     .tf-dash-dialog__grid--3,
     .tf-dash-review-summary {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
 @media (max-width: 600px) {
     .tf-dash-stats {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-dash__title {

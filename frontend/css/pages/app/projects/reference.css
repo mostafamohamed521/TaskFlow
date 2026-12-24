@@ -6,7 +6,7 @@
 .tf-project-page .tfx .tools { margin-bottom: 1rem; }
 .tf-project-page .tfx .sel { min-width: 0; }
 .tf-project-page .tfx [hidden] { display: none !important; }
-.tf-project-page .tfx .workspace-list { grid-template-columns: 1fr; }
+.tf-project-page .tfx .workspace-list { grid-template-columns: minmax(0, 1fr); }
 .tf-project-page .tfx .search input {
     width: 100%; min-width: 0; border: 0; background: transparent; color: inherit; font: inherit;
 }

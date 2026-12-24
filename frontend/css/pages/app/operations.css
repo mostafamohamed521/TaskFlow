@@ -82,7 +82,7 @@
     line-height: 1.2;
     z-index: 1;
 }
-.tf-operations-page .tf-calendar-timed .tf-chip > small { font-size: .75em; }
+.tf-operations-page .tf-calendar-timed .tf-chip > small { font-size: 12px; }
 .tf-operations-page .tf-calendar-timed .tf-chip > .tf-dot { display: none; }
 
 .tf-ops-trend {

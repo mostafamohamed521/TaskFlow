@@ -46,7 +46,7 @@
 .cw-cols { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 13px; align-items: start; }
 .cw-cols.reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); }
 .cw-cols.balanced { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-.cw-card { padding: 12px; display: grid; gap: 10px; }
+.cw-card { padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
 .cw-card > header { min-height: 25px; flex-wrap: wrap; }
 .cw-card p, .cw-pairs dd { overflow-wrap: anywhere; }
 .cw-icon { flex: 0 0 auto; display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; padding: 4px; background: #e4f3dc; color: #14532a; border-radius: 10px; font-weight: 750; }
@@ -194,7 +194,10 @@
 @media (min-width: 1100px) {
     .tf-clients-page .tf-app__main { position: relative; }
     .tf-clients-page .client-workflow { padding-inline: clamp(18px, 1.65vw, 28px) clamp(14px, 1.15vw, 22px); }
-    .tf-clients-page .cw-crumb { position: absolute; inset-block-start: 23px; inset-inline-start: clamp(18px, 1.65vw, 28px); max-width: 55%; }
+    /* the breadcrumb sits in the topbar row; the topbar (z-index 60, above <main>'s fade-in stacking context) swallowed its clicks */
+    .tf-clients-page .tf-topbar { pointer-events: none; }
+    .tf-clients-page .tf-topbar > * { pointer-events: auto; }
+    .tf-clients-page .cw-crumb { position: absolute; z-index: 61; inset-block-start: 23px; inset-inline-start: clamp(18px, 1.65vw, 28px); max-width: 55%; }
     .tf-clients-page .cw-heading { margin-top: 3px; }
     .tf-clients-page .cw-review-dialog { width: min(66vw,1050px); max-height: calc(100dvh - 112px); margin: auto 1.8vw 4.6vh auto; padding: 16px 21px; }
     .tf-clients-page .cw-dialog.drawer { width: min(43.5vw,695px); height: calc(100dvh - 54px); max-height: calc(100dvh - 54px); margin-top: 54px; padding: 24px 29px; }
@@ -240,3 +243,22 @@
 .cw-review-dialog .cw-short-history .cw-button { min-height: 26px; }
 .cw-review-dialog .cw-restaurant-preview { aspect-ratio: 2.16; }
 .cw-review-dialog .cw-short-history .cw-badge { align-self: center; }
+
+/* Client portal sidebar - same proportions and states as the workspace sidebar */
+@media (min-width: 821px) {
+    #portal-frame { grid-template-columns: 225px minmax(0, 1fr); }
+    #portal-sidebar { padding: 23px 0 29px 20px; font: 500 15.6px/1.3 Inter, system-ui, sans-serif; }
+    #portal-sidebar > a:first-child { margin: 0 0 32px 11px; }
+    #portal-sidebar img { width: 173px; margin-inline: 0; }
+    .cw-portal-badge { margin: -2px 0 0 36px; }
+    #portal-sidebar nav { gap: 3.5px; margin: 0 9px 0 0; }
+    #portal-sidebar nav a { min-height: 40px; padding: 7px 13px; gap: 13px; border-radius: 15px; font-weight: 500; }
+    #portal-sidebar nav a span { width: 26px; font-size: 22px; }
+    #portal-sidebar nav a:hover { background: rgba(255,255,255,.08); }
+    #portal-sidebar a[aria-current] { font-weight: 700; background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,0) 65%), linear-gradient(90deg, #04812c, #11923a 50%, #047929); box-shadow: 0 8px 18px rgba(0,0,0,.18); }
+    .cw-portal-account { margin: auto 9px 0 0; padding: 12px; border-radius: 19px; background: rgba(255,255,255,.05); border-color: rgba(120,190,140,.45); }
+}
+@media (min-width: 821px) {
+    #portal-sidebar nav a { white-space: nowrap; gap: 10px; padding: 7px 10px; font-size: 15px; }
+    #portal-sidebar nav a span { width: 24px; font-size: 21px; }
+}

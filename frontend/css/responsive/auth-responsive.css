@@ -52,7 +52,7 @@
     .tf-auth--split {
         --tf-edge-offset: 0px;
 
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
 
         background-color: var(--tf-panel-bg);
     }
@@ -86,7 +86,7 @@
     }
 
     .tf-brand__tagline {
-        font-size: 0.78rem;
+        font-size: max(12px, 0.78rem);
         letter-spacing: 0.08em;
     }
 
@@ -163,7 +163,7 @@
     }
 
     .tf-socials {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0.625rem;
         padding: 0;
     }
@@ -203,13 +203,13 @@
     .tf-status-page__text br,
     .tf-auth__subtitle br,
     .tf-verify__text br {
-        display: none;
+        content: " ";
     }
 
     .tf-status-page__actions,
     .tf-invite__actions,
     .tf-invite-card__columns {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-email-chip {
@@ -235,7 +235,7 @@
     }
 
     .tf-invite-card__details > div {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0.375rem;
     }
 
@@ -248,6 +248,6 @@
     }
 
     .tf-form__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }

@@ -8,7 +8,7 @@
 .tf-topbar .tf-breadcrumbs ol {
     flex-wrap: nowrap;
     gap: 0.5rem;
-    font-size: 0.8125rem;
+    font-size: max(12px, 0.8125rem);
     overflow: hidden;
     white-space: nowrap;
 }

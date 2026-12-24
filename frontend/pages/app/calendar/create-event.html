@@ -2,14 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' http://localhost:* http://127.0.0.1:* https:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="refresh" content="0;url=index.html?event=create">
     <title>Create Event · TaskFlow</title>
+    <link rel="stylesheet" href="../../../css/components/select-menu.css" />
+    <link rel="stylesheet" href="../../../css/components/dialogs-unified.css" />
+    <link rel="stylesheet" href="../../../css/components/layout-fixes.css" />
+    <link rel="stylesheet" href="../../../css/components/motion.css" />
 </head>
 <body>
     <main>
         <h1>Create Event</h1>
         <a href="index.html?event=create">Open the calendar event form</a>
     </main>
+    <script type="module" src="../../../js/components/select-menu.js"></script>
+    <script defer src="../../../js/components/tab-scroll.js"></script>
 </body>
 </html>

@@ -816,7 +816,7 @@
    ========================================================================== */
 @media (max-width: 1220px) {
     .workspace-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .preview-panel {
@@ -887,11 +887,11 @@
     }
 
     .preview-meta-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 3px;
     }
 
     .preview-actions-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }

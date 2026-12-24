@@ -88,7 +88,7 @@
 
     border-radius: 999px;
 
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
     font-weight: 600;
 
     color: var(--tfd-pill-ink);
@@ -105,7 +105,7 @@
 .tf-app-v2 .tf-menu--account .tf-menu__label {
     margin: 0.9rem 0.3rem 0.3rem;
 
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
     font-weight: 700;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -207,7 +207,7 @@
 
     border-top: 1px solid var(--tfd-line);
 
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
     text-align: center;
 
     color: var(--tfd-text-soft);

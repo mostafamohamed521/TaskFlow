@@ -636,7 +636,7 @@ th[aria-sort="descending"] .tf-time-entries-sort::after {
 
 @media (max-width: 768px) {
     .tf-time-entries-toolbar {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-time-entries-filter-button {
@@ -652,7 +652,7 @@ th[aria-sort="descending"] .tf-time-entries-sort::after {
 
 @media (max-width: 430px) {
     .tf-time-entries-filter-group {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-time-entries-filter {
@@ -664,7 +664,7 @@ th[aria-sort="descending"] .tf-time-entries-sort::after {
     }
 
     .tf-time-entries-form-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-time-entries-actions {

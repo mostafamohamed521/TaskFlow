@@ -118,7 +118,7 @@
 
 .profile-field span {
   color: #64748b;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .profile-field strong {
@@ -190,7 +190,7 @@
   justify-content: space-between;
   margin-top: 18px;
   color: #64748b;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .progress-track {
@@ -241,7 +241,7 @@
 
 .activity-row span {
   color: #64748b;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .edit-card,
@@ -273,7 +273,7 @@
 .invite-summary span {
   display: block;
   color: #64748b;
-  font-size: 10px;
+  font-size: 12px;
   margin-bottom: 5px;
 }
 
@@ -288,11 +288,11 @@
 
 @media (max-width: 1024px) {
   .details-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .projects-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .screen-page {

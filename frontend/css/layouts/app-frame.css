@@ -9,7 +9,7 @@
 
 @media (min-width: 1025px) {
     .tf-app-root.tf-app-v2 {
-        font-size: clamp(9px, min(0.8333vw, 1.4815vh), 17px);
+        font-size: clamp(11px, min(0.8333vw, 1.4815vh), 17px);
     }
 }
 

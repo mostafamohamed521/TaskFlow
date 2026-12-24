@@ -559,7 +559,7 @@ a.tf-project__name:hover {
 
     border-radius: 999px;
 
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
     font-weight: 600;
     white-space: nowrap;
 }
@@ -707,7 +707,7 @@ a.tf-project__name:hover {
     }
 
     .tf-dashboard__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -718,7 +718,7 @@ a.tf-project__name:hover {
     }
 
     .tf-stats {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-dash-card {
@@ -734,7 +734,7 @@ a.tf-project__name:hover {
     }
 
     .tf-progress {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         justify-items: center;
 
         padding: 0;

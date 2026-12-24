@@ -73,7 +73,7 @@
 }
 
 .tf-register__strength .tf-strength__label {
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
 }
 
 .tf-register__terms {

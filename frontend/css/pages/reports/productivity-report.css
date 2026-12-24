@@ -75,7 +75,7 @@
 .tf-report-logo-text small {
     display: block;
     margin-top: 6px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
 }
 
@@ -773,7 +773,7 @@
 @media (max-width: 1024px) {
     .tf-report-row,
     .tf-report-kpis {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-report-project-productivity-content {

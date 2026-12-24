@@ -2,6 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' http://localhost:* http://127.0.0.1:* https:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Plan projects, organize tasks, track time, and collaborate in one clear workspace with TaskFlow.">
   <meta name="theme-color" content="#0D2C26">
@@ -18,6 +19,10 @@
   <link rel="stylesheet" href="css/pages/audience.css">
   <link rel="stylesheet" href="css/pages/sections.css">
   <link rel="stylesheet" href="css/components/brand-lockup.css">
+    <link rel="stylesheet" href="css/components/select-menu.css" />
+    <link rel="stylesheet" href="css/components/dialogs-unified.css" />
+    <link rel="stylesheet" href="css/components/layout-fixes.css" />
+    <link rel="stylesheet" href="css/components/motion.css" />
 </head>
 <body id="top">
   <header>
@@ -32,6 +37,7 @@
         <li><a href="pages/public/how-it-works.html">How It Works</a></li>
         <li><a href="pages/public/pricing.html">Pricing</a></li>
         <li><a href="pages/public/faq.html">FAQ</a></li>
+        <li><a href="pages/client-portal/login.html">Client Portal</a></li>
       </ul>
       <div class="actions">
         <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
@@ -52,6 +58,8 @@
       <a href="pages/public/how-it-works.html">How It Works</a>
       <a href="pages/public/pricing.html">Pricing</a>
       <a href="pages/public/faq.html">FAQ</a>
+      <a href="pages/client-portal/login.html">Client Portal</a>
+      <a href="pages/auth/login.html">Log In</a>
       <a class="btn btn-fill" href="pages/auth/register.html">Get Started</a>
     </div>
   </header>
@@ -145,7 +153,7 @@
         </div>
         <div><h4>Product</h4><ul><li><a href="pages/public/features.html">Features</a></li><li><a href="pages/public/how-it-works.html">How It Works</a></li><li><a href="pages/public/pricing.html">Pricing</a></li><li><a href="pages/public/features.html">What's Included</a></li></ul></div>
         <div><h4>Solutions</h4><ul><li><a href="pages/public/solutions.html">For Individuals</a></li><li><a href="pages/public/solutions.html">For Freelancers</a></li><li><a href="pages/public/solutions.html">For Teams</a></li><li><a href="pages/public/solutions.html">For Companies</a></li></ul></div>
-        <div><h4>Resources</h4><ul><li><a href="pages/public/faq.html">FAQ</a></li><li><a href="pages/public/contact.html">Contact</a></li><li><a href="pages/public/faq.html">Help Center</a></li><li><a href="pages/public/how-it-works.html">Documentation</a></li></ul></div>
+        <div><h4>Resources</h4><ul><li><a href="pages/public/faq.html">FAQ</a></li><li><a href="pages/public/contact.html">Contact</a></li><li><a href="pages/public/faq.html">Help Center</a></li><li><a href="pages/public/how-it-works.html">Documentation</a></li><li><a href="pages/client-portal/login.html">Client Portal</a></li></ul></div>
         <div><h4>Legal</h4><ul><li><a href="pages/public/privacy.html">Privacy Policy</a></li><li><a href="pages/public/terms.html">Terms of Service</a></li></ul></div>
       </div>
       <div class="fb">© <span id="year">2026</span> TaskFlow. All rights reserved.</div>
@@ -160,5 +168,7 @@
   <script src="js/core/page-transition.js"></script>
   <script src="js/core/scroll.js"></script>
   <script type="module" src="js/shell/landing-session.js"></script>
+    <script type="module" src="js/components/select-menu.js"></script>
+    <script defer src="js/components/tab-scroll.js"></script>
 </body>
 </html>

@@ -57,3 +57,14 @@
     text-align: left;
 }
 [data-task-reference] main :is(.side-card-header > div) { text-align: left; min-width: 0; }
+
+/* Narrow screens: the two-column task layouts become one column */
+@media (max-width: 1100px) {
+    [data-task-reference] main :is(.workspace-grid, .checklist-workspace-grid, .task-editor-grid, .detail-workspace-grid, .tf-editor-layout, .workspace-split) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    [data-task-reference] main :is(.right-rail, .checklist-right-stack, .tf-sidebar-stack, .task-summary-card, .preview-panel, .right-rail-stack) {
+        zoom: 1;
+    }
+}

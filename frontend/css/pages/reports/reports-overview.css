@@ -812,7 +812,7 @@
     }
 
     .tf-report-panels {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-report-insights {
@@ -844,7 +844,7 @@
     }
 
     .tf-report-insights {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-report-insights > .tf-report-button {
@@ -854,7 +854,7 @@
     .tf-report-kpis,
     .tf-report-categories__grid,
     .tf-report-categories__grid--with-panel {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-report-filters,

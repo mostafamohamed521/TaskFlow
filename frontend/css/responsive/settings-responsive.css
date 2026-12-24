@@ -20,7 +20,7 @@
 /* Tablet */
 @media (max-width: 1100px) {
     .tf-settings__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-profile-card {
@@ -65,7 +65,7 @@
     }
 
     .tf-workspace-summary-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-workspace-summary-card__art {
@@ -76,7 +76,7 @@
 /* Tablet portrait and below: off-canvas sidebar */
 @media (max-width: 1024px) {
     .tf-app {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-sidebar {
@@ -162,7 +162,7 @@
     }
 
     .tf-profile-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         justify-items: center;
 
         text-align: center;
@@ -177,7 +177,7 @@
     }
 
     .tf-profile-card__facts {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-section-head > svg {
@@ -239,7 +239,7 @@
         grid-column: 2;
         grid-row: 2;
 
-        font-size: 0.9rem;
+        font-size: max(12px, 0.9rem);
     }
 
     .tf-channel-list {
@@ -280,11 +280,11 @@
     }
 
     .tf-profile-form {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tf-requirements {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

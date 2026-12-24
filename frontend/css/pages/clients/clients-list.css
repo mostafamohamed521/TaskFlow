@@ -60,7 +60,7 @@
   padding: 5px 9px;
   color: #287d4f;
   background: #eaf6ed;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -273,7 +273,7 @@ th {
   border-bottom: 1px solid #edf0ee;
   padding: 0 9px;
   text-align: left;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -426,7 +426,7 @@ td {
 .contact-copy span {
   overflow: hidden;
   color: #64748b;
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
 }
 
@@ -452,7 +452,7 @@ td {
   padding: 5px 8px;
   color: #287d4f;
   background: #eef7f0;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -467,7 +467,7 @@ td {
   gap: 6px;
   border-radius: 999px;
   padding: 5px 8px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -568,7 +568,7 @@ td {
   color: #374151;
   background: transparent;
   text-align: left;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .row-menu-panel button:hover {
@@ -588,7 +588,7 @@ td {
   border-top: 1px solid #edf0ee;
   padding: 0 16px;
   color: #64748b;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .pagination {
@@ -632,7 +632,7 @@ td {
   padding: 0 8px;
   color: #374151;
   background: #ffffff;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .client-card-list {
@@ -680,7 +680,7 @@ td {
 
 .client-card-title span {
   color: #64748b;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .client-card-actions {
@@ -709,7 +709,7 @@ td {
   flex-direction: column;
   gap: 4px;
   color: #64748b;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .client-card-detail strong {
@@ -804,7 +804,7 @@ td {
   }
 
   .toolbar {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 12px;
   }
 
@@ -1035,7 +1035,7 @@ td {
   }
 
   .client-card-details {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .client-card-detail.full {
@@ -1080,7 +1080,7 @@ td {
   }
 
   .form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .full-span {
@@ -1100,7 +1100,7 @@ td {
 
 @media (max-width: 360px) {
   .client-card-details {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .client-card-detail.full {

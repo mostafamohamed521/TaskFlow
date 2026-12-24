@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' http://localhost:* http://127.0.0.1:* https:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Timesheets | TaskFlow</title>
 
@@ -34,6 +35,10 @@
     <link rel="icon" href="../../../public/assets/branding/logo-mark.png" type="image/png">
 <link rel="stylesheet" href="../../../css/pages/app/operations.css"><link rel="stylesheet" href="../../../css/pages/app/operations-detail.css">    <link rel="stylesheet" href="../../../css/layouts/app-shell-unify.css">
         <link rel="stylesheet" href="../../../css/components/form-polish.css" />
+    <link rel="stylesheet" href="../../../css/components/select-menu.css" />
+    <link rel="stylesheet" href="../../../css/components/dialogs-unified.css" />
+    <link rel="stylesheet" href="../../../css/components/layout-fixes.css" />
+    <link rel="stylesheet" href="../../../css/components/motion.css" />
 </head>
 
 <body class="tf-time-body" data-module="time-tracking">
@@ -561,6 +566,8 @@
 
     <script type="module" src="../../../js/pages/app/ahmed-shell.js"></script>
     <script type="module" src="../../../js/pages/time-tracking/timesheets.js"></script>
+    <script type="module" src="../../../js/components/select-menu.js"></script>
+    <script defer src="../../../js/components/tab-scroll.js"></script>
 </body>
 
 </html>

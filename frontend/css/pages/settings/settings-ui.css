@@ -491,7 +491,7 @@
 
     pointer-events: none;
 
-    font-size: 0.9rem;
+    font-size: max(12px, 0.9rem);
     text-align: right;
 
     color: var(--tfd-text-soft);
@@ -500,7 +500,7 @@
 .tf-settings-page .tf-field__hint--small {
     margin: 0.35rem 0 0;
 
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
 
     color: var(--tfd-text-soft);
 }
@@ -1185,7 +1185,7 @@
 
     border-radius: 1.4rem;
 
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
     white-space: nowrap;
 
     color: var(--tfd-ink);
@@ -1439,7 +1439,7 @@
 .tf-settings-page .tf-pref-preview__when {
     margin-left: auto;
 
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
     white-space: nowrap;
 }
 
@@ -1529,7 +1529,7 @@
 
     margin: 0.3rem 0 0;
 
-    font-size: 0.9rem;
+    font-size: max(12px, 0.9rem);
 
     color: var(--tfd-text-soft);
 }
@@ -1581,14 +1581,14 @@
 .tf-settings-page .tf-notify-preview__item time {
     align-self: start;
 
-    font-size: 0.9rem;
+    font-size: max(12px, 0.9rem);
     white-space: nowrap;
 
     color: var(--tfd-ink);
 }
 
 .tf-settings-page .tf-notify-preview__item .tf-setting-row__text {
-    font-size: 0.92rem;
+    font-size: max(12px, 0.92rem);
     white-space: nowrap;
 }
 
@@ -1791,7 +1791,7 @@
 }
 
 .tf-settings-page .tf-settings__grid--privacy .tf-setting-row__text {
-    font-size: 0.92rem;
+    font-size: max(12px, 0.92rem);
 }
 
 .tf-settings-page .tf-settings__grid--privacy .tf-button--outline-small {
@@ -1815,7 +1815,7 @@
 
     padding: 0.4rem 0;
 
-    font-size: 0.92rem;
+    font-size: max(12px, 0.92rem);
 }
 
 .tf-settings-page .tf-settings__grid--privacy .tf-setting-row--storage {
@@ -1823,7 +1823,7 @@
 }
 
 .tf-settings-page .tf-settings__grid--privacy .tf-note-bar {
-    font-size: 0.95rem;
+    font-size: max(12px, 0.95rem);
 }
 
 

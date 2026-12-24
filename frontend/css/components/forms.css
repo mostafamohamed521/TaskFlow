@@ -40,4 +40,4 @@ select.ti{appearance:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:14
 .toast{padding:12px 16px;border-radius:14px;background:#123B31;color:#F5EFE6;font-size:14px;box-shadow:0 14px 40px rgba(0,0,0,.25);border-left:4px solid var(--accent)}.toast.error{border-left-color:#C96F4A}
 dialog.dlg{border:1px solid var(--border);border-radius:22px;padding:28px;max-width:440px;width:calc(100% - 32px);background:var(--surface);color:var(--heading);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog.dlg::backdrop{background:rgba(13,44,38,.55)}dialog.dlg h2{font-size:20px;margin:0 0 8px}dialog.dlg p{margin:0 0 20px;color:var(--text);line-height:1.6}.dlg-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-@media (max-width:560px){.two,.opt-cards,.pw-rules{grid-template-columns:1fr}.dlg-actions .btn{flex:1}}
+@media (max-width:560px){.two,.opt-cards,.pw-rules{grid-template-columns:minmax(0,1fr)}.dlg-actions .btn{flex:1}}

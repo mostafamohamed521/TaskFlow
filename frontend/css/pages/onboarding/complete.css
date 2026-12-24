@@ -185,7 +185,7 @@
     }
 
     .tf-onboarding--complete .tf-auth__subtitle br {
-        display: none;
+        content: " ";
     }
 
     .tf-onboarding__finish .tf-button {

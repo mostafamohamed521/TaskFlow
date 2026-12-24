@@ -338,7 +338,7 @@
 
 .task-row {
     display: grid;
-    grid-template-columns: 28px minmax(170px, 1.55fr) 108px 98px 124px 36px;
+    grid-template-columns: 28px minmax(0, 1.55fr) 108px 98px 124px 36px;
     align-items: center;
     gap: 10px;
     padding: 12px 8px 12px 12px;
@@ -747,7 +747,7 @@
    ========================================================================== */
 @media (max-width: 1180px) {
     .workspace-split {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .right-rail {
@@ -794,13 +794,22 @@
     }
 }
 
+@media (min-width: 721px) and (max-width: 1024px) {
+    .task-row {
+        grid-template-columns: 24px minmax(0, 1fr) 92px 84px 104px 30px;
+        gap: 8px;
+        padding-inline: 8px;
+    }
+    .task-row > * { min-width: 0; }
+}
+
 @media (max-width: 720px) {
     .global-search {
         display: none;
     }
 
     .task-filters-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .task-row {
@@ -815,13 +824,13 @@
     }
 
     .right-rail {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
 @media (max-width: 430px) {
     .stat-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .app-canvas {
@@ -833,7 +842,7 @@
     }
 
     .form-grid-2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
